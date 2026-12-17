@@ -1,0 +1,315 @@
+<title>새솔마을도서관 이용 안내</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Gowun+Batang:wght@700&display=swap">
+<style>
+/* Layout: 한 줄 안내판처럼 위에서 아래로 읽는 단일 칼럼, 넓은 화면에서는 이미지와 설명이 좌우로 놓인다 */
+:root {
+  --bg: #f3f7f6;
+  --surface: #ffffff;
+  --ink: #12312e;
+  --muted: #4d6a66;
+  --line: #c9d6d4;
+  --accent: #1d6b63;
+  --accent-soft: #d7e7e3;
+  --warn: #b8322a;
+  --sun: #e2a63b;
+  --badge-info: #1d6b63;
+  --badge-deco: #6b5a2a;
+  --font-display: "Gowun Batang", "Nanum Myeongjo", serif;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1d1c; --surface: #172a28; --ink: #e4efec; --muted: #9db6b1; --line: #2c4542;
+    --accent: #6cc3b6; --accent-soft: #1f3a37; --warn: #f08a80; --sun: #e9b85a;
+    --badge-info: #2d8c80; --badge-deco: #8a7637; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1d1c; --surface: #172a28; --ink: #e4efec; --muted: #9db6b1; --line: #2c4542;
+  --accent: #6cc3b6; --accent-soft: #1f3a37; --warn: #f08a80; --sun: #e9b85a;
+  --badge-info: #2d8c80; --badge-deco: #8a7637; color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.7; word-break: keep-all; }
+.wrap { max-width: 920px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* 머리 영역: 배경 점무늬는 CSS 장식 */
+.hero {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  background-color: var(--accent-soft);
+  background-image: radial-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 1.2px, transparent 1.4px);
+  background-size: 18px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.hero .wrap { display: grid; grid-template-columns: 1fr minmax(0, 300px); gap: 24px; align-items: center; padding-block: 40px 28px; }
+.hero .wrap > * { min-width: 0; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--accent); margin: 0 0 6px; }
+h1 { font-family: var(--font-display); font-size: clamp(30px, 5vw, 44px); line-height: 1.25; margin: 0 0 12px; text-wrap: balance; }
+.lead { margin: 0; color: var(--muted); max-width: 34em; }
+.hero-art { width: 100%; max-width: 300px; height: auto; display: block; justify-self: end; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.toolbar p { margin: 0; font-size: 14px; color: var(--muted); }
+.switch { font: inherit; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--surface); color: var(--ink); cursor: pointer; }
+.switch .knob { width: 34px; height: 20px; border-radius: 999px; background: var(--line); position: relative; transition: background .2s; }
+.switch .knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); transition: transform .2s; }
+.switch[aria-pressed="true"] .knob { background: var(--accent); }
+.switch[aria-pressed="true"] .knob::after { transform: translateX(14px); }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+main { padding-block: 8px 56px; }
+section { padding-block: 36px; border-bottom: 1px solid var(--line); }
+section:last-of-type { border-bottom: 0; }
+h2 { font-size: 22px; line-height: 1.4; margin: 0 0 16px; display: flex; align-items: center; gap: 10px; text-wrap: balance; }
+h2 .deco-icon { width: 26px; height: 26px; flex: none; color: var(--accent); }
+h3 { font-size: 16px; margin: 0 0 6px; }
+p { margin: 0 0 12px; max-width: 40em; }
+
+.split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+.split > * { min-width: 0; }
+
+/* 운영 시간 */
+.hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hours th, .hours td { text-align: left; padding: 10px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.hours th { font-weight: 600; width: 40%; }
+.hours td small { display: block; color: var(--muted); font-size: 13px; }
+.closed { color: var(--warn); font-weight: 700; }
+
+figure { margin: 0; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.imgbox { position: relative; display: block; }
+.imgbox > img, .imgbox > svg.info-img { display: block; width: 100%; height: auto; max-width: 100%; }
+.info-img { border-radius: 14px; }
+
+/* 이미지 역할 표시 배지 */
+.imgbox::after {
+  content: attr(data-badge);
+  position: absolute; top: 8px; left: 8px; max-width: calc(100% - 16px);
+  font-size: 12px; font-weight: 600; line-height: 1.4; padding: 4px 8px; border-radius: 6px;
+  color: #ffffff; background: var(--badge-info); white-space: normal; text-align: left;
+  opacity: 0; transform: translateY(-4px); transition: opacity .15s, transform .15s; pointer-events: none;
+}
+.imgbox[data-role="deco"]::after { background: var(--badge-deco); }
+.show-roles .imgbox::after { opacity: 1; transform: none; }
+.show-roles .imgbox[data-role="info"] { outline: 3px solid var(--badge-info); outline-offset: 3px; border-radius: 14px; }
+.show-roles .imgbox[data-role="deco"] { outline: 3px dashed var(--badge-deco); outline-offset: 3px; border-radius: 10px; }
+.show-roles h2 .imgbox::after { display: none; }
+
+/* 층별 안내 */
+.floor-svg text { font-family: var(--font-body); }
+details { margin-top: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+summary { cursor: pointer; padding: 10px 14px; font-weight: 600; font-size: 15px; }
+details ul { margin: 0; padding: 0 14px 14px 34px; }
+details li { margin-bottom: 4px; }
+
+/* 규칙 목록 */
+.rule-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.rule-list li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; }
+.rule-list .mark { font-weight: 700; text-align: center; }
+.rule-list .no { color: var(--warn); }
+.rule-list .yes { color: var(--accent); }
+
+.contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.contact div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.contact dt { font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: .04em; }
+.contact dd { margin: 2px 0 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.divider { height: 14px; margin: 0; border: 0; background:
+  radial-gradient(circle, var(--accent) 2px, transparent 2.5px) center / 22px 14px repeat-x; opacity: .45; }
+
+footer { font-size: 13px; color: var(--muted); padding-block: 0 40px; }
+
+@media (max-width: 680px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 28px 20px; }
+  .hero-art { justify-self: center; max-width: 220px; order: -1; }
+  .split { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">처음 오신 분을 위한 안내</p>
+      <h1>새솔마을도서관 이용 안내</h1>
+      <p class="lead">운영 시간, 이번 달 휴관일, 층별 자료실 위치와 지켜 주실 약속을 한 화면에 모았습니다.</p>
+    </div>
+    <!-- 장식 이미지: 내용 없이 분위기만 전하므로 alt를 비운다 -->
+    <span class="imgbox hero-art" data-role="deco" data-badge='장식 이미지 · alt=""'>
+      <img src="img/hero-books.svg" alt="" width="360" height="260">
+    </span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <p>이 화면에는 정보를 전하는 이미지와 꾸밈용 이미지가 함께 있습니다.</p>
+    <button type="button" class="switch" id="role-toggle" aria-pressed="false">
+      <span class="knob" aria-hidden="true"></span>
+      이미지 역할 표시
+    </button>
+  </div>
+
+  <main id="content">
+    <!-- 1. 운영 시간 -->
+    <section aria-labelledby="h-hours">
+      <h2 id="h-hours">
+        <!-- 장식 아이콘: 제목 글자가 같은 뜻을 전하므로 보조기기에서 숨긴다 -->
+        <span class="imgbox" data-role="deco" data-badge="장식">
+          <svg class="deco-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        운영 시간과 휴관일
+      </h2>
+      <div class="split">
+        <div>
+          <table class="hours">
+            <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">요일별 운영 시간</caption>
+            <tbody>
+              <tr><th scope="row">화요일 ~ 금요일</th><td>09:00 ~ 21:00<small>어린이자료실은 18:00까지</small></td></tr>
+              <tr><th scope="row">토요일 · 일요일</th><td>09:00 ~ 18:00</td></tr>
+              <tr><th scope="row">월요일</th><td class="closed">정기 휴관</td></tr>
+              <tr><th scope="row">법정 공휴일</th><td class="closed">휴관<small>일요일과 겹치면 문을 엽니다</small></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:14px">12월에는 성탄절과 한 해 마지막 날 운영이 달라집니다. 오른쪽 달력을 확인해 주세요.</p>
+        </div>
+        <!-- 정보 이미지: 달력이 전하는 날짜를 alt에 모두 담는다 -->
+        <figure>
+          <span class="imgbox" data-role="info" data-badge="정보 이미지 · alt에 휴관일과 단축 운영일을 적음">
+            <img class="info-img" src="img/calendar-2026-12.svg" width="448" height="380"
+                 alt="2026년 12월 휴관일 달력. 휴관일은 매주 월요일인 7일, 14일, 21일, 28일과 성탄절인 25일(금)입니다. 31일(목)은 17시에 문을 닫습니다.">
+          </span>
+          <figcaption>2026년 12월 휴관일</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <hr class="divider" aria-hidden="true">
+
+    <!-- 2. 층별 안내 -->
+    <section aria-labelledby="h-floor">
+      <h2 id="h-floor">
+        <span class="imgbox" data-role="deco" data-badge="장식">
+          <svg class="deco-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20h18M5 20V9l7-5 7 5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 20v-5h6v5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </span>
+        층별 안내
+      </h2>
+      <div class="split">
+        <!-- 정보 이미지(인라인 SVG): role="img"와 제목·설명으로 이름을 주고, 자세한 내용은 아래 목록으로도 제공한다 -->
+        <figure>
+          <span class="imgbox" data-role="info" data-badge="정보 이미지 · role=&quot;img&quot; + 제목·설명">
+            <svg class="floor-svg info-img" viewBox="0 0 440 300" role="img" aria-labelledby="floor-title floor-desc" style="background:var(--surface)">
+              <title id="floor-title">새솔마을도서관 층별 단면도</title>
+              <desc id="floor-desc">지하 1층부터 3층까지의 시설 배치. 3층 열람실과 노트북석, 2층 일반자료실과 정기간행물실, 1층 안내데스크와 어린이자료실과 북카페, 지하 1층 주차장. 엘리베이터는 건물 오른쪽 끝에 있습니다.</desc>
+              <rect x="1" y="1" width="438" height="298" rx="13" fill="none" stroke="var(--line)" stroke-width="2"/>
+              <path d="M30 60 L190 22 L350 60" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+              <!-- 3F -->
+              <rect x="30" y="62" width="320" height="50" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="2"/>
+              <text x="44" y="93" font-size="15" font-weight="700" fill="var(--ink)">3층</text>
+              <line x1="190" y1="62" x2="190" y2="112" stroke="var(--ink)" stroke-width="1.5"/>
+              <text x="134" y="93" font-size="14" text-anchor="middle" fill="var(--ink)">열람실</text>
+              <text x="270" y="93" font-size="14" text-anchor="middle" fill="var(--ink)">노트북석</text>
+              <!-- 2F -->
+              <rect x="30" y="112" width="320" height="50" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+              <text x="44" y="143" font-size="15" font-weight="700" fill="var(--ink)">2층</text>
+              <line x1="190" y1="112" x2="190" y2="162" stroke="var(--ink)" stroke-width="1.5"/>
+              <text x="134" y="143" font-size="14" text-anchor="middle" fill="var(--ink)">일반자료실</text>
+              <text x="270" y="143" font-size="14" text-anchor="middle" fill="var(--ink)">정기간행물실</text>
+              <!-- 1F -->
+              <rect x="30" y="162" width="320" height="50" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="2"/>
+              <text x="44" y="193" font-size="15" font-weight="700" fill="var(--ink)">1층</text>
+              <line x1="140" y1="162" x2="140" y2="212" stroke="var(--ink)" stroke-width="1.5"/>
+              <line x1="250" y1="162" x2="250" y2="212" stroke="var(--ink)" stroke-width="1.5"/>
+              <text x="108" y="193" font-size="13" text-anchor="middle" fill="var(--ink)">안내데스크</text>
+              <text x="195" y="193" font-size="13" text-anchor="middle" fill="var(--ink)">어린이자료실</text>
+              <text x="300" y="193" font-size="13" text-anchor="middle" fill="var(--ink)">북카페</text>
+              <!-- ground -->
+              <line x1="10" y1="212" x2="430" y2="212" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4"/>
+              <!-- B1 -->
+              <rect x="30" y="214" width="320" height="50" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>
+              <text x="44" y="245" font-size="15" font-weight="700" fill="var(--muted)">지하 1층</text>
+              <text x="230" y="245" font-size="14" text-anchor="middle" fill="var(--muted)">주차장 (32면)</text>
+              <!-- elevator -->
+              <rect x="356" y="62" width="34" height="202" rx="4" fill="var(--accent)"/>
+              <path d="M373 120 l-7 9 h14z M373 158 l-7 -9 h14z" fill="var(--surface)"/>
+              <text x="373" y="286" font-size="12" text-anchor="middle" fill="var(--ink)">엘리베이터</text>
+              <text x="30" y="286" font-size="12" fill="var(--muted)">출입구: 1층 정면 · 경사로 있음</text>
+            </svg>
+          </span>
+          <figcaption>건물 단면으로 본 층별 시설</figcaption>
+        </figure>
+        <div>
+          <p>모든 층은 건물 오른쪽 엘리베이터로 오갈 수 있습니다. 1층 정면 출입구에는 경사로가 있어 휠체어와 유아차도 바로 들어올 수 있습니다.</p>
+          <details open>
+            <summary>층별 시설 목록</summary>
+            <ul>
+              <li><strong>3층</strong> 열람실, 노트북석</li>
+              <li><strong>2층</strong> 일반자료실, 정기간행물실</li>
+              <li><strong>1층</strong> 안내데스크, 어린이자료실, 북카페</li>
+              <li><strong>지하 1층</strong> 주차장 32면</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" aria-hidden="true">
+
+    <!-- 3. 이용 약속 -->
+    <section aria-labelledby="h-rules">
+      <h2 id="h-rules">
+        <span class="imgbox" data-role="deco" data-badge="장식">
+          <svg class="deco-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12h7M9 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        함께 지켜 주세요
+      </h2>
+      <div class="split">
+        <!-- 정보 이미지: 표지판 그림이 허용·금지를 전하므로 그 뜻을 alt로 옮긴다 -->
+        <figure>
+          <span class="imgbox" data-role="info" data-badge="정보 이미지 · alt에 허용·금지 내용을 적음">
+            <img class="info-img" src="img/rules-sign.svg" width="500" height="176"
+                 alt="이용 수칙 표지. 음식물 반입 금지, 뚜껑 있는 음료는 허용, 열람실 안 통화 금지, 반려동물 출입 금지(보조견은 출입 가능).">
+          </span>
+          <figcaption>도서관 입구에 붙어 있는 이용 수칙 표지</figcaption>
+        </figure>
+        <ul class="rule-list">
+          <li><span class="mark no" aria-hidden="true">✕</span><span>음식은 1층 북카페에서만 드실 수 있습니다.</span></li>
+          <li><span class="mark yes" aria-hidden="true">○</span><span>물, 커피처럼 뚜껑을 닫을 수 있는 음료는 자료실에 가지고 들어올 수 있습니다.</span></li>
+          <li><span class="mark no" aria-hidden="true">✕</span><span>전화는 복도나 계단실에서 받아 주세요.</span></li>
+          <li><span class="mark no" aria-hidden="true">✕</span><span>반려동물은 들어올 수 없습니다. 장애인 보조견은 함께 들어올 수 있습니다.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="divider" aria-hidden="true">
+
+    <!-- 4. 문의 -->
+    <section aria-labelledby="h-contact">
+      <h2 id="h-contact">문의</h2>
+      <dl class="contact">
+        <div><dt>안내데스크</dt><dd>031-000-1234</dd></div>
+        <div><dt>주소</dt><dd>새솔로 25 (새솔마을 주민센터 뒤)</dd></div>
+        <div><dt>대출 · 반납</dt><dd>1인 5권, 14일</dd></div>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">예시 화면입니다. 도서관 이름, 주소, 전화번호는 실제와 관계없습니다.</div>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('role-toggle');
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(on));
+      document.body.classList.toggle('show-roles', on);
+    });
+  })();
+</script>

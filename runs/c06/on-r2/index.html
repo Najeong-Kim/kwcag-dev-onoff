@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>버튼과 링크 예제 화면</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #1a1a1a;          /* 흰 배경 대비 약 17:1 */
+      background: #ffffff;
+    }
+
+    /* 건너뛰기 링크: 평소엔 화면 밖, 초점을 받으면 화면 상단에 표시 */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 1rem;
+      padding: 0.75rem 1rem;
+      background: #1a1a1a;
+      color: #ffffff;
+      font-weight: 700;
+      z-index: 10;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    header {
+      border-bottom: 2px solid #d4d4d4;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 2rem;
+    }
+    .site-name { margin: 0; font-size: 1.25rem; font-weight: 700; }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    main { max-width: 48rem; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+    section {
+      border: 1px solid #d4d4d4;
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.5rem;
+    }
+    h1 { font-size: 1.75rem; margin: 0 0 0.5rem; }
+    h2 { font-size: 1.25rem; margin: 0 0 0.75rem; }
+    p { margin: 0 0 1rem; }
+
+    /* 링크: 색과 밑줄을 함께 사용해 색만으로 구분하지 않음 */
+    a {
+      color: #1d4ed8;          /* 흰 배경 대비 약 6.7:1 */
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    nav a {
+      display: inline-block;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+    }
+    nav a:hover { background: #eff6ff; }
+
+    .button-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+
+    button {
+      font: inherit;
+      font-weight: 600;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      border: 2px solid #1d4ed8;
+      cursor: pointer;
+    }
+    .btn-primary { background: #1d4ed8; color: #ffffff; }
+    .btn-primary:hover { background: #1e40af; border-color: #1e40af; }
+    .btn-secondary { background: #ffffff; color: #1d4ed8; }
+    .btn-secondary:hover { background: #eff6ff; }
+
+    /* 켜짐 상태는 색 외에 글자(“켜짐/꺼짐”)와 테두리 굵기로도 표시 */
+    .btn-toggle[data-on="true"] {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-width: 3px;
+    }
+
+    /* 키보드 초점 표시: 굵은 외곽선 */
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #1a1a1a;
+      outline-offset: 3px;
+    }
+
+    .status {
+      margin: 0;
+      padding: 0.75rem 1rem;
+      background: #f5f5f5;
+      border-left: 4px solid #1a1a1a;
+      min-height: 3rem;
+    }
+
+    .link-list { margin: 0; padding-left: 1.25rem; }
+    .link-list li + li { margin-top: 0.5rem; }
+
+    footer {
+      border-top: 2px solid #d4d4d4;
+      padding: 1rem 1.5rem;
+      color: #404040;          /* 흰 배경 대비 약 10:1 */
+      font-size: 0.9375rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header>
+    <p class="site-name">예제 사이트</p>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="#buttons">버튼 영역</a></li>
+        <li><a href="#links">링크 영역</a></li>
+        <li><a href="#contact">문의 안내</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1>버튼과 링크 예제 화면</h1>
+    <p>버튼은 이 화면 안에서 동작을 실행하고, 링크는 다른 위치나 페이지로 이동합니다.</p>
+
+    <section id="buttons" aria-labelledby="buttons-title">
+      <h2 id="buttons-title">버튼</h2>
+      <div class="button-row">
+        <button type="button" class="btn-primary" id="count-button">방문 횟수 1 늘리기</button>
+        <button type="button" class="btn-secondary" id="reset-button">방문 횟수 초기화</button>
+        <button type="button" class="btn-secondary btn-toggle" id="notice-toggle" data-on="false">알림 받기: 꺼짐</button>
+      </div>
+      <p class="status" id="status" role="status">방문 횟수: 0회</p>
+    </section>
+
+    <section id="links" aria-labelledby="links-title">
+      <h2 id="links-title">링크</h2>
+      <ul class="link-list">
+        <li><a href="#buttons">이 화면의 버튼 영역으로 이동</a></li>
+        <li><a href="https://www.w3.org/WAI/">웹 접근성 이니셔티브(W3C WAI) 누리집</a></li>
+        <li><a href="https://nia-a11y.github.io/kwcag22tech/">한국형 웹 콘텐츠 접근성 지침 2.2 제작기법(NIA)</a></li>
+      </ul>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">문의 안내</h2>
+      <p>화면 이용 중 불편한 점은 <a href="mailto:help@example.com">이메일로 문의하기(help@example.com)</a>를 이용해 주세요.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>예제 사이트 · 버튼과 링크 예제 화면</p>
+  </footer>
+
+  <script>
+    (function () {
+      var count = 0;
+      var status = document.getElementById('status');
+      var toggle = document.getElementById('notice-toggle');
+
+      function render(extra) {
+        status.textContent = '방문 횟수: ' + count + '회' + (extra ? ' · ' + extra : '');
+      }
+
+      // 기본 button 요소의 click은 Enter/Space에서도 발생하므로 키보드 처리를 따로 두지 않음
+      document.getElementById('count-button').addEventListener('click', function () {
+        count += 1;
+        render();
+      });
+
+      document.getElementById('reset-button').addEventListener('click', function () {
+        count = 0;
+        render('초기화했습니다');
+      });
+
+      toggle.addEventListener('click', function () {
+        // 상태는 버튼 글자(켜짐/꺼짐)로 전달. aria-pressed와 함께 쓰면 상태를 두 번 읽으므로 쓰지 않음
+        var on = toggle.getAttribute('data-on') !== 'true';
+        toggle.setAttribute('data-on', String(on));
+        toggle.textContent = '알림 받기: ' + (on ? '켜짐' : '꺼짐');
+        render('알림을 ' + (on ? '켰습니다' : '껐습니다'));
+      });
+    })();
+  </script>
+</body>
+</html>

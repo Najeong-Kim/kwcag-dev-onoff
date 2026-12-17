@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3장 데이터 정리하기 | 교재 웹 버전</title>
+<style>
+  :root {
+    --text: #1f2328;
+    --muted: #57606a;
+    --line: #d0d7de;
+    --accent: #0b5cad;
+    --bg: #ffffff;
+    --bg-soft: #f6f8fa;
+    --mark: #fff4c2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --text: #e6edf3; --muted: #9da7b3; --line: #3d444d;
+      --accent: #6cb6ff; --bg: #0d1117; --bg-soft: #161b22; --mark: #3b3215;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 1.0625rem; line-height: 1.8; word-break: keep-all;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible, select:focus-visible {
+    outline: 3px solid var(--accent); outline-offset: 2px;
+  }
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 10; background: var(--bg); padding: .5rem 1rem; border: 2px solid var(--accent); }
+
+  .layout { display: grid; grid-template-columns: 15rem minmax(0, 46rem); gap: 3rem; max-width: 66rem; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; gap: 1.5rem; } }
+
+  /* 사이드 내비게이션 */
+  .side { font-size: .9375rem; }
+  @media (min-width: 901px) { .side { position: sticky; top: 1.5rem; align-self: start; } }
+  .side h2 { font-size: .875rem; color: var(--muted); margin: 1.5rem 0 .5rem; font-weight: 600; }
+  .side h2:first-child { margin-top: 0; }
+  .side ol { list-style: none; margin: 0; padding: 0; }
+  .side li a { display: block; padding: .25rem .5rem; border-radius: 4px; text-decoration: none; color: var(--text); }
+  .side li a:hover { background: var(--bg-soft); }
+  .page-list { display: flex !important; flex-wrap: wrap; gap: .375rem; }
+  .page-list li a { border: 1px solid var(--line); min-width: 2.75rem; text-align: center; }
+
+  /* 본문 */
+  .eyebrow { color: var(--muted); font-size: .9375rem; margin: 0; }
+  h1 { font-size: 2rem; line-height: 1.3; margin: .25rem 0 1.5rem; }
+  h2 { font-size: 1.5rem; line-height: 1.4; margin: 3rem 0 1rem; }
+  h3 { font-size: 1.1875rem; margin: 2rem 0 .75rem; }
+  .goals { background: var(--bg-soft); border-left: 4px solid var(--accent); padding: 1rem 1.25rem; border-radius: 0 6px 6px 0; }
+  .goals h2 { font-size: 1.0625rem; margin: 0 0 .5rem; }
+  .goals ul { margin: 0; padding-left: 1.25rem; }
+
+  /* 종이책 쪽 경계 표시 */
+  .pagebreak {
+    display: flex; align-items: center; gap: .75rem;
+    margin: 2rem 0; color: var(--muted); font-size: .8125rem;
+  }
+  .pagebreak::before, .pagebreak::after { content: ""; flex: 1; border-top: 1px dashed var(--line); }
+  .pagebreak:target { color: var(--text); font-weight: 600; }
+  .pagebreak:target::before, .pagebreak:target::after { border-top-color: var(--accent); }
+
+  /* 표·그림·코드 */
+  figure { margin: 1.5rem 0; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .9375rem; line-height: 1.6; }
+  caption { text-align: left; font-weight: 700; margin-bottom: .5rem; }
+  th, td { border: 1px solid var(--line); padding: .5rem .75rem; text-align: left; vertical-align: top; }
+  thead th { background: var(--bg-soft); }
+  tbody th { font-weight: 600; }
+  figcaption { font-weight: 700; margin-bottom: .5rem; }
+  pre { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: .875rem; line-height: 1.6; }
+  code { font-family: ui-monospace, "D2Coding", Menlo, Consolas, monospace; }
+  p code, li code, td code { background: var(--bg-soft); padding: .1em .35em; border-radius: 4px; font-size: .9em; }
+  :target:is(figure, table, section) { background: var(--mark); outline: 6px solid var(--mark); border-radius: 2px; }
+
+  .note { border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  .note h3 { margin: 0 0 .5rem; font-size: 1rem; }
+  .note p:last-child { margin-bottom: 0; }
+
+  /* 종이책 쪽수 참조 링크 */
+  a.xref { text-decoration-style: dotted; text-underline-offset: 3px; }
+
+  .chapter-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+
+<div class="layout">
+  <nav class="side" aria-label="3장 탐색">
+    <h2 id="toc-title">이 장의 차례</h2>
+    <ol aria-labelledby="toc-title">
+      <li><a href="#sec-3-1">3.1 데이터 정리가 필요한 이유</a></li>
+      <li><a href="#sec-3-2">3.2 결측값 처리하기</a></li>
+      <li><a href="#sec-3-3">3.3 중복 행 제거하기</a></li>
+      <li><a href="#sec-3-4">3.4 자료형과 표기 통일하기</a></li>
+      <li><a href="#sec-summary">정리</a></li>
+    </ol>
+
+    <h2 id="pages-title">종이책 쪽으로 이동</h2>
+    <ol class="page-list" aria-labelledby="pages-title">
+      <li><a href="#page-41" aria-label="종이책 41쪽">41</a></li>
+      <li><a href="#page-42" aria-label="종이책 42쪽">42</a></li>
+      <li><a href="#page-43" aria-label="종이책 43쪽">43</a></li>
+      <li><a href="#page-44" aria-label="종이책 44쪽">44</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <article aria-labelledby="chapter-title">
+      <div class="pagebreak" id="page-41" role="doc-pagebreak" aria-label="종이책 41쪽">종이책 41쪽</div>
+
+      <p class="eyebrow">3장</p>
+      <h1 id="chapter-title">데이터 정리하기</h1>
+
+      <section class="goals" aria-labelledby="goals-title">
+        <h2 id="goals-title">이 장에서 배울 내용</h2>
+        <ul>
+          <li>결측값을 찾고 상황에 맞는 방법으로 처리한다.</li>
+          <li>중복된 행을 찾아 제거한다.</li>
+          <li>자료형과 표기를 통일해 분석할 수 있는 형태로 만든다.</li>
+        </ul>
+      </section>
+
+      <section id="sec-3-1" aria-labelledby="sec-3-1-title">
+        <h2 id="sec-3-1-title">3.1 데이터 정리가 필요한 이유</h2>
+        <p>현실에서 모은 데이터는 대부분 그대로 분석할 수 없다. 설문 응답에는 빈칸이 있고, 같은 사람이 두 번 제출한 기록이 섞여 있으며, 같은 값이 <code>서울</code>, <code>서울시</code>, <code>서울특별시</code>처럼 서로 다르게 적혀 있기도 하다. 이런 데이터를 그대로 집계하면 평균이 틀어지고 항목별 개수가 실제와 달라진다.</p>
+        <p>데이터 정리는 분석 결과를 믿을 수 있게 만드는 첫 단계다. 이 장에서는 정리 작업을 결측값 처리, 중복 제거, 자료형과 표기 통일의 세 단계로 나누어 살펴본다. 각 단계에서 쓰는 방법은 <a class="xref" href="#table-3-1">42쪽 표 3-1</a>에 한눈에 볼 수 있도록 정리해 두었다.</p>
+      </section>
+
+      <section id="sec-3-2" aria-labelledby="sec-3-2-title">
+        <h2 id="sec-3-2-title">3.2 결측값 처리하기</h2>
+        <p>결측값은 값이 있어야 할 자리에 값이 없는 상태를 말한다. pandas에서는 결측값을 <code>NaN</code>으로 표시하며, <code>isna()</code>로 열마다 결측값이 몇 개인지 셀 수 있다.</p>
+
+        <figure id="code-3-1" aria-labelledby="code-3-1-cap">
+          <figcaption id="code-3-1-cap">코드 3-1 열별 결측값 개수 세기</figcaption>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("survey.csv")
+print(df.isna().sum())</code></pre>
+        </figure>
+
+        <div class="pagebreak" id="page-42" role="doc-pagebreak" aria-label="종이책 42쪽">종이책 42쪽</div>
+
+        <p>결측값을 처리하는 방법은 크게 세 가지다. 어떤 방법이 알맞은지는 결측값의 비율과 그 열이 분석에서 차지하는 역할에 따라 달라진다. 표 3-1은 세 방법의 장단점을 비교한 것이다.</p>
+
+        <div class="table-wrap">
+          <table id="table-3-1">
+            <caption>표 3-1 결측값 처리 방법 비교</caption>
+            <thead>
+              <tr>
+                <th scope="col">방법</th>
+                <th scope="col">pandas 함수</th>
+                <th scope="col">알맞은 경우</th>
+                <th scope="col">주의할 점</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">행 삭제</th>
+                <td><code>dropna()</code></td>
+                <td>결측값이 있는 행이 전체의 일부에 불과할 때</td>
+                <td>삭제한 행만큼 표본이 줄어든다.</td>
+              </tr>
+              <tr>
+                <th scope="row">대표값으로 채우기</th>
+                <td><code>fillna(df[열].median())</code></td>
+                <td>수치형 열에서 결측값 비율이 낮을 때</td>
+                <td>값의 분산이 실제보다 작아진다.</td>
+              </tr>
+              <tr>
+                <th scope="row">앞뒤 값으로 채우기</th>
+                <td><code>ffill()</code>, <code>bfill()</code></td>
+                <td>시간 순서가 있는 데이터일 때</td>
+                <td>순서가 없는 데이터에 쓰면 의미가 없다.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>예를 들어 나이 열의 결측값이 3% 정도라면 중앙값으로 채워도 분석 결과에 큰 영향을 주지 않는다. 반대로 소득 열의 절반이 비어 있다면 값을 채우기보다 그 열을 분석에서 빼는 편이 낫다.</p>
+
+        <figure id="code-3-2" aria-labelledby="code-3-2-cap">
+          <figcaption id="code-3-2-cap">코드 3-2 나이 열의 결측값을 중앙값으로 채우기</figcaption>
+<pre><code>df["나이"] = df["나이"].fillna(df["나이"].median())</code></pre>
+        </figure>
+
+        <div class="pagebreak" id="page-43" role="doc-pagebreak" aria-label="종이책 43쪽">종이책 43쪽</div>
+      </section>
+
+      <section id="sec-3-3" aria-labelledby="sec-3-3-title">
+        <h2 id="sec-3-3-title">3.3 중복 행 제거하기</h2>
+        <p>같은 응답이 두 번 이상 기록되면 집계 결과가 부풀려진다. <code>duplicated()</code>는 앞에서 이미 나온 행과 똑같은 행을 <code>True</code>로 표시하고, <code>drop_duplicates()</code>는 그런 행을 지운다.</p>
+
+        <figure id="code-3-3" aria-labelledby="code-3-3-cap">
+          <figcaption id="code-3-3-cap">코드 3-3 응답자 번호 기준으로 중복 제거하기</figcaption>
+<pre><code>print(df.duplicated(subset=["응답자번호"]).sum())
+df = df.drop_duplicates(subset=["응답자번호"], keep="last")</code></pre>
+        </figure>
+
+        <p><code>keep="last"</code>는 중복된 행 가운데 마지막 행을 남긴다. 설문을 다시 제출한 경우라면 나중 응답이 응답자의 최종 의도일 가능성이 높기 때문이다. 중복을 지우기 전에 결측값부터 처리해야 하는 이유는 <a class="xref" href="#note-order">44쪽 ‘정리 순서’ 참고</a> 상자에서 설명한다.</p>
+      </section>
+
+      <section id="sec-3-4" aria-labelledby="sec-3-4-title">
+        <h2 id="sec-3-4-title">3.4 자료형과 표기 통일하기</h2>
+        <p>숫자가 문자열로 저장되어 있으면 평균을 구할 수 없고, 지역명이 여러 방식으로 적혀 있으면 같은 지역이 서로 다른 항목으로 집계된다. <code>astype()</code>으로 자료형을 바꾸고, <code>replace()</code>로 표기를 하나로 맞춘다.</p>
+
+        <figure id="code-3-4" aria-labelledby="code-3-4-cap">
+          <figcaption id="code-3-4-cap">코드 3-4 자료형 변환과 표기 통일</figcaption>
+<pre><code>df["나이"] = df["나이"].astype(int)
+df["지역"] = df["지역"].replace({"서울시": "서울", "서울특별시": "서울"})</code></pre>
+        </figure>
+
+        <div class="pagebreak" id="page-44" role="doc-pagebreak" aria-label="종이책 44쪽">종이책 44쪽</div>
+
+        <p>나이 열을 정수형으로 바꾸려면 먼저 결측값이 없어야 한다. 결측값이 남아 있으면 <code>astype(int)</code>에서 오류가 난다. 따라서 이 절의 작업은 <a class="xref" href="#code-3-2">42쪽 코드 3-2</a>를 실행한 뒤에 해야 한다.</p>
+
+        <aside class="note" id="note-order" aria-labelledby="note-order-title">
+          <h3 id="note-order-title">정리 순서</h3>
+          <p>정리 작업은 결측값 처리 → 중복 제거 → 자료형과 표기 통일 순서로 하는 것이 안전하다. 표기가 통일되기 전에는 <code>서울</code>과 <code>서울시</code>가 다른 값으로 취급되므로, 실제로는 같은 응답이 중복으로 잡히지 않을 수 있다. 그래서 표기를 통일한 뒤 <a class="xref" href="#sec-3-3">43쪽 3.3절</a>의 중복 검사를 한 번 더 실행해 보는 것이 좋다.</p>
+        </aside>
+      </section>
+
+      <section id="sec-summary" aria-labelledby="sec-summary-title">
+        <h2 id="sec-summary-title">정리</h2>
+        <ul>
+          <li>결측값은 비율과 열의 성격에 따라 삭제하거나 채운다. 방법별 비교는 <a class="xref" href="#table-3-1">42쪽 표 3-1</a>을 참고한다.</li>
+          <li>중복 행은 기준 열을 정해 <code>drop_duplicates()</code>로 제거한다.</li>
+          <li>자료형과 표기를 통일한 뒤에는 중복 검사를 다시 한다.</li>
+        </ul>
+      </section>
+    </article>
+
+    <nav class="chapter-nav" aria-label="장 이동">
+      <a href="chapter-02.html" rel="prev">← 2장</a>
+      <a href="chapter-04.html" rel="next">4장 →</a>
+    </nav>
+  </main>
+</div>
+</body>
+</html>

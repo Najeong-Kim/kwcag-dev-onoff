@@ -1,0 +1,394 @@
+<title>할 일 목록</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+  /* 레이아웃: 좁은 한 단 작업지. 위에 입력, 아래에 번호 매긴 목록. */
+  :root {
+    --bg: #f3f5f8;
+    --surface: #ffffff;
+    --fg: #17202b;
+    --muted: #4a5565;
+    --line: #8a95a5;
+    --line-soft: #d5dbe3;
+    --accent: #0b5cad;
+    --on-accent: #ffffff;
+    --accent-soft: #e4effb;
+    --danger: #b42318;
+    --focus: #0b5cad;
+    --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10151c; --surface: #18202a; --fg: #e8edf3; --muted: #a9b4c2;
+      --line: #6c7888; --line-soft: #2c3643; --accent: #7cb8ff; --on-accent: #0b1a2b;
+      --accent-soft: #1d2e44; --danger: #ff8a80; --focus: #7cb8ff; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10151c; --surface: #18202a; --fg: #e8edf3; --muted: #a9b4c2;
+    --line: #6c7888; --line-soft: #2c3643; --accent: #7cb8ff; --on-accent: #0b1a2b;
+    --accent-soft: #1d2e44; --danger: #ff8a80; --focus: #7cb8ff; color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .page {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding-block: 2.5rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid;
+    gap: 1.75rem;
+  }
+  h1 { margin: 0; font-size: 1.75rem; line-height: 1.3; text-wrap: balance; }
+  h2 { margin: 0; font-size: 1.125rem; line-height: 1.4; }
+  .intro { margin: 0.25rem 0 0; color: var(--muted); }
+
+  .vh {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  /* 입력 */
+  .add { display: grid; gap: 0.5rem; }
+  .add label { font-weight: 700; }
+  .add-row { display: flex; gap: 0.5rem; }
+  .add-row input {
+    flex: 1; min-width: 0;
+    font: inherit; color: var(--fg); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 6px;
+    padding: 0.55rem 0.75rem; min-height: 44px;
+  }
+  .add-row input[aria-invalid="true"] { border: 2px solid var(--danger); }
+  .error { margin: 0; color: var(--danger); font-weight: 500; }
+
+  button {
+    font: inherit; cursor: pointer;
+    min-height: 40px; min-width: 44px;
+    padding: 0.35rem 0.8rem; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  }
+  button:hover { background: var(--accent-soft); }
+  .btn-primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 700; min-height: 44px; }
+  .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+  button[aria-disabled="true"] { cursor: not-allowed; border-style: dashed; color: var(--muted); background: transparent; }
+  .btn-delete { color: var(--danger); }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  input[type="checkbox"]:focus-visible { outline-offset: 3px; }
+
+  /* 목록 */
+  .list-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+  .summary { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .help { margin: 0.25rem 0 0.75rem; color: var(--muted); }
+
+  ol.todos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .todo {
+    display: grid;
+    grid-template-columns: 44px 2rem 1fr auto;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--line-soft);
+    border-radius: 8px;
+    padding: 0.4rem 0.6rem 0.4rem 0;
+  }
+  .handle {
+    align-self: stretch;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 44px;
+    color: var(--muted);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    border-radius: 8px 0 0 8px;
+  }
+  .handle:hover { background: var(--accent-soft); color: var(--fg); }
+  .num { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+  .task { display: flex; align-items: flex-start; gap: 0.6rem; min-width: 0; }
+  .task input { width: 22px; height: 22px; margin: 0.15rem 0 0; flex: none; accent-color: var(--accent); }
+  .task label { min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
+  .todo.done .task label { text-decoration: line-through; color: var(--muted); }
+  .actions { display: flex; gap: 0.375rem; }
+
+  /* 끄는 중인 항목: 색 외에 두꺼운 실선 테두리와 그림자로 구분 */
+  .todos.is-dragging { user-select: none; }
+  .todos.is-dragging .handle { cursor: grabbing; }
+  .todo.dragging {
+    border: 2px solid var(--accent);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+    position: relative; z-index: 1;
+  }
+
+  .empty { margin: 0; padding: 1.5rem; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 8px; }
+
+  @media (max-width: 30rem) {
+    .todo { grid-template-columns: 44px 1.5rem 1fr; }
+    .actions { grid-column: 3; justify-content: flex-start; flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .todo { transition: box-shadow 120ms ease, border-color 120ms ease; }
+  }
+</style>
+
+<main class="page">
+  <header>
+    <h1>할 일 목록</h1>
+    <p class="intro">예시 항목 4개가 들어 있습니다. 필요 없는 항목은 ‘삭제’ 버튼으로 지우세요.</p>
+  </header>
+
+  <form class="add" id="add-form" novalidate>
+    <label for="new-todo">새 할 일</label>
+    <div class="add-row">
+      <input type="text" id="new-todo" name="new-todo" autocomplete="off">
+      <button type="submit" class="btn-primary">추가</button>
+    </div>
+    <p class="error" id="new-todo-error" hidden></p>
+  </form>
+
+  <section aria-labelledby="list-title">
+    <div class="list-head">
+      <h2 id="list-title">순서</h2>
+      <p class="summary" id="summary"></p>
+    </div>
+    <p class="help" id="reorder-help">손잡이(⠿)를 끌어서 놓거나, 각 항목의 ‘위로’·‘아래로’ 버튼을 눌러 순서를 바꿀 수 있습니다. 끄는 중에 Esc 키를 누르면 원래 순서로 돌아갑니다.</p>
+    <ol class="todos" id="todo-list" aria-describedby="reorder-help"></ol>
+    <p class="empty" id="empty" hidden>할 일이 없습니다. ‘새 할 일’ 입력란에 적고 ‘추가’ 버튼을 누르세요.</p>
+  </section>
+
+  <p class="vh" id="status" role="status" aria-live="polite"></p>
+</main>
+
+<script>
+(() => {
+  // 게시 시 감싸지는 문서 골격의 html 요소에 기본 언어를 지정한다 (KWCAG 7.1.1).
+  document.documentElement.lang = 'ko';
+
+  let nextId = 1;
+  let todos = [
+    { id: nextId++, text: '주간 보고서 초안 작성', done: false },
+    { id: nextId++, text: '치과 예약 전화하기', done: false },
+    { id: nextId++, text: '장보기: 우유, 달걀, 두부', done: true },
+    { id: nextId++, text: '저녁 운동 30분', done: false },
+  ];
+
+  const form = document.getElementById('add-form');
+  const input = document.getElementById('new-todo');
+  const error = document.getElementById('new-todo-error');
+  const list = document.getElementById('todo-list');
+  const empty = document.getElementById('empty');
+  const summary = document.getElementById('summary');
+  const status = document.getElementById('status');
+
+  const GRIP = '<svg width="14" height="22" viewBox="0 0 14 22" aria-hidden="true" focusable="false">' +
+    [3, 11].map(x => [4, 11, 18].map(y => `<circle cx="${x}" cy="${y}" r="2" fill="currentColor"/>`).join('')).join('') +
+    '</svg>';
+
+  // 받침 유무에 따라 조사를 고른다: 을/를
+  function eulReul(word) {
+    const ch = word.trim().slice(-1);
+    const code = ch.charCodeAt(0);
+    if (code >= 0xac00 && code <= 0xd7a3) return (code - 0xac00) % 28 ? '을' : '를';
+    return '을(를)';
+  }
+  const quote = t => `‘${t}’${eulReul(t)}`;
+
+  function announce(msg) {
+    // 같은 문장이 연달아 와도 다시 읽히도록 비웠다가 넣는다
+    status.textContent = '';
+    setTimeout(() => { status.textContent = msg; }, 50);
+  }
+
+  function updateSummary() {
+    const doneCount = todos.filter(t => t.done).length;
+    summary.textContent = todos.length ? `${todos.length}개 중 ${doneCount}개 완료` : '';
+    empty.hidden = todos.length > 0;
+  }
+
+  function el(tag, attrs = {}, children = []) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else n.setAttribute(k, v);
+    }
+    for (const c of children) n.append(c);
+    return n;
+  }
+
+  function render() {
+    list.replaceChildren();
+    todos.forEach((t, i) => {
+      const chkId = `todo-chk-${t.id}`;
+      const handle = el('span', { class: 'handle', 'aria-hidden': 'true', title: '끌어서 순서 바꾸기' });
+      handle.innerHTML = GRIP;
+
+      const chk = el('input', { type: 'checkbox', id: chkId, class: 'chk' });
+      chk.checked = t.done;
+      const label = el('label', { for: chkId, text: t.text });
+
+      // 보이는 글자(위로/아래로/삭제)를 접근 가능한 이름의 앞에 두고, 대상 항목은 숨김 글자로 덧붙인다 (KWCAG 6.5.3)
+      const btn = (cls, visible, hidden) => {
+        const b = el('button', { type: 'button', class: cls }, [visible, el('span', { class: 'vh', text: hidden })]);
+        return b;
+      };
+      const up = btn('move-up', '위로', ` 이동: ${t.text}`);
+      const down = btn('move-down', '아래로', ` 이동: ${t.text}`);
+      const del = btn('btn-delete', '삭제', `: ${t.text}`);
+      // 맨 끝에서는 초점을 잃지 않도록 disabled 대신 aria-disabled 사용
+      if (i === 0) up.setAttribute('aria-disabled', 'true');
+      if (i === todos.length - 1) down.setAttribute('aria-disabled', 'true');
+
+      const li = el('li', { class: 'todo' + (t.done ? ' done' : ''), 'data-id': String(t.id) }, [
+        handle,
+        el('span', { class: 'num', 'aria-hidden': 'true', text: `${i + 1}.` }),
+        el('div', { class: 'task' }, [chk, label]),
+        el('div', { class: 'actions' }, [up, down, del]),
+      ]);
+      list.append(li);
+    });
+    updateSummary();
+  }
+
+  const indexOfId = id => todos.findIndex(t => t.id === id);
+  const focusIn = (id, selector) => {
+    const target = list.querySelector(`li[data-id="${id}"] ${selector}`);
+    if (target) target.focus();
+  };
+
+  // 추가
+  function showError(msg) {
+    error.textContent = `입력 오류: ${msg}`;
+    error.hidden = false;
+    input.setAttribute('aria-invalid', 'true');
+    input.setAttribute('aria-describedby', 'new-todo-error');
+  }
+  function clearError() {
+    error.hidden = true;
+    error.textContent = '';
+    input.removeAttribute('aria-invalid');
+    input.removeAttribute('aria-describedby');
+  }
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) {
+      showError('할 일 내용을 한 글자 이상 입력한 뒤 ‘추가’ 버튼을 누르세요.');
+      input.focus();
+      return;
+    }
+    clearError();
+    todos.push({ id: nextId++, text, done: false });
+    render();
+    input.value = '';
+    input.focus();
+    announce(`${quote(text)} 추가했습니다. 할 일 ${todos.length}개.`);
+  });
+  input.addEventListener('input', () => { if (!error.hidden && input.value.trim()) clearError(); });
+
+  // 완료 표시, 위로/아래로, 삭제
+  list.addEventListener('change', e => {
+    if (!e.target.classList.contains('chk')) return;
+    const li = e.target.closest('li');
+    const t = todos[indexOfId(Number(li.dataset.id))];
+    t.done = e.target.checked;
+    li.classList.toggle('done', t.done);
+    updateSummary();
+  });
+
+  list.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const id = Number(b.closest('li').dataset.id);
+    const i = indexOfId(id);
+    const t = todos[i];
+
+    if (b.classList.contains('move-up') || b.classList.contains('move-down')) {
+      if (b.getAttribute('aria-disabled') === 'true') {
+        announce(b.classList.contains('move-up') ? `${quote(t.text)} 이미 맨 위에 있습니다.` : `${quote(t.text)} 이미 맨 아래에 있습니다.`);
+        return;
+      }
+      const j = b.classList.contains('move-up') ? i - 1 : i + 1;
+      [todos[i], todos[j]] = [todos[j], todos[i]];
+      render();
+      focusIn(id, b.classList.contains('move-up') ? '.move-up' : '.move-down');
+      announce(`${quote(t.text)} ${todos.length}개 중 ${j + 1}번째로 옮겼습니다.`);
+    } else if (b.classList.contains('btn-delete')) {
+      todos.splice(i, 1);
+      render();
+      const next = todos[i] || todos[i - 1];
+      if (next) focusIn(next.id, '.chk'); else input.focus();
+      announce(`${quote(t.text)} 삭제했습니다. 할 일 ${todos.length}개.`);
+    }
+  });
+
+  // 끌어서 놓기: 포인터를 뗄 때(up) 순서를 확정하고, 그 전에 Esc나 포인터 취소로 되돌린다 (KWCAG 6.5.2)
+  let drag = null;
+
+  list.addEventListener('pointerdown', e => {
+    const handle = e.target.closest('.handle');
+    if (!handle || e.button !== 0 || drag) return;
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    drag = { li: handle.closest('li'), handle, pointerId: e.pointerId, startY: e.clientY, active: false };
+  });
+
+  list.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.pointerId) return;
+    if (!drag.active) {
+      if (Math.abs(e.clientY - drag.startY) < 5) return;
+      drag.active = true;
+      drag.li.classList.add('dragging');
+      list.classList.add('is-dragging');
+    }
+    let before = null;
+    for (const s of list.children) {
+      if (s === drag.li) continue;
+      const r = s.getBoundingClientRect();
+      if (e.clientY < r.top + r.height / 2) { before = s; break; }
+    }
+    if (before !== drag.li.nextElementSibling) list.insertBefore(drag.li, before);
+    if (e.clientY < 48) window.scrollBy(0, -12);
+    else if (e.clientY > window.innerHeight - 48) window.scrollBy(0, 12);
+  });
+
+  function endDrag(commit) {
+    if (!drag) return;
+    const { li, handle, pointerId, active } = drag;
+    drag = null;
+    if (handle.hasPointerCapture && handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId);
+    list.classList.remove('is-dragging');
+    li.classList.remove('dragging');
+    if (!active) return;
+
+    const id = Number(li.dataset.id);
+    const t = todos[indexOfId(id)];
+    if (commit) {
+      const order = [...list.children].map(n => Number(n.dataset.id));
+      const oldIndex = indexOfId(id);
+      const newIndex = order.indexOf(id);
+      todos = order.map(oid => todos[indexOfId(oid)]);
+      render();
+      if (newIndex !== oldIndex) announce(`${quote(t.text)} ${todos.length}개 중 ${newIndex + 1}번째로 옮겼습니다.`);
+    } else {
+      render(); // 데이터는 그대로이므로 원래 순서로 다시 그린다
+      announce(`옮기기를 취소했습니다. ${quote(t.text)} 원래 자리에 있습니다.`);
+    }
+  }
+
+  list.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.pointerId) endDrag(true); });
+  list.addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.pointerId) endDrag(false); });
+  list.addEventListener('lostpointercapture', e => { if (drag && e.pointerId === drag.pointerId) endDrag(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && drag && drag.active) { e.preventDefault(); endDrag(false); } });
+
+  render();
+})();
+</script>

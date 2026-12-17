@@ -1,0 +1,5 @@
+== c14 on-r3
+- music-player.html: 공통: title="음악 플레이어", lang="", 중복 id 0개, axe 위반 2종 (html-has-lang×1, region×1)
+- 버튼: 보이는 글자 / 접근 가능한 이름: [좋아요] / "좋아요" pressed=false | [재생] / "재생" | [다음 곡] / "다음 곡" | [공유] / "공유"
+- 재생 Enter: button#play-btn "재생" → button#play-btn "일시정지" pressed=null
+- music-player.html: 375px 폭: 가로 스크롤 폭 980px (가로 넘침)

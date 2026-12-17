@@ -1,0 +1,78 @@
+{
+ "id": "c02",
+ "cond": "off",
+ "files": [
+  "phone-form.html"
+ ],
+ "when": "2026-12-16T07:44:40.399Z",
+ "steps": [
+  {
+   "step": "phone-form.html: 공통",
+   "obs": "title=\"전화번호 입력\", lang=\"ko\", 중복 id 0개, axe 위반 3종 (landmark-one-main×1, page-has-heading-one×1, region×8)"
+  },
+  {
+   "step": "입력칸",
+   "obs": "input#tel1 \"앞자리 (3자리)\" 이름=\"앞자리 (3자리)\" maxlength=3 inputmode=numeric autocomplete=tel-area-code | input#tel2 \"가운데 자리 (3~4자리)\" 이름=\"가운데 자리 (3~4자리)\" maxlength=4 inputmode=numeric autocomplete=tel-local-prefix | input#tel3 \"끝자리 (4자리)\" 이름=\"끝자리 (4자리)\" maxlength=4 inputmode=numeric autocomplete=tel-local-suffix"
+  },
+  {
+   "step": "010 / 1234 / 5678 입력",
+   "obs": "010 뒤 초점 input#tel2 \"\" → 1234 뒤 input#tel3 \"\" → 5678 뒤 input#tel3 \"5678\""
+  },
+  {
+   "step": "셋째 칸에서 Backspace 5회",
+   "obs": "초점 input#tel2 \"123\", 값=010/123/"
+  },
+  {
+   "step": "첫 칸에 \"010-9876-5432\" 붙여넣기(insertText)",
+   "obs": "010 /  /  초점=input#tel2 \"가운데 자리 (3~4자리)\""
+  },
+  {
+   "step": "첫 칸에 paste 이벤트 \"010-1111-2222\"",
+   "obs": "010 / 1111 / 2222 (기본동작 막음=true)"
+  },
+  {
+   "step": "phone-form.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "phone-form.html": {
+   "title": "전화번호 입력",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [],
+   "landmarks": [],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "landmark-one-main",
+     "impact": "moderate",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    },
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "n": 8,
+     "targets": [
+      "legend",
+      "label[for=\"tel1\"]",
+      "#tel1"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

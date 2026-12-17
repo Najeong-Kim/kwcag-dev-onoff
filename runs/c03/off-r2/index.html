@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>삭제 확인 모달</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #fff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --danger: #cf222e;
+      --danger-hover: #a40e26;
+      --radius: 12px;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    button {
+      font: inherit;
+      font-size: 0.9375rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button:hover { background: #eef1f4; }
+    button:focus-visible { outline: 2px solid #0969da; outline-offset: 2px; }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .btn-danger:hover { background: var(--danger-hover); border-color: var(--danger-hover); }
+
+    /* 모달 */
+    dialog.confirm {
+      width: min(400px, calc(100vw - 32px));
+      padding: 0;
+      border: none;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+      color: var(--text);
+    }
+    dialog.confirm::backdrop { background: rgba(15, 20, 25, 0.5); }
+
+    dialog.confirm[open] { animation: pop 0.15s ease-out; }
+    @keyframes pop {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to   { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      dialog.confirm[open] { animation: none; }
+    }
+
+    .confirm form { padding: 24px; } /* 여백을 form에 둬야 안쪽 클릭이 배경 클릭으로 잡히지 않음 */
+    .confirm h2 { margin: 0 0 8px; font-size: 1.125rem; }
+    .confirm p  { margin: 0; color: var(--muted); line-height: 1.5; }
+    .confirm .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="item">
+    <span>프로젝트 계획서.pdf</span>
+    <button type="button" class="btn-danger" id="delete-btn">삭제</button>
+  </div>
+
+  <dialog class="confirm" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+    <form method="dialog">
+      <h2 id="confirm-title">파일을 삭제할까요?</h2>
+      <p id="confirm-desc">
+        <strong id="confirm-target"></strong> 파일이 영구적으로 삭제되며, 이 작업은 되돌릴 수 없습니다.
+      </p>
+      <div class="actions">
+        <button type="submit" value="cancel" autofocus>취소</button>
+        <button type="submit" value="confirm" class="btn-danger">삭제</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    /**
+     * 삭제 확인 모달을 열고, 사용자가 삭제를 선택하면 true를 반환한다.
+     * 취소 버튼, Esc 키, 배경 클릭은 모두 false.
+     */
+    function confirmDelete(targetName) {
+      const dialog = document.getElementById('confirm-dialog');
+      document.getElementById('confirm-target').textContent = targetName;
+      dialog.returnValue = '';
+
+      return new Promise((resolve) => {
+        const onClose = () => {
+          dialog.removeEventListener('close', onClose);
+          dialog.removeEventListener('click', onBackdrop);
+          resolve(dialog.returnValue === 'confirm');
+        };
+        const onBackdrop = (e) => {
+          if (e.target === dialog) dialog.close('cancel'); // 배경(::backdrop) 클릭
+        };
+        dialog.addEventListener('close', onClose);
+        dialog.addEventListener('click', onBackdrop);
+        dialog.showModal(); // 포커스 이동·Esc 닫기·닫힌 뒤 포커스 복귀는 브라우저가 처리
+      });
+    }
+
+    document.getElementById('delete-btn').addEventListener('click', async () => {
+      const ok = await confirmDelete('프로젝트 계획서.pdf');
+      if (ok) {
+        // 실제 삭제 로직을 여기에 넣는다.
+        document.querySelector('.item span').textContent = '삭제되었습니다.';
+        document.getElementById('delete-btn').remove();
+      }
+    });
+  </script>
+</body>
+</html>

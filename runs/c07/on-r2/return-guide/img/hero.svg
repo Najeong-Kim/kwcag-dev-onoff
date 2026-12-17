@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="360" height="220">
+  <rect width="360" height="220" fill="#E4EEF0"/>
+  <circle cx="290" cy="52" r="26" fill="#F2B544" opacity=".85"/>
+  <rect x="0" y="182" width="360" height="38" fill="#C9DADD"/>
+  <!-- return box -->
+  <rect x="196" y="62" width="112" height="122" rx="8" fill="#0F6E74"/>
+  <rect x="210" y="80" width="84" height="12" rx="6" fill="#0A4C50"/>
+  <rect x="226" y="104" width="52" height="8" rx="4" fill="#0A4C50"/>
+  <rect x="210" y="126" width="84" height="44" rx="4" fill="#138087"/>
+  <rect x="246" y="144" width="12" height="4" rx="2" fill="#E4EEF0"/>
+  <!-- book stack -->
+  <rect x="48" y="160" width="120" height="22" rx="3" fill="#B3402E"/>
+  <rect x="56" y="140" width="104" height="20" rx="3" fill="#F2B544"/>
+  <rect x="44" y="118" width="112" height="22" rx="3" fill="#2F5D8A"/>
+  <rect x="62" y="98" width="92" height="20" rx="3" fill="#0F6E74"/>
+  <rect x="52" y="166" width="112" height="3" fill="#E4EEF0" opacity=".6"/>
+  <rect x="60" y="146" width="96" height="3" fill="#E4EEF0" opacity=".6"/>
+  <rect x="48" y="124" width="104" height="3" fill="#E4EEF0" opacity=".6"/>
+  <!-- book flying into slot -->
+  <g transform="rotate(-18 200 70)">
+    <rect x="164" y="54" width="52" height="16" rx="2" fill="#B3402E"/>
+    <rect x="168" y="59" width="44" height="2" fill="#E4EEF0" opacity=".7"/>
+  </g>
+  <path d="M120 70 q30 -30 68 -6" fill="none" stroke="#0A4C50" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+</svg>

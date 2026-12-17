@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>도움말</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1d2330;
+      --muted: #5b6474;
+      --line: #d9dde4;
+      --accent: #1f5fd1;
+      --accent-weak: #e8effc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    h1 { font-size: 1.75rem; margin: 0 0 4px; }
+    .lead { color: var(--muted); margin: 0 0 28px; }
+
+    /* 탭 */
+    .tablist {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .tablist button {
+      appearance: none;
+      border: 0;
+      background: none;
+      font: inherit;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 12px 18px;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -1px;
+      cursor: pointer;
+    }
+    .tablist button:hover { color: var(--text); }
+    .tablist button[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .tablist button:focus-visible,
+    .accordion-trigger:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    .tabpanel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 0;
+      border-radius: 0 0 8px 8px;
+      padding: 24px;
+    }
+    .tabpanel:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+    .tabpanel h2 { font-size: 1.25rem; margin: 0 0 12px; }
+    .tabpanel ol, .tabpanel ul { padding-left: 1.25rem; margin: 0; }
+    .tabpanel li + li { margin-top: 6px; }
+
+    /* 아코디언 */
+    .accordion { border-top: 1px solid var(--line); }
+    .accordion-item { border-bottom: 1px solid var(--line); }
+    .accordion-item h3 { margin: 0; font-size: 1rem; }
+    .accordion-trigger {
+      appearance: none;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 0;
+      background: none;
+      font: inherit;
+      font-weight: 600;
+      color: var(--text);
+      text-align: left;
+      padding: 14px 4px;
+      cursor: pointer;
+    }
+    .accordion-trigger:hover { color: var(--accent); }
+    .accordion-trigger .icon {
+      flex: none;
+      width: 10px;
+      height: 10px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+      transition: transform .2s;
+      margin-right: 6px;
+    }
+    .accordion-trigger[aria-expanded="true"] .icon { transform: rotate(-135deg); }
+    .accordion-panel { padding: 0 4px 16px; color: var(--muted); }
+    .accordion-panel p { margin: 0; }
+
+    .contact dt { font-weight: 600; }
+    .contact dd { margin: 0 0 12px; color: var(--muted); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .accordion-trigger .icon { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>도움말</h1>
+    <p class="lead">서비스 이용 방법과 자주 묻는 질문을 확인하세요.</p>
+
+    <div class="tabs">
+      <div class="tablist" role="tablist" aria-label="도움말 항목">
+        <button type="button" role="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="true">이용 안내</button>
+        <button type="button" role="tab" id="tab-faq" aria-controls="panel-faq" aria-selected="false" tabindex="-1">자주 묻는 질문</button>
+        <button type="button" role="tab" id="tab-contact" aria-controls="panel-contact" aria-selected="false" tabindex="-1">문의하기</button>
+      </div>
+
+      <section class="tabpanel" role="tabpanel" id="panel-guide" aria-labelledby="tab-guide" tabindex="0">
+        <h2>이용 안내</h2>
+        <ol>
+          <li>회원가입 후 이메일 인증을 완료하세요.</li>
+          <li>내 정보 메뉴에서 프로필과 알림 설정을 변경할 수 있습니다.</li>
+          <li>필요한 서비스를 선택하고 안내에 따라 신청하세요.</li>
+          <li>신청 내역은 마이페이지 &gt; 신청 내역에서 확인할 수 있습니다.</li>
+        </ol>
+      </section>
+
+      <section class="tabpanel" role="tabpanel" id="panel-faq" aria-labelledby="tab-faq" tabindex="0" hidden>
+        <h2>자주 묻는 질문</h2>
+        <div class="accordion">
+          <div class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" id="acc-btn-1" aria-expanded="false" aria-controls="acc-panel-1">
+                비밀번호를 잊어버렸어요.
+                <span class="icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="acc-panel-1" role="region" aria-labelledby="acc-btn-1" hidden>
+              <p>로그인 화면의 ‘비밀번호 찾기’를 선택한 뒤, 가입한 이메일로 받은 링크에서 새 비밀번호를 설정하세요.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" id="acc-btn-2" aria-expanded="false" aria-controls="acc-panel-2">
+                회원 탈퇴는 어떻게 하나요?
+                <span class="icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="acc-panel-2" role="region" aria-labelledby="acc-btn-2" hidden>
+              <p>마이페이지 &gt; 계정 설정 &gt; 회원 탈퇴에서 진행할 수 있습니다. 탈퇴 후에는 데이터를 복구할 수 없습니다.</p>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3>
+              <button type="button" class="accordion-trigger" id="acc-btn-3" aria-expanded="false" aria-controls="acc-panel-3">
+                신청을 취소하고 싶어요.
+                <span class="icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion-panel" id="acc-panel-3" role="region" aria-labelledby="acc-btn-3" hidden>
+              <p>처리 전 상태인 신청은 마이페이지 &gt; 신청 내역에서 바로 취소할 수 있습니다. 처리 중인 신청은 고객센터로 문의하세요.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tabpanel" role="tabpanel" id="panel-contact" aria-labelledby="tab-contact" tabindex="0" hidden>
+        <h2>문의하기</h2>
+        <dl class="contact">
+          <dt>고객센터</dt>
+          <dd>1234-5678 (평일 09:00~18:00, 점심시간 12:00~13:00 제외)</dd>
+          <dt>이메일</dt>
+          <dd>help@example.com</dd>
+          <dt>답변 기간</dt>
+          <dd>접수 후 영업일 기준 2일 이내</dd>
+        </dl>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // 탭: 화살표/Home/End 키로 이동, 이동 시 자동 활성화
+    (function () {
+      const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+      function activate(tab) {
+        tabs.forEach(function (t) {
+          const selected = t === tab;
+          t.setAttribute('aria-selected', String(selected));
+          t.tabIndex = selected ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+        });
+        tab.focus();
+      }
+
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { activate(tab); });
+        tab.addEventListener('keydown', function (e) {
+          let next = null;
+          if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) { e.preventDefault(); activate(next); }
+        });
+      });
+    })();
+
+    // 아코디언: 각 항목을 독립적으로 열고 닫음
+    document.querySelectorAll('.accordion-trigger').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        document.getElementById(btn.getAttribute('aria-controls')).hidden = expanded;
+      });
+    });
+  </script>
+</body>
+</html>

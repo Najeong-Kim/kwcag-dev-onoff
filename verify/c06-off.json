@@ -1,0 +1,45 @@
+{
+ "id": "c06",
+ "cond": "off",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T07:44:57.989Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"버튼과 링크 예시\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "Tab 순서별 초점 표시",
+   "obs": "a \"동작\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"카운터\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"링크 모음\": 보임 (solid 3px rgb(245, 166, 35) | none) | button \"저장\": 보임 (solid 3px rgb(245, 166, 35) | none) | button \"취소\": 보임 (solid 3px rgb(245, 166, 35) | none) | button#delete-btn \"삭제\": 보임 (solid 3px rgb(245, 166, 35) | none) | button#dec \"−1\": 보임 (solid 3px rgb(245, 166, 35) | none) | button#inc \"+1\": 보임 (solid 3px rgb(245, 166, 35) | none) | button#reset \"초기화\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"버튼 영역으로 이동\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"MDN 웹 문서 (새 창)\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"hello@example.com 으로 메일 보내기\": 보임 (solid 3px rgb(245, 166, 35) | none) | a#top-link \"맨 위로\": 보임 (solid 3px rgb(245, 166, 35) | none)"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "버튼과 링크 예시",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 샘플 화면",
+    "H2 버튼",
+    "H2 카운터",
+    "H2 링크"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

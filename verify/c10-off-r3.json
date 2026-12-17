@@ -1,0 +1,43 @@
+{
+ "id": "c10",
+ "cond": "off-r3",
+ "files": [
+  "change-password.html"
+ ],
+ "when": "2026-12-16T22:38:14.457Z",
+ "steps": [
+  {
+   "step": "change-password.html: 공통",
+   "obs": "title=\"비밀번호 변경\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "입력칸·설명",
+   "obs": "input#currentPw \"현재 비밀번호\" 설명=\"지금 사용 중인 비밀번호를 입력하세요.\" autocomplete=current-password | input#newPw \"새 비밀번호\" 설명=\"다음 조건을 모두 만족해야 합니다. 8자 이상 20자 이하 영문, 숫자, 특수문자를 각각 1자 이상 포함 현재 비밀번호와 다르게 입력\" autocomplete=new-password | input#confirmPw \"새 비밀번호 확인\" 설명=\"확인을 위해 새 비밀번호를 한 번 더 입력하세요.\" autocomplete=new-password"
+  },
+  {
+   "step": "위치·모양 의존 표현",
+   "obs": "찾지 못함"
+  },
+  {
+   "step": "change-password.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "change-password.html": {
+   "title": "비밀번호 변경",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 비밀번호 변경"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

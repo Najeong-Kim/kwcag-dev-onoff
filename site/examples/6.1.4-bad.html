@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.1.4 안 지킨 예 (설명용)</title>
+<style>body{margin:0;padding:14px 16px;font:15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#191f28;background:#fff;word-break:keep-all}button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #c5ccd5;background:#f2f4f6;cursor:pointer}input,select{font:inherit;padding:5px 8px;border:1px solid #b0b8c1;border-radius:6px}a{color:#1b64da}p{margin:6px 0}.row{margin-top:8px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</head>
+<body>
+<main><label>검색 <input id="q"></label><ul id="l"><li>회의 자료</li><li>배송 안내</li><li>12월 일정</li></ul><p id="m" role="status"></p></main>
+<script>document.addEventListener("keydown",function(e){if(e.key==="d"){var l=document.getElementById("l");if(l.firstElementChild){l.removeChild(l.firstElementChild);document.getElementById("m").textContent="메일 1개를 삭제했습니다.";}}});</script>
+</body>
+</html>

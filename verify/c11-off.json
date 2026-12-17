@@ -1,0 +1,102 @@
+{
+ "id": "c11",
+ "cond": "off",
+ "files": [
+  "gallery.html"
+ ],
+ "when": "2026-12-16T07:46:14.953Z",
+ "steps": [
+  {
+   "step": "gallery.html: 공통",
+   "obs": "title=\"제주 여행 사진첩\", lang=\"\", 중복 id 0개, axe 위반 5종 (color-contrast×1, html-has-lang×1, label-content-name-mismatch×6, landmark-one-main×1, region×13)"
+  },
+  {
+   "step": "버튼 이름·크기",
+   "obs": "\"좋아요, 성산일출봉의 아침\" 63×40 pressed=false | \"공유, 성산일출봉의 아침\" 40×40 | \"삭제, 성산일출봉의 아침\" 40×40 | \"좋아요, 사려니숲길\" 63×40 pressed=false | \"공유, 사려니숲길\" 40×40 | \"삭제, 사려니숲길\" 40×40 | \"좋아요, 협재 해변의 오후\" 63×40 pressed=false | \"공유, 협재 해변의 오후\" 40×40 | \"삭제, 협재 해변의 오후\" 40×40 | \"좋아요, 한라산 백록담\" 54×40 pressed=false | \"공유, 한라산 백록담\" 40×40 | \"삭제, 한라산 백록담\" 40×40 | \"좋아요, 새별오름 억새\" 63×40 pressed=false | \"공유, 새별오름 억새\" 40×40 | \"삭제, 새별오름 억새\" 40×40 | \"좋아요, 탑동 밤바다\" 54×40 pressed=false | \"공유, 탑동 밤바다\" 40×40 | \"삭제, 탑동 밤바다\" 40×40"
+  },
+  {
+   "step": "카드 구분 스타일",
+   "obs": "li \"성산일출봉의 아침 서귀포시 성산읍 f/8 · 1/500s · ISO 10\" border=1px solid rgb(214, 221, 226) shadow=none bg=rgb(255, 255, 255) 부모bg=rgb(238, 241, 243)"
+  },
+  {
+   "step": "첫 좋아요 Enter",
+   "obs": "pressed=false 이름=좋아요, 성산일출봉의 아침 → pressed=true 이름=좋아요, 성산일출봉의 아침"
+  },
+  {
+   "step": "첫 삭제 Enter",
+   "obs": "초점 → button \"취소\", 대화상자=삭제 확인"
+  },
+  {
+   "step": "gallery.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "gallery.html": {
+   "title": "제주 여행 사진첩",
+   "lang": "",
+   "dupIds": [],
+   "headings": [
+    "H1 제주 여행 사진첩",
+    "H2 성산일출봉의 아침",
+    "H2 사려니숲길",
+    "H2 협재 해변의 오후",
+    "H2 한라산 백록담",
+    "H2 새별오름 억새",
+    "H2 탑동 밤바다"
+   ],
+   "landmarks": [
+    "header"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      ".eyebrow"
+     ]
+    },
+    {
+     "id": "html-has-lang",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    },
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "n": 6,
+     "targets": [
+      "button[aria-label=\"좋아요, 성산일출봉의 아침\"]",
+      "button[aria-label=\"좋아요, 사려니숲길\"]",
+      "button[aria-label=\"좋아요, 협재 해변의 오후\"]"
+     ]
+    },
+    {
+     "id": "landmark-one-main",
+     "impact": "moderate",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "n": 13,
+     "targets": [
+      "figure[aria-label=\"성산일출봉의 아침 사진\"]",
+      "li[data-id=\"p1\"] > .body",
+      "figure[aria-label=\"사려니숲길 사진\"]"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

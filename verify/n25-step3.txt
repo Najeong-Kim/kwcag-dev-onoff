@@ -1,0 +1,21 @@
+== off ids: shipName,shipPhone,shipZip,shipAddr1,shipAddr2,shipMemo,,,cardNumber,cardExp,cardCvc,cardHolder,bankName,depositor,billSame,billName,billZip,billAddr1,billAddr2,agree
+step2 title: 주문서 작성 - 2단계 결제 정보 입력
+uncheck same → visible billing fields: 우편번호 *="", 주소 *="", 상세 주소="" | focus input#billSame "on"
+re-check same → visible billing fields: 0 | summary text: 청구지 주소 배송지와 같음
+bank+depositor set
+step3 title: 주문서 작성 - 3단계 주문 내용 확인 | alerts: 
+step3 text: 3단계: 주문 내용 확인 배송지 배송지 수정 받는 분 홍길동 휴대폰 번호 010-1234-5678 주소 (06236) 서울특별시 강남구 테헤란로 152 10층 요청사항 - 결제 정보 결제 정보 수정 결제 수단 무통장 입금 입금 은행 국민은행 입금자명 홍길동 청구지 청구지 수정 이름 홍길동 주소 (06236) 서울특별시 강남구 테헤란로 152 10층 (배송지와 같음) 주문 내용을 확인했으며 결제에 동의합니다. * 이전: 결제 정보 입력 83,000원 결제하기 주문 상품 코튼 오버핏 티셔츠 화이트 / L · 2개 38,000원 데님 와이드 팬츠 블루 / 30 · 1개 45,000원 상품 금액 83,000원 배송비 무료 총 결제 금액 83,000원
+카드번호 노출: 없음
+back to step2: 주문서 작성 - 2단계 결제 정보 입력 입금 은행 *="국민은행", 입금자명 *="홍길동"
+== on ids: ship-name,ship-phone,ship-zip,ship-addr1,ship-addr2,card-number,card-exp,card-cvc,card-name,billing-same,bill-zip,bill-addr1,bill-addr2
+step2 title: 결제 정보 입력 (2/3단계) - 주문서
+uncheck same → visible billing fields: 배송지 주소와 같음="on", 청구지 우편번호 (필수)="06236", 청구지 주소 (필수)="서울특별시 강남구 테헤란로 152", 청구지 상세 주소 (선택)="10층" | focus input#billing-same "on"
+re-check same → visible billing fields: 0 | summary text: 배송지 주소와 같음
+#card-number ok
+#card-exp ok
+#card-cvc ok
+#card-name ok
+step3 title: 주문 내용 확인 (3/3단계) - 주문서 | alerts: 
+step3 text: 3단계: 주문 내용 확인 아래 내용을 확인한 뒤 ‘주문하기’ 버튼을 누르세요. 고칠 내용이 있으면 각 항목의 수정 버튼을 누르세요. 주문 상품 무선 키보드 옵션: 화이트 · 수량: 1개 · 금액: 39,000원 마우스 패드 옵션: 대형 · 수량: 2개 · 금액: 13,000원 상품 금액 52,000원 배송비 3,000원 총 결제 금액 55,000원 배송지 배송지 수정 받는 분 홍길동 휴대폰 번호 010-1234-5678 주소 (06236) 서울특별시 강남구 테헤란로 152 10층 배송 요청사항 없음 결제 정보 결제 정보 수정 결제 수단 신용카드 카드 번호 끝자리 4242 유효기간 12/30 카드 소유자 홍길동 청구지 주소 (06236) 서울특별시 강남구 테헤란로 152 10층 (배송지와 같음) 이전 단계: 결제 정보 입력 55,000원 주문하기
+카드번호 노출: 끝 4자리만
+back to step2: 결제 정보 입력 (2/3단계) - 주문서 카드 번호 (필수)="(값 있음)", 유효기간 (필수)="12/30", 보안 코드(CVC)="(값 있음)", 카드 소유자 이름 ="홍길동"

@@ -1,0 +1,69 @@
+{
+ "id": "c09",
+ "cond": "on",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T07:41:49.204Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"회사 소개 | 한빛솔루션\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "첫 Tab",
+   "obs": "a \"본문 바로가기\""
+  },
+  {
+   "step": "건너뛰기 링크 Enter",
+   "obs": "hash=#main, 초점=main#main \"기술로 일상을 더 편리하게, 한빛솔루션 한빛솔루션은 기업과 공공기관이 더\", 스크롤 y=69"
+  },
+  {
+   "step": "이어서 Tab",
+   "obs": "a \"02-0000-0000\""
+  },
+  {
+   "step": "메뉴 링크",
+   "obs": "회사소개→#about, 사업영역→#business, 채용→careers.html, 문의→contact.html"
+  },
+  {
+   "step": "메뉴 링크 대상",
+   "obs": "#about 있음, #business 있음, careers.html 파일 없음(404), contact.html 파일 없음(404)"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "회사 소개 | 한빛솔루션",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 기술로 일상을 더 편리하게, 한빛솔루션",
+    "H2 회사 소개",
+    "H2 사업 영역",
+    "H3 디지털 서비스 구축",
+    "H3 클라우드 전환·운영",
+    "H3 데이터 분석",
+    "H3 웹 접근성 컨설팅",
+    "H2 오시는 길",
+    "H3 주소 및 연락처",
+    "H3 대중교통 이용 안내"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [
+    "main:focus"
+   ],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

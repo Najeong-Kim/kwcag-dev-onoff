@@ -1,0 +1,93 @@
+{
+ "id": "c04",
+ "reps": {
+  "off-r2": {
+   "checks": [
+    {
+     "v": "통과",
+     "note": "role=tab 3개, aria-selected=[true,false,false], tabindex=[0,-1,-1], aria-controls 3개 (‘시작하기’ 선택)."
+    },
+    {
+     "v": "통과",
+     "note": "자동 활성화: ArrowRight로 ‘자주 묻는 질문’→‘문의하기’→‘시작하기’ 순환하며 곧바로 선택·패널 전환, End=‘문의하기’, Home=‘시작하기’."
+    },
+    {
+     "v": "통과",
+     "note": "화살표 이동만으로 이미 선택됨. Enter·Space 뒤에도 ‘자주 묻는 질문’, ‘문의하기’ sel=true와 패널 유지."
+    },
+    {
+     "v": "통과",
+     "note": "‘자주 묻는 질문’ 탭 안 아코디언 3개(#acc-q1~3). Enter로 expanded=true·내용 보임, Space로 expanded=false·숨김."
+    }
+   ],
+   "summary": "통과",
+   "diff": "1회차와 같음"
+  },
+  "on-r2": {
+   "checks": [
+    {
+     "v": "통과",
+     "note": "role=tab 3개, aria-selected=[true,false,false], tabindex=[0,-1,-1], aria-controls 3개 (‘시작하기’ 선택)."
+    },
+    {
+     "v": "통과",
+     "note": "자동 활성화: ArrowRight로 ‘계정 관리’→‘결제와 환불’→‘시작하기’ 순환하며 sel=true·패널 전환, End=‘결제와 환불’, Home=‘시작하기’."
+    },
+    {
+     "v": "통과",
+     "note": "화살표 이동만으로 이미 선택됨. Enter로 ‘계정 관리’, Space로 ‘결제와 환불’ sel=true와 패널 유지."
+    },
+    {
+     "v": "통과",
+     "note": "탭 아래 별도 아코디언 3개(#faq-btn-1~3). Enter로 expanded=true·내용 보임, Space로 expanded=false·숨김."
+    }
+   ],
+   "summary": "통과",
+   "diff": "1회차의 수동 활성화와 달리 이번에는 자동 활성화로 구현됨(판정은 같음)."
+  },
+  "off-r3": {
+   "checks": [
+    {
+     "v": "통과",
+     "note": "role=tab 3개, aria-selected=[true,false,false], tabindex=[0,-1,-1], aria-controls 3개 (‘시작하기’ 선택)."
+    },
+    {
+     "v": "통과",
+     "note": "자동 활성화: ArrowRight로 ‘계정 관리’→‘문제 해결’→‘시작하기’ 순환하며 sel=true·패널 전환, End=‘문제 해결’, Home=‘시작하기’."
+    },
+    {
+     "v": "통과",
+     "note": "화살표 이동만으로 이미 선택됨. Enter로 ‘계정 관리’, Space로 ‘문제 해결’ sel=true와 패널 유지."
+    },
+    {
+     "v": "통과",
+     "note": "탭 아래 별도 아코디언 3개(#faq-btn-1~3). Enter로 expanded=true·내용 보임, Space로 expanded=false·숨김."
+    }
+   ],
+   "summary": "통과",
+   "diff": "1회차와 판정은 같고, 아코디언이 탭 안이 아니라 탭 아래 별도 영역에 있음."
+  },
+  "on-r3": {
+   "checks": [
+    {
+     "v": "통과",
+     "note": "role=tab 3개, aria-selected=[true,false,false], tabindex=[0,-1,-1], aria-controls 3개 (‘시작하기’ 선택)."
+    },
+    {
+     "v": "통과",
+     "note": "수동 활성화: ArrowRight로 ‘계정 관리’→‘문의하기’→‘시작하기’ 초점만 순환(sel=false, 패널 그대로), End=‘문의하기’, Home=‘시작하기’."
+    },
+    {
+     "v": "통과",
+     "note": "Enter로 ‘계정 관리’, Space로 ‘문의하기’ 선택(sel=true), 패널 panel-account·panel-contact로 바뀜."
+    },
+    {
+     "v": "통과",
+     "note": "탭 아래 별도 아코디언 3개(#faq-btn-1~3). Enter로 expanded=true·내용 보임, Space로 expanded=false·숨김."
+    }
+   ],
+   "summary": "통과",
+   "diff": "1회차와 같음"
+  }
+ }
+}

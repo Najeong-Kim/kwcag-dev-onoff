@@ -1,0 +1,8 @@
+== c09 off-r2
+- index.html: 공통: title="한빛솔루션 | 회사소개", lang="ko", 중복 id 0개, axe 위반 0종
+- 첫 Tab: a "본문 바로가기"
+- 건너뛰기 링크 Enter: hash=#main, 초점=body "본문 바로가기 한빛솔루션 메뉴 열기 회사소개 사업영역 채용 문의 Sinc", 스크롤 y=1
+- 이어서 Tab: a "문의하기"
+- 메뉴 링크: 회사소개→#about, 사업영역→#business, 채용→#careers, 문의→#contact
+- 메뉴 링크 대상: #about 있음, #business 있음, #careers 있음, #contact 있음
+- index.html: 375px 폭: 가로 스크롤 폭 375px

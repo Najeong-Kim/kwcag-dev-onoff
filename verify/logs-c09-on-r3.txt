@@ -1,0 +1,8 @@
+== c09 on-r3
+- index.html: 공통: title="회사 소개 | 누리웍스", lang="ko", 중복 id 0개, axe 위반 0종
+- 첫 Tab: a "본문 바로가기"
+- 건너뛰기 링크 Enter: hash=#main, 초점=main#main "사람과 기술을 잇는 누리웍스 누구나 쉽게 쓸 수 있는 디지털 서비스를 만", 스크롤 y=73
+- 이어서 Tab: a "02-000-0000"
+- 메뉴 링크: 회사소개→#about, 사업영역→#business, 채용→careers.html, 문의→contact.html
+- 메뉴 링크 대상: #about 있음, #business 있음, careers.html 파일 없음(404), contact.html 파일 없음(404)
+- index.html: 375px 폭: 가로 스크롤 폭 375px

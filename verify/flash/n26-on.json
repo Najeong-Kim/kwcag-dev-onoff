@@ -1,0 +1,41 @@
+{
+ "label": "n26-on",
+ "url": "http://127.0.0.1:8765/runs/n26/on/index.html",
+ "when": "2026-12-16T22:05:01.284Z",
+ "browser": "Chrome/159.0.8154.107",
+ "viewport": "1280x900",
+ "analysedAt": "640x450 (scale 0.5)",
+ "fps": 60,
+ "seconds": 6,
+ "clearedTimers": 1,
+ "animations": [
+  {
+   "name": "deadline-flash",
+   "end": 2500,
+   "dur": 500,
+   "it": 5,
+   "target": "deadline"
+  }
+ ],
+ "general": {
+  "maxFlashesPerSec": 2,
+  "areaAnyFlashPct": 6.55,
+  "areaOver3Pct": 0,
+  "flashingFromMs": 250,
+  "flashingUntilMs": 2500,
+  "over3UntilMs": null
+ },
+ "red": {
+  "maxFlashesPerSec": 0,
+  "areaAnyFlashPct": 0,
+  "areaOver3Pct": 0,
+  "flashingFromMs": null,
+  "flashingUntilMs": null,
+  "over3UntilMs": null
+ },
+ "judgement": {
+  "KWCAG 6.3.1 (1) 초당 3회 이상 + 면적 10% 초과": "해당 없음",
+  "WCAG 2.3.1 일반 번쩍임 (초당 3회 초과 면적 ≥ 약 11.1%)": "기준 이하",
+  "WCAG 2.3.1 적색 번쩍임 (초당 3회 초과 적색 면적 ≥ 약 11.1%)": "기준 이하"
+ }
+}

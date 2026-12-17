@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>받은편지함 - 메일</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #4d4d4d;        /* #fff 대비 8.4:1 */
+    --line: #d0d4da;
+    --row-hover: #f2f5f9;
+    --row-current: #e6eefc;
+    --accent: #0b57d0;       /* #fff 대비 6.3:1 */
+    --star: #a15c00;         /* 별표 채움 색 */
+    --focus: #0b57d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--fg);
+    background: var(--bg);
+  }
+  .vh {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* 건너뛰기 링크: 초점을 받으면 보인다 */
+  .skip a {
+    position: absolute; left: 8px; top: -100px;
+    padding: 8px 16px; background: var(--fg); color: #fff; z-index: 10;
+    border-radius: 4px; text-decoration: underline;
+  }
+  .skip a:focus { top: 8px; }
+
+  header {
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    padding: 12px 24px; border-bottom: 1px solid var(--line);
+  }
+  header h1 { margin: 0; font-size: 1.375rem; }
+
+  .search { display: flex; align-items: center; gap: 8px; flex: 1 1 360px; max-width: 640px; }
+  .search label { font-weight: 600; white-space: nowrap; }
+  .search input {
+    flex: 1; min-width: 0; height: 40px; padding: 0 12px;
+    font: inherit; border: 1px solid #767676; border-radius: 6px;
+  }
+  button {
+    font: inherit; cursor: pointer;
+    min-height: 32px; min-width: 32px;
+  }
+  .btn {
+    height: 40px; padding: 0 16px; border-radius: 6px;
+    border: 1px solid var(--accent); background: var(--accent); color: #fff;
+  }
+  .btn-secondary { background: #fff; color: var(--accent); }
+
+  .layout {
+    display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px;
+    padding: 16px 24px; max-width: 1200px;
+  }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+
+  main h2, aside h2 { margin: 0 0 4px; font-size: 1.25rem; }
+  .summary { margin: 0 0 12px; color: var(--muted); }
+
+  .mail-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .mail-list > li { border-bottom: 1px solid var(--line); }
+
+  .mail {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto 40px;
+    grid-template-areas: "star body date archive";
+    align-items: center; gap: 8px;
+    padding: 8px 8px 8px 4px;
+  }
+  .mail:hover { background: var(--row-hover); }
+  .mail[aria-current="true"] { background: var(--row-current); box-shadow: inset 4px 0 0 var(--accent); }
+  .mail:focus-visible { outline-offset: -3px; }
+
+  .mail .star-btn   { grid-area: star; }
+  .mail .body       { grid-area: body; min-width: 0; }
+  .mail .date       { grid-area: date; color: var(--muted); font-size: .875rem; white-space: nowrap; }
+  .mail .archive-btn{ grid-area: archive; }
+
+  .mail .from { margin: 0; font-size: .9375rem; }
+  .mail h3 { margin: 0; font-size: 1rem; font-weight: 400; }
+  .mail .preview {
+    margin: 0; color: var(--muted); font-size: .875rem;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .mail.unread .from, .mail.unread h3 { font-weight: 700; }
+  .unread-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); margin-right: 6px; vertical-align: middle;
+  }
+
+  .icon-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; padding: 0;
+    background: transparent; border: 1px solid transparent; border-radius: 50%;
+    color: var(--muted);
+  }
+  .icon-btn:hover { background: #e3e7ed; border-color: var(--line); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .star-btn[aria-pressed="true"] { color: var(--star); }
+  .star-btn[aria-pressed="true"] .star-shape { fill: currentColor; }
+  .star-shape { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+
+  .empty { padding: 24px 8px; color: var(--muted); }
+
+  aside { border: 1px solid var(--line); border-radius: 8px; padding: 16px; align-self: start; }
+  aside dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 12px 0 0; }
+  aside dt { margin: 0; }
+  aside dd { margin: 0; }
+  kbd {
+    display: inline-block; min-width: 1.6em; text-align: center;
+    padding: 1px 6px; border: 1px solid #8a8a8a; border-bottom-width: 2px;
+    border-radius: 4px; font-family: ui-monospace, monospace; font-size: .875rem; background: #f7f7f7;
+  }
+  .toggle { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+  .toggle input { width: 20px; height: 20px; margin: 0; }
+  .note { margin: 12px 0 0; font-size: .875rem; color: var(--muted); }
+  aside[data-off="true"] dl { opacity: .75; }
+</style>
+</head>
+<body>
+<div class="skip"><a href="#main">메일 목록 바로가기</a></div>
+
+<header>
+  <h1>메일</h1>
+  <form class="search" role="search" id="search-form">
+    <label for="q">메일 검색</label>
+    <input type="search" id="q" name="q" autocomplete="off" aria-describedby="q-hint">
+    <span id="q-hint" class="vh">보낸 사람, 제목, 내용에서 찾습니다.</span>
+    <button type="submit" class="btn">검색</button>
+    <button type="button" class="btn btn-secondary" id="search-reset" hidden>검색 해제</button>
+  </form>
+</header>
+
+<div class="layout">
+  <main id="main" tabindex="-1">
+    <h2 id="list-title" tabindex="-1">받은편지함</h2>
+    <p class="summary" id="summary"></p>
+    <ul class="mail-list" id="mail-list" aria-labelledby="list-title"></ul>
+    <p class="empty" id="empty" hidden></p>
+  </main>
+
+  <aside aria-labelledby="sc-title" id="shortcut-panel">
+    <h2 id="sc-title">키보드 단축키</h2>
+    <div class="toggle">
+      <input type="checkbox" id="sc-enabled" checked aria-describedby="sc-note">
+      <label for="sc-enabled">한 글자 단축키 사용</label>
+    </div>
+    <dl>
+      <dt><kbd>j</kbd></dt><dd>다음 메일</dd>
+      <dt><kbd>k</kbd></dt><dd>이전 메일</dd>
+      <dt><kbd>e</kbd></dt><dd>선택한 메일 보관</dd>
+      <dt><kbd>s</kbd></dt><dd>선택한 메일 별표 켜기/끄기</dd>
+    </dl>
+    <p class="note" id="sc-note">검색창에 글자를 입력하는 동안에는 단축키가 동작하지 않습니다. 화면낭독프로그램이나 음성 입력과 겹치면 단축키를 끄세요. 꺼도 각 메일의 별표·보관 버튼은 그대로 쓸 수 있습니다.</p>
+  </aside>
+</div>
+
+<div class="vh" role="status" aria-live="polite" id="live"></div>
+
+<script>
+(() => {
+  // 예시 데이터
+  let mails = [
+    { id: 'm1', from: '김하늘', subject: '12월 팀 회의 안건 공유', preview: '내일 오전 10시 회의 안건을 정리해 보냅니다. 첨부 문서를 미리 확인해 주세요.', date: '오전 9:42', unread: true,  starred: false },
+    { id: 'm2', from: '사내 인사팀', subject: '연말 정산 서류 제출 안내', preview: '올해 연말 정산 서류는 1월 10일까지 제출해 주시기 바랍니다.', date: '오전 8:15', unread: true,  starred: true  },
+    { id: 'm3', from: '박지후', subject: 'Re: 디자인 시안 검토 의견', preview: '두 번째 시안이 좋아 보입니다. 버튼 크기만 조금 키우면 좋겠어요.', date: '어제', unread: false, starred: false },
+    { id: 'm4', from: '온라인서점', subject: '주문하신 도서가 발송되었습니다', preview: '주문번호 2026121400123 도서가 오늘 발송되었습니다. 배송 조회는 주문 내역에서 확인하세요.', date: '어제', unread: true,  starred: false },
+    { id: 'm5', from: '이서연', subject: '점심 같이 하실래요?', preview: '금요일에 새로 생긴 국숫집 가 보려고 하는데 시간 괜찮으세요?', date: '12월 14일', unread: false, starred: true  },
+    { id: 'm6', from: '보안 알림', subject: '새 기기에서 로그인했습니다', preview: '12월 13일 오후 7시 20분에 새 기기에서 로그인이 확인되었습니다. 본인이 아니면 비밀번호를 바꾸세요.', date: '12월 13일', unread: false, starred: false },
+    { id: 'm7', from: '최민준', subject: '프로젝트 일정 조정 요청', preview: '테스트 기간을 일주일 늘리는 방안을 검토 부탁드립니다.', date: '12월 12일', unread: false, starred: false },
+    { id: 'm8', from: '뉴스레터', subject: '이번 주 웹 접근성 소식', preview: 'KWCAG 2.2 개정 해설과 실무 적용 사례를 모았습니다.', date: '12월 10일', unread: false, starred: false },
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const listEl = $('mail-list'), emptyEl = $('empty'), summaryEl = $('summary');
+  const live = $('live'), q = $('q'), resetBtn = $('search-reset');
+  const scToggle = $('sc-enabled'), scPanel = $('shortcut-panel');
+
+  let query = '';
+  let currentId = null;
+
+  // ---- 단축키 사용 설정(저장) ----
+  const SC_KEY = 'mail.shortcutsEnabled';
+  try { const v = localStorage.getItem(SC_KEY); if (v !== null) scToggle.checked = v === 'true'; } catch (_) {}
+  const syncPanel = () => scPanel.dataset.off = String(!scToggle.checked);
+  syncPanel();
+  scToggle.addEventListener('change', () => {
+    try { localStorage.setItem(SC_KEY, String(scToggle.checked)); } catch (_) {}
+    syncPanel();
+  });
+
+  const announce = (msg) => {
+    live.textContent = '';
+    // 같은 문장이 반복되어도 다시 읽히도록 다음 프레임에 넣는다
+    requestAnimationFrame(() => { live.textContent = msg; });
+  };
+
+  const visible = () => {
+    if (!query) return mails;
+    const t = query.toLowerCase();
+    return mails.filter(m => (m.from + ' ' + m.subject + ' ' + m.preview).toLowerCase().includes(t));
+  };
+
+  const starSvg = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path class="star-shape" d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.6l6.1-.8z"/></svg>';
+  const archiveSvg = '<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4"/></svg>';
+
+  const esc = (s) => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  function render() {
+    const items = visible();
+    listEl.innerHTML = items.map(m => `
+      <li>
+        <article class="mail${m.unread ? ' unread' : ''}" id="${m.id}" tabindex="0"
+                 data-id="${m.id}" aria-labelledby="${m.id}-from ${m.id}-subj"
+                 aria-describedby="${m.id}-state ${m.id}-date ${m.id}-prev"
+                 ${m.id === currentId ? 'aria-current="true"' : ''}>
+          <button type="button" class="icon-btn star-btn" aria-pressed="${m.starred}"
+                  aria-describedby="${m.id}-subj" title="별표 (s)">${starSvg}<span class="vh">별표</span></button>
+          <div class="body">
+            <p class="from" id="${m.id}-from">${m.unread ? '<span class="unread-dot" aria-hidden="true"></span>' : ''}${esc(m.from)}</p>
+            <h3 id="${m.id}-subj">${esc(m.subject)}</h3>
+            <p class="preview" id="${m.id}-prev">${esc(m.preview)}</p>
+            <span class="vh" id="${m.id}-state">${[m.unread ? '읽지 않음' : '', m.starred ? '별표 표시됨' : ''].filter(Boolean).join(', ')}</span>
+          </div>
+          <span class="date" id="${m.id}-date">${esc(m.date)}</span>
+          <button type="button" class="icon-btn archive-btn" aria-describedby="${m.id}-subj"
+                  title="보관 (e)">${archiveSvg}<span class="vh">보관</span></button>
+        </article>
+      </li>`).join('');
+
+    const unread = mails.filter(m => m.unread).length;
+    summaryEl.textContent = query
+      ? `‘${query}’ 검색 결과 ${items.length}통 (전체 ${mails.length}통)`
+      : `${mails.length}통, 읽지 않음 ${unread}통`;
+
+    emptyEl.hidden = items.length > 0;
+    if (!items.length) {
+      emptyEl.textContent = query ? `‘${query}’와 일치하는 메일이 없습니다.` : '받은편지함이 비어 있습니다.';
+    }
+    resetBtn.hidden = !query;
+  }
+
+  const articles = () => [...listEl.querySelectorAll('article.mail')];
+
+  function setCurrent(id, { focus = true } = {}) {
+    currentId = id;
+    articles().forEach(a => {
+      if (a.dataset.id === id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    if (focus && id) {
+      const el = $(id);
+      if (el) { el.focus(); el.scrollIntoView({ block: 'nearest' }); }
+    }
+  }
+
+  // 초점이 메일 안에 있으면 그 메일, 아니면 마지막으로 고른 메일
+  function currentArticle() {
+    const inside = document.activeElement && document.activeElement.closest('article.mail');
+    if (inside) return inside;
+    return currentId ? $(currentId) : null;
+  }
+
+  function move(step) {
+    const list = articles();
+    if (!list.length) return;
+    const cur = currentArticle();
+    let idx = cur ? list.indexOf(cur) : -1;
+    idx = idx === -1 ? (step > 0 ? 0 : list.length - 1) : Math.min(list.length - 1, Math.max(0, idx + step));
+    setCurrent(list[idx].dataset.id);
+  }
+
+  function toggleStar(id, viaShortcut) {
+    const m = mails.find(x => x.id === id);
+    if (!m) return;
+    m.starred = !m.starred;
+    const art = $(id);
+    art.querySelector('.star-btn').setAttribute('aria-pressed', String(m.starred));
+    $(`${id}-state`).textContent = [m.unread ? '읽지 않음' : '', m.starred ? '별표 표시됨' : ''].filter(Boolean).join(', ');
+    // 버튼으로 누른 경우는 aria-pressed 변화가 읽히므로 단축키일 때만 알린다
+    if (viaShortcut) announce(`‘${m.subject}’ 별표 ${m.starred ? '표시' : '해제'}`);
+  }
+
+  function archive(id) {
+    const list = articles();
+    const idx = list.findIndex(a => a.dataset.id === id);
+    const m = mails.find(x => x.id === id);
+    if (!m) return;
+    const nextEl = list[idx + 1] || list[idx - 1] || null;
+    const nextId = nextEl ? nextEl.dataset.id : null;
+    mails = mails.filter(x => x.id !== id);
+    currentId = nextId;
+    render();
+    if (nextId) setCurrent(nextId);
+    else $('list-title').focus();
+    announce(`‘${m.subject}’ 메일을 보관했습니다.`);
+  }
+
+  // ---- 마우스·키보드 버튼 ----
+  listEl.addEventListener('click', (e) => {
+    const art = e.target.closest('article.mail');
+    if (!art) return;
+    const id = art.dataset.id;
+    if (e.target.closest('.star-btn')) { setCurrent(id, { focus: false }); toggleStar(id, false); return; }
+    if (e.target.closest('.archive-btn')) { archive(id); return; }
+    setCurrent(id, { focus: false });
+  });
+  listEl.addEventListener('focusin', (e) => {
+    const art = e.target.closest('article.mail');
+    if (art && art.dataset.id !== currentId) setCurrent(art.dataset.id, { focus: false });
+  });
+
+  // ---- 검색 ----
+  $('search-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    query = q.value.trim();
+    currentId = null;
+    render();
+    announce(summaryEl.textContent + (emptyEl.hidden ? '' : '. ' + emptyEl.textContent));
+  });
+  resetBtn.addEventListener('click', () => {
+    q.value = ''; query = ''; currentId = null;
+    render();
+    q.focus();
+    announce(`검색을 해제했습니다. ${summaryEl.textContent}`);
+  });
+
+  // ---- 한 글자 단축키 ----
+  const isTyping = (el) => el && (
+    el.isContentEditable ||
+    el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' ||
+    (el.tagName === 'INPUT' && !['checkbox', 'radio', 'button', 'submit', 'reset'].includes(el.type))
+  );
+  // 한글 입력 상태에서는 j가 'ㅓ'로 들어오므로 그때만 물리 키(code)로 판단한다
+  const keyOf = (e) => /^[a-z]$/i.test(e.key) ? e.key.toLowerCase()
+                     : ({ KeyJ: 'j', KeyK: 'k', KeyE: 'e', KeyS: 's' })[e.code] || '';
+
+  document.addEventListener('keydown', (e) => {
+    if (!scToggle.checked) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    if (e.isComposing || isTyping(e.target)) return;
+    const k = keyOf(e);
+    if (!['j', 'k', 'e', 's'].includes(k)) return;
+    e.preventDefault();
+    if (k === 'j') return move(1);
+    if (k === 'k') return move(-1);
+    const art = currentArticle();
+    if (!art) { announce('먼저 j 또는 k로 메일을 고르세요.'); return; }
+    if (k === 's') toggleStar(art.dataset.id, true);
+    if (k === 'e') archive(art.dataset.id);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

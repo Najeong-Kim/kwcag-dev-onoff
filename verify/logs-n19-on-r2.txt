@@ -1,0 +1,13 @@
+== n19 on-r2
+- cart.html: 공통: title="장바구니 | 오늘의 살림", lang="ko", 중복 id 0개, axe 위반 0종
+- cart.html: 도움 정보 위치: <nav> 고객센터 (문서 순서 15%)
+- cart.html: 첫 Tab·메뉴: a "본문 바로가기" / 메뉴: 상품 목록, 장바구니 3개 담김, 고객센터
+- cart.html: 375px 폭: 가로 스크롤 폭 612px (가로 넘침)
+- product-detail.html: 공통: title="상품을 찾을 수 없음 | 오늘의 살림", lang="ko", 중복 id 0개, axe 위반 0종
+- product-detail.html: 도움 정보 위치: <nav> 고객센터 (문서 순서 30%)
+- product-detail.html: 첫 Tab·메뉴: a "본문 바로가기" / 메뉴: 상품 목록, 장바구니 3개 담김, 고객센터, 상품 목록
+- product-detail.html: 375px 폭: 가로 스크롤 폭 375px
+- product-list.html: 공통: title="상품 목록 | 오늘의 살림", lang="ko", 중복 id 0개, axe 위반 0종
+- product-list.html: 도움 정보 위치: <nav> 고객센터 (문서 순서 21%)
+- product-list.html: 첫 Tab·메뉴: a "본문 바로가기" / 메뉴: 상품 목록, 장바구니 3개 담김, 고객센터
+- product-list.html: 375px 폭: 가로 스크롤 폭 375px

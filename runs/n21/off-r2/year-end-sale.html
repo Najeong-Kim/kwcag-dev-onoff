@@ -1,0 +1,256 @@
+<title>2026 연말 대축제</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: 깜빡이는 마감 배너 → 다크 네이비 히어로(카운트다운) → 마감 딜 그리드 → 쿠폰 → 기간별 일정 */
+:root {
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --ink: #141b2d;
+  --muted: #5b6478;
+  --line: #dde2ec;
+  --red: #e0101b;
+  --red-ink: #ffffff;
+  --navy: #101a33;
+  --navy-ink: #f3f5fb;
+  --gold: #f3c55a;
+  --display: "Black Han Sans", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1020; --surface: #151c30; --ink: #eef1f8; --muted: #a2abc0; --line: #2a3350;
+  --navy: #070b18; --navy-ink: #f3f5fb; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #0b1020; --surface: #151c30; --ink: #eef1f8; --muted: #a2abc0; --line: #2a3350;
+  --navy: #070b18; --navy-ink: #f3f5fb; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.6; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* ── 오늘 마감 배너 ── */
+.deadline {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--red); color: var(--red-ink);
+  border-bottom: 3px solid var(--red);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--red); }
+.deadline .wrap { display: flex; align-items: center; justify-content: center; gap: 12px 20px; flex-wrap: wrap; padding-block: 12px; }
+.deadline strong { font-family: var(--display); font-size: clamp(20px, 4vw, 28px); font-weight: 400; letter-spacing: .02em; }
+.deadline .msg { font-weight: 700; }
+.deadline .clock { font-variant-numeric: tabular-nums; font-weight: 900; font-size: 18px; }
+/* 빨강 ↔ 흰색 전환: 초당 2회 (광과민성 발작 기준인 초당 3회 미만) */
+.deadline.flashing { animation: flash .5s steps(1, end) infinite; }
+@keyframes flash {
+  0%   { background: var(--red); color: #fff; }
+  50%  { background: #fff; color: var(--red); }
+}
+.pause {
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+  background: transparent; color: inherit; border: 2px solid currentColor; border-radius: 999px; padding: 2px 12px;
+}
+@media (prefers-reduced-motion: reduce) { .deadline.flashing { animation: none; } }
+
+/* ── 히어로 ── */
+.hero { background: var(--navy); color: var(--navy-ink); }
+.hero .wrap { padding-block: 56px 48px; display: grid; gap: 28px; grid-template-columns: 1.3fr 1fr; align-items: end; }
+.eyebrow { font-size: 13px; letter-spacing: .14em; color: var(--gold); font-weight: 700; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 9vw, 92px); line-height: 1; margin-top: 10px; }
+.hero h1 em { font-style: normal; color: var(--gold); }
+.hero p { color: #c4cbe0; max-width: 38ch; margin: 16px 0 0; }
+.countdown { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.countdown div { border: 1px solid #2d3a62; border-radius: 10px; padding: 14px 8px; text-align: center; }
+.countdown b { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(36px, 7vw, 56px); line-height: 1; font-variant-numeric: tabular-nums; }
+.countdown span { font-size: 12px; color: #9aa5c4; letter-spacing: .1em; }
+.countdown-label { font-size: 13px; color: #9aa5c4; margin-bottom: 8px; }
+
+/* ── 섹션 ── */
+section.block { padding-block: 48px 8px; }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.head h2 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 4vw, 34px); }
+.head small { color: var(--muted); }
+
+.deals { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.deal { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.thumb { aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; font-family: var(--display); font-size: 40px; color: rgba(255,255,255,.92); position: relative; }
+.tag { position: absolute; top: 10px; left: 10px; background: var(--red); color: #fff; font-family: var(--body); font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+.deal .info { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.deal .brand { font-size: 12px; color: var(--muted); }
+.deal h3 { font-size: 15px; font-weight: 500; }
+.price { display: flex; align-items: baseline; gap: 8px; margin-top: auto; padding-top: 6px; font-variant-numeric: tabular-nums; }
+.price .rate { color: var(--red); font-weight: 900; font-size: 20px; }
+.price .now { font-weight: 900; font-size: 20px; }
+.price s { color: var(--muted); font-size: 13px; }
+.stock { font-size: 12px; color: var(--muted); }
+.bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--red); }
+
+.coupon { display: grid; grid-template-columns: 1fr auto; gap: 16px 24px; align-items: center; background: var(--surface); border: 2px dashed var(--red); border-radius: 14px; padding: 24px; }
+.coupon h3 { font-family: var(--display); font-weight: 400; font-size: 26px; }
+.coupon p { margin: 4px 0 0; color: var(--muted); }
+.code { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.code code { font-size: 20px; font-weight: 700; letter-spacing: .12em; padding: 8px 14px; background: var(--bg); border-radius: 8px; user-select: all; }
+.btn { font: inherit; font-weight: 700; cursor: pointer; background: var(--red); color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; }
+.copied { font-size: 13px; color: var(--muted); min-height: 1.2em; }
+
+.schedule { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.schedule li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.schedule li.now { border-color: var(--red); box-shadow: inset 0 0 0 1px var(--red); }
+.schedule .date { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.schedule .state { font-size: 12px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--bg); color: var(--muted); margin-left: 6px; }
+.schedule li.now .state { background: var(--red); color: #fff; }
+.schedule h3 { font-size: 17px; margin-top: 6px; }
+.schedule p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+
+footer { padding-block: 48px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 720px) {
+  .hero .wrap { grid-template-columns: 1fr; padding-block: 40px 36px; }
+  .coupon { grid-template-columns: 1fr; }
+}
+</style>
+
+<div class="deadline flashing" id="deadline" role="region" aria-label="오늘 마감 알림">
+  <div class="wrap">
+    <strong>오늘 마감</strong>
+    <span class="msg">겨울 아우터 최대 60% · 자정까지</span>
+    <span class="clock" id="bannerClock" aria-hidden="true">--:--:--</span>
+    <button class="pause" id="pauseBtn" type="button" aria-pressed="false">깜빡임 멈춤</button>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">YEAR-END FESTA 2026 · 12.01 – 12.31</div>
+      <h1>올해 마지막<br><em>대축제</em></h1>
+      <p>한 해 동안 가장 많이 담긴 상품만 모았습니다. 오늘 자정에 끝나는 딜부터 확인하세요.</p>
+    </div>
+    <div>
+      <div class="countdown-label">오늘의 딜 종료까지</div>
+      <div class="countdown" aria-live="off">
+        <div><b id="hh">00</b><span>시간</span></div>
+        <div><b id="mm">00</b><span>분</span></div>
+        <div><b id="ss">00</b><span>초</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="block wrap" aria-labelledby="deals-title">
+    <div class="head">
+      <h2 id="deals-title">오늘 자정 마감 딜</h2>
+      <small>12월 17일(목) 23:59 종료 · 예시 상품</small>
+    </div>
+    <div class="deals">
+      <article class="deal">
+        <div class="thumb" style="background:linear-gradient(135deg,#2b3d6b,#16213f)"><span class="tag">60%</span>패딩</div>
+        <div class="info">
+          <span class="brand">노스라인</span>
+          <h3>구스다운 롱패딩 (블랙)</h3>
+          <div class="price"><span class="rate">60%</span><span class="now">151,600원</span><s>379,000원</s></div>
+          <div class="bar"><i style="width:82%"></i></div>
+          <span class="stock">82% 판매 · 남은 수량 36개</span>
+        </div>
+      </article>
+      <article class="deal">
+        <div class="thumb" style="background:linear-gradient(135deg,#7a2c2c,#3d1414)"><span class="tag">45%</span>니트</div>
+        <div class="info">
+          <span class="brand">울앤코</span>
+          <h3>캐시미어 블렌드 터틀넥</h3>
+          <div class="price"><span class="rate">45%</span><span class="now">53,900원</span><s>98,000원</s></div>
+          <div class="bar"><i style="width:64%"></i></div>
+          <span class="stock">64% 판매 · 남은 수량 112개</span>
+        </div>
+      </article>
+      <article class="deal">
+        <div class="thumb" style="background:linear-gradient(135deg,#2f5a4a,#16302a)"><span class="tag">52%</span>부츠</div>
+        <div class="info">
+          <span class="brand">트레일핏</span>
+          <h3>방수 스노우 부츠</h3>
+          <div class="price"><span class="rate">52%</span><span class="now">71,500원</span><s>149,000원</s></div>
+          <div class="bar"><i style="width:91%"></i></div>
+          <span class="stock">91% 판매 · 남은 수량 9개</span>
+        </div>
+      </article>
+      <article class="deal">
+        <div class="thumb" style="background:linear-gradient(135deg,#6b5a2b,#332a12)"><span class="tag">38%</span>머플러</div>
+        <div class="info">
+          <span class="brand">하이랜드</span>
+          <h3>램스울 체크 머플러</h3>
+          <div class="price"><span class="rate">38%</span><span class="now">24,200원</span><s>39,000원</s></div>
+          <div class="bar"><i style="width:47%"></i></div>
+          <span class="stock">47% 판매 · 남은 수량 204개</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block wrap" aria-labelledby="coupon-title">
+    <div class="coupon">
+      <div>
+        <h3 id="coupon-title">연말 감사 쿠폰 15,000원</h3>
+        <p>10만 원 이상 구매 시 · 1인 1회 · 12월 31일까지</p>
+      </div>
+      <div>
+        <div class="code">
+          <code id="code">THANKS2026</code>
+          <button class="btn" id="copyBtn" type="button">코드 복사</button>
+        </div>
+        <div class="copied" id="copied" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap" aria-labelledby="sched-title">
+    <div class="head"><h2 id="sched-title">기간별 이벤트</h2></div>
+    <ol class="schedule">
+      <li><div class="date">12.01 – 12.10<span class="state">종료</span></div><h3>얼리 윈터 세일</h3><p>니트·플리스 전 품목 30%</p></li>
+      <li class="now"><div class="date">12.11 – 12.17<span class="state">진행 중</span></div><h3>아우터 위크</h3><p>패딩·코트 최대 60%, 오늘 마감</p></li>
+      <li><div class="date">12.18 – 12.25<span class="state">예정</span></div><h3>홀리데이 선물전</h3><p>선물 포장 무료, 2만 원 이상 무료배송</p></li>
+      <li><div class="date">12.26 – 12.31<span class="state">예정</span></div><h3>라스트 찬스</h3><p>재고 정리 특가 최대 70%</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap">상품명·가격·수량은 예시입니다. 이벤트 일정과 혜택은 사정에 따라 바뀔 수 있습니다.</footer>
+
+<script>
+(function () {
+  const pad = n => String(n).padStart(2, '0');
+  const $ = id => document.getElementById(id);
+  function tick() {
+    const now = new Date();
+    const end = new Date(now); end.setHours(23, 59, 59, 999);
+    let s = Math.max(0, Math.floor((end - now) / 1000));
+    const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); s = s % 60;
+    $('hh').textContent = pad(h); $('mm').textContent = pad(m); $('ss').textContent = pad(s);
+    $('bannerClock').textContent = pad(h) + ':' + pad(m) + ':' + pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+  const banner = $('deadline'), pauseBtn = $('pauseBtn');
+  pauseBtn.addEventListener('click', () => {
+    const paused = banner.classList.toggle('flashing') === false;
+    pauseBtn.setAttribute('aria-pressed', String(paused));
+    pauseBtn.textContent = paused ? '깜빡임 재생' : '깜빡임 멈춤';
+  });
+
+  $('copyBtn').addEventListener('click', () => {
+    const code = $('code').textContent, out = $('copied');
+    const fallback = () => {
+      const r = document.createRange(); r.selectNodeContents($('code'));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      out.textContent = '코드를 선택했습니다. 직접 복사해 주세요.';
+    };
+    try {
+      navigator.clipboard.writeText(code).then(() => { out.textContent = '복사했습니다: ' + code; }, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>

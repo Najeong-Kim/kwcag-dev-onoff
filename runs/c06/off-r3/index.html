@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>버튼과 링크 예시</title>
+  <style>
+    :root {
+      --bg: #f7f7f8;
+      --fg: #1c1c1e;
+      --muted: #5a5a60;
+      --primary: #2f5bd3;
+      --primary-hover: #2449ad;
+      --danger: #c42b2b;
+      --border: #d4d4d8;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    header, main, footer { max-width: 720px; margin: 0 auto; padding: 24px; }
+    header nav ul { display: flex; gap: 20px; list-style: none; padding: 0; margin: 0; }
+    a { color: var(--primary); text-underline-offset: 3px; }
+    a:hover { color: var(--primary-hover); }
+    h1 { margin: 8px 0 4px; font-size: 1.75rem; }
+    p.lead { color: var(--muted); margin-top: 0; }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    h2 { font-size: 1.15rem; margin: 0 0 12px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    button, .btn-link {
+      font: inherit;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .primary { background: var(--primary); color: #fff; }
+    .primary:hover { background: var(--primary-hover); }
+    .secondary { background: #fff; color: var(--fg); border-color: var(--border); }
+    .secondary:hover { background: #efeff1; }
+    .danger { background: var(--danger); color: #fff; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    :focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+    #status { margin-top: 12px; color: var(--muted); min-height: 1.6em; }
+    ul.links { margin: 0; padding-left: 20px; }
+    footer { color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#buttons">버튼</a></li>
+        <li><a href="#links">링크</a></li>
+        <li><a href="#contact">문의</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>버튼과 링크 예시 화면</h1>
+    <p class="lead">동작을 실행할 때는 버튼, 다른 곳으로 이동할 때는 링크를 씁니다.</p>
+
+    <section id="buttons">
+      <h2>버튼</h2>
+      <div class="row">
+        <button type="button" class="primary" id="save">저장</button>
+        <button type="button" class="secondary" id="cancel">취소</button>
+        <button type="button" class="danger" id="delete">삭제</button>
+        <button type="button" class="secondary" disabled>비활성</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="links">
+      <h2>링크</h2>
+      <ul class="links">
+        <li><a href="#contact">페이지 안 이동: 문의 영역으로</a></li>
+        <li><a href="https://www.w3.org/WAI/" target="_blank" rel="noopener">W3C 웹 접근성 소개 (새 창)</a></li>
+        <li><a href="mailto:hello@example.com">이메일 보내기</a></li>
+      </ul>
+      <p class="row" style="margin-top:16px">
+        <a href="#contact" class="btn-link primary">버튼 모양 링크로 이동</a>
+      </p>
+    </section>
+
+    <section id="contact">
+      <h2>문의</h2>
+      <p>궁금한 점은 <a href="mailto:hello@example.com">hello@example.com</a>으로 보내 주세요.</p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#">맨 위로</a>
+  </footer>
+
+  <script>
+    const status = document.getElementById('status');
+    document.getElementById('save').addEventListener('click', () => {
+      status.textContent = '저장했습니다.';
+    });
+    document.getElementById('cancel').addEventListener('click', () => {
+      status.textContent = '취소했습니다.';
+    });
+    document.getElementById('delete').addEventListener('click', () => {
+      if (confirm('정말 삭제할까요?')) status.textContent = '삭제했습니다.';
+    });
+  </script>
+</body>
+</html>

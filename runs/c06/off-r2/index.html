@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>버튼과 링크 예제</title>
+  <style>
+    :root {
+      --bg: #f7f7f8;
+      --fg: #1d1d1f;
+      --muted: #555;
+      --primary: #2952cc;
+      --primary-hover: #1f3fa3;
+      --border: #d0d0d5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    header, main, footer { max-width: 720px; margin: 0 auto; padding: 24px; }
+    nav ul { list-style: none; display: flex; gap: 16px; padding: 0; margin: 0; }
+    a { color: var(--primary); }
+    a:hover { color: var(--primary-hover); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid #f5a623;
+      outline-offset: 2px;
+    }
+    section {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+    }
+    h1 { font-size: 1.6rem; margin: 16px 0 0; }
+    h2 { font-size: 1.15rem; margin-top: 0; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    button {
+      font: inherit;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #fff; color: var(--primary); }
+    .btn-secondary:hover { background: #eef2ff; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    #status { margin-top: 12px; color: var(--muted); min-height: 1.6em; }
+    footer { color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav aria-label="주요 메뉴">
+      <ul>
+        <li><a href="#buttons">버튼</a></li>
+        <li><a href="#links">링크</a></li>
+        <li><a href="#contact">문의</a></li>
+      </ul>
+    </nav>
+    <h1>버튼과 링크 예제</h1>
+  </header>
+
+  <main>
+    <section id="buttons">
+      <h2>버튼</h2>
+      <div class="buttons">
+        <button type="button" class="btn-primary" id="save">저장</button>
+        <button type="button" class="btn-secondary" id="cancel">취소</button>
+        <button type="button" class="btn-secondary" id="count">클릭 수: 0</button>
+        <button type="button" class="btn-secondary" disabled>사용 불가</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="links">
+      <h2>링크</h2>
+      <ul>
+        <li><a href="#buttons">페이지 안 버튼 영역으로 이동</a></li>
+        <li><a href="https://developer.mozilla.org/ko/" target="_blank" rel="noopener">MDN 웹 문서 (새 창)</a></li>
+        <li><a href="mailto:hello@example.com">이메일 보내기</a></li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>문의</h2>
+      <p>궁금한 점은 <a href="mailto:hello@example.com">hello@example.com</a>으로 보내주세요.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="#">맨 위로</a></p>
+  </footer>
+
+  <script>
+    const status = document.getElementById('status');
+    document.getElementById('save').addEventListener('click', () => {
+      status.textContent = '저장되었습니다.';
+    });
+    document.getElementById('cancel').addEventListener('click', () => {
+      status.textContent = '취소되었습니다.';
+    });
+    let clicks = 0;
+    const countBtn = document.getElementById('count');
+    countBtn.addEventListener('click', () => {
+      clicks += 1;
+      countBtn.textContent = `클릭 수: ${clicks}`;
+    });
+  </script>
+</body>
+</html>

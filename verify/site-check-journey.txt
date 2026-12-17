@@ -1,0 +1,11 @@
+1 첫 Tab: {"el":"a","name":"본문 바로가기","vis":true}
+2 Enter 뒤: {"el":"main#main","name":"kwcag-dev 스킬을 켜고 끈 화면, 검사항목 33개로 비교하기 Claude Code에","vis":true}
+3 Tab 1회 만에 CTA: {"el":"a","name":"대표 데모 비교하기","vis":true}
+4 Enter → 이동: /site/cases/c07.html
+5 Tab 9회 만에 데모 버튼: {"el":"button","name":"데모 불러오기","vis":true}
+6 Enter 뒤 aria-expanded: true iframe title: 스킬 미적용(off) 데모: 정보 이미지와 장식 이미지가 섞인 안내
+7 데모 안을 지나 다음 패널 버튼에 도달: true | 거친 초점 수: 4 | iframe 안 초점 횟수: 1
+8 다시 Enter → 닫힘: false / iframe 수 0
+9 키보드로 다음 링크를 따라 방문: c07.html → n15.html → c08.html → n24.html → c10.html → c05.html → c06.html → c11.html → c04.html → n17.html → n23.html → c01.html → c02.html → c03.html → n16.html → n20.html → c12.html → n21.html → n26.html → c09.html → n19.html → c13.html → n22.html → c14.html → n18.html → n25.html → mapping.html
+10 마지막 케이스(n25) 데모 두 개 열기: 2 | iframe 로드: 주문서 작성 - 1단계 배송지 입력 | 배송지 입력 (1/3단계) - 주문서
+11 머리말 ‘케이스 목록’ 링크 →  /site/index.html#cases

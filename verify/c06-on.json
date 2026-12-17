@@ -1,0 +1,47 @@
+{
+ "id": "c06",
+ "cond": "on",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T07:50:45.710Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"이용 안내 - 햇살 작은도서관\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "Tab 순서별 초점 표시",
+   "obs": "a \"본문 바로가기\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"이용 시간\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"새 소식 알림\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"찾아오는 길\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"도서관 주소와 찾아오는 길 보기\": 보임 (solid 3px rgb(26, 26, 26) | none) | button#notice-toggle \"새 소식 알림 켜기\": 보임 (solid 3px rgb(26, 26, 26) | none) | button#copy-address \"도서관 주소 복사\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"본문 처음으로 이동\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"본문 바로가기\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"이용 시간\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"새 소식 알림\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"찾아오는 길\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"도서관 주소와 찾아오는 길 보기\": 보임 (solid 3px rgb(26, 26, 26) | none)"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "이용 안내 - 햇살 작은도서관",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 도서관 이용 안내",
+    "H2 이용 시간",
+    "H2 새 소식 알림",
+    "H2 찾아오는 길"
+   ],
+   "landmarks": [
+    "header",
+    "nav(이용 안내 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [
+    "main:focus"
+   ],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

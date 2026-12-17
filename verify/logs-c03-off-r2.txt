@@ -1,0 +1,9 @@
+== c03 off-r2
+- index.html: 공통: title="삭제 확인 모달", lang="ko", 중복 id 0개, axe 위반 3종 (landmark-one-main×1, page-has-heading-one×1, region×1)
+- 여는 버튼에 초점: button#delete-btn "삭제"
+- Enter로 열기: 열림: <dialog> role=null modal=true 이름="파일을 삭제할까요?" 설명="프로젝트 계획서.pdf 파일이 영구적으로 삭제되며, 이 작업은 되돌릴 수 없습니다." 초점=button "취소" (안쪽:true)
+- Tab 8회 + Shift+Tab 4회: 페이지의 모달 밖 요소로 나간 적 없음, 문서 밖(브라우저 UI/BODY)으로 3회 [배경 상태: native-modal]
+- Esc: 닫힘, 초점 여는 버튼으로 복귀
+- 취소 버튼 Enter: button "취소": 닫힘, 초점 여는 버튼으로 복귀
+- 삭제(확인) 버튼 Enter: button "삭제": 닫힘, 초점 → body "삭제되었습니다. 파일을 삭제할까요? 프로젝트 계획서.pdf 파일이 영구적", 알림=""
+- index.html: 375px 폭: 가로 스크롤 폭 375px

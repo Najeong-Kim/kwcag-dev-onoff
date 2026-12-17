@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>메인 | 서비스 이름</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1 class="visually-hidden">서비스 이름 메인</h1>
+
+    <section class="carousel" aria-roledescription="carousel" aria-labelledby="carousel-title">
+      <div class="carousel__header">
+        <h2 id="carousel-title" class="carousel__title">주요 소식</h2>
+
+        <!-- 제어 수단은 배너보다 앞에 둔다: 화면낭독 사용자도 배너 내용에 닿기 전에 정지할 수 있다 -->
+        <div class="carousel__controls">
+          <button type="button" class="ctrl ctrl--rotation" data-action="rotation">
+            <svg class="ctrl__icon icon-pause" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+            <svg class="ctrl__icon icon-play" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+            <span class="ctrl__label">일시정지</span>
+          </button>
+          <button type="button" class="ctrl" data-action="prev">
+            <svg class="ctrl__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>이전<span class="visually-hidden"> 배너</span></span>
+          </button>
+          <p class="carousel__counter">
+            <span class="visually-hidden">전체 배너 중 현재 위치</span>
+            <span data-counter-current>1</span> / <span data-counter-total>3</span>
+          </p>
+          <button type="button" class="ctrl" data-action="next">
+            <span>다음<span class="visually-hidden"> 배너</span></span>
+            <svg class="ctrl__icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="carousel__slides" aria-live="off">
+        <div class="slide slide--1 is-active" role="group" aria-roledescription="slide" aria-label="1 / 3">
+          <div class="slide__body">
+            <h3 class="slide__title">겨울 맞이 회원 할인</h3>
+            <p class="slide__desc">12월 한 달 동안 모든 회원에게 20% 할인 쿠폰을 드립니다.</p>
+            <a class="slide__link" href="/events/winter-sale">겨울 회원 할인 자세히 보기</a>
+          </div>
+          <svg class="slide__art" aria-hidden="true" focusable="false" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80"/><circle cx="150" cy="50" r="30"/></svg>
+        </div>
+
+        <div class="slide slide--2" role="group" aria-roledescription="slide" aria-label="2 / 3">
+          <div class="slide__body">
+            <h3 class="slide__title">새로운 앱 출시</h3>
+            <p class="slide__desc">더 빨라진 모바일 앱으로 언제 어디서나 이용하세요.</p>
+            <a class="slide__link" href="/app">모바일 앱 소개 보기</a>
+          </div>
+          <svg class="slide__art" aria-hidden="true" focusable="false" viewBox="0 0 200 200"><rect x="55" y="20" width="90" height="160" rx="16"/><rect x="20" y="120" width="50" height="50" rx="10"/></svg>
+        </div>
+
+        <div class="slide slide--3" role="group" aria-roledescription="slide" aria-label="3 / 3">
+          <div class="slide__body">
+            <h3 class="slide__title">고객센터 운영 시간 변경</h3>
+            <p class="slide__desc">1월 1일부터 평일 오전 9시부터 오후 7시까지 운영합니다.</p>
+            <a class="slide__link" href="/notice/cs-hours">고객센터 운영 시간 공지 보기</a>
+          </div>
+          <svg class="slide__art" aria-hidden="true" focusable="false" viewBox="0 0 200 200"><circle cx="100" cy="100" r="75" fill="none" stroke-width="16"/><path d="M100 55v50l30 20" fill="none" stroke-width="14" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="carousel.js"></script>
+</body>
+</html>

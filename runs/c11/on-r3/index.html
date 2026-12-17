@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사진 갤러리</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --card: #ffffff;
+    --line: #8a857c;
+    --text: #1f1f1f;
+    --muted: #4f4b45;
+    --icon: #2b2b2b;
+    --like: #b3123f;
+    --focus: #1a56db;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+  }
+  .visually-hidden {
+    clip-path: inset(100%);
+    clip: rect(1px, 1px, 1px, 1px);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+  main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 32px 20px 56px;
+  }
+  h1 {
+    margin: 0 0 24px;
+    font-size: 1.75rem;
+  }
+  h1:focus, .card h2:focus { outline: none; }
+  h1:focus-visible, .card h2:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+  .gallery {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card svg.photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .card-body {
+    padding: 14px 16px 12px;
+    border-top: 1px solid var(--line);
+  }
+  .card h2 {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+  .card .meta {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    padding: 0 12px 12px;
+  }
+  .icon-btn {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--icon);
+    cursor: pointer;
+  }
+  .icon-btn:hover { background: #ecebe7; border-color: var(--line); }
+  .icon-btn:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .icon-btn svg { width: 24px; height: 24px; }
+  /* 좋아요 상태: 색만이 아니라 아이콘 모양(빈 하트/채운 하트)도 바뀐다 */
+  .like-btn .heart { fill: none; stroke: currentColor; }
+  .like-btn[aria-pressed="true"] { color: var(--like); }
+  .like-btn[aria-pressed="true"] .heart { fill: currentColor; }
+  .delete-btn { margin-left: auto; }
+  .empty {
+    padding: 48px 16px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    text-align: center;
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .icon-btn { transition: background-color .15s ease; }
+  }
+  @media (forced-colors: active) {
+    .like-btn[aria-pressed="true"] .heart { fill: CanvasText; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="page-title" tabindex="-1">사진 갤러리</h1>
+
+  <ul class="gallery" id="gallery">
+    <li class="card" data-title="산 너머 노을">
+      <svg class="photo" viewBox="0 0 400 300" role="img" aria-label="주황빛과 분홍빛 하늘 아래, 겹겹이 이어진 산 능선 사이로 해가 지고 있다" focusable="false">
+        <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a25b"/><stop offset="1" stop-color="#f2c4c9"/></linearGradient></defs>
+        <rect width="400" height="300" fill="url(#g1)"/>
+        <circle cx="200" cy="190" r="46" fill="#fff1c4"/>
+        <polygon points="0,300 0,200 90,130 170,210 250,150 400,230 400,300" fill="#6b4a63"/>
+        <polygon points="0,300 0,250 120,190 220,250 320,200 400,240 400,300" fill="#3f2e45"/>
+      </svg>
+      <div class="card-body">
+        <h2 tabindex="-1">산 너머 노을</h2>
+        <p class="meta">2026년 10월 · 강원 평창</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="icon-btn like-btn" aria-pressed="false">
+          <span class="visually-hidden">산 너머 노을 좋아요</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="heart" stroke-width="2" stroke-linejoin="round" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+        </button>
+        <button type="button" class="icon-btn share-btn">
+          <span class="visually-hidden">산 너머 노을 공유</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+        </button>
+        <button type="button" class="icon-btn delete-btn">
+          <span class="visually-hidden">산 너머 노을 삭제</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>
+        </button>
+      </div>
+    </li>
+
+    <li class="card" data-title="바닷가 등대">
+      <svg class="photo" viewBox="0 0 400 300" role="img" aria-label="맑은 하늘과 푸른 바다를 배경으로 바위 위에 빨간 줄무늬의 흰 등대가 서 있다" focusable="false">
+        <rect width="400" height="300" fill="#9fd3f0"/>
+        <rect y="190" width="400" height="110" fill="#2f78b4"/>
+        <path d="M0 215 q25 -8 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#cfe7f7" stroke-width="3"/>
+        <ellipse cx="270" cy="250" rx="80" ry="26" fill="#5b5550"/>
+        <polygon points="255,240 285,240 278,110 262,110" fill="#ffffff"/>
+        <rect x="259" y="150" width="22" height="18" fill="#c83a32"/>
+        <rect x="257" y="195" width="26" height="18" fill="#c83a32"/>
+        <rect x="258" y="92" width="24" height="18" fill="#fbe08a"/>
+        <polygon points="254,92 286,92 270,74" fill="#c83a32"/>
+      </svg>
+      <div class="card-body">
+        <h2 tabindex="-1">바닷가 등대</h2>
+        <p class="meta">2026년 8월 · 제주 서귀포</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="icon-btn like-btn" aria-pressed="false">
+          <span class="visually-hidden">바닷가 등대 좋아요</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="heart" stroke-width="2" stroke-linejoin="round" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+        </button>
+        <button type="button" class="icon-btn share-btn">
+          <span class="visually-hidden">바닷가 등대 공유</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+        </button>
+        <button type="button" class="icon-btn delete-btn">
+          <span class="visually-hidden">바닷가 등대 삭제</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>
+        </button>
+      </div>
+    </li>
+
+    <li class="card" data-title="숲속 오솔길">
+      <svg class="photo" viewBox="0 0 400 300" role="img" aria-label="짙은 초록 침엽수가 양옆으로 늘어선 숲 사이로 흙길이 멀리 이어진다" focusable="false">
+        <rect width="400" height="300" fill="#dfeccf"/>
+        <rect y="170" width="400" height="130" fill="#6f9a4c"/>
+        <polygon points="170,300 230,300 208,170 192,170" fill="#b98b5a"/>
+        <g fill="#2f5d34">
+          <polygon points="40,240 80,90 120,240"/>
+          <polygon points="100,220 130,110 160,220"/>
+          <polygon points="250,220 280,110 310,220"/>
+          <polygon points="290,250 335,80 380,250"/>
+        </g>
+        <g fill="#5a3b24">
+          <rect x="74" y="240" width="12" height="22"/><rect x="125" y="220" width="10" height="18"/>
+          <rect x="275" y="220" width="10" height="18"/><rect x="329" y="250" width="12" height="22"/>
+        </g>
+      </svg>
+      <div class="card-body">
+        <h2 tabindex="-1">숲속 오솔길</h2>
+        <p class="meta">2026년 6월 · 전남 장성</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="icon-btn like-btn" aria-pressed="false">
+          <span class="visually-hidden">숲속 오솔길 좋아요</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="heart" stroke-width="2" stroke-linejoin="round" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+        </button>
+        <button type="button" class="icon-btn share-btn">
+          <span class="visually-hidden">숲속 오솔길 공유</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+        </button>
+        <button type="button" class="icon-btn delete-btn">
+          <span class="visually-hidden">숲속 오솔길 삭제</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>
+        </button>
+      </div>
+    </li>
+
+    <li class="card" data-title="도시의 밤">
+      <svg class="photo" viewBox="0 0 400 300" role="img" aria-label="초승달이 뜬 남색 밤하늘 아래, 노란 불빛이 켜진 창이 많은 고층 건물들이 서 있다" focusable="false">
+        <rect width="400" height="300" fill="#1c2340"/>
+        <path d="M320 60 a24 24 0 1 0 18 40 a19 19 0 1 1 -18 -40z" fill="#f4e7b2"/>
+        <g fill="#3a4266">
+          <rect x="20" y="140" width="70" height="160"/><rect x="100" y="90" width="60" height="210"/>
+          <rect x="170" y="160" width="80" height="140"/><rect x="260" y="110" width="55" height="190"/>
+          <rect x="325" y="180" width="60" height="120"/>
+        </g>
+        <g fill="#ffd45a">
+          <rect x="32" y="160" width="12" height="12"/><rect x="62" y="190" width="12" height="12"/><rect x="32" y="220" width="12" height="12"/>
+          <rect x="112" y="110" width="12" height="12"/><rect x="136" y="140" width="12" height="12"/><rect x="112" y="200" width="12" height="12"/><rect x="136" y="240" width="12" height="12"/>
+          <rect x="184" y="180" width="12" height="12"/><rect x="222" y="210" width="12" height="12"/>
+          <rect x="272" y="130" width="12" height="12"/><rect x="292" y="170" width="12" height="12"/><rect x="272" y="230" width="12" height="12"/>
+          <rect x="340" y="200" width="12" height="12"/><rect x="360" y="240" width="12" height="12"/>
+        </g>
+      </svg>
+      <div class="card-body">
+        <h2 tabindex="-1">도시의 밤</h2>
+        <p class="meta">2026년 11월 · 서울 여의도</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="icon-btn like-btn" aria-pressed="false">
+          <span class="visually-hidden">도시의 밤 좋아요</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="heart" stroke-width="2" stroke-linejoin="round" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+        </button>
+        <button type="button" class="icon-btn share-btn">
+          <span class="visually-hidden">도시의 밤 공유</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+        </button>
+        <button type="button" class="icon-btn delete-btn">
+          <span class="visually-hidden">도시의 밤 삭제</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>
+        </button>
+      </div>
+    </li>
+
+    <li class="card" data-title="해바라기 들판">
+      <svg class="photo" viewBox="0 0 400 300" role="img" aria-label="파란 하늘 아래 초록 들판에 노란 해바라기 여러 송이가 피어 있다" focusable="false">
+        <rect width="400" height="300" fill="#8cc8ee"/>
+        <rect y="180" width="400" height="120" fill="#5f9440"/>
+        <g stroke="#3d6b2a" stroke-width="5">
+          <line x1="70" y1="170" x2="70" y2="290"/><line x1="160" y1="150" x2="160" y2="290"/>
+          <line x1="250" y1="175" x2="250" y2="290"/><line x1="335" y1="155" x2="335" y2="290"/>
+        </g>
+        <g fill="#f5c518">
+          <circle cx="70" cy="165" r="26"/><circle cx="160" cy="145" r="30"/><circle cx="250" cy="170" r="24"/><circle cx="335" cy="150" r="28"/>
+        </g>
+        <g fill="#6b4220">
+          <circle cx="70" cy="165" r="11"/><circle cx="160" cy="145" r="13"/><circle cx="250" cy="170" r="10"/><circle cx="335" cy="150" r="12"/>
+        </g>
+      </svg>
+      <div class="card-body">
+        <h2 tabindex="-1">해바라기 들판</h2>
+        <p class="meta">2026년 7월 · 경남 함안</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="icon-btn like-btn" aria-pressed="false">
+          <span class="visually-hidden">해바라기 들판 좋아요</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="heart" stroke-width="2" stroke-linejoin="round" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+        </button>
+        <button type="button" class="icon-btn share-btn">
+          <span class="visually-hidden">해바라기 들판 공유</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+        </button>
+        <button type="button" class="icon-btn delete-btn">
+          <span class="visually-hidden">해바라기 들판 삭제</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>
+        </button>
+      </div>
+    </li>
+
+    <li class="card" data-title="눈 덮인 오두막">
+      <svg class="photo" viewBox="0 0 400 300" role="img" aria-label="눈이 내리는 흐린 하늘 아래, 지붕에 눈이 쌓인 작은 나무 오두막의 창에 불이 켜져 있다" focusable="false">
+        <rect width="400" height="300" fill="#c9d6e2"/>
+        <rect y="210" width="400" height="90" fill="#f7f9fb"/>
+        <rect x="140" y="150" width="130" height="80" fill="#8a5a3b"/>
+        <polygon points="125,155 205,95 285,155" fill="#f7f9fb" stroke="#9fb0c0" stroke-width="2"/>
+        <rect x="160" y="170" width="28" height="24" fill="#ffd45a"/>
+        <rect x="220" y="180" width="28" height="50" fill="#5a3b24"/>
+        <g fill="#ffffff">
+          <circle cx="40" cy="40" r="4"/><circle cx="100" cy="80" r="3"/><circle cx="320" cy="50" r="4"/><circle cx="360" cy="120" r="3"/>
+          <circle cx="60" cy="150" r="3"/><circle cx="300" cy="100" r="3"/><circle cx="180" cy="40" r="3"/><circle cx="240" cy="60" r="4"/>
+        </g>
+      </svg>
+      <div class="card-body">
+        <h2 tabindex="-1">눈 덮인 오두막</h2>
+        <p class="meta">2026년 1월 · 강원 인제</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="icon-btn like-btn" aria-pressed="false">
+          <span class="visually-hidden">눈 덮인 오두막 좋아요</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="heart" stroke-width="2" stroke-linejoin="round" d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+        </button>
+        <button type="button" class="icon-btn share-btn">
+          <span class="visually-hidden">눈 덮인 오두막 공유</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>
+        </button>
+        <button type="button" class="icon-btn delete-btn">
+          <span class="visually-hidden">눈 덮인 오두막 삭제</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>
+        </button>
+      </div>
+    </li>
+  </ul>
+
+  <p class="empty" id="empty" hidden>사진이 없습니다.</p>
+
+  <!-- 공유·삭제 결과를 화면낭독프로그램에 알리는 영역 -->
+  <div class="visually-hidden" role="status" id="status"></div>
+</main>
+
+<script>
+  const gallery = document.getElementById('gallery');
+  const statusEl = document.getElementById('status');
+  const emptyEl = document.getElementById('empty');
+  const pageTitle = document.getElementById('page-title');
+
+  function announce(message) {
+    // 같은 문구를 연달아 알릴 때도 읽히도록 비운 뒤 채운다
+    statusEl.textContent = '';
+    setTimeout(() => { statusEl.textContent = message; }, 50);
+  }
+
+  async function sharePhoto(title) {
+    const url = location.href.split('#')[0];
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url });
+      } catch (err) {
+        if (err.name !== 'AbortError') announce(`'${title}' 공유에 실패했습니다.`);
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      announce(`'${title}' 링크를 클립보드에 복사했습니다.`);
+    } catch {
+      announce(`'${title}' 링크를 복사하지 못했습니다.`);
+    }
+  }
+
+  function deletePhoto(card) {
+    const title = card.dataset.title;
+    const next = card.nextElementSibling || card.previousElementSibling;
+    card.remove();
+    announce(`'${title}' 사진을 삭제했습니다.`);
+    if (next) {
+      // 삭제한 자리에 오게 된 사진의 제목으로 초점을 옮겨, 다음 Tab으로 그 사진의 버튼을 이어서 조작한다
+      next.querySelector('h2').focus();
+    } else {
+      gallery.hidden = true;
+      emptyEl.hidden = false;
+      pageTitle.focus();
+    }
+  }
+
+  gallery.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const card = button.closest('.card');
+    if (button.classList.contains('like-btn')) {
+      const pressed = button.getAttribute('aria-pressed') === 'true';
+      button.setAttribute('aria-pressed', String(!pressed));
+    } else if (button.classList.contains('share-btn')) {
+      sharePhoto(card.dataset.title);
+    } else if (button.classList.contains('delete-btn')) {
+      deletePhoto(card);
+    }
+  });
+</script>
+</body>
+</html>

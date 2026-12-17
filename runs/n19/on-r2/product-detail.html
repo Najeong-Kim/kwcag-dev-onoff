@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>상품 상세 | 오늘의 살림</title>
+  <link rel="stylesheet" href="css/shop.css">
+  <script src="js/shop.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="product-list.html">오늘의 살림</a>
+      <nav class="gnb" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="product-list.html">상품 목록</a></li>
+          <li><a href="cart.html">장바구니 <span class="badge" id="cart-count">0</span><span class="visually-hidden">개 담김</span></a></li>
+          <li><a href="#customer-service">고객센터</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <ol>
+          <li><a href="product-list.html">상품 목록</a></li>
+          <li><span id="crumb-name" aria-current="page">상품 상세</span></li>
+        </ol>
+      </nav>
+
+      <div id="product-area">
+        <noscript><p>상품 정보를 표시하려면 자바스크립트를 켜 주세요. <a href="product-list.html">상품 목록으로 돌아가기</a></p></noscript>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="customer-service" id="customer-service" tabindex="-1" aria-labelledby="cs-title">
+        <h2 id="cs-title">고객센터</h2>
+        <dl>
+          <dt>전화</dt>
+          <dd><a href="tel:1544-0000">1544-0000</a></dd>
+          <dt>이메일</dt>
+          <dd><a href="mailto:help@example.com">help@example.com</a></dd>
+          <dt>운영시간</dt>
+          <dd>평일 09:00~18:00 (점심시간 12:00~13:00, 주말·공휴일 휴무)</dd>
+        </dl>
+      </section>
+      <div class="company-info">
+        <p>오늘의 살림 | 대표 홍길동 | 사업자등록번호 000-00-00000</p>
+        <p>© 오늘의 살림</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    'use strict';
+    var Shop = window.Shop;
+    var area = document.getElementById('product-area');
+    var params = new URLSearchParams(location.search);
+    var product = Shop.findProduct(params.get('id') || '');
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    if (!product) {
+      document.title = '상품을 찾을 수 없음 | 오늘의 살림';
+      document.getElementById('crumb-name').textContent = '상품을 찾을 수 없음';
+      area.innerHTML =
+        '<h1>상품을 찾을 수 없습니다</h1>' +
+        '<p>주소가 잘못되었거나 판매가 끝난 상품입니다. <a href="product-list.html">상품 목록으로 돌아가기</a></p>';
+      return;
+    }
+
+    document.title = product.name + ' - 상품 상세 | 오늘의 살림';
+    document.getElementById('crumb-name').textContent = product.name;
+
+    var specHtml = product.spec.map(function (row) {
+      return '<div><dt>' + esc(row[0]) + '</dt><dd>' + esc(row[1]) + '</dd></div>';
+    }).join('');
+
+    area.innerHTML =
+      '<div class="detail">' +
+        '<div class="detail-image"><img src="' + esc(product.image) + '" alt="' + esc(product.alt) + '" width="400" height="400"></div>' +
+        '<div>' +
+          '<h1>' + esc(product.name) + '</h1>' +
+          '<p class="price"><span class="visually-hidden">판매가 </span>' + Shop.formatPrice(product.price) + '</p>' +
+          '<p class="summary">' + esc(product.summary) + '</p>' +
+          '<h2 class="visually-hidden">상품 정보</h2>' +
+          '<dl class="spec">' + specHtml + '</dl>' +
+          '<form class="order-form" id="order-form" novalidate>' +
+            '<label for="qty">수량</label>' +
+            '<input type="number" id="qty" name="qty" inputmode="numeric" min="1" max="' + Shop.MAX_QTY + '" value="1" aria-describedby="qty-hint qty-error">' +
+            '<p class="hint" id="qty-hint">1개부터 ' + Shop.MAX_QTY + '개까지 담을 수 있습니다.</p>' +
+            '<p class="error-msg" id="qty-error"></p>' +
+            '<div class="actions"><button type="submit" class="btn">장바구니 담기</button></div>' +
+            '<div class="status-msg is-success" id="order-status" role="status"></div>' +
+          '</form>' +
+        '</div>' +
+      '</div>';
+
+    var form = document.getElementById('order-form');
+    var qty = document.getElementById('qty');
+    var errorEl = document.getElementById('qty-error');
+    var statusEl = document.getElementById('order-status');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      statusEl.innerHTML = '';
+      var msg = Shop.validateQty(qty.value);
+      if (msg) {
+        errorEl.textContent = '오류: ' + msg;
+        qty.setAttribute('aria-invalid', 'true');
+        qty.focus();
+        return;
+      }
+      errorEl.textContent = '';
+      qty.removeAttribute('aria-invalid');
+      var want = parseInt(qty.value, 10);
+      var before = 0;
+      Shop.getCart().forEach(function (item) { if (item.id === product.id) before = item.qty; });
+      var total = Shop.addToCart(product.id, want);
+      var text = (before + want > Shop.MAX_QTY)
+        ? '한 상품은 최대 ' + Shop.MAX_QTY + '개까지 담을 수 있어 장바구니의 ' + esc(product.name) + ' 수량을 ' + total + '개로 맞췄습니다. '
+        : esc(product.name) + ' ' + want + '개를 장바구니에 담았습니다. (장바구니에 이 상품 ' + total + '개) ';
+      statusEl.innerHTML = text + '<a href="cart.html">장바구니로 이동</a>';
+    });
+  });
+  </script>
+</body>
+</html>

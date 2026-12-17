@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인 - 데모 서비스</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #4a4a4a;
+    --line: #6b6b6b;
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --primary: #0b57d0;
+    --primary-dark: #08429e;
+    --error: #b3261e;
+    --success: #146c2e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+  }
+  main {
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+  }
+  h1 { font-size: 1.75rem; margin: 0 0 .25rem; }
+  h2 { font-size: 1.25rem; margin: 0 0 .75rem; }
+  .intro { margin: 0 0 1.5rem; color: var(--muted); }
+  section {
+    background: var(--card);
+    border: 1px solid #c4c7cc;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .note { margin: 0 0 1rem; color: var(--muted); font-size: .9375rem; }
+  .field { margin-bottom: 1.25rem; }
+  label { display: block; font-weight: 600; margin-bottom: .25rem; }
+  .hint { margin: 0 0 .375rem; font-size: .9375rem; color: var(--muted); }
+  input[type="text"], input[type="password"], input[type="email"] {
+    width: 100%;
+    min-height: 44px;
+    padding: .5rem .75rem;
+    font: inherit;
+    color: var(--text);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  input[aria-invalid="true"] {
+    border: 2px solid var(--error);
+  }
+  .error {
+    margin: .375rem 0 0;
+    color: var(--error);
+    font-weight: 600;
+    font-size: .9375rem;
+  }
+  .captcha-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .5rem;
+  }
+  .captcha-row img {
+    display: block;
+    width: 200px;
+    height: 64px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  button {
+    min-height: 44px;
+    padding: .5rem 1rem;
+    font: inherit;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .btn-primary {
+    width: 100%;
+    color: #fff;
+    background: var(--primary);
+    border: 1px solid var(--primary);
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-secondary {
+    color: var(--primary);
+    background: #fff;
+    border: 1px solid var(--primary);
+  }
+  .btn-secondary:hover { background: #e8effc; }
+  a { color: var(--primary); }
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 2px;
+  }
+  h2:focus { outline: none; }
+  h2:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+  .status-box {
+    margin: 1rem 0 0;
+    padding: .75rem 1rem;
+    border-left: 4px solid var(--success);
+    background: #eef7f0;
+  }
+  .status-box:empty { display: none; }
+  .demo-info {
+    font-size: .9375rem;
+    padding: .75rem 1rem;
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    margin: 0 0 1rem;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>로그인</h1>
+  <p class="intro">아이디와 비밀번호로 로그인하거나, 이메일로 받은 링크로 로그인할 수 있습니다.</p>
+
+  <div id="login-area">
+    <section aria-labelledby="pw-login-title">
+      <h2 id="pw-login-title">아이디로 로그인</h2>
+      <p class="demo-info">데모 계정: 아이디 <strong>demo</strong>, 비밀번호 <strong>demo1234</strong></p>
+      <p class="note">아이디, 비밀번호, 보안문자를 모두 입력해야 합니다.</p>
+
+      <form id="pw-form" novalidate>
+        <div class="field">
+          <label for="user-id">아이디</label>
+          <input type="text" id="user-id" name="username" autocomplete="username"
+                 autocapitalize="none" spellcheck="false" required
+                 aria-describedby="user-id-error">
+          <p class="error" id="user-id-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="user-pw">비밀번호</label>
+          <input type="password" id="user-pw" name="password" autocomplete="current-password"
+                 required aria-describedby="user-pw-error">
+          <p class="error" id="user-pw-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="captcha-input">보안문자</label>
+          <p class="hint" id="captcha-hint">
+            보안문자 그림에 보이는 영문과 숫자 6자를 입력하세요. 대소문자는 구분하지 않습니다.
+            그림을 읽기 어려우면 <a href="#email-login-title">이메일로 로그인 링크 받기</a>를 이용하세요.
+          </p>
+          <div class="captcha-row">
+            <img id="captcha-img" alt="보안문자" width="200" height="64">
+            <button type="button" class="btn-secondary" id="captcha-refresh">새 보안문자</button>
+          </div>
+          <input type="text" id="captcha-input" name="captcha" autocomplete="off"
+                 autocapitalize="none" spellcheck="false" maxlength="6" required
+                 aria-describedby="captcha-hint captcha-error">
+          <p class="error" id="captcha-error" hidden></p>
+          <p class="visually-hidden" role="status" id="captcha-status"></p>
+        </div>
+
+        <button type="submit" class="btn-primary">로그인</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="email-login-title">
+      <h2 id="email-login-title" tabindex="-1">이메일로 로그인 링크 받기</h2>
+      <p class="note">보안문자와 비밀번호 없이, 이메일로 받은 링크를 눌러 로그인할 수 있습니다.</p>
+
+      <form id="email-form" novalidate>
+        <div class="field">
+          <label for="login-email">이메일 주소</label>
+          <input type="email" id="login-email" name="email" autocomplete="email"
+                 autocapitalize="none" spellcheck="false" required
+                 aria-describedby="login-email-error">
+          <p class="error" id="login-email-error" hidden></p>
+        </div>
+        <button type="submit" class="btn-primary">로그인 링크 보내기</button>
+      </form>
+
+      <div role="status" id="email-status"></div>
+    </section>
+  </div>
+
+  <section id="done" aria-labelledby="done-title" hidden>
+    <h2 id="done-title" tabindex="-1">로그인되었습니다</h2>
+    <p id="done-message"></p>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // 데모 전용 값입니다. 실제 서비스에서는 보안문자 생성·검증과 계정 확인을 서버에서 해야 합니다.
+  var DEMO_USER = { id: 'demo', password: 'demo1234' };
+  var CAPTCHA_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 헷갈리는 0, O, 1, I, L 제외
+  var CAPTCHA_LENGTH = 6;
+  var captchaAnswer = '';
+
+  var pwForm = document.getElementById('pw-form');
+  var idInput = document.getElementById('user-id');
+  var pwInput = document.getElementById('user-pw');
+  var captchaInput = document.getElementById('captcha-input');
+  var captchaImg = document.getElementById('captcha-img');
+  var captchaStatus = document.getElementById('captcha-status');
+  var emailForm = document.getElementById('email-form');
+  var emailInput = document.getElementById('login-email');
+  var emailStatus = document.getElementById('email-status');
+
+  function randomInt(max) {
+    var arr = new Uint32Array(1);
+    crypto.getRandomValues(arr);
+    return arr[0] % max;
+  }
+
+  function newCaptcha() {
+    var text = '';
+    for (var i = 0; i < CAPTCHA_LENGTH; i++) {
+      text += CAPTCHA_CHARS[randomInt(CAPTCHA_CHARS.length)];
+    }
+    captchaAnswer = text;
+
+    var canvas = document.createElement('canvas');
+    var scale = 2;
+    canvas.width = 200 * scale;
+    canvas.height = 64 * scale;
+    var ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = '#f1f3f8';
+    ctx.fillRect(0, 0, 200, 64);
+
+    // 방해선: 글자보다 옅은 색
+    for (var n = 0; n < 6; n++) {
+      ctx.strokeStyle = 'rgba(80, 90, 120, 0.35)';
+      ctx.lineWidth = 1 + randomInt(2);
+      ctx.beginPath();
+      ctx.moveTo(randomInt(200), randomInt(64));
+      ctx.bezierCurveTo(randomInt(200), randomInt(64), randomInt(200), randomInt(64), randomInt(200), randomInt(64));
+      ctx.stroke();
+    }
+
+    // 글자: 배경과 명도 대비가 큰 진한 색
+    var colors = ['#1a1a1a', '#1f2f5c', '#3b1f4f', '#123d2a', '#4a1d12'];
+    ctx.textBaseline = 'middle';
+    for (var c = 0; c < text.length; c++) {
+      ctx.save();
+      var x = 18 + c * 30;
+      var y = 32 + (randomInt(11) - 5);
+      ctx.translate(x, y);
+      ctx.rotate((randomInt(41) - 20) * Math.PI / 180);
+      ctx.font = 'bold ' + (28 + randomInt(6)) + 'px "Courier New", monospace';
+      ctx.fillStyle = colors[randomInt(colors.length)];
+      ctx.fillText(text[c], -9, 0);
+      ctx.restore();
+    }
+
+    captchaImg.src = canvas.toDataURL('image/png');
+  }
+
+  function setError(input, errorEl, message) {
+    errorEl.textContent = '오류: ' + message;
+    errorEl.hidden = false;
+    input.setAttribute('aria-invalid', 'true');
+  }
+
+  function clearError(input, errorEl) {
+    errorEl.textContent = '';
+    errorEl.hidden = true;
+    input.removeAttribute('aria-invalid');
+  }
+
+  function showDone(message) {
+    document.getElementById('login-area').hidden = true;
+    document.getElementById('done-message').textContent = message;
+    var done = document.getElementById('done');
+    done.hidden = false;
+    document.title = '로그인 완료 - 데모 서비스';
+    document.getElementById('done-title').focus();
+  }
+
+  // 새 보안문자 버튼
+  document.getElementById('captcha-refresh').addEventListener('click', function () {
+    newCaptcha();
+    captchaInput.value = '';
+    captchaStatus.textContent = '';
+    // 같은 문구를 다시 넣어도 읽히도록 잠시 뒤에 채움
+    setTimeout(function () {
+      captchaStatus.textContent = '새 보안문자 그림으로 바뀌었습니다.';
+    }, 50);
+  });
+
+  // 아이디·비밀번호·보안문자 로그인
+  pwForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    var idError = document.getElementById('user-id-error');
+    var pwError = document.getElementById('user-pw-error');
+    var captchaError = document.getElementById('captcha-error');
+    clearError(idInput, idError);
+    clearError(pwInput, pwError);
+    clearError(captchaInput, captchaError);
+    pwInput.setAttribute('aria-describedby', 'user-pw-error');
+
+    var id = idInput.value.trim();
+    var pw = pwInput.value;
+    var code = captchaInput.value.trim().toUpperCase();
+    var firstInvalid = null;
+
+    // 1단계: 빈 항목
+    if (!id) {
+      setError(idInput, idError, '아이디를 입력하세요.');
+      firstInvalid = firstInvalid || idInput;
+    }
+    if (!pw) {
+      setError(pwInput, pwError, '비밀번호를 입력하세요.');
+      firstInvalid = firstInvalid || pwInput;
+    }
+    if (!code) {
+      setError(captchaInput, captchaError, '보안문자 그림에 보이는 문자 6자를 입력하세요.');
+      firstInvalid = firstInvalid || captchaInput;
+    }
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    // 2단계: 보안문자 확인
+    if (code !== captchaAnswer) {
+      newCaptcha();
+      captchaInput.value = '';
+      setError(captchaInput, captchaError,
+        '보안문자가 그림과 다릅니다. 새 그림으로 바뀌었으니 그림의 문자 6자를 다시 입력하세요.');
+      captchaInput.focus();
+      return;
+    }
+
+    // 3단계: 계정 확인 (어느 쪽이 틀렸는지는 알리지 않음)
+    if (id !== DEMO_USER.id || pw !== DEMO_USER.password) {
+      newCaptcha();
+      captchaInput.value = '';
+      var msg = '아이디 또는 비밀번호가 올바르지 않습니다. 두 값을 확인해 다시 입력하고, 새 보안문자도 입력하세요.';
+      setError(idInput, idError, msg);
+      pwInput.setAttribute('aria-invalid', 'true');
+      pwInput.setAttribute('aria-describedby', 'user-pw-error user-id-error');
+      idInput.focus();
+      return;
+    }
+
+    pwInput.setAttribute('aria-describedby', 'user-pw-error');
+    showDone(id + ' 계정으로 로그인했습니다.');
+  });
+
+  // 이메일 로그인 링크
+  emailForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var emailError = document.getElementById('login-email-error');
+    clearError(emailInput, emailError);
+    emailStatus.textContent = '';
+    emailStatus.className = '';
+
+    var email = emailInput.value.trim();
+    if (!email) {
+      setError(emailInput, emailError, '이메일 주소를 입력하세요.');
+      emailInput.focus();
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setError(emailInput, emailError,
+        '이메일 주소 형식이 올바르지 않습니다. name@example.com 처럼 @와 도메인을 포함해 입력하세요.');
+      emailInput.focus();
+      return;
+    }
+
+    // 데모: 실제 메일 대신 토큰을 만들어 이 페이지에 링크로 보여 줌
+    var token = Array.from(crypto.getRandomValues(new Uint8Array(12)), function (b) {
+      return b.toString(16).padStart(2, '0');
+    }).join('');
+    sessionStorage.setItem('demo-login-token', token);
+    sessionStorage.setItem('demo-login-email', email);
+
+    emailStatus.className = 'status-box';
+    emailStatus.innerHTML = '';
+    var p1 = document.createElement('p');
+    p1.style.margin = '0 0 .5rem';
+    p1.textContent = email + ' 주소로 로그인 링크를 보냈습니다. 메일의 링크를 누르면 로그인됩니다.';
+    var p2 = document.createElement('p');
+    p2.style.margin = '0';
+    p2.append('데모에서는 실제 메일을 보내지 않습니다. ');
+    var a = document.createElement('a');
+    a.href = '#login-token=' + token;
+    a.textContent = '메일 속 로그인 링크 열기(데모)';
+    p2.append(a);
+    emailStatus.append(p1, p2);
+  });
+
+  function checkTokenInUrl() {
+    var match = location.hash.match(/^#login-token=([0-9a-f]+)$/);
+    if (!match) return;
+    var saved = sessionStorage.getItem('demo-login-token');
+    if (saved && saved === match[1]) {
+      var email = sessionStorage.getItem('demo-login-email');
+      sessionStorage.removeItem('demo-login-token');
+      history.replaceState(null, '', location.pathname);
+      showDone(email + ' 주소로 받은 링크로 로그인했습니다.');
+    }
+  }
+
+  window.addEventListener('hashchange', checkTokenInUrl);
+  newCaptcha();
+  checkTokenInUrl();
+})();
+</script>
+</body>
+</html>

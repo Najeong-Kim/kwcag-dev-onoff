@@ -1,0 +1,45 @@
+{
+ "id": "c06",
+ "cond": "off-r2",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:37:37.443Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"버튼과 링크 예제\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "Tab 순서별 초점 표시",
+   "obs": "a \"버튼\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"링크\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"문의\": 보임 (solid 3px rgb(245, 166, 35) | none) | button#save \"저장\": 보임 (solid 3px rgb(245, 166, 35) | none) | button#cancel \"취소\": 보임 (solid 3px rgb(245, 166, 35) | none) | button#count \"클릭 수: 0\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"페이지 안 버튼 영역으로 이동\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"MDN 웹 문서 (새 창)\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"이메일 보내기\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"hello@example.com\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"맨 위로\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"버튼\": 보임 (solid 3px rgb(245, 166, 35) | none) | a \"링크\": 보임 (solid 3px rgb(245, 166, 35) | none)"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "버튼과 링크 예제",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 버튼과 링크 예제",
+    "H2 버튼",
+    "H2 링크",
+    "H2 문의"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주요 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

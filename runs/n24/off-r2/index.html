@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>코튼 오버핏 셔츠 - 상품 상세</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --muted: #5c5c5c;
+      --line: #e2e2e2;
+      --bg-soft: #f6f5f3;
+      --accent: #1f4fd6;
+      --sale: #c8102e;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    img { max-width: 100%; display: block; }
+    button, select, input { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px;
+      font-weight: 700;
+    }
+    .site-header a { color: inherit; text-decoration: none; }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 16px 20px 64px; }
+
+    .breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+    .breadcrumb li + li::before { content: "›"; margin-right: 6px; }
+    .breadcrumb a { color: inherit; }
+
+    /* ── 상단 상품 영역 ──
+       HTML 순서: 상품명·가격 → 사진 → 옵션·구매
+       모바일은 이 순서 그대로 한 줄로 쌓이고,
+       데스크톱은 grid로 사진만 왼쪽 열에 배치한다.
+       (CSS order를 쓰지 않으므로 읽는 순서와 보이는 순서가 어긋나지 않는다) */
+    .product {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 900px) {
+      .product {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        grid-template-areas:
+          "gallery summary"
+          "gallery purchase";
+        grid-template-rows: auto 1fr;
+        column-gap: 48px;
+        row-gap: 24px;
+      }
+      .product-summary  { grid-area: summary; }
+      .product-gallery  { grid-area: gallery; }
+      .product-purchase { grid-area: purchase; }
+      .product-gallery { position: sticky; top: 20px; align-self: start; }
+    }
+
+    .brand { margin: 0; font-size: 14px; color: var(--muted); }
+    .product-title { margin: 4px 0 8px; font-size: clamp(22px, 3vw, 28px); line-height: 1.35; }
+    .rating-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+    .stars { color: #e0a100; letter-spacing: 1px; }
+
+    .price { margin: 14px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+    .price .rate { color: var(--sale); font-weight: 700; font-size: 22px; }
+    .price .now { font-weight: 800; font-size: 24px; }
+    .price del { color: var(--muted); font-size: 15px; }
+
+    /* 갤러리 */
+    .main-image {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--bg-soft);
+    }
+    .main-image img { width: 100%; height: 100%; object-fit: cover; }
+    .thumbs { list-style: none; display: flex; gap: 8px; padding: 0; margin: 10px 0 0; }
+    .thumbs button {
+      width: 64px; height: 64px; padding: 0;
+      border: 2px solid transparent; border-radius: 8px; overflow: hidden;
+      background: var(--bg-soft); cursor: pointer;
+    }
+    .thumbs button[aria-current="true"] { border-color: var(--text); }
+    .thumbs img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* 옵션·구매 */
+    .product-purchase { display: flex; flex-direction: column; gap: 20px; }
+    .shipping { margin: 0; padding: 14px 16px; background: var(--bg-soft); border-radius: var(--radius); font-size: 14px; }
+    .shipping div { display: flex; gap: 12px; }
+    .shipping dt { width: 52px; flex-shrink: 0; color: var(--muted); }
+    .shipping dd { margin: 0; }
+
+    fieldset { border: 0; padding: 0; margin: 0; }
+    legend, .field-label { font-weight: 700; font-size: 15px; margin-bottom: 8px; padding: 0; display: block; }
+    .color-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .color-options label {
+      position: relative; display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; cursor: pointer;
+    }
+    .color-options input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+    .color-options label:has(input:checked) { border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+    .color-options label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.2); }
+
+    select {
+      width: 100%; padding: 12px; border: 1px solid #8a8a8a; border-radius: 8px; background: #fff;
+    }
+
+    .qty { display: inline-flex; border: 1px solid #8a8a8a; border-radius: 8px; overflow: hidden; }
+    .qty button { width: 44px; height: 44px; border: 0; background: #fff; cursor: pointer; font-size: 20px; }
+    .qty button:disabled { color: #b5b5b5; cursor: not-allowed; }
+    .qty input { width: 56px; border: 0; border-inline: 1px solid var(--line); text-align: center; -moz-appearance: textfield; }
+    .qty input::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+    .total {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding-top: 16px; border-top: 1px solid var(--line);
+    }
+    .total output { font-size: 24px; font-weight: 800; }
+
+    .actions { display: grid; grid-template-columns: 56px 1fr 1fr; gap: 8px; }
+    .btn {
+      min-height: 52px; border-radius: 8px; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--text); background: #fff;
+    }
+    .btn-primary { background: var(--text); color: #fff; }
+    .btn-wish[aria-pressed="true"] { color: var(--sale); border-color: var(--sale); }
+    .status { min-height: 1.6em; margin: 0; font-size: 14px; color: var(--accent); }
+
+    /* 하단: 설명·리뷰 */
+    .detail-nav {
+      position: sticky; top: 0; z-index: 1; background: #fff;
+      margin-top: 56px; border-bottom: 1px solid var(--line);
+    }
+    .detail-nav ul { list-style: none; display: flex; padding: 0; margin: 0; }
+    .detail-nav a {
+      display: block; padding: 14px 20px; color: var(--muted); text-decoration: none; font-weight: 600;
+    }
+    .detail-nav a:hover { color: var(--text); }
+
+    .detail-section { padding: 40px 0; scroll-margin-top: 56px; }
+    .detail-section + .detail-section { border-top: 1px solid var(--line); }
+    .detail-section h2 { font-size: 22px; margin: 0 0 20px; }
+
+    .desc-body { max-width: 760px; }
+    .desc-figure { margin: 24px 0; border-radius: var(--radius); overflow: hidden; background: var(--bg-soft); }
+    .spec { width: 100%; max-width: 760px; border-collapse: collapse; font-size: 15px; }
+    .spec caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
+    .spec th, .spec td { border-top: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+    .spec th { width: 30%; background: var(--bg-soft); font-weight: 600; }
+
+    .review-summary {
+      display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: center;
+      padding: 20px; background: var(--bg-soft); border-radius: var(--radius); margin-bottom: 24px;
+    }
+    .score { font-size: 40px; font-weight: 800; line-height: 1; }
+    .score small { display: block; margin-top: 6px; font-size: 14px; font-weight: 400; color: var(--muted); }
+    .bars { list-style: none; padding: 0; margin: 0; flex: 1; min-width: 220px; font-size: 14px; }
+    .bars li { display: grid; grid-template-columns: 32px 1fr 40px; gap: 10px; align-items: center; }
+    .bars meter { width: 100%; height: 8px; }
+
+    .reviews { list-style: none; padding: 0; margin: 0; }
+    .review { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .review-head { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 14px; color: var(--muted); }
+    .review-head .stars { font-size: 15px; }
+    .review-option { font-size: 13px; color: var(--muted); margin: 4px 0 8px; }
+    .review p { margin: 0; }
+    .more { margin-top: 20px; width: 100%; }
+
+    .visually-hidden {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header"><a href="/">MY SHOP</a></header>
+
+  <main>
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="#">홈</a></li>
+        <li><a href="#">남성</a></li>
+        <li><a href="#" aria-current="page">셔츠</a></li>
+      </ol>
+    </nav>
+
+    <article class="product" aria-labelledby="product-title">
+      <!-- 1. 상품명·가격 (모바일에서 가장 먼저 보임) -->
+      <div class="product-summary">
+        <p class="brand">베이직랩</p>
+        <h1 class="product-title" id="product-title">코튼 오버핏 셔츠</h1>
+        <a class="rating-link" href="#reviews">
+          <span class="stars" aria-hidden="true">★★★★☆</span>
+          <span>평점 4.6점, 리뷰 128개</span>
+        </a>
+        <p class="price">
+          <span class="rate"><span class="visually-hidden">할인율 </span>30%</span>
+          <strong class="now"><span class="visually-hidden">판매가 </span>34,300원</strong>
+          <del><span class="visually-hidden">정가 </span>49,000원</del>
+        </p>
+      </div>
+
+      <!-- 2. 상품 사진 (데스크톱에서는 왼쪽 열) -->
+      <section class="product-gallery" aria-label="상품 사진">
+        <div class="main-image">
+          <img id="main-image" src="" alt="">
+        </div>
+        <ul class="thumbs" id="thumbs"></ul>
+      </section>
+
+      <!-- 3. 옵션·구매 -->
+      <form class="product-purchase" id="purchase-form" aria-label="옵션 선택 및 구매">
+        <dl class="shipping">
+          <div><dt>배송</dt><dd>무료배송 · 오늘 14시 전 주문 시 내일 도착</dd></div>
+          <div><dt>적립</dt><dd>최대 343원 (1%)</dd></div>
+        </dl>
+
+        <fieldset>
+          <legend>색상</legend>
+          <div class="color-options">
+            <label><input type="radio" name="color" value="화이트" checked><span class="swatch" style="background:#fafafa"></span>화이트</label>
+            <label><input type="radio" name="color" value="스카이블루"><span class="swatch" style="background:#a9c8ea"></span>스카이블루</label>
+            <label><input type="radio" name="color" value="차콜"><span class="swatch" style="background:#3a3a3a"></span>차콜</label>
+          </div>
+        </fieldset>
+
+        <div>
+          <label class="field-label" for="size">사이즈</label>
+          <select id="size" name="size" required>
+            <option value="">사이즈를 선택하세요</option>
+            <option value="S">S (90)</option>
+            <option value="M">M (95)</option>
+            <option value="L">L (100)</option>
+            <option value="XL" disabled>XL (105) - 품절</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label" for="qty">수량</label>
+          <div class="qty">
+            <button type="button" id="qty-minus" aria-label="수량 줄이기">−</button>
+            <input id="qty" name="qty" type="number" inputmode="numeric" min="1" max="10" value="1">
+            <button type="button" id="qty-plus" aria-label="수량 늘리기">+</button>
+          </div>
+        </div>
+
+        <div class="total">
+          <span>총 상품 금액</span>
+          <output id="total" for="qty" aria-live="polite">34,300원</output>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-wish" id="wish" aria-pressed="false" aria-label="찜하기">♡</button>
+          <button type="submit" class="btn" name="action" value="cart">장바구니</button>
+          <button type="submit" class="btn btn-primary" name="action" value="buy">바로 구매</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </article>
+
+    <!-- 상품 설명·리뷰 -->
+    <nav class="detail-nav" aria-label="상품 정보 바로가기">
+      <ul>
+        <li><a href="#description">상품 설명</a></li>
+        <li><a href="#reviews">리뷰 128</a></li>
+      </ul>
+    </nav>
+
+    <section class="detail-section" id="description" aria-labelledby="description-title">
+      <h2 id="description-title">상품 설명</h2>
+      <div class="desc-body">
+        <p>촘촘하게 짠 코튼 100% 원단으로 만든 오버핏 셔츠입니다. 어깨선이 자연스럽게 떨어지는 드롭 숄더 디자인으로 단독으로 입거나 티셔츠 위에 가볍게 걸치기 좋습니다.</p>
+        <figure class="desc-figure">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 360'%3E%3Crect width='760' height='360' fill='%23e9e4dc'/%3E%3Cpath d='M300 80l60-30h40l60 30 50 60-40 30-30-25v185H320V145l-30 25-40-30z' fill='%23fafafa' stroke='%23c9c2b6' stroke-width='3'/%3E%3C/svg%3E"
+               alt="화이트 셔츠를 펼쳐 놓은 모습. 넉넉한 몸판과 어깨가 내려간 드롭 숄더 형태가 보인다.">
+        </figure>
+        <p>세탁 후 수축을 줄이기 위해 워싱 가공을 거쳤으며, 첫 세탁은 찬물 단독 세탁을 권장합니다.</p>
+
+        <table class="spec">
+          <caption>상품 정보</caption>
+          <tbody>
+            <tr><th scope="row">소재</th><td>면 100%</td></tr>
+            <tr><th scope="row">색상</th><td>화이트, 스카이블루, 차콜</td></tr>
+            <tr><th scope="row">사이즈</th><td>S, M, L, XL</td></tr>
+            <tr><th scope="row">세탁 방법</th><td>30℃ 이하 손세탁 또는 세탁기 울코스, 표백제 사용 금지</td></tr>
+            <tr><th scope="row">제조국</th><td>대한민국</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="detail-section" id="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">리뷰 <span aria-hidden="true">(128)</span><span class="visually-hidden">128개</span></h2>
+
+      <div class="review-summary">
+        <p class="score" style="margin:0">4.6<small>5점 만점 · 128명 참여</small></p>
+        <ul class="bars" aria-label="별점별 리뷰 수">
+          <li><span>5점</span><meter min="0" max="128" value="92" aria-label="5점 리뷰 92개"></meter><span>92</span></li>
+          <li><span>4점</span><meter min="0" max="128" value="24" aria-label="4점 리뷰 24개"></meter><span>24</span></li>
+          <li><span>3점</span><meter min="0" max="128" value="8"  aria-label="3점 리뷰 8개"></meter><span>8</span></li>
+          <li><span>2점</span><meter min="0" max="128" value="3"  aria-label="2점 리뷰 3개"></meter><span>3</span></li>
+          <li><span>1점</span><meter min="0" max="128" value="1"  aria-label="1점 리뷰 1개"></meter><span>1</span></li>
+        </ul>
+      </div>
+
+      <ul class="reviews" id="review-list"></ul>
+      <button type="button" class="btn more" id="more-reviews">리뷰 더보기</button>
+    </section>
+  </main>
+
+  <script>
+    // ── 갤러리 ──
+    const svg = (bg, fg) =>
+      "data:image/svg+xml," + encodeURIComponent(
+        `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'><rect width='600' height='600' fill='${bg}'/>` +
+        `<path d='M200 140l70-40h60l70 40 70 90-60 40-40-35v285H230V235l-40 35-60-40z' fill='${fg}' stroke='rgba(0,0,0,.15)' stroke-width='4'/></svg>`
+      );
+    const images = [
+      { src: svg("#eeeae4", "#fafafa"), alt: "화이트 코튼 오버핏 셔츠 정면" },
+      { src: svg("#dfe8f2", "#a9c8ea"), alt: "스카이블루 코튼 오버핏 셔츠 정면" },
+      { src: svg("#e4e4e4", "#3a3a3a"), alt: "차콜 코튼 오버핏 셔츠 정면" },
+    ];
+    const mainImg = document.getElementById("main-image");
+    const thumbs = document.getElementById("thumbs");
+
+    function showImage(i) {
+      mainImg.src = images[i].src;
+      mainImg.alt = images[i].alt;
+      thumbs.querySelectorAll("button").forEach((b, j) =>
+        b.setAttribute("aria-current", String(i === j)));
+    }
+    images.forEach((img, i) => {
+      const li = document.createElement("li");
+      li.innerHTML = `<button type="button" aria-label="${img.alt} 크게 보기"><img src="${img.src}" alt=""></button>`;
+      li.querySelector("button").addEventListener("click", () => showImage(i));
+      thumbs.append(li);
+    });
+    showImage(0);
+
+    // 색상 선택 시 해당 사진으로 전환
+    document.querySelectorAll('input[name="color"]').forEach((r, i) =>
+      r.addEventListener("change", () => showImage(i)));
+
+    // ── 수량·금액 ──
+    const PRICE = 34300;
+    const qty = document.getElementById("qty");
+    const minus = document.getElementById("qty-minus");
+    const plus = document.getElementById("qty-plus");
+    const total = document.getElementById("total");
+    const won = n => n.toLocaleString("ko-KR") + "원";
+
+    function setQty(n) {
+      const v = Math.min(10, Math.max(1, Number.isFinite(n) ? n : 1));
+      qty.value = v;
+      minus.disabled = v <= 1;
+      plus.disabled = v >= 10;
+      total.textContent = won(PRICE * v);
+    }
+    minus.addEventListener("click", () => setQty(+qty.value - 1));
+    plus.addEventListener("click", () => setQty(+qty.value + 1));
+    qty.addEventListener("change", () => setQty(parseInt(qty.value, 10)));
+    setQty(1);
+
+    // ── 찜·구매 ──
+    const wish = document.getElementById("wish");
+    const status = document.getElementById("status");
+    wish.addEventListener("click", () => {
+      const on = wish.getAttribute("aria-pressed") !== "true";
+      wish.setAttribute("aria-pressed", String(on));
+      wish.textContent = on ? "♥" : "♡";
+      status.textContent = on ? "찜 목록에 담았습니다." : "찜 목록에서 뺐습니다.";
+    });
+
+    const form = document.getElementById("purchase-form");
+    const size = document.getElementById("size");
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      if (!size.value) {
+        status.textContent = "사이즈를 선택해 주세요.";
+        size.focus();
+        return;
+      }
+      const color = form.color.value;
+      const msg = `${color} / ${size.value} / ${qty.value}개`;
+      status.textContent = e.submitter?.value === "buy"
+        ? `${msg} 상품으로 주문을 진행합니다.`
+        : `${msg} 상품을 장바구니에 담았습니다.`;
+    });
+
+    // ── 리뷰 ──
+    const reviews = [
+      { user: "kim***", score: 5, date: "2026.12.10", opt: "화이트 / L", text: "핏이 딱 원하던 오버핏이에요. 두께도 적당해서 겨울엔 니트 안에, 봄엔 단독으로 입을 것 같아요." },
+      { user: "lee***", score: 5, date: "2026.12.08", opt: "스카이블루 / M", text: "색이 사진이랑 거의 같아요. 세탁 후에도 줄어든 느낌이 없습니다." },
+      { user: "par***", score: 4, date: "2026.12.03", opt: "차콜 / L", text: "원단 좋고 마감도 깔끔한데 소매가 조금 길어요. 키 175 기준 한 번 접어 입습니다." },
+      { user: "cho***", score: 5, date: "2026.11.29", opt: "화이트 / M", text: "출근용으로 샀는데 구김이 덜 가서 좋네요. 다른 색도 살 예정이에요." },
+      { user: "jun***", score: 3, date: "2026.11.25", opt: "화이트 / S", text: "화이트는 살짝 비쳐요. 안에 이너를 받쳐 입는 걸 추천합니다." },
+      { user: "han***", score: 4, date: "2026.11.20", opt: "스카이블루 / XL", text: "넉넉하게 입으려고 한 치수 크게 샀는데 만족합니다." },
+    ];
+    const list = document.getElementById("review-list");
+    const moreBtn = document.getElementById("more-reviews");
+    let shown = 0;
+    const PAGE = 3;
+
+    function renderMore() {
+      const next = reviews.slice(shown, shown + PAGE);
+      next.forEach((r, i) => {
+        const li = document.createElement("li");
+        li.className = "review";
+        li.innerHTML = `
+          <div class="review-head">
+            <span class="stars" aria-hidden="true">${"★".repeat(r.score)}${"☆".repeat(5 - r.score)}</span>
+            <span class="visually-hidden">별점 5점 중 ${r.score}점</span>
+            <span>${r.user}</span><span>${r.date}</span>
+          </div>
+          <p class="review-option">구매 옵션: ${r.opt}</p>
+          <p>${r.text}</p>`;
+        if (shown > 0 && i === 0) li.tabIndex = -1;
+        list.append(li);
+        if (shown > 0 && i === 0) li.focus();
+      });
+      shown += next.length;
+      if (shown >= reviews.length) moreBtn.hidden = true;
+    }
+    moreBtn.addEventListener("click", renderMore);
+    renderMore();
+  </script>
+</body>
+</html>

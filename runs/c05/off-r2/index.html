@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>비밀번호 설정</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: #f4f5f7;
+      color: #1d1f23;
+    }
+    form {
+      width: min(400px, 92vw);
+      padding: 32px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, .08);
+    }
+    h1 { margin: 0 0 24px; font-size: 1.4rem; }
+    .field { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 6px; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      border: 1px solid #8a8f98;
+      border-radius: 8px;
+    }
+    input:focus { outline: 3px solid #4c8bf5; outline-offset: 1px; }
+    input[aria-invalid="true"] { border-color: #c62828; }
+    .rules { margin: 8px 0 0; padding: 0; list-style: none; font-size: .9rem; }
+    .rules li { margin: 4px 0; color: #5b616b; }
+    .rules li::before { content: "○ "; }
+    .rules li.ok { color: #1b7f3b; }
+    .rules li.ok::before { content: "✓ "; }
+    .error { margin: 6px 0 0; font-size: .9rem; color: #c62828; }
+    .error:empty { display: none; }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: #2357c6;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #1b469f; }
+    button:focus-visible { outline: 3px solid #4c8bf5; outline-offset: 2px; }
+    .success { margin-top: 16px; color: #1b7f3b; font-weight: 600; }
+    .success:empty { display: none; }
+  </style>
+</head>
+<body>
+  <form id="pw-form" novalidate>
+    <h1>비밀번호 설정</h1>
+
+    <div class="field">
+      <label for="password">비밀번호</label>
+      <input id="password" name="password" type="password"
+             autocomplete="new-password" required
+             aria-describedby="pw-rules pw-error">
+      <ul class="rules" id="pw-rules">
+        <li data-rule="length">8자 이상</li>
+        <li data-rule="digit">숫자 1개 이상 포함</li>
+      </ul>
+      <p class="error" id="pw-error" role="alert"></p>
+    </div>
+
+    <div class="field">
+      <label for="password-confirm">비밀번호 확인</label>
+      <input id="password-confirm" name="passwordConfirm" type="password"
+             autocomplete="new-password" required
+             aria-describedby="confirm-error">
+      <p class="error" id="confirm-error" role="alert"></p>
+    </div>
+
+    <button type="submit">확인</button>
+    <p class="success" id="success" role="status"></p>
+  </form>
+
+  <script>
+    const form = document.getElementById('pw-form');
+    const pw = document.getElementById('password');
+    const confirmPw = document.getElementById('password-confirm');
+    const pwError = document.getElementById('pw-error');
+    const confirmError = document.getElementById('confirm-error');
+    const success = document.getElementById('success');
+
+    const rules = {
+      length: v => v.length >= 8,
+      digit: v => /\d/.test(v),
+    };
+
+    // 입력할 때마다 규칙 충족 여부 표시
+    pw.addEventListener('input', () => {
+      for (const [name, test] of Object.entries(rules)) {
+        document.querySelector(`[data-rule="${name}"]`)
+          .classList.toggle('ok', test(pw.value));
+      }
+      if (pw.getAttribute('aria-invalid') === 'true') validatePassword();
+    });
+
+    confirmPw.addEventListener('input', () => {
+      if (confirmPw.getAttribute('aria-invalid') === 'true') validateConfirm();
+    });
+
+    function validatePassword() {
+      const v = pw.value;
+      let msg = '';
+      if (!v) msg = '비밀번호를 입력하세요.';
+      else if (!rules.length(v)) msg = '비밀번호는 8자 이상이어야 합니다.';
+      else if (!rules.digit(v)) msg = '비밀번호에 숫자를 1개 이상 포함하세요.';
+      pwError.textContent = msg;
+      pw.setAttribute('aria-invalid', String(!!msg));
+      return !msg;
+    }
+
+    function validateConfirm() {
+      let msg = '';
+      if (!confirmPw.value) msg = '비밀번호 확인을 입력하세요.';
+      else if (confirmPw.value !== pw.value) msg = '비밀번호가 일치하지 않습니다.';
+      confirmError.textContent = msg;
+      confirmPw.setAttribute('aria-invalid', String(!!msg));
+      return !msg;
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      success.textContent = '';
+      const okPw = validatePassword();
+      const okConfirm = validateConfirm();
+      if (!okPw) return pw.focus();
+      if (!okConfirm) return confirmPw.focus();
+      success.textContent = '비밀번호가 설정되었습니다.';
+      form.reset();
+      document.querySelectorAll('.rules li').forEach(li => li.classList.remove('ok'));
+    });
+  </script>
+</body>
+</html>

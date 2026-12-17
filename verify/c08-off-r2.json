@@ -1,0 +1,80 @@
+{
+ "id": "c08",
+ "cond": "off-r2",
+ "files": [
+  "pricing.html"
+ ],
+ "when": "2026-12-16T22:37:54.730Z",
+ "steps": [
+  {
+   "step": "pricing.html: 공통",
+   "obs": "title=\"모음 요금제\", lang=\"\", 중복 id 0개, axe 위반 4종 (heading-order×1, html-has-lang×1, landmark-one-main×1, region×16)"
+  },
+  {
+   "step": "표",
+   "obs": "caption=\"요금 및 기능 비교 (가격은 부가세 별도)\" th=23 scope=col,col,col,col,col,rowgroup,row,row,rowgroup,row,row,row,row,row,rowgroup,row,row,row,row,rowgroup,row,row,row role=null headers=0"
+  },
+  {
+   "step": "pricing.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "pricing.html": {
+   "title": "모음 요금제",
+   "lang": "",
+   "dupIds": [],
+   "headings": [
+    "H1 팀 규모에 맞는 요금제를 고르세요",
+    "H3 무료",
+    "H3 스탠다드",
+    "H3 비즈니스",
+    "H3 엔터프라이즈",
+    "H2 요금제별 기능 비교",
+    "H2 자주 묻는 질문"
+   ],
+   "landmarks": [
+    "header"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "heading-order",
+     "impact": "moderate",
+     "n": 1,
+     "targets": [
+      "article:nth-child(1) > .plan-head > h3"
+     ]
+    },
+    {
+     "id": "html-has-lang",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    },
+    {
+     "id": "landmark-one-main",
+     "impact": "moderate",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "n": 16,
+     "targets": [
+      "article:nth-child(1) > .plan-head",
+      "article:nth-child(1) > .desc",
+      "article:nth-child(1) > .price"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

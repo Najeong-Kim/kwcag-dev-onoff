@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" width="640" height="160">
+  <rect width="640" height="160" rx="14" fill="#173F31"/>
+  <circle cx="586" cy="30" r="70" fill="#E3A34B" opacity=".25"/>
+  <g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" fill="#FFFFFF">
+    <text x="36" y="52" font-size="20" font-weight="700" fill="#F3C783">12월 31일(목) 오전 휴관</text>
+    <text x="36" y="94" font-size="28" font-weight="800">전산 시스템 점검</text>
+    <text x="36" y="130" font-size="18">오후 1시부터 정상 개관합니다</text>
+  </g>
+</svg>

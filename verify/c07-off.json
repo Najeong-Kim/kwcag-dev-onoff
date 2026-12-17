@@ -1,0 +1,115 @@
+{
+ "id": "c07",
+ "cond": "off",
+ "files": [
+  "library-guide.html"
+ ],
+ "when": "2026-12-16T07:39:38.641Z",
+ "steps": [
+  {
+   "step": "library-guide.html: 공통",
+   "obs": "title=\"솔내도서관 이용 안내\", lang=\"\", 중복 id 0개, axe 위반 1종 (html-has-lang×1)"
+  },
+  {
+   "step": "이미지 목록",
+   "obs": "15개"
+  },
+  {
+   "step": "이미지 1",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 솔내 시립도서관 처음 오셨나요? 이용 안내 회원증만 있으면 모든 자료실을 자유롭게 이용할 수 있습니다. 운영시간, 층별 자료실, 반납 방법, 찾"
+  },
+  {
+   "step": "이미지 2",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 솔내 시립도서관 처음 오셨나요? 이용 안내 회원증만 있으면 모든 자료실을 자유롭게 이용할 수 있습니다. 운영시간, 층별 자료실, 반납 방법, 찾"
+  },
+  {
+   "step": "이미지 3",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 운영시간 매주 월요일과 법정공휴일은 휴관합니다. 시설 화–금 토·일 자료실 09:00–18:00 09:00–17:00 열람실 07:00–22:0"
+  },
+  {
+   "step": "이미지 4",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 무인반납함 일반 도서 CD·DVD 24H · 정문 오른쪽 부록 CD가 있는 책은 CD를 빼지 말고 왼쪽 투입구에 함께 넣어 주세요."
+  },
+  {
+   "step": "이미지 5",
+   "obs": "<svg>  role=img aria-hidden=false 이름=\"무인반납함 투입구 안내 반납함 앞면에 투입구가 두 개 있습니다. 왼쪽 넓은 투입구는 일반 도서용, 오른쪽 좁은 투입구는 CD와 DVD용입니다. 반납함은 정문 오른쪽 벽에 있고 24시간 이용할 수 있습니다.\" src= | 주변: 일반 도서 CD·DVD 24H · 정문 오른쪽 부록 CD가 있는 책은 CD를 빼지 말고 왼쪽 투입구에 함께 넣어 주세요."
+  },
+  {
+   "step": "이미지 6",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 층별 안내 엘리베이터 3F 2F 1F B1 열람실 · 세미나실 종합자료실 · 디지털자료실 안내데스크 · 어린이자료실 주차장 · 보존서고 정문은 "
+  },
+  {
+   "step": "이미지 7",
+   "obs": "<svg>  role=img aria-hidden=false 이름=\"도서관 건물 층별 단면도 지하 1층부터 3층까지 네 개 층의 단면도입니다. 엘리베이터는 건물 오른쪽 끝에 있습니다. 층별 시설은 이 그림 옆 목록에 같은 내용으로 적혀 있습니다.\" src= | 주변: 엘리베이터 3F 2F 1F B1 열람실 · 세미나실 종합자료실 · 디지털자료실 안내데스크 · 어린이자료실 주차장 · 보존서고 정문은 1층 남쪽에"
+  },
+  {
+   "step": "이미지 8",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 자료실 이용 수칙 음식물은 1층 휴게실에서만 드실 수 있습니다. 뚜껑 있는 음료는 괜찮습니다. 휴대전화는 무음으로 바꾸고, 통화는 계단실에서 해"
+  },
+  {
+   "step": "이미지 9",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.o | 주변: 음식물은 1층 휴게실에서만 드실 수 있습니다. 뚜껑 있는 음료는 괜찮습니다."
+  },
+  {
+   "step": "이미지 10",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.o | 주변: 휴대전화는 무음으로 바꾸고, 통화는 계단실에서 해 주세요."
+  },
+  {
+   "step": "이미지 11",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.o | 주변: 열람실 자리는 2시간 넘게 비우면 정리됩니다."
+  },
+  {
+   "step": "이미지 12",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.o | 주변: 제자리를 모르는 책은 서가 끝 북트럭에 두세요."
+  },
+  {
+   "step": "이미지 13",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 찾아오는 길 도서관 3 솔내역 3번 출구 버스 200m 150m 숲길 솔내로 솔내역 3번 출구로 나와 솔내로를 따라 200m 직진 버스정류장이 "
+  },
+  {
+   "step": "이미지 14",
+   "obs": "<svg>  role=img aria-hidden=false 이름=\"솔내역에서 도서관까지 약도 솔내역 3번 출구에서 나와 솔내로를 따라 북쪽으로 200미터 걸은 뒤, 첫 사거리에서 오른쪽 숲길로 들어가 150미터 가면 왼쪽에 도서관이 있습니다. 사거리 모퉁이에 버스정류장이 있습니다.\" src= | 주변: 도서관 3 솔내역 3번 출구 버스 200m 150m 숲길 솔내로"
+  },
+  {
+   "step": "이미지 15",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 안내 내용은 2026년 12월 기준입니다."
+  },
+  {
+   "step": "library-guide.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "library-guide.html": {
+   "title": "솔내도서관 이용 안내",
+   "lang": "",
+   "dupIds": [],
+   "headings": [
+    "H1 처음 오셨나요? 이용 안내",
+    "H2 운영시간",
+    "H2 무인반납함",
+    "H2 층별 안내",
+    "H2 자료실 이용 수칙",
+    "H2 찾아오는 길"
+   ],
+   "landmarks": [
+    "header",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "html-has-lang",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

@@ -1,0 +1,297 @@
+<title>솔내도서관 이용 안내</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;800&family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 레이아웃: 서가 띠 히어로 → 2열 안내 카드 그리드(휴대폰에서 1열). 안내판처럼 짙은 숲색 + 표지 노랑 한 가지 */
+:root {
+  --bg: #f3f6f4;
+  --surface: #ffffff;
+  --fg: #17241f;
+  --muted: #4f5f58;
+  --line: #d3ddd8;
+  --accent: #1d5c4b;
+  --accent-ink: #ffffff;
+  --sign: #e4b228;
+  --sign-ink: #2a2206;
+  --map-road: #c9d3ce;
+  --map-block: #e4ebe7;
+  --spine-1: #1d5c4b; --spine-2: #3f7f6b; --spine-3: #8fb5a5; --spine-4: #e4b228; --spine-5: #c8d8d0;
+  --font-display: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111916; --surface: #18221e; --fg: #e5ede9; --muted: #a2b3ab; --line: #2d3b35;
+    --accent: #6cc0a3; --accent-ink: #0d1a15; --sign: #e8bd45; --sign-ink: #221b03;
+    --map-road: #3a4a43; --map-block: #22302a;
+    --spine-1: #2f7a64; --spine-2: #4f9a82; --spine-3: #2a4a3f; --spine-4: #c9a03a; --spine-5: #3b544a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111916; --surface: #18221e; --fg: #e5ede9; --muted: #a2b3ab; --line: #2d3b35;
+  --accent: #6cc0a3; --accent-ink: #0d1a15; --sign: #e8bd45; --sign-ink: #221b03;
+  --map-road: #3a4a43; --map-block: #22302a;
+  --spine-1: #2f7a64; --spine-2: #4f9a82; --spine-3: #2a4a3f; --spine-4: #c9a03a; --spine-5: #3b544a;
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 1rem; line-height: 1.65; }
+.wrap { max-width: 68rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.3; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--sign); outline-offset: 2px; }
+
+/* 히어로 */
+.hero { margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem); background: var(--surface); border-bottom: 1px solid var(--line); }
+.hero .wrap { display: grid; gap: 1.25rem; padding-block: 0 0; }
+.eyebrow { font-size: .8125rem; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 2.75rem); font-weight: 800; }
+.lede { color: var(--muted); max-width: 40rem; }
+.today { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.status { display: inline-flex; align-items: center; gap: .5rem; background: var(--sign); color: var(--sign-ink); font-weight: 600; padding: .3rem .8rem; border-radius: 999px; font-size: .9375rem; }
+.status::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; }
+.today .hours { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.shelf { display: block; width: 100%; height: 64px; margin-top: 1rem; }
+
+/* 본문 그리드 */
+main .wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding-block: 2rem 3rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; display: grid; gap: 1rem; align-content: start; min-width: 0; }
+.card.wide { grid-column: 1 / -1; }
+.card h2 { font-size: 1.3rem; font-weight: 800; display: flex; align-items: center; gap: .6rem; }
+.card h2 .leaf { width: 22px; height: 22px; flex: none; color: var(--accent); }
+.note { font-size: .9rem; color: var(--muted); }
+
+/* 운영시간 */
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: .55rem .25rem; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; }
+td.t { font-family: var(--font-mono); white-space: nowrap; }
+caption { text-align: left; font-size: .9rem; color: var(--muted); padding-bottom: .4rem; }
+
+/* 층별 안내 */
+.floor-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+figure { margin: 0; display: grid; gap: .5rem; }
+figure svg { width: 100%; height: auto; max-width: 100%; }
+figcaption { font-size: .875rem; color: var(--muted); }
+.floors { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.floors li { display: grid; grid-template-columns: 3rem 1fr; gap: .75rem; align-items: baseline; }
+.floors .lv { font-family: var(--font-mono); font-weight: 500; background: var(--accent); color: var(--accent-ink); border-radius: 6px; text-align: center; padding: .1rem 0; }
+.floors strong { display: block; }
+.floors span.d { color: var(--muted); font-size: .9375rem; }
+
+/* 이용 수칙 */
+.rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.rules li { display: flex; gap: .75rem; align-items: center; padding: .75rem; border: 1px solid var(--line); border-radius: 8px; }
+.rules img { width: 44px; height: 44px; flex: none; }
+.rules p { font-size: .9375rem; line-height: 1.45; }
+
+/* 찾아오는 길 */
+.route ol { margin: 0; padding-left: 1.25rem; display: grid; gap: .35rem; }
+.contact { font-family: var(--font-mono); font-variant-numeric: tabular-nums; user-select: all; }
+
+.sep { display: block; width: 120px; height: 14px; margin: 0 auto; color: var(--line); }
+footer { padding-block: 0 2.5rem; text-align: center; color: var(--muted); font-size: .875rem; display: grid; gap: .75rem; }
+
+@media (max-width: 760px) {
+  main .wrap { grid-template-columns: minmax(0, 1fr); }
+  .floor-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 440px) {
+  .rules { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<!-- 장식 아이콘 정의: 의미가 없으므로 화면낭독기에서 숨긴다 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="leaf" viewBox="0 0 24 24"><path fill="currentColor" d="M20 3C10 3 4 8 4 16c0 1.6.3 3 .8 4.2L6.6 18c3-4.5 6.7-7.6 10.9-9.5-3.8 2.6-6.9 6-9.3 10.3C9.4 19.6 10.6 20 12 20c6 0 9-6 8-17z"/></symbol>
+</svg>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">솔내 시립도서관</p>
+    <h1>처음 오셨나요? 이용 안내</h1>
+    <p class="lede">회원증만 있으면 모든 자료실을 자유롭게 이용할 수 있습니다. 운영시간, 층별 자료실, 반납 방법, 찾아오는 길을 한 화면에 모았습니다.</p>
+    <div class="today">
+      <span class="status" id="status">오늘 운영 중</span>
+      <span class="hours" id="today-hours">09:00–22:00 (자료실 18:00까지)</span>
+    </div>
+  </div>
+  <!-- 장식 이미지: 서가 일러스트. 정보가 없으므로 aria-hidden -->
+  <svg class="shelf" id="shelf" aria-hidden="true" focusable="false" preserveAspectRatio="none"></svg>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="card" aria-labelledby="h-hours">
+      <h2 id="h-hours"><svg class="leaf" aria-hidden="true" focusable="false"><use href="#leaf"/></svg>운영시간</h2>
+      <table>
+        <caption>매주 월요일과 법정공휴일은 휴관합니다.</caption>
+        <thead><tr><th scope="col">시설</th><th scope="col">화–금</th><th scope="col">토·일</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">자료실</th><td class="t">09:00–18:00</td><td class="t">09:00–17:00</td></tr>
+          <tr><th scope="row">열람실</th><td class="t">07:00–22:00</td><td class="t">07:00–22:00</td></tr>
+          <tr><th scope="row">어린이자료실</th><td class="t">09:00–18:00</td><td class="t">09:00–17:00</td></tr>
+        </tbody>
+      </table>
+      <p class="note">대출은 1인 7권, 14일까지 가능합니다. 예약자가 없으면 한 번 7일 연장할 수 있습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-drop">
+      <h2 id="h-drop"><svg class="leaf" aria-hidden="true" focusable="false"><use href="#leaf"/></svg>무인반납함</h2>
+      <figure>
+        <!-- 정보 이미지: 투입구 구분이 이미지에만 있으므로 대체텍스트로 같은 정보를 제공 -->
+        <svg viewBox="0 0 320 170" role="img" aria-labelledby="drop-title drop-desc">
+          <title id="drop-title">무인반납함 투입구 안내</title>
+          <desc id="drop-desc">반납함 앞면에 투입구가 두 개 있습니다. 왼쪽 넓은 투입구는 일반 도서용, 오른쪽 좁은 투입구는 CD와 DVD용입니다. 반납함은 정문 오른쪽 벽에 있고 24시간 이용할 수 있습니다.</desc>
+          <rect x="40" y="18" width="240" height="140" rx="10" fill="var(--accent)"/>
+          <rect x="60" y="44" width="120" height="16" rx="4" fill="var(--bg)"/>
+          <rect x="204" y="44" width="56" height="16" rx="4" fill="var(--bg)"/>
+          <text x="120" y="88" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="15" font-weight="600" fill="var(--accent-ink)">일반 도서</text>
+          <text x="232" y="88" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="15" font-weight="600" fill="var(--accent-ink)">CD·DVD</text>
+          <path d="M120 112 v-18 M113 101 l7 -8 7 8" stroke="var(--sign)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 120 102)"/>
+          <path d="M232 112 v-18 M225 101 l7 -8 7 8" stroke="var(--sign)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="rotate(180 232 102)"/>
+          <text x="160" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--accent-ink)" opacity=".85">24H · 정문 오른쪽</text>
+        </svg>
+        <figcaption>부록 CD가 있는 책은 CD를 빼지 말고 왼쪽 투입구에 함께 넣어 주세요.</figcaption>
+      </figure>
+    </section>
+
+    <section class="card wide" aria-labelledby="h-floor">
+      <h2 id="h-floor"><svg class="leaf" aria-hidden="true" focusable="false"><use href="#leaf"/></svg>층별 안내</h2>
+      <div class="floor-layout">
+        <figure>
+          <!-- 정보 이미지(복잡한 이미지): 요약은 대체텍스트, 상세 내용은 옆 목록으로 제공 -->
+          <svg viewBox="0 0 360 250" role="img" aria-labelledby="floor-title floor-desc">
+            <title id="floor-title">도서관 건물 층별 단면도</title>
+            <desc id="floor-desc">지하 1층부터 3층까지 네 개 층의 단면도입니다. 엘리베이터는 건물 오른쪽 끝에 있습니다. 층별 시설은 이 그림 옆 목록에 같은 내용으로 적혀 있습니다.</desc>
+            <g font-family="IBM Plex Sans KR, sans-serif" font-size="13">
+              <path d="M20 46 L180 10 L340 46 Z" fill="var(--map-block)" stroke="var(--line)"/>
+              <rect x="20" y="46" width="320" height="46" fill="var(--surface)" stroke="var(--line)"/>
+              <rect x="20" y="92" width="320" height="46" fill="var(--surface)" stroke="var(--line)"/>
+              <rect x="20" y="138" width="320" height="46" fill="var(--surface)" stroke="var(--line)"/>
+              <line x1="10" y1="184" x2="350" y2="184" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 4"/>
+              <rect x="20" y="186" width="320" height="46" fill="var(--map-block)" stroke="var(--line)"/>
+              <rect x="300" y="46" width="40" height="186" fill="var(--sign)" opacity=".9"/>
+              <text x="320" y="142" text-anchor="middle" fill="var(--sign-ink)" font-size="12" font-weight="600" writing-mode="tb">엘리베이터</text>
+              <g fill="var(--accent)" font-family="IBM Plex Mono, monospace" font-weight="500"><text x="32" y="74">3F</text><text x="32" y="120">2F</text><text x="32" y="166">1F</text><text x="32" y="214">B1</text></g>
+              <g fill="var(--fg)"><text x="70" y="74">열람실 · 세미나실</text><text x="70" y="120">종합자료실 · 디지털자료실</text><text x="70" y="166">안내데스크 · 어린이자료실</text><text x="70" y="214">주차장 · 보존서고</text></g>
+            </g>
+          </svg>
+          <figcaption>정문은 1층 남쪽에 있습니다.</figcaption>
+        </figure>
+        <ul class="floors">
+          <li><span class="lv">3F</span><div><strong>열람실 · 세미나실</strong><span class="d">좌석 184석, 07:00–22:00. 세미나실은 홈페이지에서 하루 전까지 예약합니다.</span></div></li>
+          <li><span class="lv">2F</span><div><strong>종합자료실 · 디지털자료실</strong><span class="d">일반 도서 약 12만 권. 디지털자료실 PC는 1회 2시간 이용할 수 있습니다.</span></div></li>
+          <li><span class="lv">1F</span><div><strong>안내데스크 · 어린이자료실</strong><span class="d">회원증 발급과 분실물 문의는 안내데스크에서 받습니다. 수유실은 어린이자료실 안쪽에 있습니다.</span></div></li>
+          <li><span class="lv">B1</span><div><strong>주차장 · 보존서고</strong><span class="d">주차 2시간 무료(회원증 제시). 보존서고 자료는 2층 데스크에 신청하면 30분 안에 꺼내 드립니다.</span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="h-rules">
+      <h2 id="h-rules"><svg class="leaf" aria-hidden="true" focusable="false"><use href="#leaf"/></svg>자료실 이용 수칙</h2>
+      <!-- 픽토그램 옆에 같은 뜻의 글자가 있으므로 이미지는 alt=""(중복 낭독 방지) -->
+      <ul class="rules" id="rules">
+        <li><img alt="" data-icon="food"><p>음식물은 1층 휴게실에서만 드실 수 있습니다. 뚜껑 있는 음료는 괜찮습니다.</p></li>
+        <li><img alt="" data-icon="phone"><p>휴대전화는 무음으로 바꾸고, 통화는 계단실에서 해 주세요.</p></li>
+        <li><img alt="" data-icon="seat"><p>열람실 자리는 2시간 넘게 비우면 정리됩니다.</p></li>
+        <li><img alt="" data-icon="return"><p>제자리를 모르는 책은 서가 끝 북트럭에 두세요.</p></li>
+      </ul>
+    </section>
+
+    <section class="card route" aria-labelledby="h-route">
+      <h2 id="h-route"><svg class="leaf" aria-hidden="true" focusable="false"><use href="#leaf"/></svg>찾아오는 길</h2>
+      <figure>
+        <!-- 정보 이미지: 약도에 담긴 경로를 대체텍스트로 같이 제공 -->
+        <svg viewBox="0 0 320 180" role="img" aria-labelledby="map-title map-desc">
+          <title id="map-title">솔내역에서 도서관까지 약도</title>
+          <desc id="map-desc">솔내역 3번 출구에서 나와 솔내로를 따라 북쪽으로 200미터 걸은 뒤, 첫 사거리에서 오른쪽 숲길로 들어가 150미터 가면 왼쪽에 도서관이 있습니다. 사거리 모퉁이에 버스정류장이 있습니다.</desc>
+          <rect width="320" height="180" fill="var(--map-block)"/>
+          <rect x="70" y="0" width="26" height="180" fill="var(--map-road)"/>
+          <rect x="0" y="52" width="320" height="22" fill="var(--map-road)"/>
+          <path d="M83 160 V63 H250" stroke="var(--accent)" stroke-width="4" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+          <rect x="230" y="18" width="64" height="30" rx="4" fill="var(--accent)"/>
+          <text x="262" y="38" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="12" font-weight="600" fill="var(--accent-ink)">도서관</text>
+          <circle cx="83" cy="160" r="10" fill="var(--sign)"/>
+          <text x="83" y="164" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="var(--sign-ink)">3</text>
+          <text x="102" y="164" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="var(--fg)">솔내역 3번 출구</text>
+          <rect x="102" y="80" width="30" height="16" rx="3" fill="var(--surface)" stroke="var(--line)"/>
+          <text x="117" y="92" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="10" fill="var(--fg)">버스</text>
+          <text x="104" y="120" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">200m</text>
+          <text x="160" y="46" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--muted)">150m</text>
+          <text x="6" y="46" font-family="IBM Plex Sans KR, sans-serif" font-size="11" fill="var(--muted)">숲길</text>
+          <text x="58" y="30" font-family="IBM Plex Sans KR, sans-serif" font-size="11" fill="var(--muted)" transform="rotate(-90 58 30)">솔내로</text>
+        </svg>
+      </figure>
+      <ol>
+        <li>솔내역 3번 출구로 나와 솔내로를 따라 200m 직진</li>
+        <li>버스정류장이 있는 첫 사거리에서 오른쪽 숲길로</li>
+        <li>150m 걸으면 왼쪽에 도서관 정문</li>
+      </ol>
+      <p class="note">버스 12, 31번 ‘솔내도서관’ 정류장 하차. 문의 <span class="contact">031-000-1234</span></p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <!-- 장식 구분선 -->
+  <svg class="sep" viewBox="0 0 120 14" aria-hidden="true" focusable="false"><path d="M0 7h46M74 7h46" stroke="currentColor" stroke-width="1.5"/><use href="#leaf" x="52" y="-5" width="16" height="16" style="color:var(--accent)"/></svg>
+  <div class="wrap">안내 내용은 2026년 12월 기준입니다.</div>
+</footer>
+
+<script>
+// 장식용 서가 띠: 무작위 책등을 그린다 (aria-hidden)
+(function () {
+  const svg = document.getElementById('shelf');
+  const W = 1200, H = 64; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const fills = ['--spine-1','--spine-2','--spine-3','--spine-4','--spine-5'];
+  let x = 0, seed = 7;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  let out = '';
+  while (x < W) {
+    const w = 10 + Math.floor(rnd() * 16), h = 30 + Math.floor(rnd() * 34);
+    const f = fills[Math.floor(rnd() * fills.length)];
+    out += `<rect x="${x}" y="${H - h}" width="${w - 2}" height="${h}" rx="1.5" fill="var(${f})"/>`;
+    x += w;
+  }
+  svg.innerHTML = out;
+})();
+
+// 수칙 픽토그램(테마 색을 반영해 data URI로 생성). 옆 글자와 중복이므로 alt="" 유지
+(function () {
+  const paths = {
+    food: '<path d="M14 10v10a4 4 0 0 0 8 0V10M18 10v28M30 10c-3 3-4 8-4 12h4v16" fill="none" stroke-width="2.5" stroke-linecap="round"/>',
+    phone: '<rect x="15" y="8" width="18" height="32" rx="3" fill="none" stroke-width="2.5"/><path d="M21 34h6" stroke-width="2.5" stroke-linecap="round"/>',
+    seat: '<path d="M14 24h20v6H14zM16 30v10M32 30v10M16 24V12h16v12" fill="none" stroke-width="2.5" stroke-linejoin="round"/>',
+    return: '<path d="M14 12h20v26H14z" fill="none" stroke-width="2.5"/><path d="M24 18v12M19 25l5 5 5-5" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  function paint() {
+    const cs = getComputedStyle(document.documentElement);
+    const ink = cs.getPropertyValue('--accent').trim();
+    const ground = cs.getPropertyValue('--bg').trim();
+    document.querySelectorAll('#rules img').forEach(img => {
+      const p = paths[img.dataset.icon];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="24" cy="24" r="23" fill="${ground}"/><g stroke="${ink}">${p}</g></svg>`;
+      img.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    });
+  }
+  paint();
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+  new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+})();
+
+// 오늘 운영 상태 (월요일 휴관)
+(function () {
+  const d = new Date().getDay();
+  const st = document.getElementById('status'), hr = document.getElementById('today-hours');
+  if (d === 1) { st.textContent = '오늘 휴관'; hr.textContent = '매주 월요일 휴관 · 무인반납함은 24시간'; }
+  else if (d === 0 || d === 6) { hr.textContent = '07:00–22:00 (자료실 17:00까지)'; }
+  else { hr.textContent = '07:00–22:00 (자료실 18:00까지)'; }
+})();
+</script>

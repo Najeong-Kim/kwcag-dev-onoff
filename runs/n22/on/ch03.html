@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3장 데이터 정리하기 (종이책 41~44쪽) - 교재 웹 버전</title>
+<style>
+  :root {
+    --text: #1a1a1a;
+    --muted: #4a4a4a;      /* 흰 배경 대비 약 8.9:1 */
+    --link: #0b57a4;       /* 흰 배경 대비 약 6.6:1 */
+    --line: #8a8a8a;
+    --soft: #f3f4f6;
+    --focus: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body {
+    margin: 0;
+    color: var(--text);
+    background: #fff;
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
+  a:focus-visible, :target { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+  /* 반복 영역 건너뛰기: 항상 보이도록 둔다 */
+  .skip {
+    display: block;
+    padding: .5rem 1rem;
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-header {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-header p { margin: 0; color: var(--muted); }
+
+  .layout {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 4rem;
+  }
+
+  /* 종이책 쪽 이동 */
+  .page-nav {
+    margin-bottom: 2rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+  }
+  .page-nav-label { margin: 0 0 .5rem; font-weight: 700; }
+  .page-nav-note { margin: .75rem 0 0; font-size: .9375rem; color: var(--muted); }
+  .page-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .page-nav a {
+    display: inline-block;
+    min-width: 3.5rem;
+    min-height: 2.75rem;
+    padding: .5rem .75rem;
+    border: 1px solid var(--line);
+    border-radius: .375rem;
+    text-align: center;
+  }
+
+  @media (min-width: 60rem) {
+    .layout {
+      display: grid;
+      grid-template-columns: 12rem minmax(0, 1fr);
+      gap: 3rem;
+      align-items: start;
+    }
+    .page-nav { position: sticky; top: 1rem; margin-bottom: 0; }
+    .page-nav ul { flex-direction: column; }
+    .page-nav a { display: block; }
+  }
+
+  main { max-width: 42rem; }
+  h1 { font-size: 2rem; line-height: 1.3; margin: 0 0 .25rem; }
+  .chapter-meta { margin: 0 0 2rem; color: var(--muted); }
+  h2 {
+    font-size: 1.375rem;
+    line-height: 1.4;
+    margin: 2.5rem 0 .75rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--text);
+  }
+  p { margin: 0 0 1rem; }
+
+  /* 종이책 쪽 구분자: 본문 흐름 안에 두어 글자 크기나 창 너비가 바뀌어도 같은 위치를 가리킨다 */
+  .pagebreak {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 1.75rem 0;
+    color: var(--muted);
+    font-size: .9375rem;
+    font-weight: 700;
+  }
+  .pagebreak::before,
+  .pagebreak::after {
+    content: "";
+    flex: 1;
+    border-top: 1px dashed var(--line);
+  }
+  /* 문단 중간에서 쪽이 바뀌는 경우 */
+  .pagebreak-inline {
+    display: inline-block;
+    margin: 0 .25rem;
+    padding: 0 .375rem;
+    border: 1px dashed var(--line);
+    border-radius: .25rem;
+    color: var(--muted);
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  table {
+    width: 100%;
+    margin: 1.5rem 0 2rem;
+    border-collapse: collapse;
+    font-size: .9375rem;
+    line-height: 1.6;
+  }
+  caption {
+    caption-side: top;
+    margin-bottom: .5rem;
+    text-align: left;
+    font-weight: 700;
+  }
+  caption span { display: block; font-weight: 400; color: var(--muted); }
+  th, td {
+    padding: .5rem .625rem;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th { background: var(--soft); }
+  tbody th { font-weight: 700; }
+  .table-wrap { overflow-x: auto; }
+  .table-wrap:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  .empty { font-style: italic; color: var(--muted); }
+
+  ul.points { padding-left: 1.25rem; }
+  ul.points li { margin-bottom: .5rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+
+<header class="site-header">
+  <p>교재 웹 버전 · 3장 데이터 정리하기</p>
+</header>
+
+<div class="layout">
+  <nav class="page-nav" aria-label="종이책 쪽 이동">
+    <p class="page-nav-label" aria-hidden="true">종이책 쪽 이동</p>
+    <ul>
+      <li><a href="#page41">41쪽</a></li>
+      <li><a href="#page42">42쪽</a></li>
+      <li><a href="#page43">43쪽</a></li>
+      <li><a href="#page44">44쪽</a></li>
+    </ul>
+    <p class="page-nav-note">쪽 번호는 종이책과 같으며 글자 크기나 화면 너비를 바꿔도 달라지지 않습니다.</p>
+  </nav>
+
+  <main id="content">
+    <span class="pagebreak" id="page41" role="doc-pagebreak" aria-label="41쪽">41쪽</span>
+
+    <h1>3장 데이터 정리하기</h1>
+    <p class="chapter-meta">종이책 41~44쪽</p>
+
+    <h2 id="sec3-1">3.1 데이터 정리가 필요한 이유</h2>
+    <p>수집한 데이터를 곧바로 분석에 쓰는 경우는 드뭅니다. 설문지에 답하지 않은 문항, 같은 응답이 두 번 입력된 기록, 숫자여야 할 칸에 들어간 글자처럼 분석 결과를 왜곡하는 요소가 섞여 있기 때문입니다. 데이터 정리는 이런 요소를 찾아 고치거나 제외해, 분석할 수 있는 형태로 만드는 과정입니다.</p>
+    <p>이 장에서는 데이터 정리에서 가장 자주 만나는 세 가지 문제, 곧 결측값, 중복, 형식 오류를 차례로 다룹니다. 마지막으로 정리 과정을 기록해 다른 사람이 같은 결과를 다시 얻을 수 있게 하는 방법을 살펴봅니다.</p>
+
+    <h2 id="sec3-2">3.2 결측값 다루기</h2>
+    <p>결측값은 값이 있어야 할 자리에 아무 값도 없는 상태를 말합니다. 응답자가 문항을 건너뛰었거나, 측정 장비가 잠시 멈췄거나, 입력 과정에서 값이 빠졌을 때 생깁니다. 결측값을 처리하기 전에 먼저 그 값이 왜 비었는지 확인해야 합니다. 무작위로 빠진 값과 특정 집단에서만 빠진 값은 처리 방법이 달라야 하기 때문입니다.</p>
+
+    <span class="pagebreak" id="page42" role="doc-pagebreak" aria-label="42쪽">42쪽</span>
+
+    <p>결측값을 처리하는 대표적인 방법과 각 방법을 쓸 수 있는 상황은 표 3-1과 같습니다. 어느 방법을 택하든 원자료는 그대로 보관하고, 처리한 결과는 별도의 파일로 저장합니다.</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table3-1-caption">
+      <table id="table3-1">
+        <caption id="table3-1-caption">표 3-1 결측값 처리 방법 비교
+          <span>행마다 처리 방법 하나를, 열마다 적용 상황·장점·주의할 점을 보여 줍니다.</span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">처리 방법</th>
+            <th scope="col">적용 상황</th>
+            <th scope="col">장점</th>
+            <th scope="col">주의할 점</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">행 삭제</th>
+            <td>결측값이 적고 무작위로 생긴 경우</td>
+            <td>가장 간단하다</td>
+            <td>표본 수가 줄고, 결측이 한쪽에 몰려 있으면 결과가 치우친다</td>
+          </tr>
+          <tr>
+            <th scope="row">평균·중앙값으로 대체</th>
+            <td>수치형 변수이고 결측 비율이 낮은 경우</td>
+            <td>표본 수를 유지한다</td>
+            <td>값의 흩어진 정도가 실제보다 작게 나타난다</td>
+          </tr>
+          <tr>
+            <th scope="row">최빈값으로 대체</th>
+            <td>범주형 변수인 경우</td>
+            <td>범주형 변수에 쉽게 적용할 수 있다</td>
+            <td>특정 범주의 비중이 실제보다 커진다</td>
+          </tr>
+          <tr>
+            <th scope="row">‘응답 없음’ 범주로 지정</th>
+            <td>값이 비었다는 사실 자체가 의미를 갖는 경우</td>
+            <td>결측에 담긴 정보를 보존한다</td>
+            <td>분석할 범주가 하나 늘어난다</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>결측 비율이 높은 변수는 어떤 방법으로 대체해도 결과를 믿기 어렵습니다. 이런 변수는 분석에서 제외하고, 제외한 이유를 기록해 둡니다.</p>
+
+    <h2 id="sec3-3">3.3 중복과 형식 오류 바로잡기</h2>
+    <p>표 3-2는 설문 원자료의 일부입니다. 이 표에는 결측값, 중복, 형식 오류가 모두 들어 있습니다.</p>
+
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="table3-2-caption">
+      <table id="table3-2">
+        <caption id="table3-2-caption">표 3-2 정리하기 전의 설문 원자료(일부)
+          <span>행마다 응답 하나를, 열마다 응답자 번호·나이·지역·만족도를 보여 줍니다.</span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">응답자 번호</th>
+            <th scope="col">나이</th>
+            <th scope="col">지역</th>
+            <th scope="col">만족도(1~5)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">R001</th><td>34</td><td>서울</td><td>4</td></tr>
+          <tr><th scope="row">R002</th><td>스물아홉</td><td>부산</td><td>5</td></tr>
+          <tr><th scope="row">R003</th><td>41</td><td><span class="empty">(빈 값)</span></td><td>3</td></tr>
+          <tr><th scope="row">R003</th><td>41</td><td><span class="empty">(빈 값)</span></td><td>3</td></tr>
+          <tr><th scope="row">R004</th><td>52</td><td>대구</td><td><span class="empty">(빈 값)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>R003은 같은 응답이 두 번 입력된 중복입니다. 중복은 응답자 번호처럼 기록마다 하나뿐이어야 하는 값을 기준으로 찾습니다. 번호가 같고 나머지 값도 모두 같다면 하나만 남기고, 번호는 같은데 값이 다르다면 원본 설문지를 확인해 어느 쪽이 맞는지 가린 뒤에 지웁니다.</p>
+
+    <span class="pagebreak" id="page43" role="doc-pagebreak" aria-label="43쪽">43쪽</span>
+
+    <p>R002의 나이 ‘스물아홉’은 형식 오류입니다. 나이 열은 숫자여야 하므로 29로 바꿉니다. 이처럼 형식 오류는 열마다 허용하는 형식(숫자, 날짜, 정해진 범주 등)을 먼저 정해 두고, 그 형식에 맞지 않는 값을 골라내는 방식으로 찾습니다. 만족도처럼 범위가 정해진 값은 1보다 작거나 5보다 큰 값이 있는지도 함께 확인합니다.</p>
+    <p>R003의 지역과 R004의 만족도는 결측값입니다. 어떤 방법으로 처리할지는 <a href="#table3-1">42쪽 표 3-1</a>을 참고해 정합니다. 예를 들어 만족도는 수치형이므로 중앙값으로 대체할 수 있지만, 응답자가 일부러 답하지 않았을 가능성이 있다면 ‘응답 없음’ 범주로 두는 편이 낫습니다.</p>
+    <p>정리 순서도 중요합니다. 중복을 먼저 지우지 않고 평균을 구해 결측값을 채우면, 두 번 들어간 응답이 평균에 두 번 반영됩니다. 따라서 일반적으로 다음 순서를 따릅니다.</p>
+    <ul class="points">
+      <li>중복 기록 찾아 지우기</li>
+      <li>형식 오류와 범위를 벗어난 값 바로잡기</li>
+      <li>결측값 처리하기</li>
+    </ul>
+
+    <h2 id="sec3-4">3.4 정리 과정 기록하기</h2>
+    <p>데이터를 어떻게 정리했는지 기록하지 않으면, 시간이 지난 뒤에는 정리한 사람조차 같은 결과를 다시 만들 수 없습니다. 정리 기록에는 적어도 다음 내용을 남깁니다.</p>
+    <ul class="points">
+      <li>원자료 파일의 이름과 받은 날짜</li>
+      <li>지운 기록과 지운 이유</li>
+      <li>값을 바꾼 기록, 바꾸기 전 값과 바꾼 값</li>
+      <li>결측값 처리 방법과 그 방법을 고른 이유</li>
+    </ul>
+
+    <span class="pagebreak" id="page44" role="doc-pagebreak" aria-label="44쪽">44쪽</span>
+
+    <p>기록은 표 계산 프로그램의 별도 시트나 짧은 문서로 남겨도 충분합니다. 분석 도구에서 코드로 정리했다면 그 코드 자체가 가장 정확한 기록이 됩니다. 코드에는 각 단계가 무엇을 하는지 짧은 설명을 붙여 둡니다.</p>
+    <p>데이터 정리는 분석 전에 한 번 하고 끝나는 일이 아닙니다. 분석 도중 이상한 값이 보이면 다시 정리 단계로 돌아가고, 그 사실도 기록에 더합니다. <a href="#sec3-1">41쪽 3.1절</a>에서 말한 것처럼, 정리의 목적은 데이터를 보기 좋게 만드는 것이 아니라 분석 결과를 믿을 수 있게 만드는 것입니다.</p>
+  </main>
+</div>
+</body>
+</html>

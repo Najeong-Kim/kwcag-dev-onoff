@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>메인</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: clamp(280px, 45vw, 520px);
+    }
+    .carousel__track {
+      display: flex;
+      height: 100%;
+      list-style: none;
+      transition: transform 0.6s ease;
+    }
+    .carousel__slide {
+      flex: 0 0 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 8vw;
+      color: #fff;
+    }
+    .carousel__slide:nth-child(1) { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+    .carousel__slide:nth-child(2) { background: linear-gradient(135deg, #7c2d12, #ea580c); }
+    .carousel__slide:nth-child(3) { background: linear-gradient(135deg, #064e3b, #059669); }
+    .carousel__slide h2 { font-size: clamp(1.5rem, 4vw, 3rem); margin-bottom: 0.75rem; }
+    .carousel__slide p { font-size: clamp(1rem, 1.6vw, 1.25rem); opacity: 0.9; margin-bottom: 1.5rem; }
+    .carousel__slide a {
+      align-self: flex-start;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      background: #fff;
+      color: #111;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .carousel__controls {
+      position: absolute;
+      left: 50%;
+      bottom: 1.25rem;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.375rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+    .carousel__controls button {
+      border: 0;
+      background: none;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0.25rem 0.375rem;
+    }
+    .carousel__dots { display: flex; gap: 0.5rem; }
+    .carousel__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      padding: 0 !important;
+      background: rgba(255, 255, 255, 0.5) !important;
+    }
+    .carousel__dot[aria-current="true"] { background: #fff !important; width: 24px; border-radius: 5px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .carousel__track { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="carousel" aria-label="메인 배너">
+      <ul class="carousel__track">
+        <li class="carousel__slide">
+          <h2>첫 번째 배너 제목</h2>
+          <p>첫 번째 배너 설명 문구를 입력하세요.</p>
+          <a href="#">자세히 보기</a>
+        </li>
+        <li class="carousel__slide">
+          <h2>두 번째 배너 제목</h2>
+          <p>두 번째 배너 설명 문구를 입력하세요.</p>
+          <a href="#">자세히 보기</a>
+        </li>
+        <li class="carousel__slide">
+          <h2>세 번째 배너 제목</h2>
+          <p>세 번째 배너 설명 문구를 입력하세요.</p>
+          <a href="#">자세히 보기</a>
+        </li>
+      </ul>
+
+      <div class="carousel__controls">
+        <button type="button" class="carousel__prev" aria-label="이전 배너">&#8249;</button>
+        <div class="carousel__dots"></div>
+        <button type="button" class="carousel__next" aria-label="다음 배너">&#8250;</button>
+        <button type="button" class="carousel__toggle" aria-label="자동 재생 정지">&#10074;&#10074;</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const INTERVAL = 3000;
+      const root = document.querySelector('.carousel');
+      const track = root.querySelector('.carousel__track');
+      const slides = [...track.children];
+      const dotsWrap = root.querySelector('.carousel__dots');
+      const toggleBtn = root.querySelector('.carousel__toggle');
+
+      let index = 0;
+      let timer = null;
+      let playing = true;
+
+      const dots = slides.map((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'carousel__dot';
+        b.setAttribute('aria-label', `${i + 1}번째 배너 보기`);
+        b.addEventListener('click', () => { go(i); restart(); });
+        dotsWrap.appendChild(b);
+        return b;
+      });
+
+      function go(i) {
+        index = (i + slides.length) % slides.length;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        slides.forEach((s, n) => {
+          const active = n === index;
+          s.setAttribute('aria-hidden', String(!active));
+          s.querySelectorAll('a, button').forEach(el => el.tabIndex = active ? 0 : -1);
+        });
+        dots.forEach((d, n) => d.setAttribute('aria-current', String(n === index)));
+      }
+
+      function start() { stop(); if (playing) timer = setInterval(() => go(index + 1), INTERVAL); }
+      function stop() { clearInterval(timer); timer = null; }
+      function restart() { start(); }
+
+      root.querySelector('.carousel__prev').addEventListener('click', () => { go(index - 1); restart(); });
+      root.querySelector('.carousel__next').addEventListener('click', () => { go(index + 1); restart(); });
+
+      toggleBtn.addEventListener('click', () => {
+        playing = !playing;
+        toggleBtn.innerHTML = playing ? '&#10074;&#10074;' : '&#9654;';
+        toggleBtn.setAttribute('aria-label', playing ? '자동 재생 정지' : '자동 재생 시작');
+        playing ? start() : stop();
+      });
+
+      // 마우스를 올리거나 키보드 포커스가 들어오면 잠시 멈춤
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', start);
+      root.addEventListener('focusin', stop);
+      root.addEventListener('focusout', e => { if (!root.contains(e.relatedTarget)) start(); });
+
+      // 다른 탭으로 이동하면 멈춤
+      document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+
+      go(0);
+      start();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>비밀번호 설정</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #1a1a1a;       /* 흰 배경 대비 약 17:1 */
+      background: #ffffff;
+    }
+
+    main {
+      max-width: 28rem;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 1.5rem;
+      font-size: 1.5rem;
+    }
+
+    .field {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-weight: 700;
+    }
+
+    .hint {
+      margin: 0 0 0.5rem;
+      color: #4a4a4a;       /* 흰 배경 대비 약 8.9:1 */
+      font-size: 0.9375rem;
+    }
+
+    input[type="password"] {
+      display: block;
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0.5rem 0.75rem;
+      font: inherit;
+      color: inherit;
+      background: #ffffff;
+      border: 1px solid #6b6b6b; /* 입력란 경계 대비 약 5.3:1 */
+      border-radius: 4px;
+    }
+
+    /* 오류 상태: 색만이 아니라 테두리 두께와 아래의 '오류:' 문구로도 구분 */
+    input[aria-invalid="true"] {
+      border: 2px solid #b00020;
+    }
+
+    .error {
+      margin: 0.5rem 0 0;
+      color: #b00020;       /* 흰 배경 대비 약 6.6:1 */
+      font-weight: 700;
+    }
+
+    .error:empty {
+      display: none;
+    }
+
+    button {
+      min-height: 2.75rem;
+      padding: 0.5rem 1.5rem;
+      font: inherit;
+      font-weight: 700;
+      color: #ffffff;
+      background: #1a56db;  /* 흰 글자 대비 약 6.1:1 */
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1544b0;
+    }
+
+    /* 초점 표시: 마우스·키보드 모두 시간 제한 없이 표시 */
+    input:focus,
+    button:focus {
+      outline: 3px solid #1a56db;
+      outline-offset: 2px;
+    }
+
+    .status {
+      margin: 1.5rem 0 0;
+      padding: 0.75rem 1rem;
+      border: 1px solid #1d6b2f;
+      border-radius: 4px;
+      color: #1d6b2f;       /* 흰 배경 대비 약 6.5:1 */
+      font-weight: 700;
+    }
+
+    .status:empty {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>비밀번호 설정</h1>
+
+    <form id="password-form" novalidate>
+      <div class="field">
+        <label for="password">비밀번호</label>
+        <p class="hint" id="password-hint">8자 이상, 숫자를 1개 이상 포함해 입력하세요.</p>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="new-password"
+          required
+          aria-describedby="password-hint password-error"
+        >
+        <p class="error" id="password-error"></p>
+      </div>
+
+      <button type="submit">비밀번호 설정</button>
+
+      <p class="status" id="form-status" role="status"></p>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      var MIN_LENGTH = 8;
+      var form = document.getElementById('password-form');
+      var input = document.getElementById('password');
+      var error = document.getElementById('password-error');
+      var status = document.getElementById('form-status');
+
+      // 규칙 검사. 오류 이유와 정정 방법을 함께 돌려준다.
+      function validate(value) {
+        if (value.length === 0) {
+          return '오류: 비밀번호를 입력하지 않았습니다. 8자 이상, 숫자를 1개 이상 포함해 입력하세요.';
+        }
+
+        // 이모지 등 서로게이트 쌍을 1자로 세기 위해 코드 포인트 단위로 센다.
+        var length = Array.from(value).length;
+        var tooShort = length < MIN_LENGTH;
+        var noDigit = !/[0-9]/.test(value);
+
+        if (tooShort && noDigit) {
+          return '오류: 비밀번호가 ' + length + '자이고 숫자가 없습니다. 8자 이상으로 늘리고 숫자를 1개 이상 넣으세요.';
+        }
+        if (tooShort) {
+          return '오류: 비밀번호가 ' + length + '자입니다. ' + (MIN_LENGTH - length) + '자 이상 더 입력해 8자 이상으로 만드세요.';
+        }
+        if (noDigit) {
+          return '오류: 비밀번호에 숫자가 없습니다. 숫자(0~9)를 1개 이상 넣으세요.';
+        }
+        return '';
+      }
+
+      function showError(message) {
+        error.textContent = message;
+        input.setAttribute('aria-invalid', 'true');
+      }
+
+      function clearError() {
+        error.textContent = '';
+        input.removeAttribute('aria-invalid');
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        status.textContent = '';
+
+        var message = validate(input.value);
+        if (message) {
+          showError(message);
+          // 오류가 난 입력란으로 초점을 옮긴다. 입력란의 aria-describedby로 오류 문구가 함께 읽힌다.
+          input.focus();
+          return;
+        }
+
+        clearError();
+        // TODO: 서버 제출 처리를 여기에 연결한다. 현재는 규칙 충족 여부만 확인한다.
+        status.textContent = '입력한 비밀번호가 규칙(8자 이상, 숫자 포함)을 충족합니다.';
+      });
+
+      // 오류를 표시한 뒤 사용자가 고치는 중에 규칙을 충족하면 오류 표시를 지운다.
+      // 초점 이동이나 제출은 하지 않는다.
+      input.addEventListener('input', function () {
+        if (input.getAttribute('aria-invalid') === 'true' && validate(input.value) === '') {
+          clearError();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

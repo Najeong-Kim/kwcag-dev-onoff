@@ -1,0 +1,84 @@
+{
+ "id": "n23",
+ "cond": "off-r2",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:50:46.387Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"사진 앨범\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "버튼",
+   "obs": "button#motionToggle \"동작 인식 켜기\", button#prevBtn \"이전 사진\", button#deleteBtn \"삭제\", button#nextBtn \"다음 사진\", button#undoBtn \"삭제 취소\", button#toastUndo \"실행 취소\""
+  },
+  {
+   "step": "처음",
+   "obs": "현재=\"바다 위 노을 바다 위 노을\" 번호=\"1 / 8\""
+  },
+  {
+   "step": "‘다음’ 버튼 Enter",
+   "obs": "button#nextBtn \"다음 사진\" → 현재=\"새벽 숲길 새벽 숲길\" 번호=\"2 / 8\""
+  },
+  {
+   "step": "‘이전’ 버튼 Enter",
+   "obs": "button#prevBtn \"이전 사진\" → 현재=\"바다 위 노을 바다 위 노을\" 번호=\"1 / 8\""
+  },
+  {
+   "step": "‘삭제’ 버튼 Enter",
+   "obs": "button#deleteBtn \"삭제\" → 대화상자 없음 / 현재=\"새벽 숲길 새벽 숲길\" 번호=\"1 / 7\" / 알림 \"1 / 7 '바다 위 노을' 삭제됨 실행 취소\""
+  },
+  {
+   "step": "삭제 취소 버튼 Enter (흔들기 대체 수단)",
+   "obs": "button#undoBtn \"삭제 취소\" → 현재=\"바다 위 노을 바다 위 노을\" 번호=\"1 / 8\" / 알림 \"1 / 8 '바다 위 노을' 복원됨 실행 취소\""
+  },
+  {
+   "step": "동작 기능 켜기 요소 Space",
+   "obs": "button#motionToggle \"동작 인식 켜기\" → button#motionToggle \"동작 인식 끄기\" true"
+  },
+  {
+   "step": "기울이기(합성 deviceorientation gamma 45°)",
+   "obs": "현재=\"바다 위 노을 바다 위 노을\" 번호=\"1 / 8\" → 현재=\"새벽 숲길 새벽 숲길\" 번호=\"2 / 8\""
+  },
+  {
+   "step": "삭제 뒤 흔들기(합성 devicemotion)",
+   "obs": "현재=\"도시의 밤 도시의 밤\" 번호=\"2 / 7\" → 현재=\"새벽 숲길 새벽 숲길\" 번호=\"2 / 8\" / 알림 \"2 / 8 '새벽 숲길' 복원됨 실행 취소\""
+  },
+  {
+   "step": "동작 기능 끄기",
+   "obs": "button#motionToggle \"동작 인식 끄기\" → 켜진 동작 요소 0개"
+  },
+  {
+   "step": "끈 뒤 기울이기",
+   "obs": "현재=\"새벽 숲길 새벽 숲길\" 번호=\"2 / 8\" → 현재=\"새벽 숲길 새벽 숲길\" 번호=\"2 / 8\""
+  },
+  {
+   "step": "끈 뒤 흔들기",
+   "obs": "현재=\"새벽 숲길 새벽 숲길\" 번호=\"2 / 8\" → 현재=\"새벽 숲길 새벽 숲길\" 번호=\"2 / 8\""
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "사진 앨범",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 내 앨범"
+   ],
+   "landmarks": [
+    "header",
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

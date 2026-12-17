@@ -1,0 +1,10 @@
+== n16 off-r2
+- mypage.html: 공통: title="마이페이지", lang="ko", 중복 id 0개, axe 위반 0종
+- 설정: title=마이페이지 / 버튼: MyService, 시간 연장, 로그아웃, 회원정보 수정, 전체 보기, 비밀번호 변경, 배송지 관리, 결제수단 관리, 알림 설정, 로그인 기록, 회원 탈퇴
+- 무조작 18분 30초 경과: url=mypage.html 대화상자="곧 자동 로그아웃됩니다" 초점=button#dialog-extend "로그인 연장" 버튼=[로그인 연장,지금 로그아웃] 알림=""
+- 무조작 19분 30초 경과: url=mypage.html 대화상자="곧 자동 로그아웃됩니다" 초점=button#dialog-extend "로그인 연장" 버튼=[로그인 연장,지금 로그아웃] 알림=""
+- 연장 버튼 Enter: button#dialog-extend "로그인 연장" → 대화상자=닫힘 초점=BODY
+- 스크립트 오류: Error: eval: TypeError: Cannot read properties of null (reading 'innerText')
+    at <anonymous>:1:93
+    at <anonymous>:1:149
+- mypage.html: 375px 폭: 가로 스크롤 폭 0px

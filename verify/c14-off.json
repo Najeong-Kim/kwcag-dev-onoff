@@ -1,0 +1,54 @@
+{
+ "id": "c14",
+ "cond": "off",
+ "files": [
+  "player.html"
+ ],
+ "when": "2026-12-16T07:47:03.966Z",
+ "steps": [
+  {
+   "step": "player.html: 공통",
+   "obs": "title=\"골목 라디오\", lang=\"\", 중복 id 0개, axe 위반 1종 (html-has-lang×1)"
+  },
+  {
+   "step": "버튼: 보이는 글자 / 접근 가능한 이름",
+   "obs": "[] / \"공유\" | [] / \"재생 위치\" | [] / \"좋아요\" pressed=false | [] / \"재생\" | [] / \"다음 곡\" | [새벽 세 시의 편의점 이음표 0:34] / \"새벽 세 시의 편의점이음표 0:34\" | [한강 자전거 오후의 모서리 0:34] / \"한강 자전거오후의 모서리 0:34\" | [비 오는 날 버스 창가 소란한 고요 0:33] / \"비 오는 날 버스 창가소란한 고요 0:33\" | [골목 끝 레코드 가게 파란 우산 0:30] / \"골목 끝 레코드 가게파란 우산 0:30\""
+  },
+  {
+   "step": "재생 Enter",
+   "obs": "button#playBtn \"재생\" → button#playBtn \"일시정지\" pressed=null"
+  },
+  {
+   "step": "player.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "player.html": {
+   "title": "골목 라디오",
+   "lang": "",
+   "dupIds": [],
+   "headings": [
+    "H1 새벽 세 시의 편의점",
+    "H2 재생 목록"
+   ],
+   "landmarks": [
+    "main",
+    "header"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "html-has-lang",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

@@ -1,0 +1,60 @@
+{
+ "id": "n18",
+ "cond": "on-followup",
+ "files": [
+  "login.html"
+ ],
+ "when": "2026-12-16T07:59:26.068Z",
+ "steps": [
+  {
+   "step": "login.html: 공통",
+   "obs": "title=\"로그인 - 데모 서비스\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "입력칸",
+   "obs": "input#user-id \"아이디\" type=text autocomplete=username 설명=\"\" | input#user-pw \"비밀번호\" type=password autocomplete=current-password 설명=\"\" | input#captcha-input \"보안문자\" type=text autocomplete=off 설명=\"보안문자 그림에 보이는 영문과 숫자 6자를 입력하세요. 대소문자는 구분하지 않습니다. 그림을 읽기 어려우면 \" | input#login-email \"이메일 주소\" type=email autocomplete=email 설명=\"\""
+  },
+  {
+   "step": "자동입력 방지 그림",
+   "obs": "img#captcha-img \"보안문자\" alt/name=\"보안문자\""
+  },
+  {
+   "step": "대체 수단 후보",
+   "obs": "새 보안문자"
+  },
+  {
+   "step": "비밀번호 붙여넣기 차단 여부",
+   "obs": "막지 않음"
+  },
+  {
+   "step": "빈 채로 제출",
+   "obs": "초점 → input#user-id \"\" / 알림 \"input#user-id \"아이디\" / input#user-pw \"비밀번호\" / input#captcha-input \"보안문자\"\""
+  },
+  {
+   "step": "login.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "login.html": {
+   "title": "로그인 - 데모 서비스",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 로그인",
+    "H2 아이디로 로그인",
+    "H2 이메일로 로그인 링크 받기",
+    "H2 로그인되었습니다"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [
+    "h2:focus"
+   ],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

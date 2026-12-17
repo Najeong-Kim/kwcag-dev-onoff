@@ -1,0 +1,12 @@
+title/lang 2026 연말 결산 세일 | 하루마켓 / ko axe []
+anims [{"name":"glow","el":"SPAN.deadline-badge","area":0.3,"dur":4000,"it":null,"kf":["0://rgba(255, 255, 255, 0) 0px 0px/","0.5://rgba(255, 255, 255, 0.35) 0px /","1://rgba(255, 255, 255, 0) 0px 0px/"]}]
+banner H2. 1040x38 bg=rgba(0, 0, 0, 0) color=rgb(31, 26, 23)
+3s style changes in banner {"ch":0,"first":[]}
+controls 움직임 멈춤
+notice 
+first tab a "본문 바로가기"
+375 sw 375
+before glow:running | badge bg=rgb(255, 255, 255) banner bg=rgba(0, 0, 0, 0) | 남은시간="남은 시간 06시간 35분 25초"
+focus button#motion-toggle "움직임 멈춤"
+after Enter  | badge bg=rgb(255, 255, 255) banner bg=rgba(0, 0, 0, 0) | 남은시간="남은 시간 06시간 35분 25초" button= button#motion-toggle "움직임 다시 재생" pressed= null
+reduced-motion  | badge bg=rgb(255, 255, 255) banner bg=rgba(0, 0, 0, 0) | 남은시간="남은 시간 06시간 35분 22초"

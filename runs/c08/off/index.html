@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>요금 안내</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --text: #1b1f24;
+      --muted: #5b6470;
+      --line: #e3e6ea;
+      --accent: #2f5bea;
+      --accent-weak: #eef2ff;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    main { max-width: 1080px; margin: 0 auto; padding: 56px 20px 80px; }
+    header { text-align: center; margin-bottom: 32px; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    header p { color: var(--muted); margin: 0; }
+
+    /* 결제 주기 전환 */
+    .billing {
+      display: inline-flex; gap: 4px; margin-top: 24px; padding: 4px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+    }
+    .billing button {
+      border: 0; background: transparent; padding: 8px 18px; border-radius: 999px;
+      font: inherit; color: var(--muted); cursor: pointer;
+    }
+    .billing button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+    .billing button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .save { font-size: .8rem; margin-left: 4px; }
+
+    /* 요금제 카드 */
+    .plans {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin: 40px 0 64px; padding: 0; list-style: none;
+    }
+    .plan {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column;
+    }
+    .plan.featured { border: 2px solid var(--accent); position: relative; }
+    .badge {
+      position: absolute; top: -13px; left: 28px; background: var(--accent); color: #fff;
+      font-size: .8rem; padding: 2px 10px; border-radius: 999px;
+    }
+    .plan h2 { font-size: 1.25rem; margin: 0 0 4px; }
+    .plan .desc { color: var(--muted); margin: 0 0 20px; font-size: .95rem; }
+    .price { font-size: 2rem; font-weight: 700; margin: 0; }
+    .price small { font-size: .95rem; font-weight: 400; color: var(--muted); }
+    .note { color: var(--muted); font-size: .85rem; margin: 4px 0 20px; min-height: 1.4em; }
+    .plan ul { margin: 0 0 24px; padding-left: 1.2em; flex: 1; }
+    .plan li { margin-bottom: 6px; }
+    .cta {
+      display: block; text-align: center; text-decoration: none; padding: 12px;
+      border-radius: 8px; border: 1px solid var(--accent); color: var(--accent); font-weight: 600;
+    }
+    .featured .cta { background: var(--accent); color: #fff; }
+    .cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* 비교표 */
+    h2.section { font-size: 1.4rem; margin: 0 0 16px; }
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    caption { text-align: left; padding: 16px 20px 0; color: var(--muted); font-size: .9rem; }
+    th, td { padding: 14px 20px; border-bottom: 1px solid var(--line); text-align: center; }
+    thead th { font-size: .95rem; }
+    thead th.hl { background: var(--accent-weak); color: var(--accent); }
+    tbody th { text-align: left; font-weight: 500; }
+    td.hl { background: var(--accent-weak); }
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+    .yes { color: var(--accent); font-weight: 700; }
+    .no { color: #9aa1ab; }
+
+    footer { margin-top: 32px; color: var(--muted); font-size: .85rem; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>요금 안내</h1>
+    <p>팀 규모에 맞는 요금제를 선택하세요. 모든 요금제는 14일 무료 체험이 가능합니다.</p>
+    <div class="billing" role="group" aria-label="결제 주기">
+      <button type="button" data-cycle="monthly" aria-pressed="true">월간 결제</button>
+      <button type="button" data-cycle="yearly" aria-pressed="false">연간 결제 <span class="save">20% 할인</span></button>
+    </div>
+  </header>
+
+  <ul class="plans">
+    <li class="plan">
+      <h2>베이직</h2>
+      <p class="desc">개인과 소규모 프로젝트용</p>
+      <p class="price"><span data-monthly="0" data-yearly="0">0</span>원 <small>/ 월</small></p>
+      <p class="note" data-note-monthly="" data-note-yearly="">&nbsp;</p>
+      <ul>
+        <li>사용자 1명</li>
+        <li>저장 공간 5GB</li>
+        <li>프로젝트 3개</li>
+        <li>커뮤니티 지원</li>
+      </ul>
+      <a class="cta" href="#">무료로 시작하기</a>
+    </li>
+    <li class="plan featured">
+      <span class="badge">가장 인기</span>
+      <h2>프로</h2>
+      <p class="desc">성장하는 팀을 위한 요금제</p>
+      <p class="price"><span data-monthly="19000" data-yearly="15200">19,000</span>원 <small>/ 사용자·월</small></p>
+      <p class="note" data-note-monthly="부가세 별도" data-note-yearly="연 182,400원 청구 · 부가세 별도">부가세 별도</p>
+      <ul>
+        <li>사용자 최대 50명</li>
+        <li>저장 공간 100GB</li>
+        <li>프로젝트 무제한</li>
+        <li>이메일 지원 (영업일 24시간 내)</li>
+      </ul>
+      <a class="cta" href="#">프로 체험하기</a>
+    </li>
+    <li class="plan">
+      <h2>엔터프라이즈</h2>
+      <p class="desc">보안과 관리가 중요한 조직용</p>
+      <p class="price"><span data-monthly="39000" data-yearly="31200">39,000</span>원 <small>/ 사용자·월</small></p>
+      <p class="note" data-note-monthly="부가세 별도" data-note-yearly="연 374,400원 청구 · 부가세 별도">부가세 별도</p>
+      <ul>
+        <li>사용자 무제한</li>
+        <li>저장 공간 1TB</li>
+        <li>SSO·감사 로그</li>
+        <li>전담 매니저 지원</li>
+      </ul>
+      <a class="cta" href="#">영업팀 문의</a>
+    </li>
+  </ul>
+
+  <section aria-labelledby="compare-title">
+    <h2 class="section" id="compare-title">요금제별 기능 비교</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="compare-title">
+      <table>
+        <caption>베이직, 프로, 엔터프라이즈 요금제의 제공 기능 비교</caption>
+        <thead>
+          <tr>
+            <th scope="col">기능</th>
+            <th scope="col">베이직</th>
+            <th scope="col" class="hl">프로</th>
+            <th scope="col">엔터프라이즈</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">월 요금 (사용자당)</th><td>0원</td><td class="hl">19,000원</td><td>39,000원</td></tr>
+          <tr><th scope="row">사용자 수</th><td>1명</td><td class="hl">최대 50명</td><td>무제한</td></tr>
+          <tr><th scope="row">저장 공간</th><td>5GB</td><td class="hl">100GB</td><td>1TB</td></tr>
+          <tr><th scope="row">프로젝트 수</th><td>3개</td><td class="hl">무제한</td><td>무제한</td></tr>
+          <tr><th scope="row">외부 서비스 연동</th><td><span class="no" aria-hidden="true">—</span><span class="sr">미제공</span></td><td class="hl"><span class="yes" aria-hidden="true">✓</span><span class="sr">제공</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr">제공</span></td></tr>
+          <tr><th scope="row">SSO 로그인</th><td><span class="no" aria-hidden="true">—</span><span class="sr">미제공</span></td><td class="hl"><span class="no" aria-hidden="true">—</span><span class="sr">미제공</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr">제공</span></td></tr>
+          <tr><th scope="row">감사 로그</th><td><span class="no" aria-hidden="true">—</span><span class="sr">미제공</span></td><td class="hl"><span class="no" aria-hidden="true">—</span><span class="sr">미제공</span></td><td><span class="yes" aria-hidden="true">✓</span><span class="sr">제공</span></td></tr>
+          <tr><th scope="row">고객 지원</th><td>커뮤니티</td><td class="hl">이메일</td><td>전담 매니저</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <p>표시된 금액은 부가세 별도입니다. 연간 결제 시 첫 결제일에 1년치 요금이 한 번에 청구됩니다.</p>
+  </footer>
+</main>
+
+<style>
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<script>
+  const buttons = document.querySelectorAll('.billing button');
+  const fmt = n => Number(n).toLocaleString('ko-KR');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    const cycle = btn.dataset.cycle;
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    document.querySelectorAll('.price span').forEach(el => { el.textContent = fmt(el.dataset[cycle]); });
+    document.querySelectorAll('.note').forEach(el => {
+      const text = cycle === 'yearly' ? el.dataset.noteYearly : el.dataset.noteMonthly;
+      el.innerHTML = text || '&nbsp;';
+    });
+  }));
+</script>
+</body>
+</html>

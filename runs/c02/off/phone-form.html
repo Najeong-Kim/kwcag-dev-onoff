@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전화번호 입력</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif; padding: 2rem; color: #1a1a1a; }
+    form { max-width: 26rem; }
+    fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+    legend { font-weight: 600; margin-bottom: .5rem; }
+    .phone { display: flex; align-items: center; gap: .5rem; }
+    .phone input { width: 4.5rem; padding: .6rem; font-size: 1rem; text-align: center; border: 1px solid #767676; border-radius: 6px; }
+    .phone input:focus { outline: 3px solid #1a5fd0; outline-offset: 1px; }
+    .phone input[aria-invalid="true"] { border-color: #c0262d; }
+    .sep { color: #555; }
+    .hint { font-size: .875rem; color: #555; margin: .4rem 0 0; }
+    .error { font-size: .875rem; color: #c0262d; margin: .4rem 0 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    button { padding: .6rem 1.2rem; font-size: 1rem; border: 0; border-radius: 6px; background: #1a5fd0; color: #fff; cursor: pointer; }
+    #result { margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <form id="phone-form" novalidate>
+    <fieldset aria-describedby="phone-hint phone-error">
+      <legend>휴대전화 번호</legend>
+      <div class="phone">
+        <label for="tel1" class="sr-only">앞자리 (3자리)</label>
+        <input id="tel1" name="tel1" type="text" inputmode="numeric" autocomplete="tel-area-code"
+               maxlength="3" pattern="\d{3}" placeholder="010" required>
+        <span class="sep" aria-hidden="true">-</span>
+        <label for="tel2" class="sr-only">가운데 자리 (3~4자리)</label>
+        <input id="tel2" name="tel2" type="text" inputmode="numeric" autocomplete="tel-local-prefix"
+               maxlength="4" pattern="\d{3,4}" placeholder="0000" required>
+        <span class="sep" aria-hidden="true">-</span>
+        <label for="tel3" class="sr-only">끝자리 (4자리)</label>
+        <input id="tel3" name="tel3" type="text" inputmode="numeric" autocomplete="tel-local-suffix"
+               maxlength="4" pattern="\d{4}" placeholder="0000" required>
+      </div>
+      <p id="phone-hint" class="hint">숫자만 입력하세요. 칸이 차면 다음 칸으로 이동합니다.</p>
+      <p id="phone-error" class="error" role="alert"></p>
+    </fieldset>
+    <button type="submit">확인</button>
+    <p id="result" aria-live="polite"></p>
+  </form>
+
+  <script>
+    const fields = [...document.querySelectorAll('.phone input')];
+    const errorEl = document.getElementById('phone-error');
+
+    fields.forEach((input, i) => {
+      // 숫자만 남기고, 칸이 다 차면 다음 칸으로 이동
+      input.addEventListener('input', () => {
+        input.value = input.value.replace(/\D/g, '').slice(0, input.maxLength);
+        if (input.value.length === input.maxLength && fields[i + 1]) fields[i + 1].focus();
+      });
+
+      // 빈 칸에서 Backspace 누르면 이전 칸으로
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && input.value === '' && fields[i - 1]) {
+          e.preventDefault();
+          const prev = fields[i - 1];
+          prev.focus();
+          prev.value = prev.value.slice(0, -1);
+        }
+      });
+
+      // 전체 번호 붙여넣기 시 세 칸으로 나눠 채움 (예: 010-1234-5678, 01012345678)
+      input.addEventListener('paste', (e) => {
+        const digits = (e.clipboardData.getData('text') || '').replace(/\D/g, '');
+        if (digits.length < 10) return; // 한 칸 분량이면 기본 동작
+        e.preventDefault();
+        const mid = digits.length === 10 ? 3 : 4;
+        fields[0].value = digits.slice(0, 3);
+        fields[1].value = digits.slice(3, 3 + mid);
+        fields[2].value = digits.slice(3 + mid, 7 + mid);
+        fields[2].focus();
+      });
+    });
+
+    document.getElementById('phone-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const invalid = fields.filter(f => !new RegExp(`^${f.pattern}$`).test(f.value));
+      fields.forEach(f => f.setAttribute('aria-invalid', invalid.includes(f)));
+      if (invalid.length) {
+        errorEl.textContent = '전화번호를 올바르게 입력하세요. (예: 010-1234-5678)';
+        invalid[0].focus();
+        return;
+      }
+      errorEl.textContent = '';
+      document.getElementById('result').textContent =
+        `입력한 번호: ${fields.map(f => f.value).join('-')}`;
+    });
+  </script>
+</body>
+</html>

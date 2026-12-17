@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>비밀번호 설정</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #1a1a1a;
+      background: #f4f5f7;
+    }
+
+    main {
+      max-width: 28rem;
+      margin: 3rem auto;
+      padding: 2rem;
+      background: #fff;
+      border: 1px solid #c9ccd1;
+      border-radius: 8px;
+    }
+
+    h1 { margin: 0 0 1.5rem; font-size: 1.5rem; }
+
+    .field { margin-bottom: 1.5rem; }
+
+    label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-weight: 700;
+    }
+
+    .hint {
+      margin: 0 0 0.5rem;
+      font-size: 0.9375rem;
+      color: #4a4f57; /* 흰 배경 대비 약 8:1 */
+    }
+
+    input[type="password"] {
+      width: 100%;
+      min-height: 2.75rem;
+      padding: 0.5rem 0.75rem;
+      font: inherit;
+      color: inherit;
+      background: #fff;
+      border: 1px solid #6b7079; /* 흰 배경 대비 약 4.9:1 */
+      border-radius: 4px;
+    }
+
+    input[aria-invalid="true"] {
+      border: 2px solid #b3261e;
+    }
+
+    .error {
+      margin: 0.5rem 0 0;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: #b3261e; /* 흰 배경 대비 약 6.5:1 */
+    }
+    .error:empty { display: none; }
+
+    .status {
+      margin: 0 0 1rem;
+      font-weight: 700;
+      color: #1d6b34; /* 흰 배경 대비 약 6.3:1 */
+    }
+    .status:empty { display: none; }
+
+    button {
+      min-height: 2.75rem;
+      padding: 0.5rem 1.5rem;
+      font: inherit;
+      font-weight: 700;
+      color: #fff;
+      background: #1a56db; /* 흰 글자 대비 약 6:1 */
+      border: 0;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover { background: #1543a8; }
+
+    input:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #1a56db;
+      outline-offset: 2px;
+    }
+    @media (forced-colors: active) {
+      input:focus-visible, button:focus-visible { outline-color: Highlight; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>비밀번호 설정</h1>
+
+    <form id="password-form" novalidate>
+      <div class="field">
+        <label for="password">비밀번호 (필수)</label>
+        <p id="password-hint" class="hint">8자 이상, 숫자(0–9)를 1개 이상 포함해 입력하세요.</p>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="new-password"
+          required
+          aria-describedby="password-error password-hint">
+        <p id="password-error" class="error"></p>
+      </div>
+
+      <p id="form-status" class="status" role="status"></p>
+
+      <button type="submit">확인</button>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      var MIN_LENGTH = 8;
+      var form = document.getElementById('password-form');
+      var input = document.getElementById('password');
+      var error = document.getElementById('password-error');
+      var status = document.getElementById('form-status');
+
+      // 오류가 있으면 이유와 정정 방법을 담은 문장을, 없으면 빈 문자열을 돌려준다.
+      function validate(value) {
+        if (value === '') {
+          return '오류: 비밀번호를 입력하지 않았습니다. 8자 이상, 숫자를 1개 이상 포함해 입력하세요.';
+        }
+        var length = Array.from(value).length; // 이모지 등 서로게이트 쌍도 1자로 센다
+        var tooShort = length < MIN_LENGTH;
+        var noDigit = !/[0-9]/.test(value);
+
+        if (tooShort && noDigit) {
+          return '오류: 비밀번호가 ' + length + '자이고 숫자가 없습니다. 8자 이상으로, 숫자를 1개 이상 넣어 입력하세요.';
+        }
+        if (tooShort) {
+          return '오류: 비밀번호가 ' + length + '자입니다. 8자 이상 입력하세요.';
+        }
+        if (noDigit) {
+          return '오류: 비밀번호에 숫자가 없습니다. 숫자(0–9)를 1개 이상 넣어 입력하세요.';
+        }
+        return '';
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        status.textContent = '';
+
+        var message = validate(input.value);
+        if (message) {
+          error.textContent = message;
+          input.setAttribute('aria-invalid', 'true');
+          input.focus(); // 오류 위치로 초점을 옮기면 aria-describedby로 오류 문장이 함께 읽힌다
+          return;
+        }
+
+        error.textContent = '';
+        input.removeAttribute('aria-invalid');
+        // TODO: 서버 전송을 연결한다. 연결 전까지는 규칙 충족 여부만 알린다.
+        status.textContent = '비밀번호가 규칙(8자 이상, 숫자 포함)을 충족합니다.';
+      });
+    })();
+  </script>
+</body>
+</html>

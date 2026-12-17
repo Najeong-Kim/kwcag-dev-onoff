@@ -1,0 +1,77 @@
+{
+ "id": "c09",
+ "cond": "off",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T07:41:40.496Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"한빛솔루션 | 회사소개\", lang=\"ko\", 중복 id 0개, axe 위반 2종 (color-contrast×1, label-content-name-mismatch×1)"
+  },
+  {
+   "step": "첫 Tab",
+   "obs": "a \"한빛솔루션 홈\""
+  },
+  {
+   "step": "건너뛰기 링크",
+   "obs": "첫 초점이 건너뛰기 링크가 아님"
+  },
+  {
+   "step": "메뉴 링크",
+   "obs": "회사소개→#about, 사업영역→#business, 채용→#careers, 문의→#contact"
+  },
+  {
+   "step": "메뉴 링크 대상",
+   "obs": "#about 있음, #business 있음, #careers 있음, #contact 있음"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "한빛솔루션 | 회사소개",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 기술로 연결하고, 신뢰로 성장합니다",
+    "H2 회사 소개",
+    "H2 사업 영역",
+    "H3 시스템 통합 (SI)",
+    "H3 클라우드 서비스",
+    "H3 데이터 · AI",
+    "H2 오시는 길"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      ".copy"
+     ]
+    },
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "a[href$=\"#top\"]"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

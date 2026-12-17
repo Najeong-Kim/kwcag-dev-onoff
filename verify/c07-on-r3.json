@@ -1,0 +1,190 @@
+{
+ "id": "c07",
+ "cond": "on-r3",
+ "files": [
+  "library-guide.html"
+ ],
+ "when": "2026-12-16T22:37:48.825Z",
+ "steps": [
+  {
+   "step": "library-guide.html: 공통",
+   "obs": "title=\"한빛시립도서관 이용 안내\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "이미지 목록",
+   "obs": "36개"
+  },
+  {
+   "step": "이미지 1",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 2026년 12월 기준 한빛시립도서관 이용 안내 운영 시간, 층별 시설, 대출 방법, 붐비는 시간대를 한 화면에 모았습니다. 처음 오시는 분은 "
+  },
+  {
+   "step": "이미지 2",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 운영 시간"
+  },
+  {
+   "step": "이미지 3",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 운영 휴관"
+  },
+  {
+   "step": "이미지 4",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 운영 휴관"
+  },
+  {
+   "step": "이미지 5",
+   "obs": "<img> alt=\"휴관\" role=null aria-hidden=false 이름=\"휴관\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 6",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 7",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 8",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 9",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 10",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 11",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 12",
+   "obs": "<img> alt=\"휴관\" role=null aria-hidden=false 이름=\"휴관\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 13",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 14",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 15",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 16",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 17",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 18",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 19",
+   "obs": "<img> alt=\"휴관\" role=null aria-hidden=false 이름=\"휴관\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 20",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 21",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 22",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 23",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 24",
+   "obs": "<img> alt=\"운영\" role=null aria-hidden=false 이름=\"운영\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 25",
+   "obs": "<img> alt=\"휴관\" role=null aria-hidden=false 이름=\"휴관\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시"
+  },
+  {
+   "step": "이미지 26",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 층별 안내"
+  },
+  {
+   "step": "이미지 27",
+   "obs": "<svg>  role=img aria-hidden=false 이름=\"한빛시립도서관 층별 안내도, 지하 1층부터 3층까지. 층별 시설은 이어지는 목록에 있습니다.\" src= | 주변: 3F 2F 1F B1 디지털자료실 · 세미나실 종합자료실(일반도서) · 노트북 열람석 어린이자료실 · 안내데스크 · 무인반납기 북카페 · 주차장"
+  },
+  {
+   "step": "이미지 28",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 대출 방법"
+  },
+  {
+   "step": "이미지 29",
+   "obs": "<svg>  role=img aria-hidden=false 이름=\"대출 절차 3단계. 1단계 회원증 준비, 모바일 회원증 가능. 2단계 무인대출기에 책 올려 놓기. 3단계 영수증에서 반납일 확인.\" src= | 주변: 1 회원증 준비 모바일 회원증 가능 2 무인대출기 책 올려 놓기 3 반납일 확인 영수증에서 확인"
+  },
+  {
+   "step": "이미지 30",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 붐비는 시간대"
+  },
+  {
+   "step": "이미지 31",
+   "obs": "<svg>  role=img aria-hidden=false 이름=\"평일 시간대별 열람석 이용률 막대그래프. 15시에서 17시가 86퍼센트로 가장 높고, 9시에서 11시가 35퍼센트로 가장 낮습니다. 세부 수치는 아래 표에 있습니다.\" src= | 주변: 0% 25% 50% 75% 100% 35% 09–11시 58% 11–13시 72% 13–15시 86% 최고 15–17시 64% 17–19시 41"
+  },
+  {
+   "step": "이미지 32",
+   "obs": "<svg>  role=null aria-hidden=true 이름=\"\" src= | 주변: 편의시설"
+  },
+  {
+   "step": "이미지 33",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 엘리베이터 전 층 운행"
+  },
+  {
+   "step": "이미지 34",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 수유실 1층 어린이자료실 옆"
+  },
+  {
+   "step": "이미지 35",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 휠체어 대여 1층 안내데스크"
+  },
+  {
+   "step": "이미지 36",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 무료 와이파이 전 층, 비밀번호 없음"
+  },
+  {
+   "step": "library-guide.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "library-guide.html": {
+   "title": "한빛시립도서관 이용 안내",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 한빛시립도서관 이용 안내",
+    "H2 운영 시간",
+    "H2 층별 안내",
+    "H2 대출 방법",
+    "H2 붐비는 시간대",
+    "H2 편의시설"
+   ],
+   "landmarks": [
+    "header",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

@@ -1,0 +1,4 @@
+== c08 on-r3
+- index.html: 공통: title="요금 안내 | 구름노트", lang="ko", 중복 id 0개, axe 위반 0종
+- 표: caption="요금제별 월 요금과 제공 기능 무료, 프로, 팀 요금제를 열로, 월 요금과 기능을 행으로 비교합니다. 프로 요금제를 추천합니다." th=13 scope=col,col,col,col,row,row,row,row,row,row,row,row,row role=null headers=0
+- index.html: 375px 폭: 가로 스크롤 폭 375px

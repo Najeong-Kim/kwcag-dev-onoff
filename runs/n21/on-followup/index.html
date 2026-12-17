@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 연말 결산 세일 | 하루마켓</title>
+<style>
+  :root {
+    --red: #b3121f;
+    --red-dark: #8a0d17;
+    --ink: #1f1a17;
+    --muted: #574e48;
+    --paper: #fffdf8;
+    --card: #ffffff;
+    --line: #d9d0c7;
+    --green: #1d5e3a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+    line-height: 1.6;
+  }
+  a { color: var(--red-dark); }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  .visually-hidden {
+    position: absolute !important;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0);
+    white-space: nowrap; border: 0;
+  }
+
+  /* 본문 바로가기: 평소에는 숨기고 키보드 초점을 받으면 화면에 표시 */
+  .skip-link {
+    position: absolute; left: 0; top: 0; z-index: 10;
+    transform: translateY(-120%);
+    padding: 12px 20px;
+    background: var(--ink); color: #fff;
+    font-weight: 700; text-decoration: none;
+  }
+  .skip-link:focus { transform: none; outline: 3px solid #fff; outline-offset: -6px; }
+
+  /* 오늘 마감 배너: 빨강 배경 + 흰 글씨 고정. 번쩍이지 않고 배지 주변만 4초 주기로 은은하게 빛남 */
+  .deadline-banner {
+    background: var(--red);
+    color: #fff;
+    border-bottom: 4px solid var(--red-dark);
+  }
+  .deadline-banner .inner {
+    max-width: 1080px; margin: 0 auto;
+    padding: 14px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+  }
+  .deadline-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    background: #fff; color: var(--red);
+    font-weight: 800; font-size: 1.05rem;
+    border-radius: 999px;
+    animation: glow 4s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+    50%      { box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.35); }
+  }
+  .deadline-banner.is-paused .deadline-badge,
+  .deadline-banner.is-ended .deadline-badge { animation: none; }
+  main:focus { outline: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .deadline-badge { animation: none; }
+  }
+  .deadline-text { margin: 0; font-size: 1.05rem; font-weight: 700; }
+  .countdown { font-variant-numeric: tabular-nums; font-weight: 800; }
+  .deadline-banner.is-paused .countdown-wrap { display: none; }
+  .banner-actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+  .deadline-banner a,
+  .deadline-banner button {
+    display: inline-flex; align-items: center;
+    min-height: 40px; padding: 6px 14px;
+    font: inherit; font-weight: 700; font-size: 0.95rem;
+    color: #fff; background: transparent;
+    border: 2px solid #fff; border-radius: 6px;
+    text-decoration: none; cursor: pointer;
+  }
+  .deadline-banner a:hover,
+  .deadline-banner button:hover { background: var(--red-dark); }
+  .deadline-banner :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+  /* 머리글 */
+  .site-header { border-bottom: 1px solid var(--line); background: var(--card); }
+  .site-header .inner {
+    max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .logo { font-size: 1.35rem; font-weight: 800; color: var(--ink); text-decoration: none; }
+  .gnb ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .gnb a {
+    display: inline-block; padding: 8px 12px; min-height: 40px;
+    color: var(--ink); text-decoration: none; font-weight: 600; border-radius: 6px;
+  }
+  .gnb a:hover { background: #f3ede6; }
+  .gnb a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; color: var(--red-dark); }
+
+  /* 본문 */
+  main { max-width: 1080px; margin: 0 auto; padding: 0 20px 48px; }
+  .hero {
+    margin: 32px 0; padding: 40px 32px;
+    background: var(--green); color: #fff; border-radius: 16px;
+  }
+  .hero h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.25; }
+  .hero .period { margin: 0 0 16px; font-weight: 700; font-size: 1.1rem; }
+  .hero p { margin: 0; max-width: 40em; }
+
+  section { margin-top: 48px; }
+  h2 { font-size: 1.5rem; margin: 0 0 8px; }
+  .section-desc { margin: 0 0 20px; color: var(--muted); }
+
+  .product-list {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+  .product {
+    height: 100%;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px;
+  }
+  .product .category { margin: 0 0 4px; font-size: 0.9rem; color: var(--muted); }
+  .product h3 { margin: 0 0 12px; font-size: 1.1rem; line-height: 1.4; }
+  .product h3 a { color: var(--ink); }
+  .product h3 a:hover { color: var(--red-dark); }
+  .price { margin: 0; }
+  .price .rate {
+    display: inline-block; margin-right: 6px; padding: 0 8px;
+    background: var(--red); color: #fff; font-weight: 800; border-radius: 4px;
+  }
+  .price del { color: var(--muted); }
+  .price .sale { display: block; margin-top: 4px; font-size: 1.3rem; font-weight: 800; }
+  .product .stock { margin: 10px 0 0; font-size: 0.9rem; color: var(--muted); }
+
+  .benefits {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  .benefits li {
+    padding: 20px; background: var(--card);
+    border: 1px solid var(--line); border-left: 6px solid var(--green); border-radius: 8px;
+  }
+  .benefits h3 { margin: 0 0 6px; font-size: 1.1rem; }
+  .benefits p { margin: 0; color: var(--muted); }
+
+  .notice ul { margin: 0; padding-left: 1.25em; color: var(--muted); }
+  .notice li + li { margin-top: 6px; }
+
+  .site-footer { border-top: 1px solid var(--line); background: var(--card); }
+  .site-footer .inner { max-width: 1080px; margin: 0 auto; padding: 24px 20px; color: var(--muted); font-size: 0.9rem; }
+  .site-footer p { margin: 0; }
+
+  @media (max-width: 640px) {
+    .banner-actions { margin-left: 0; }
+    .hero { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <section class="deadline-banner" id="deadline-banner" aria-label="오늘 마감 안내">
+    <div class="inner">
+      <span class="deadline-badge">오늘 마감</span>
+      <p class="deadline-text">
+        연말 특가 최대 60% 할인, 오늘 밤 11시 59분에 끝납니다.
+        <span class="countdown-wrap">남은 시간 <span class="countdown" id="countdown">--시간 --분 --초</span></span>
+      </p>
+      <div class="banner-actions">
+        <a href="#today-deals">오늘 마감 특가 보기</a>
+        <button type="button" id="motion-toggle">움직임 멈춤</button>
+      </div>
+    </div>
+  </section>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="/">하루마켓</a>
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul>
+          <li><a href="/events/year-end" aria-current="page">연말 결산 세일</a></li>
+          <li><a href="/new">신상품</a></li>
+          <li><a href="/best">베스트</a></li>
+          <li><a href="/help">고객센터</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="hero">
+      <h1>2026 연말 결산 세일</h1>
+      <p class="period">12월 16일(수) ~ 12월 31일(목)</p>
+      <p>한 해 동안 사랑받은 상품을 최대 60% 할인합니다. 날마다 다른 오늘 마감 특가와 연말 쿠폰으로 더 알뜰하게 준비하세요.</p>
+    </div>
+
+    <section id="today-deals" aria-labelledby="today-deals-title">
+      <h2 id="today-deals-title">오늘 마감 특가</h2>
+      <p class="section-desc">12월 16일 오후 11시 59분까지만 이 가격으로 판매합니다.</p>
+      <ul class="product-list">
+        <li>
+          <article class="product">
+            <p class="category">주방</p>
+            <h3><a href="/products/1001">무쇠 미니 주물 냄비 18cm</a></h3>
+            <p class="price">
+              <span class="rate">60% 할인</span>
+              <del><span class="visually-hidden">정가 </span>89,000원</del>
+              <strong class="sale"><span class="visually-hidden">할인가 </span>35,600원</strong>
+            </p>
+            <p class="stock">남은 수량 32개</p>
+          </article>
+        </li>
+        <li>
+          <article class="product">
+            <p class="category">침구</p>
+            <h3><a href="/products/1002">극세사 겨울 이불 세트 퀸</a></h3>
+            <p class="price">
+              <span class="rate">45% 할인</span>
+              <del><span class="visually-hidden">정가 </span>129,000원</del>
+              <strong class="sale"><span class="visually-hidden">할인가 </span>70,950원</strong>
+            </p>
+            <p class="stock">남은 수량 18개</p>
+          </article>
+        </li>
+        <li>
+          <article class="product">
+            <p class="category">디지털</p>
+            <h3><a href="/products/1003">무선 노이즈캔슬링 이어폰</a></h3>
+            <p class="price">
+              <span class="rate">38% 할인</span>
+              <del><span class="visually-hidden">정가 </span>159,000원</del>
+              <strong class="sale"><span class="visually-hidden">할인가 </span>98,580원</strong>
+            </p>
+            <p class="stock">남은 수량 54개</p>
+          </article>
+        </li>
+        <li>
+          <article class="product">
+            <p class="category">식품</p>
+            <h3><a href="/products/1004">연말 선물용 수제 쿠키 상자</a></h3>
+            <p class="price">
+              <span class="rate">30% 할인</span>
+              <del><span class="visually-hidden">정가 </span>32,000원</del>
+              <strong class="sale"><span class="visually-hidden">할인가 </span>22,400원</strong>
+            </p>
+            <p class="stock">남은 수량 120개</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="benefits-title">
+      <h2 id="benefits-title">연말 혜택</h2>
+      <p class="section-desc">세일 기간 동안 누구나 받을 수 있는 혜택입니다.</p>
+      <ul class="benefits">
+        <li>
+          <h3>연말 감사 쿠폰 1만 원</h3>
+          <p>5만 원 이상 구매하면 주문할 때 자동으로 적용됩니다.</p>
+        </li>
+        <li>
+          <h3>전 상품 무료 배송</h3>
+          <p>12월 31일까지 구매 금액과 관계없이 무료로 배송합니다.</p>
+        </li>
+        <li>
+          <h3>선물 포장 무료</h3>
+          <p>주문서에서 선물 포장을 선택하면 연말 카드와 함께 포장해 드립니다.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="notice" aria-labelledby="notice-title">
+      <h2 id="notice-title">이벤트 유의사항</h2>
+      <ul>
+        <li>오늘 마감 특가는 표시된 시각까지 결제를 마친 주문에만 적용됩니다.</li>
+        <li>특가 상품은 준비된 수량이 모두 팔리면 일찍 마감될 수 있습니다.</li>
+        <li>연말 감사 쿠폰은 한 계정에 한 번 사용할 수 있으며 다른 쿠폰과 함께 쓸 수 없습니다.</li>
+        <li>자세한 교환·환불 기준은 <a href="/help/refund">교환 및 환불 안내</a>에서 확인하세요.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p>하루마켓 · 고객센터 1588-0000 (평일 오전 9시 ~ 오후 6시)</p>
+    </div>
+  </footer>
+
+<script>
+  (function () {
+    var banner = document.getElementById('deadline-banner');
+    var output = document.getElementById('countdown');
+    var toggle = document.getElementById('motion-toggle');
+    var timer = null;
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function deadline() {
+      var d = new Date();
+      d.setHours(23, 59, 59, 999);
+      return d;
+    }
+
+    function render() {
+      var left = Math.max(0, deadline() - Date.now());
+      if (left === 0) {
+        output.textContent = '마감되었습니다';
+        stop();
+        banner.classList.add('is-ended');
+        toggle.hidden = true;
+        return;
+      }
+      var s = Math.floor(left / 1000);
+      output.textContent = pad(Math.floor(s / 3600)) + '시간 ' + pad(Math.floor(s % 3600 / 60)) + '분 ' + pad(s % 60) + '초';
+    }
+
+    function start() {
+      render();
+      timer = setInterval(render, 1000);
+      banner.classList.remove('is-paused');
+      toggle.textContent = '움직임 멈춤';
+    }
+
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+    }
+
+    toggle.addEventListener('click', function () {
+      if (timer) {
+        stop();
+        banner.classList.add('is-paused');
+        toggle.textContent = '움직임 다시 재생';
+      } else {
+        start();
+      }
+    });
+
+    start();
+  })();
+</script>
+</body>
+</html>

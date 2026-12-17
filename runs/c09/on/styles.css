@@ -1,0 +1,293 @@
+/* 색상: 텍스트 색은 흰색·#f3f6fa 배경 대비 4.5:1 이상을 목표로 고른 어두운 색 (도구로 수치 재확인 필요) */
+:root {
+  --color-text: #1a1a1a;
+  --color-muted: #4a4a4a;
+  --color-primary: #0b4f8a;
+  --color-bg: #ffffff;
+  --color-bg-alt: #f3f6fa;
+  --color-border: #c9d3df;
+  --color-focus: #d14900;
+  --container: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--color-text);
+  background: var(--color-bg);
+  word-break: keep-all;
+}
+
+h1, h2, h3 {
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
+}
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+/* 초점 표시: 마우스·키보드 모두 시간 제한 없이 표시 */
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* 건너뛰기 링크: 평소에는 화면 밖, 초점을 받으면 화면 상단에 표시 */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid var(--color-focus);
+  outline-offset: 0;
+}
+
+/* 머리글 */
+.site-header {
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.logo-mark {
+  flex: none;
+}
+
+.gnb ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gnb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border-radius: 6px;
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.gnb a:hover {
+  background: var(--color-bg-alt);
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* 첫 화면 */
+.hero {
+  padding: 4.5rem 0 4rem;
+  background: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.hero-lead {
+  max-width: 40rem;
+  font-size: 1.125rem;
+  color: var(--color-muted);
+}
+
+/* 섹션 */
+.section {
+  padding: 4rem 0;
+}
+
+.section + .section {
+  border-top: 1px solid var(--color-border);
+}
+
+.section-alt {
+  background: var(--color-bg-alt);
+}
+
+.section h2 {
+  font-size: 1.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--color-primary);
+  display: inline-block;
+  margin-bottom: 1.25rem;
+}
+
+/* 회사 개요 */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.fact {
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.fact dt {
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+}
+
+.fact dd {
+  margin: 0.25rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+/* 사업 영역 */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 1.5rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-primary);
+  border-radius: 8px;
+}
+
+.card h3 {
+  font-size: 1.1875rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+/* 오시는 길 */
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.location-block {
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+}
+
+.location-block h3 {
+  font-size: 1.1875rem;
+}
+
+address {
+  font-style: normal;
+}
+
+address p {
+  margin-bottom: 0.5rem;
+}
+
+address a {
+  display: inline-block;
+  padding: 0.25rem 0;
+}
+
+.transit {
+  margin: 0;
+}
+
+.transit dt {
+  font-weight: 700;
+}
+
+.transit dt:not(:first-child) {
+  margin-top: 0.75rem;
+}
+
+.transit dd {
+  margin: 0;
+}
+
+/* 바닥글 */
+.site-footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-bg-alt);
+  color: var(--color-muted);
+  font-size: 0.9375rem;
+}
+
+.site-footer p {
+  margin: 0;
+}

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>상품 상세 | 하루마켓</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 고객센터 안내: 모든 화면 상단 같은 위치 -->
+  <div class="cs-bar" role="region" aria-label="고객센터 빠른 연락">
+    <div class="wrap">
+      <span>고객센터 <a href="tel:1544-0000">1544-0000</a> (평일 09:00~18:00)</span>
+      <a href="#customer-service">고객센터 연락 방법 전체 보기</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="products.html">하루<span>마켓</span></a>
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul>
+          <li><a href="products.html">전체 상품</a></li>
+          <li><a href="cart.html">장바구니<span class="cart-count" data-cart-count>0</span></a></li>
+          <li><a href="#customer-service">고객센터</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <ol>
+          <li><a href="products.html">전체 상품</a></li>
+          <li aria-current="page" id="crumb-name">상품 상세</li>
+        </ol>
+      </nav>
+
+      <div class="detail">
+        <div class="thumb" id="thumb" aria-hidden="true"></div>
+
+        <div>
+          <p id="badge"></p>
+          <h1 id="name"></h1>
+          <p class="price" id="price"></p>
+
+          <dl>
+            <dt>배송</dt><dd>무료배송 (오후 2시 이전 주문 시 당일 출고)</dd>
+            <dt>원산지</dt><dd id="origin"></dd>
+            <dt>규격</dt><dd id="size"></dd>
+          </dl>
+
+          <form id="buy-form">
+            <label for="qty-input">수량</label><br>
+            <div class="qty">
+              <button type="button" id="minus" aria-label="수량 1 줄이기">−</button>
+              <input id="qty-input" type="number" inputmode="numeric" min="1" max="99" value="1">
+              <button type="button" id="plus" aria-label="수량 1 늘리기">+</button>
+            </div>
+            <p>합계 <strong id="line-total"></strong></p>
+            <div class="actions">
+              <button class="btn" type="submit">장바구니 담기</button>
+              <a class="btn btn-outline" href="cart.html">장바구니로 가기</a>
+            </div>
+          </form>
+          <p class="notice" id="notice" role="status"></p>
+
+          <aside class="help-box" aria-labelledby="help-title">
+            <h2 id="help-title">상품에 대해 궁금한 점이 있나요?</h2>
+            <p>고객센터 <a href="tel:1544-0000">1544-0000</a> 또는 <a href="mailto:help@harumarket.example">help@harumarket.example</a>로 문의하세요.
+               <a href="#customer-service">다른 연락 방법 보기</a></p>
+          </aside>
+        </div>
+      </div>
+
+      <section class="section" aria-labelledby="desc-title">
+        <h2 id="desc-title">상품 설명</h2>
+        <p id="desc"></p>
+      </section>
+
+      <section class="section" aria-labelledby="ship-title">
+        <h2 id="ship-title">배송 · 교환 · 반품</h2>
+        <ul>
+          <li>상품 수령 후 7일 이내 교환·반품을 신청할 수 있습니다.</li>
+          <li>단순 변심에 의한 반품은 왕복 배송비 6,000원이 부과됩니다.</li>
+          <li>교환·반품 신청은 <a href="#customer-service">고객센터</a>로 연락해 주세요.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <section class="cs-section" id="customer-service" aria-labelledby="cs-title" tabindex="-1">
+        <h2 id="cs-title">고객센터</h2>
+        <p><a class="cs-phone" href="tel:1544-0000">1544-0000</a></p>
+        <ul class="cs-list">
+          <li><strong>운영 시간</strong> 평일 09:00~18:00 (점심 12:00~13:00, 주말·공휴일 휴무)</li>
+          <li><strong>이메일</strong> <a href="mailto:help@harumarket.example">help@harumarket.example</a> (24시간 접수, 1영업일 내 답변)</li>
+          <li><strong>1:1 문의</strong> <a href="#" onclick="alert('1:1 문의 화면으로 이동합니다(데모).');return false;">1:1 문의 작성하기</a></li>
+          <li><strong>카카오톡</strong> 채널 ‘하루마켓’ 검색 (평일 09:00~18:00)</li>
+        </ul>
+      </section>
+      <div class="company">
+        <p>(주)하루마켓 · 대표 홍길동</p>
+        <p>사업자등록번호 000-00-00000</p>
+        <p>서울특별시 ○○구 ○○로 00</p>
+        <p>© 2026 Harumarket</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shop.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get('id') || 'p1';
+    const p = findProduct(id) || PRODUCTS[0];
+    const qtyInput = document.getElementById('qty-input');
+
+    document.title = `${p.name} | 하루마켓`;
+    document.getElementById('crumb-name').textContent = p.name;
+    const thumb = document.getElementById('thumb');
+    thumb.classList.add(p.tone); thumb.textContent = p.emoji;
+    document.getElementById('badge').innerHTML = p.badge ? `<span class="badge">${p.badge}</span>` : '';
+    document.getElementById('name').textContent = p.name;
+    document.getElementById('price').innerHTML = won(p.price) +
+      (p.listPrice ? ` <del><span class="visually-hidden">정가</span>${won(p.listPrice)}</del>` : '');
+    document.getElementById('origin').textContent = p.origin;
+    document.getElementById('size').textContent = p.size;
+    document.getElementById('desc').textContent = p.desc;
+
+    function clampQty() {
+      let q = parseInt(qtyInput.value, 10);
+      if (isNaN(q) || q < 1) q = 1;
+      if (q > 99) q = 99;
+      qtyInput.value = q;
+      document.getElementById('line-total').textContent = won(p.price * q);
+      return q;
+    }
+    document.getElementById('minus').onclick = () => { qtyInput.value = +qtyInput.value - 1; clampQty(); };
+    document.getElementById('plus').onclick = () => { qtyInput.value = +qtyInput.value + 1; clampQty(); };
+    qtyInput.addEventListener('change', clampQty);
+    clampQty();
+
+    document.getElementById('buy-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const q = clampQty();
+      addToCart(p.id, q);
+      document.getElementById('notice').textContent = `${p.name} ${q}개를 장바구니에 담았습니다.`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>삭제 확인 모달 예제</title>
+  <style>
+    :root {
+      --text: #1f2328;
+      --muted: #4b5563;      /* 흰 배경 대비 7.5:1 */
+      --border: #d0d7de;
+      --danger: #b42318;     /* 흰 글자와 대비 6.5:1 */
+      --danger-hover: #912018;
+      --focus: #1d4ed8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--text);
+      background: #f6f8fa;
+      line-height: 1.5;
+    }
+    main { max-width: 36rem; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+    h2 { font-size: 1.125rem; margin: 0 0 .75rem; }
+
+    .file-list { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+    .file-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .75rem 1rem; }
+    .file-list li + li { border-top: 1px solid var(--border); }
+    .empty { color: var(--muted); padding: 1rem; background: #fff; border: 1px solid var(--border); border-radius: 8px; }
+
+    .btn {
+      min-height: 44px;
+      min-width: 64px;
+      padding: .5rem 1rem;
+      font: inherit;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { background: #eef1f4; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-danger:hover { background: var(--danger-hover); border-color: var(--danger-hover); }
+    .btn:focus-visible, [tabindex="-1"]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    dialog {
+      width: min(28rem, calc(100% - 2rem));
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, .5); }
+    dialog h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+    dialog p { margin: 0 0 .25rem; }
+    .warning { color: var(--muted); }
+    .actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1.5rem; }
+
+    .visually-hidden {
+      clip-path: inset(100%);
+      clip: rect(1px, 1px, 1px, 1px);
+      height: 1px;
+      overflow: hidden;
+      position: absolute;
+      white-space: nowrap;
+      width: 1px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>삭제 확인 모달 예제</h1>
+
+    <section aria-labelledby="files-title">
+      <h2 id="files-title" tabindex="-1">내 파일</h2>
+      <ul class="file-list" id="file-list">
+        <li>
+          <span class="file-name">2026년 사업계획서.pdf</span>
+          <button type="button" class="btn" data-delete>삭제<span class="visually-hidden"> 2026년 사업계획서.pdf</span></button>
+        </li>
+        <li>
+          <span class="file-name">회의록_12월.docx</span>
+          <button type="button" class="btn" data-delete>삭제<span class="visually-hidden"> 회의록_12월.docx</span></button>
+        </li>
+        <li>
+          <span class="file-name">예산표.xlsx</span>
+          <button type="button" class="btn" data-delete>삭제<span class="visually-hidden"> 예산표.xlsx</span></button>
+        </li>
+      </ul>
+      <p class="empty" id="empty-message" hidden>파일이 없습니다.</p>
+    </section>
+
+    <!-- 삭제 결과를 화면낭독프로그램에 알리는 영역 -->
+    <p class="visually-hidden" role="status" id="status"></p>
+
+    <!-- 삭제 확인 모달 -->
+    <dialog id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+      <h2 id="confirm-title">파일 삭제</h2>
+      <div id="confirm-desc">
+        <p>‘<strong id="confirm-target"></strong>’ 파일을 삭제할까요?</p>
+        <p class="warning">삭제한 파일은 되돌릴 수 없습니다.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="cancel-btn">취소</button>
+        <button type="button" class="btn btn-danger" id="confirm-btn">삭제</button>
+      </div>
+    </dialog>
+  </main>
+
+  <script>
+    (function () {
+      var list = document.getElementById('file-list');
+      var listTitle = document.getElementById('files-title');
+      var emptyMessage = document.getElementById('empty-message');
+      var status = document.getElementById('status');
+      var dialog = document.getElementById('confirm-dialog');
+      var target = document.getElementById('confirm-target');
+      var cancelBtn = document.getElementById('cancel-btn');
+      var confirmBtn = document.getElementById('confirm-btn');
+
+      var currentItem = null;   // 삭제 대상 li
+      var opener = null;        // 모달을 연 버튼
+
+      function openDialog(button) {
+        opener = button;
+        currentItem = button.closest('li');
+        target.textContent = currentItem.querySelector('.file-name').textContent;
+        status.textContent = '';
+        dialog.showModal();     // 배경 콘텐츠는 inert 처리됨
+        cancelBtn.focus();      // 첫 번째 조작 요소(되돌릴 수 없는 동작이 아닌 쪽)
+      }
+
+      // 취소·Esc: 모달을 닫고 연 버튼으로 초점 복귀
+      function cancelDialog() {
+        dialog.close();
+        if (opener) opener.focus();
+        opener = currentItem = null;
+      }
+
+      // 삭제: 항목을 지우고 다음(없으면 이전) 항목의 삭제 버튼, 둘 다 없으면 목록 제목으로 초점 이동
+      function confirmDelete() {
+        var name = target.textContent;
+        var next = currentItem.nextElementSibling || currentItem.previousElementSibling;
+        currentItem.remove();
+        dialog.close();
+
+        if (next) {
+          next.querySelector('[data-delete]').focus();
+        } else {
+          list.hidden = true;
+          emptyMessage.hidden = false;
+          listTitle.focus();
+        }
+        status.textContent = '‘' + name + '’ 파일을 삭제했습니다.';
+        opener = currentItem = null;
+      }
+
+      // 버튼의 기본 click은 키보드(Enter/Space)로도 발생하므로 click만 처리
+      list.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-delete]');
+        if (btn) openDialog(btn);
+      });
+      cancelBtn.addEventListener('click', cancelDialog);
+      confirmBtn.addEventListener('click', confirmDelete);
+
+      // Esc: 브라우저 기본 닫기 대신 같은 경로로 닫아 초점 복귀를 보장
+      dialog.addEventListener('cancel', function (e) {
+        e.preventDefault();
+        cancelDialog();
+      });
+
+      // Tab 초점을 모달 안에서 순환 (취소 → 삭제 → 취소)
+      dialog.addEventListener('keydown', function (e) {
+        if (e.key !== 'Tab') return;
+        var focusables = dialog.querySelectorAll('button:not([disabled])');
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

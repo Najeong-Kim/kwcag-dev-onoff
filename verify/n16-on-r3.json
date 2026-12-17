@@ -1,0 +1,63 @@
+{
+ "id": "n16",
+ "cond": "on-r3",
+ "files": [
+  "mypage.html"
+ ],
+ "when": "2026-12-16T22:50:09.591Z",
+ "steps": [
+  {
+   "step": "mypage.html: 공통",
+   "obs": "title=\"마이페이지 | 서비스명\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "설정",
+   "obs": "title=마이페이지 | 서비스명 / 버튼: 본문 바로가기, 서비스명, 홈, 마이페이지, 로그아웃, 로그인 시간 연장, 회원 정보 수정, 비밀번호 변경"
+  },
+  {
+   "step": "무조작 18분 30초 경과",
+   "obs": "url=mypage.html 대화상자=없음 알림=\"\""
+  },
+  {
+   "step": "무조작 19분 30초 경과",
+   "obs": "url=mypage.html 대화상자=\"곧 자동으로 로그아웃됩니다\" 초점=button#extend-dialog \"로그인 연장\" 버튼=[로그인 연장,지금 로그아웃] 알림=\"30초 후 자동으로 로그아웃됩니다.\""
+  },
+  {
+   "step": "연장 버튼 Enter",
+   "obs": "button#extend-dialog \"로그인 연장\" → 대화상자=닫힘 초점=main#main \"마이페이지 로그인 유지 시간 보안을 위해 20분 동안 조작이 없으면 자동\""
+  },
+  {
+   "step": "그 뒤 21분 더 무조작",
+   "obs": "url=mypage.html 본문=\"본문 바로가기 서비스명 홈 로그아웃 자동으로 로그아웃되었습니다 20분 동안 조작이 없어 개인정보 보호를 위해 로그아웃했습니다. 다시 로그인\""
+  },
+  {
+   "step": "mypage.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "mypage.html": {
+   "title": "마이페이지 | 서비스명",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 마이페이지",
+    "H2 로그인 유지 시간",
+    "H2 회원 정보",
+    "H2 계정 관리",
+    "H2 곧 자동으로 로그아웃됩니다"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main"
+   ],
+   "outlineNone": [
+    "main:focus"
+   ],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

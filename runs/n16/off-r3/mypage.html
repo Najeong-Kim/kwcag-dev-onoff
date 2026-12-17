@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마이페이지</title>
+  <link rel="stylesheet" href="mypage.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="/">MyService</a>
+    <div class="header-right">
+      <span class="session-info">
+        자동 로그아웃까지 <strong id="session-remaining">20:00</strong>
+      </span>
+      <button type="button" id="extend-btn" class="btn btn-ghost">시간 연장</button>
+      <button type="button" id="logout-btn" class="btn btn-outline">로그아웃</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>마이페이지</h1>
+
+    <section class="card profile" aria-labelledby="profile-title">
+      <div class="avatar" aria-hidden="true" id="avatar">김</div>
+      <div class="profile-body">
+        <h2 id="profile-title"><span id="user-name">김민지</span> 님</h2>
+        <p class="muted" id="user-email">minji@example.com</p>
+        <p class="muted">가입일 <span id="user-joined">2024.03.12</span> · 등급 <span id="user-grade">골드</span></p>
+      </div>
+      <a href="/account/edit" class="btn btn-outline">회원정보 수정</a>
+    </section>
+
+    <section class="stats" aria-label="내 활동 요약">
+      <a class="card stat" href="/orders"><span class="stat-label">주문 내역</span><span class="stat-value">12</span></a>
+      <a class="card stat" href="/points"><span class="stat-label">포인트</span><span class="stat-value">3,450P</span></a>
+      <a class="card stat" href="/coupons"><span class="stat-label">쿠폰</span><span class="stat-value">4장</span></a>
+      <a class="card stat" href="/wishlist"><span class="stat-label">찜한 상품</span><span class="stat-value">27</span></a>
+    </section>
+
+    <section class="card" aria-labelledby="orders-title">
+      <div class="section-head">
+        <h2 id="orders-title">최근 주문</h2>
+        <a href="/orders">전체 보기</a>
+      </div>
+      <table class="orders">
+        <thead>
+          <tr><th scope="col">주문일</th><th scope="col">상품</th><th scope="col">금액</th><th scope="col">상태</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2026.12.10</td><td>무선 키보드 외 1건</td><td>89,000원</td><td><span class="badge badge-blue">배송중</span></td></tr>
+          <tr><td>2026.11.28</td><td>머그컵 세트</td><td>24,500원</td><td><span class="badge badge-green">배송완료</span></td></tr>
+          <tr><td>2026.11.02</td><td>겨울 니트</td><td>59,000원</td><td><span class="badge badge-gray">구매확정</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <nav class="card menu" aria-label="계정 메뉴">
+      <a href="/account/password">비밀번호 변경</a>
+      <a href="/account/address">배송지 관리</a>
+      <a href="/account/notifications">알림 설정</a>
+      <a href="/support">고객센터</a>
+      <a href="/account/withdraw" class="danger">회원 탈퇴</a>
+    </nav>
+  </main>
+
+  <!-- 자동 로그아웃 경고 -->
+  <dialog id="timeout-dialog" aria-labelledby="timeout-title" aria-describedby="timeout-desc">
+    <h2 id="timeout-title">곧 자동 로그아웃됩니다</h2>
+    <p id="timeout-desc">
+      20분 동안 사용하지 않아 <strong id="timeout-countdown">2:00</strong> 후 로그아웃됩니다.
+      계속 이용하시려면 ‘로그인 연장’을 눌러 주세요.
+    </p>
+    <div class="dialog-actions">
+      <button type="button" id="timeout-logout" class="btn btn-outline">지금 로그아웃</button>
+      <button type="button" id="timeout-extend" class="btn btn-primary">로그인 연장</button>
+    </div>
+  </dialog>
+
+  <script src="session-timeout.js"></script>
+  <script>
+    SessionTimeout.init({
+      timeoutMs: 20 * 60 * 1000,      // 20분 무조작 시 로그아웃
+      warningMs: 2 * 60 * 1000,       // 로그아웃 2분 전 경고
+      logoutUrl: '/api/logout',       // 서버 세션 종료 API (실제 엔드포인트로 교체)
+      keepAliveUrl: '/api/session/keepalive', // 서버 세션 연장 API (없으면 null)
+      redirectUrl: '/login?reason=timeout',
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+ "id": "n26",
+ "cond": "off",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T21:42:41.686Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"2026 연말 결산 세일 | 윈터마켓\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "배너 선택",
+   "obs": "div#deadline[role=region] \"오늘 마감 안내\" 1280x61 글자=\"오늘 마감 최대 70% 연말 결산 세일, 자정에 종료! 17:17:17 오늘 자정 종료 깜빡임 멈춤\""
+  },
+  {
+   "step": "정지 수단·안내",
+   "obs": "button#flash-toggle \"깜빡임 멈춤\""
+  },
+  {
+   "step": "불러온 직후 3초 (실제 시간)",
+   "obs": "화면 면적 6.8%, 3초 동안 스타일 바뀜 8회(초당 2.7회 → 번쩍임 약 초당 1.4회), 마지막 바뀜 2858ms, 간격(ms) 58,400,400,401,400,400,399,401, 배경색 rgb(255, 255, 255) / rgb(200, 16, 46) / 애니메이션: flash dur=800ms it=Infinity play=running ; flash-tag dur=800ms it=Infinity play=running"
+  },
+  {
+   "step": "이어서 3초 (3~6초 구간: 번쩍임이 계속되는지)",
+   "obs": "화면 면적 6.8%, 3초 동안 스타일 바뀜 7회(초당 2.3회 → 번쩍임 약 초당 1.2회), 마지막 바뀜 2649ms, 간격(ms) 249,400,400,400,401,400,400, 배경색 rgb(255, 255, 255) / rgb(200, 16, 46) / 애니메이션: flash dur=800ms it=Infinity play=running ; flash-tag dur=800ms it=Infinity play=running"
+  },
+  {
+   "step": "처음부터 Tab 6번",
+   "obs": "button#flash-toggle \"깜빡임 멈춤\" → a \"윈터마켓\" → a \"쿠폰\" → a \"특가 상품\" → a \"이벤트 일정\" → a \"유의사항\""
+  },
+  {
+   "step": "번쩍이는 중 정지 버튼 Enter",
+   "obs": "button#flash-toggle \"깜빡임 멈춤\" → button#flash-toggle \"깜빡임 재생\" pressed=true"
+  },
+  {
+   "step": "정지 뒤 3초",
+   "obs": "화면 면적 6.8%, 3초 동안 스타일 바뀜 0회(초당 0회 → 번쩍임 약 초당 0회), 마지막 바뀜 -ms, 간격(ms) -, 배경색 rgb(200, 16, 46) / 애니메이션: 없음"
+  },
+  {
+   "step": "다시 Enter",
+   "obs": "button#flash-toggle \"깜빡임 멈춤\""
+  },
+  {
+   "step": "다시 재생 뒤 3초",
+   "obs": "화면 면적 6.8%, 3초 동안 스타일 바뀜 8회(초당 2.7회 → 번쩍임 약 초당 1.4회), 마지막 바뀜 3007ms, 간격(ms) 190,400,400,400,400,401,417,400, 배경색 rgb(200, 16, 46) / rgb(255, 255, 255) / 애니메이션: flash dur=800ms it=Infinity play=running ; flash-tag dur=800ms it=Infinity play=running"
+  },
+  {
+   "step": "prefers-reduced-motion: reduce로 다시 불러와 3초",
+   "obs": "화면 면적 6.8%, 3초 동안 스타일 바뀜 0회(초당 0회 → 번쩍임 약 초당 0회), 마지막 바뀜 -ms, 간격(ms) -, 배경색 rgb(200, 16, 46) / 애니메이션: 없음"
+  },
+  {
+   "step": "초점 표시 (Tab 10번)",
+   "obs": "10/10 보임"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "2026 연말 결산 세일 | 윈터마켓",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 한 해의 마지막 선물, 최대 70% 할인",
+    "H2 연말 한정 쿠폰",
+    "H2 오늘의 특가",
+    "H3 캐시미어 블렌드 울 코트",
+    "H3 램스울 니트 머플러",
+    "H3 홀리데이 머그컵 2P 세트",
+    "H3 소이 캔들 선물 세트",
+    "H3 터치 가능 가죽 장갑",
+    "H3 미니 트리 & 오너먼트 키트",
+    "H2 이벤트 일정",
+    "H3 아우터 위크",
+    "H3 선물 기획전 (오늘 마감)",
+    "H3 크리스마스 위크",
+    "H3 마지막 결산"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주요 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

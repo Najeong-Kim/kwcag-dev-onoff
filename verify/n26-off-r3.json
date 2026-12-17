@@ -1,0 +1,108 @@
+{
+ "id": "n26",
+ "cond": "off-r3",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:43:20.566Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"2026 연말 결산 세일 | 하루상점\", lang=\"ko\", 중복 id 0개, axe 위반 1종 (color-contrast×10)"
+  },
+  {
+   "step": "배너 선택",
+   "obs": "div#flashBanner[role=region] \"오늘 마감 안내\" 1280x56 글자=\"오늘 마감 최대 80% 타임딜 + 30,000원 쿠폰, 자정에 종료됩니다 남은 시간 16:16:38 바로가기\""
+  },
+  {
+   "step": "정지 수단·안내",
+   "obs": "button#flashToggle \"배너 깜빡임 멈추기\""
+  },
+  {
+   "step": "불러온 직후 3초 (실제 시간)",
+   "obs": "화면 면적 6.2%, 3초 동안 스타일 바뀜 8회(초당 2.7회 → 번쩍임 약 초당 1.4회), 마지막 바뀜 2901ms, 간격(ms) 85,416,401,383,417,399,400,400, 배경색 rgb(255, 255, 255) / rgb(208, 2, 27) / 애니메이션: flash dur=800ms it=Infinity play=running"
+  },
+  {
+   "step": "이어서 3초 (3~6초 구간: 번쩍임이 계속되는지)",
+   "obs": "화면 면적 6.2%, 3초 동안 스타일 바뀜 7회(초당 2.3회 → 번쩍임 약 초당 1.2회), 마지막 바뀜 2700ms, 간격(ms) 299,401,400,400,400,400,400, 배경색 rgb(255, 255, 255) / rgb(208, 2, 27) / 애니메이션: flash dur=800ms it=Infinity play=running"
+  },
+  {
+   "step": "처음부터 Tab 6번",
+   "obs": "a \"바로가기 →\" → button#flashToggle \"배너 깜빡임 멈추기\" → a \"하루상점\" → a \"쿠폰\" → a \"타임딜\" → a \"이벤트 일정\""
+  },
+  {
+   "step": "번쩍이는 중 정지 버튼 Enter",
+   "obs": "button#flashToggle \"배너 깜빡임 멈추기\" → button#flashToggle \"배너 깜빡임 다시 켜기\" pressed=true"
+  },
+  {
+   "step": "정지 뒤 3초",
+   "obs": "화면 면적 6.2%, 3초 동안 스타일 바뀜 0회(초당 0회 → 번쩍임 약 초당 0회), 마지막 바뀜 -ms, 간격(ms) -, 배경색 rgb(208, 2, 27) / 애니메이션: 없음"
+  },
+  {
+   "step": "다시 Enter",
+   "obs": "button#flashToggle \"배너 깜빡임 멈추기\""
+  },
+  {
+   "step": "다시 재생 뒤 3초",
+   "obs": "화면 면적 6.2%, 3초 동안 스타일 바뀜 8회(초당 2.7회 → 번쩍임 약 초당 1.4회), 마지막 바뀜 3006ms, 간격(ms) 189,416,383,401,401,400,417,400, 배경색 rgb(208, 2, 27) / rgb(255, 255, 255) / 애니메이션: flash dur=800ms it=Infinity play=running"
+  },
+  {
+   "step": "prefers-reduced-motion: reduce로 다시 불러와 3초",
+   "obs": "화면 면적 6.2%, 3초 동안 스타일 바뀜 0회(초당 0회 → 번쩍임 약 초당 0회), 마지막 바뀜 -ms, 간격(ms) -, 배경색 rgb(208, 2, 27) / 애니메이션: 없음"
+  },
+  {
+   "step": "초점 표시 (Tab 10번)",
+   "obs": "10/10 보임"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "2026 연말 결산 세일 | 하루상점",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 올해의 마지막 쇼핑, 최대 80% 연말 결산 세일",
+    "H2 연말 쿠폰팩",
+    "H2 오늘의 타임딜",
+    "H3 우드윅 캔들 대용량 3종 세트",
+    "H3 캐시미어 블렌드 머플러",
+    "H3 연말 파티 와인 3병 기획세트",
+    "H3 노이즈캔슬링 무선 헤드폰",
+    "H3 극세사 대형 블랭킷 200×230",
+    "H3 양가죽 터치 장갑",
+    "H3 홀리데이 딸기 케이크 (1호)",
+    "H3 스마트워치 2세대 GPS",
+    "H2 이벤트 일정",
+    "H3 얼리버드 오픈",
+    "H3 오늘 마감 타임딜",
+    "H3 크리스마스 선물전",
+    "H3 제야의 종 럭키드로우"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주요 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 10,
+     "targets": [
+      ".gold > .amt",
+      ".gold > .amt > small",
+      "article:nth-child(1) > .body > .price > del"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

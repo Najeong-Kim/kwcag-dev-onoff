@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>핸드드립 원두 500g | 하루마켓</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #222; background: #fafafa; line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid #e5e5e5; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-size: 1.4rem; font-weight: 700; text-decoration: none; color: #1a5d3a; }
+  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-weight: 500; }
+  nav a:hover { text-decoration: underline; }
+  main { padding: 24px 0 48px; }
+  .breadcrumb ol { list-style: none; display: flex; gap: 6px; padding: 0; margin: 0 0 20px; font-size: 0.9rem; color: #666; }
+  .breadcrumb li + li::before { content: "›"; margin-right: 6px; }
+  .product { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media (max-width: 760px) { .product { grid-template-columns: 1fr; } }
+  .image { aspect-ratio: 1; background: #eef4ef; border-radius: 12px; display: grid; place-items: center; font-size: 9rem; }
+  h1 { font-size: 1.7rem; margin: 0 0 8px; }
+  .price { font-size: 1.6rem; font-weight: 700; margin: 0 0 16px; }
+  .meta { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0 0 20px; padding: 16px 0; border-top: 1px solid #e5e5e5; border-bottom: 1px solid #e5e5e5; }
+  .meta dt { color: #666; }
+  .meta dd { margin: 0; }
+  form { display: grid; gap: 14px; }
+  label { font-weight: 600; display: block; margin-bottom: 4px; }
+  select, input[type=number] { padding: 8px 10px; font-size: 1rem; width: 100%; max-width: 260px; }
+  .buttons { display: flex; gap: 10px; margin-top: 6px; }
+  button { padding: 12px 20px; font-size: 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; }
+  .primary { background: #1a5d3a; color: #fff; border: 1px solid #1a5d3a; }
+  .secondary { background: #fff; color: #1a5d3a; border: 1px solid #1a5d3a; }
+  .status { min-height: 1.5em; color: #1a5d3a; font-weight: 600; margin: 0; }
+  .help { margin-top: 20px; background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 14px 16px; font-size: 0.95rem; }
+  .help a { font-weight: 700; color: #1a5d3a; }
+  .desc { margin-top: 48px; background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 24px; }
+  .desc h2 { margin-top: 0; font-size: 1.25rem; }
+  footer { background: #2b2b2b; color: #ddd; padding: 32px 0; font-size: 0.92rem; }
+  footer h2 { font-size: 1.1rem; color: #fff; margin: 0 0 12px; }
+  footer dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 16px; }
+  footer dt { font-weight: 700; color: #fff; }
+  footer dd { margin: 0; }
+  footer a { color: #fff; }
+  .copy { color: #999; font-size: 0.85rem; margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="products.html">하루마켓</a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="products.html">상품 목록</a></li>
+        <li><a href="cart.html">장바구니 (2)</a></li>
+        <li><a href="#customer-service">고객센터</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="breadcrumb" aria-label="현재 위치">
+    <ol>
+      <li><a href="products.html">전체 상품</a></li>
+      <li aria-current="page">핸드드립 원두 500g</li>
+    </ol>
+  </nav>
+
+  <div class="product">
+    <div class="image" role="img" aria-label="핸드드립 원두 상품 이미지">☕</div>
+
+    <div>
+      <h1>핸드드립 원두 500g</h1>
+      <p class="price">18,900원</p>
+
+      <dl class="meta">
+        <dt>원산지</dt><dd>에티오피아 예가체프</dd>
+        <dt>배송비</dt><dd>3,000원 (30,000원 이상 무료)</dd>
+        <dt>배송 예정</dt><dd>주문 후 1~2일 이내 출고</dd>
+      </dl>
+
+      <form id="buy-form">
+        <div>
+          <label for="grind">분쇄 방식</label>
+          <select id="grind" name="grind">
+            <option>홀빈 (분쇄 안 함)</option>
+            <option>핸드드립용</option>
+            <option>에스프레소용</option>
+            <option>프렌치프레스용</option>
+          </select>
+        </div>
+        <div>
+          <label for="qty">수량</label>
+          <input id="qty" name="qty" type="number" min="1" max="10" value="1">
+        </div>
+        <div class="buttons">
+          <button type="submit" class="secondary">장바구니 담기</button>
+          <button type="button" class="primary" onclick="location.href='cart.html'">바로 구매</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </form>
+
+      <div class="help">
+        상품에 대해 궁금한 점이 있으신가요?
+        <a href="#customer-service">고객센터에 문의하기</a> 또는 전화 <a href="tel:1234-5678">1234-5678</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="desc">
+    <h2>상품 설명</h2>
+    <p>꽃향과 시트러스 산미가 돋보이는 라이트 로스팅 원두입니다. 주문 후 로스팅하여 신선한 상태로 보내드립니다.</p>
+    <p>개봉 후에는 밀폐 용기에 담아 서늘한 곳에 보관하고, 2주 이내에 드시는 것을 권장합니다.</p>
+  </section>
+</main>
+
+<footer id="customer-service">
+  <div class="wrap">
+    <h2>고객센터</h2>
+    <dl>
+      <dt>전화</dt>
+      <dd><a href="tel:1234-5678">1234-5678</a></dd>
+      <dt>이메일</dt>
+      <dd><a href="mailto:help@example.com">help@example.com</a></dd>
+      <dt>1:1 채팅</dt>
+      <dd><a href="#">채팅 상담 시작하기</a></dd>
+      <dt>운영 시간</dt>
+      <dd>평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00, 주말·공휴일 휴무)</dd>
+    </dl>
+    <p class="copy">© 2026 하루마켓. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('buy-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var qty = document.getElementById('qty').value;
+    document.getElementById('status').textContent = '장바구니에 ' + qty + '개를 담았습니다.';
+  });
+</script>
+</body>
+</html>

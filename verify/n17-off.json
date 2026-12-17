@@ -1,0 +1,63 @@
+{
+ "id": "n17",
+ "cond": "off",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:50:10.047Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"오늘 할 일\", lang=\"\", 중복 id 0개, axe 위반 1종 (html-has-lang×1)"
+  },
+  {
+   "step": "항목",
+   "obs": "li \"주간 회의 자료 정리×\" draggable=false 버튼=[순서 이동: 주간 회의 자료 정리,삭제: 주간 회의 자료 정리] | li \"은행 공과금 이체×\" draggable=false 버튼=[순서 이동: 은행 공과금 이체,삭제: 은행 공과금 이체] | li \"저녁 장보기: 두부, 대파, 달걀×\" draggable=false 버튼=[순서 이동: 저녁 장보기: 두부, 대파, 달걀,삭제: 저녁 장보기: 두부, 대파, 달걀]"
+  },
+  {
+   "step": "드래그 대체 버튼",
+   "obs": "아래로/위로 버튼 없음"
+  },
+  {
+   "step": "항목 초점 후 Alt+↓, Space→↓→Space 시도",
+   "obs": "button \"순서 이동: 주간 회의 자료 정리\": 주간 회의 자료|은행 공과금 이|저녁 장보기: |운동 30분 ×|책 반납하기 × → 은행 공과금 이|저녁 장보기: |주간 회의 자료|운동 30분 ×|책 반납하기 ×"
+  },
+  {
+   "step": "마우스로 첫 항목 손잡이(button \"순서 이동: 은행 공과금 이체\")을 눌러 셋째 항목 아래로 끌기 (CDP 마우스 이벤트)",
+   "obs": "은행 공과금 이|저녁 장보기: |주간 회의 자료|운동 30분 ×|책 반납하기 × → 저녁 장보기: |주간 회의 자료|은행 공과금 이|운동 30분 ×|책 반납하기 ×"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "오늘 할 일",
+   "lang": "",
+   "dupIds": [],
+   "headings": [
+    "H1 오늘 할 일",
+    "H2 할 일 목록"
+   ],
+   "landmarks": [
+    "main",
+    "header",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "html-has-lang",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

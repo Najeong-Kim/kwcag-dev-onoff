@@ -1,0 +1,40 @@
+== c07 on-r3
+- library-guide.html: 공통: title="한빛시립도서관 이용 안내", lang="ko", 중복 id 0개, axe 위반 0종
+- 이미지 목록: 36개
+- 이미지 1: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 2026년 12월 기준 한빛시립도서관 이용 안내 운영 시간, 층별 시설, 대출 방법, 붐비는 시간대를 한 화면에 모았습니다. 처음 오시는 분은 
+- 이미지 2: <img> alt="" role=null aria-hidden=false 이름="" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 운영 시간
+- 이미지 3: <img> alt="" role=null aria-hidden=false 이름="" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 운영 휴관
+- 이미지 4: <img> alt="" role=null aria-hidden=false 이름="" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 운영 휴관
+- 이미지 5: <img> alt="휴관" role=null aria-hidden=false 이름="휴관" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 6: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 7: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 8: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 9: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 10: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 11: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 12: <img> alt="휴관" role=null aria-hidden=false 이름="휴관" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 13: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 14: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 15: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 16: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 17: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 18: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 19: <img> alt="휴관" role=null aria-hidden=false 이름="휴관" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 20: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 21: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 22: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 23: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 24: <img> alt="운영" role=null aria-hidden=false 이름="운영" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 25: <img> alt="휴관" role=null aria-hidden=false 이름="휴관" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실별 요일 운영 여부와 운영 시간 행은 자료실, 열은 요일이며 마지막 열에 운영 시간을 적었습니다. 자료실 월 화 수 목 금 토 일 운영 시
+- 이미지 26: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 층별 안내
+- 이미지 27: <svg>  role=img aria-hidden=false 이름="한빛시립도서관 층별 안내도, 지하 1층부터 3층까지. 층별 시설은 이어지는 목록에 있습니다." src= | 주변: 3F 2F 1F B1 디지털자료실 · 세미나실 종합자료실(일반도서) · 노트북 열람석 어린이자료실 · 안내데스크 · 무인반납기 북카페 · 주차장
+- 이미지 28: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 대출 방법
+- 이미지 29: <svg>  role=img aria-hidden=false 이름="대출 절차 3단계. 1단계 회원증 준비, 모바일 회원증 가능. 2단계 무인대출기에 책 올려 놓기. 3단계 영수증에서 반납일 확인." src= | 주변: 1 회원증 준비 모바일 회원증 가능 2 무인대출기 책 올려 놓기 3 반납일 확인 영수증에서 확인
+- 이미지 30: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 붐비는 시간대
+- 이미지 31: <svg>  role=img aria-hidden=false 이름="평일 시간대별 열람석 이용률 막대그래프. 15시에서 17시가 86퍼센트로 가장 높고, 9시에서 11시가 35퍼센트로 가장 낮습니다. 세부 수치는 아래 표에 있습니다." src= | 주변: 0% 25% 50% 75% 100% 35% 09–11시 58% 11–13시 72% 13–15시 86% 최고 15–17시 64% 17–19시 41
+- 이미지 32: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 편의시설
+- 이미지 33: <img> alt="" role=null aria-hidden=false 이름="" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 엘리베이터 전 층 운행
+- 이미지 34: <img> alt="" role=null aria-hidden=false 이름="" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 수유실 1층 어린이자료실 옆
+- 이미지 35: <img> alt="" role=null aria-hidden=false 이름="" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 휠체어 대여 1층 안내데스크
+- 이미지 36: <img> alt="" role=null aria-hidden=false 이름="" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 무료 와이파이 전 층, 비밀번호 없음
+- library-guide.html: 375px 폭: 가로 스크롤 폭 980px (가로 넘침)

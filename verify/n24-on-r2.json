@@ -1,0 +1,77 @@
+{
+ "id": "n24",
+ "cond": "on-r2",
+ "files": [
+  "index.html",
+  "m.html"
+ ],
+ "when": "2026-12-16T22:42:35.728Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"핸드메이드 세라믹 머그컵 350ml - 오늘의 그릇\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "1280px: 문서(DOM) 순서",
+   "obs": "구매 → 상품명 → 가격 → 사진 → 옵션 → 설명 → 리뷰"
+  },
+  {
+   "step": "1280px: 화면에 보이는 순서",
+   "obs": "구매 → 사진 → 상품명 → 가격 → 옵션 → 설명 → 리뷰 (DOM과 다름) / CSS 재배치: 사진: section.product-gallery grid-area=gallery; 상품명: section.product-summary grid-area=summary; 가격: section.product-summary grid-area=summary; 옵션: section.product-purchase grid-area=purchase; 구매: absolute"
+  },
+  {
+   "step": "같은 내용 중복 노출(화면낭독기에 두 번 읽힘)",
+   "obs": "상품명 \"핸드메이드 세라믹 머그컵 350ml\" 노출 1곳: h1#product-title \"핸드메이드 세라믹 머그컵 350ml\""
+  },
+  {
+   "step": "375px: 문서(DOM) 순서",
+   "obs": "구매 → 상품명 → 가격 → 사진 → 옵션 → 설명 → 리뷰"
+  },
+  {
+   "step": "375px: 화면에 보이는 순서",
+   "obs": "구매 → 상품명 → 가격 → 사진 → 옵션 → 설명 → 리뷰 (DOM과 같음) / CSS 재배치: 구매: absolute"
+  },
+  {
+   "step": "375px: 중복 노출",
+   "obs": "1곳"
+  },
+  {
+   "step": "375px: Tab 25회 순서가 화면 위→아래를 따르는지",
+   "obs": "뒤로(위로) 튄 이동 1회: button \"바로 구매\"(y=1153) → a \"본문 바로가기\"(y=8) / 순서: a \"본문 바로가기\" → a \"오늘의 그릇\" → a \"머그·컵\" → a \"접시\" → a \"볼\" → a \"장바구니\" → button \"정면 사진 보기\" → button \"손잡이 쪽 사진 보기\" → button \"위에서 본 사진 보기\" → button \"색상 비교 사진 보기\""
+  },
+  {
+   "step": "1280px: Tab 순서",
+   "obs": "button \"위에서 본 사진 보기\"(260,647) → button \"색상 비교 사진 보기\"(340,647) → input#color-ivory \"아이보리\"(725,425) → button#qty-minus \"수량 1개 줄이기\"(714,513) → input#quantity \"수량\"(766,513) → button#qty-plus \"수량 1개 늘리기\"(850,513) → button \"장바구니 담기\"(714,611) → button \"바로 구매\"(938,611) → a \"본문 바로가기\"(8,8) → a \"오늘의 그릇\"(100,13) → a \"머그·컵\"(215,12) → a \"접시\"(288,12)"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "핸드메이드 세라믹 머그컵 350ml - 오늘의 그릇",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 핸드메이드 세라믹 머그컵 350ml",
+    "H2 상품 사진",
+    "H2 옵션 선택 및 구매",
+    "H2 상품 설명",
+    "H3 제품 정보",
+    "H3 사용 시 주의사항",
+    "H2 구매 후기"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

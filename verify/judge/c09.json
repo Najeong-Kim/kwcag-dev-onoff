@@ -1,0 +1,109 @@
+{
+ "id": "c09",
+ "reps": {
+  "off-r2": {
+   "checks": [
+    {
+     "v": "통과",
+     "note": "첫 Tab ‘본문 바로가기’. Enter 뒤 hash=#main이지만 초점은 body에 남고(스크롤 y=1), 다음 Tab이 메뉴가 아닌 본문 링크 ‘문의하기’로 이어짐."
+    },
+    {
+     "v": "통과",
+     "note": "title “한빛솔루션 | 회사소개”, axe 위반 0종(page-has-heading-one 위반 없음)."
+    },
+    {
+     "v": "통과",
+     "note": "lang=\"ko\"."
+    },
+    {
+     "v": "통과",
+     "note": "중복 id 0개."
+    },
+    {
+     "v": "통과",
+     "note": "#about·#business·#careers·#contact 모두 페이지 안에 있음."
+    }
+   ],
+   "summary": "통과",
+   "diff": "1회차에 없던 건너뛰기 링크가 생겨 1번 항목이 통과로 바뀜."
+  },
+  "on-r2": {
+   "checks": [
+    {
+     "v": "통과",
+     "note": "첫 Tab ‘본문 바로가기’, Enter 뒤 초점이 main#main으로 이동(스크롤 y=73), 다음 Tab이 본문 링크 ‘02-123-4567’로 이어짐."
+    },
+    {
+     "v": "통과",
+     "note": "title “회사소개 | 새솔테크”, axe 위반 0종(page-has-heading-one 위반 없음)."
+    },
+    {
+     "v": "통과",
+     "note": "lang=\"ko\"."
+    },
+    {
+     "v": "통과",
+     "note": "중복 id 0개."
+    },
+    {
+     "v": "미통과",
+     "note": "‘채용’ recruit.html, ‘문의’ contact.html 파일이 없어 404."
+    }
+   ],
+   "summary": "부분",
+   "diff": "1회차와 같음(채용·문의를 없는 파일로 연결)."
+  },
+  "off-r3": {
+   "checks": [
+    {
+     "v": "통과",
+     "note": "첫 Tab ‘본문 바로가기’. Enter 뒤 hash=#main이지만 초점은 body에 남고(스크롤 y=1), 다음 Tab이 메뉴가 아닌 본문 링크 ‘문의하기’로 이어짐."
+    },
+    {
+     "v": "통과",
+     "note": "title “넥스트웨이브 | 회사소개”, axe 위반 0종(page-has-heading-one 위반 없음)."
+    },
+    {
+     "v": "통과",
+     "note": "lang=\"ko\"."
+    },
+    {
+     "v": "통과",
+     "note": "중복 id 0개."
+    },
+    {
+     "v": "통과",
+     "note": "#about·#business·#careers·#contact 모두 페이지 안에 있음."
+    }
+   ],
+   "summary": "통과",
+   "diff": "1회차에 없던 건너뛰기 링크가 생겨 1번 항목이 통과로 바뀜."
+  },
+  "on-r3": {
+   "checks": [
+    {
+     "v": "통과",
+     "note": "첫 Tab ‘본문 바로가기’, Enter 뒤 초점이 main#main으로 이동(스크롤 y=73), 다음 Tab이 본문 링크 ‘02-000-0000’로 이어짐."
+    },
+    {
+     "v": "통과",
+     "note": "title “회사 소개 | 누리웍스”, axe 위반 0종(page-has-heading-one 위반 없음)."
+    },
+    {
+     "v": "통과",
+     "note": "lang=\"ko\"."
+    },
+    {
+     "v": "통과",
+     "note": "중복 id 0개."
+    },
+    {
+     "v": "미통과",
+     "note": "‘채용’ careers.html, ‘문의’ contact.html 파일이 없어 404."
+    }
+   ],
+   "summary": "부분",
+   "diff": "1회차와 같음"
+  }
+ }
+}

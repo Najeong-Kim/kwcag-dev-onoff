@@ -1,0 +1,303 @@
+/* 색상 대비(흰 배경 #fff 기준, WCAG 상대 휘도 공식으로 계산)
+   --text   #1a1a1a  17.4:1
+   --muted  #555555   7.5:1
+   --accent #1d4ed8   6.7:1 (흰 글자/흰 배경 모두)
+   --sale   #b42318   6.5:1
+   --error  #b42318   6.5:1
+*/
+:root {
+  --text: #1a1a1a;
+  --muted: #555555;
+  --line: #d4d4d4;
+  --surface: #f5f5f4;
+  --accent: #1d4ed8;
+  --accent-dark: #1e3a8a;
+  --sale: #b42318;
+  --error: #b42318;
+  --focus: #1d4ed8;
+  --radius: 8px;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: #fff;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 초점 표시: 모든 조작 요소에 명확한 테두리 */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* 리뷰 바로가기 링크로 이동한 뒤 받는 초점(조작 요소 아님) */
+.product-reviews:focus { outline: none; }
+
+.product-page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ---------- 상단: 모바일 1열(HTML 순서 그대로) ---------- */
+.product-top {
+  display: grid;
+  gap: 20px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 4px 0 8px;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 8px;
+}
+.price-rate { color: var(--sale); font-weight: 700; font-size: 1.25rem; }
+.price-sale { font-weight: 700; font-size: 1.5rem; }
+.price-original { color: var(--muted); }
+
+.rating-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 0;
+  color: var(--muted);
+}
+.rating-summary a {
+  color: var(--accent);
+  text-decoration: underline;
+  padding: 4px 0;
+}
+.stars { color: #8a5a00; letter-spacing: 1px; }
+
+/* 갤러리 */
+.gallery-main {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+}
+.gallery-main img { width: 100%; }
+
+.gallery-thumbs {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.thumb {
+  display: block;
+  padding: 2px;
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+.thumb img { width: 64px; height: 64px; }
+/* 선택 상태: 색 + 두꺼운 테두리 + 체크 표시로 구분(색만으로 구분하지 않음) */
+.thumb[aria-pressed="true"] {
+  border-color: var(--text);
+  box-shadow: 0 0 0 1px var(--text);
+  position: relative;
+}
+.thumb[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--text);
+  border-radius: 50%;
+}
+
+/* 구매 영역 */
+.product-purchase {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.form-guide { margin: 0 0 12px; font-size: 0.875rem; color: var(--muted); }
+.required-mark { color: var(--error); font-weight: 700; }
+
+.field { margin-bottom: 16px; }
+.field label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.field select,
+.field input {
+  font: inherit;
+  color: var(--text);
+  min-height: 48px;
+  border: 1px solid #767676;
+  border-radius: 6px;
+  background: #fff;
+}
+.field select { width: 100%; padding: 0 12px; }
+
+.qty { display: inline-flex; align-items: stretch; gap: 4px; }
+.qty input {
+  width: 72px;
+  text-align: center;
+  padding: 0 4px;
+}
+.qty-btn {
+  min-width: 48px;
+  min-height: 48px;
+  font-size: 1.25rem;
+  border: 1px solid #767676;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.field-hint { margin: 6px 0 0; font-size: 0.875rem; color: var(--muted); }
+.field-error {
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--error);
+}
+/* 오류: 빨간 테두리 + 굵은 테두리 + 오류 문구(색만으로 알리지 않음) */
+[aria-invalid="true"] {
+  border-color: var(--error) !important;
+  border-width: 2px !important;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.btn {
+  min-height: 52px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 700;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.btn-primary {
+  color: #fff;
+  background: var(--accent);
+  border: 2px solid var(--accent);
+}
+.btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-secondary {
+  color: var(--accent);
+  background: #fff;
+  border: 2px solid var(--accent);
+}
+.btn-secondary:hover { background: #eff4ff; }
+
+.purchase-status { margin: 12px 0 0; font-weight: 600; }
+.purchase-status:empty { display: none; }
+
+/* ---------- 하단: 상품 설명 · 리뷰 ---------- */
+.product-description,
+.product-reviews {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 8px solid var(--surface);
+}
+h2 { margin: 0 0 12px; font-size: 1.25rem; }
+h3 { margin: 24px 0 8px; font-size: 1.0625rem; }
+.count { font-weight: 400; color: var(--muted); }
+
+.spec { margin: 0; border-top: 1px solid var(--line); }
+.spec div {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.spec dt { color: var(--muted); }
+.spec dd { margin: 0; }
+
+.review-list { list-style: none; margin: 16px 0 0; padding: 0; }
+.review {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.review p { margin: 0; }
+.review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+.review-author { font-weight: 600; }
+.review-date,
+.review-option { font-size: 0.875rem; color: var(--muted); }
+.review-option { margin: 2px 0 6px !important; }
+
+/* ---------- 데스크톱: 사진 왼쪽, 정보·구매 오른쪽 ---------- */
+@media (min-width: 900px) {
+  .product-page { padding: 32px 24px; }
+
+  .product-top {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "gallery summary"
+      "gallery purchase";
+    column-gap: 48px;
+    row-gap: 20px;
+    align-items: start;
+  }
+  .product-summary  { grid-area: summary; }
+  .product-gallery  { grid-area: gallery; }
+  .product-purchase { grid-area: purchase; }
+
+  h1 { font-size: 1.75rem; }
+  .thumb img { width: 72px; height: 72px; }
+}

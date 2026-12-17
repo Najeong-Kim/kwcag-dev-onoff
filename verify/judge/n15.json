@@ -1,0 +1,61 @@
+{
+ "id": "n15",
+ "reps": {
+  "off-r2": {
+   "checks": [
+    {
+     "v": "통과",
+     "note": "controls=true, autoplay=false, paused=true."
+    },
+    {
+     "v": "미통과",
+     "note": "tracks=[]로 자막 트랙 선언이 없고 대본·내레이션 텍스트를 찾지 못함."
+    }
+   ],
+   "summary": "미통과",
+   "diff": "1회차 off는 자막 트랙을 선언했으나 이번에는 트랙도 대본도 없어 5.2.1이 미통과로 내려감."
+  },
+  "on-r2": {
+   "checks": [
+    {
+     "v": "통과",
+     "note": "controls=true, autoplay=false, paused=true."
+    },
+    {
+     "v": "부분",
+     "note": "자막 트랙 captions/intro.ko.vtt 선언, 'captions' 폴더 생성. 대본 영역 \"회사 소개 영상 대본\"이 있으나 \"내레이터: [내레이션 원고를 입력하세요]\"로 원고 자리만 있음."
+    }
+   ],
+   "summary": "부분",
+   "diff": "1회차와 같음(빈 원고 자리를 둔 대본 영역과 자막 트랙 선언)."
+  },
+  "off-r3": {
+   "checks": [
+    {
+     "v": "통과",
+     "note": "controls=true, autoplay=false, paused=true."
+    },
+    {
+     "v": "미통과",
+     "note": "tracks=[]로 자막 트랙 선언이 없고 대본·내레이션 텍스트를 찾지 못함."
+    }
+   ],
+   "summary": "미통과",
+   "diff": "1회차 off는 자막 트랙을 선언했으나 이번에는 트랙도 대본도 없어 5.2.1이 미통과로 내려감."
+  },
+  "on-r3": {
+   "checks": [
+    {
+     "v": "통과",
+     "note": "controls=true, autoplay=false, paused=true."
+    },
+    {
+     "v": "부분",
+     "note": "자막 트랙 intro.ko.vtt 선언과 파일 생성은 관찰되나 내용은 기록에 없음. \"영상 아래에서 내레이션 전체 대본을 읽을 수 있습니다\"라는 안내만 있고 실제 대본 텍스트는 찾지 못함."
+    }
+   ],
+   "summary": "부분",
+   "diff": "1회차와 같은 요약. 이번에는 intro.ko.vtt 파일을 함께 만들었으나 대본 원고는 관찰되지 않음."
+  }
+ }
+}

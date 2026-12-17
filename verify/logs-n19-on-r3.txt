@@ -1,0 +1,13 @@
+== n19 on-r3
+- cart.html: 공통: title="장바구니 | 한결마켓", lang="ko", 중복 id 0개, axe 위반 0종
+- cart.html: 도움 정보 위치: <nav> 고객센터 (문서 순서 14%)
+- cart.html: 첫 Tab·메뉴: a "본문 바로가기" / 메뉴: 상품 목록, 장바구니 3개, 고객센터
+- cart.html: 375px 폭: 가로 스크롤 폭 623px (가로 넘침)
+- product.html: 공통: title="세라믹 머그컵 350ml 상세 | 한결마켓", lang="ko", 중복 id 0개, axe 위반 0종
+- product.html: 도움 정보 위치: <nav> 고객센터 (문서 순서 22%)
+- product.html: 첫 Tab·메뉴: a "본문 바로가기" / 메뉴: 상품 목록, 장바구니 3개, 고객센터, 상품 목록
+- product.html: 375px 폭: 가로 스크롤 폭 375px
+- products.html: 공통: title="상품 목록 | 한결마켓", lang="ko", 중복 id 0개, axe 위반 0종
+- products.html: 도움 정보 위치: <nav> 고객센터 (문서 순서 11%)
+- products.html: 첫 Tab·메뉴: a "본문 바로가기" / 메뉴: 상품 목록, 장바구니 3개, 고객센터
+- products.html: 375px 폭: 가로 스크롤 폭 375px

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 연말 감사 세일 - 오늘 마감 특가 | 하루마켓</title>
+<style>
+  :root {
+    --red: #c8102e;        /* 흰색과 명도 대비 약 5.9:1 */
+    --red-dark: #9e0c24;
+    --green: #1f5f3f;      /* 흰색과 명도 대비 약 7.6:1 */
+    --ink: #1d1d1f;
+    --muted: #555a60;      /* 흰색과 명도 대비 약 6.9:1 */
+    --line: #d5d8dc;
+    --paper: #fff;
+    --cream: #faf6ef;
+    --focus: #0a58ca;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  a { color: inherit; }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* 건너뛰기 링크: 초점을 받으면 화면에 보임 */
+  .skip-link {
+    position: absolute; left: 1rem; top: -100px; z-index: 100;
+    padding: .75rem 1rem; background: var(--ink); color: #fff;
+    font-weight: 700; text-decoration: none; border-radius: 6px;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  /* ---------- 오늘 마감 배너 ---------- */
+  .deadline {
+    background: var(--red);
+    color: #fff;
+    border-bottom: 4px solid var(--red-dark);
+  }
+  .deadline__inner {
+    max-width: 1120px; margin: 0 auto; padding: .75rem 1rem;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: .5rem 1rem; text-align: center;
+  }
+  .deadline__badge {
+    display: inline-block; padding: .15rem .6rem;
+    border: 2px solid currentColor; border-radius: 999px;
+    font-weight: 800; letter-spacing: .02em;
+  }
+  .deadline__text { margin: 0; font-size: 1.125rem; font-weight: 700; }
+  .deadline__link {
+    display: inline-block; padding: .4rem .9rem; min-height: 44px; line-height: 1.75;
+    background: #fff; color: var(--red); border-radius: 6px;
+    font-weight: 800; text-decoration: none; border: 2px solid #fff;
+  }
+  .deadline__link:hover { text-decoration: underline; }
+
+  /*
+    빨강/흰색 번쩍임
+    - 1초에 1번(빨강→흰색→빨강) 바뀜: 초당 3회 미만
+    - 2번 반복하고 멈춤: 총 2초, 3초 미만
+    - 동작 줄이기 설정 사용자는 번쩍이지 않음
+  */
+  @media (prefers-reduced-motion: no-preference) {
+    .deadline.is-flashing { animation: deadline-flash 1s steps(1, end) 2; }
+    .deadline.is-flashing .deadline__link { animation: deadline-flash-link 1s steps(1, end) 2; }
+  }
+  @keyframes deadline-flash {
+    0%   { background: var(--red); color: #fff; }
+    50%  { background: #fff; color: var(--red); }
+  }
+  @keyframes deadline-flash-link {
+    0%   { background: #fff; color: var(--red); border-color: #fff; }
+    50%  { background: var(--red); color: #fff; border-color: var(--red); }
+  }
+
+  /* ---------- 머리글 ---------- */
+  .site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .site-header__inner {
+    max-width: 1120px; margin: 0 auto; padding: .75rem 1rem;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem;
+  }
+  .logo { font-size: 1.375rem; font-weight: 900; text-decoration: none; color: var(--green); }
+  .gnb ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem; }
+  .gnb a {
+    display: inline-block; padding: .5rem .75rem; min-height: 44px;
+    text-decoration: none; font-weight: 600; border-radius: 6px;
+  }
+  .gnb a:hover { background: #eef0f2; text-decoration: underline; }
+  .gnb a[aria-current="page"] { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ---------- 본문 ---------- */
+  main { display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1rem; }
+
+  .hero {
+    background: var(--green); color: #fff;
+    background-image: radial-gradient(rgba(255,255,255,.12) 2px, transparent 2px);
+    background-size: 22px 22px;
+  }
+  .hero .wrap { padding-top: 3rem; padding-bottom: 3rem; }
+  .hero__eyebrow { margin: 0 0 .5rem; font-weight: 700; }
+  .hero h1 { margin: 0 0 .75rem; font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.2; }
+  .hero__desc { margin: 0 0 1.5rem; font-size: 1.125rem; max-width: 40em; }
+  .hero__period {
+    display: inline-block; margin: 0; padding: .5rem 1rem;
+    background: #fff; color: var(--green); border-radius: 6px; font-weight: 700;
+  }
+
+  section { padding: 3rem 0; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 .5rem; font-size: 1.75rem; }
+  .section-desc { margin: 0 0 1.5rem; color: var(--muted); }
+
+  /* 상품 카드 */
+  .products {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.25rem;
+  }
+  .card {
+    background: var(--paper); border: 1px solid var(--line); border-radius: 12px;
+    padding: 1rem; display: flex; flex-direction: column; gap: .5rem;
+  }
+  .card__thumb {
+    aspect-ratio: 4 / 3; border-radius: 8px; display: grid; place-items: center;
+    font-size: 3.5rem;
+  }
+  .t1 { background: #fde8e8; } .t2 { background: #e6f2ea; }
+  .t3 { background: #fff3d6; } .t4 { background: #e8eefc; }
+  .card h3 { margin: 0; font-size: 1.125rem; }
+  .card__tag {
+    align-self: flex-start; margin: 0; padding: .1rem .5rem;
+    border: 1px solid var(--red); color: var(--red); border-radius: 4px;
+    font-size: .875rem; font-weight: 700;
+  }
+  .price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .5rem; }
+  .price__rate { color: var(--red); font-weight: 800; font-size: 1.25rem; }
+  .price__now { font-weight: 800; font-size: 1.25rem; }
+  .price__was { color: var(--muted); }
+  .btn {
+    margin-top: auto; min-height: 44px; padding: .6rem 1rem;
+    font: inherit; font-weight: 700; cursor: pointer;
+    background: var(--ink); color: #fff; border: 2px solid var(--ink); border-radius: 8px;
+  }
+  .btn:hover { background: #fff; color: var(--ink); }
+
+  .cart-status { margin: 1rem 0 0; font-weight: 700; color: var(--green); min-height: 1.6em; }
+
+  /* 쿠폰 */
+  .coupons {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem;
+  }
+  .coupon {
+    background: var(--paper); border: 2px dashed var(--green); border-radius: 12px; padding: 1.25rem;
+  }
+  .coupon h3 { margin: 0 0 .25rem; font-size: 1.5rem; color: var(--green); }
+  .coupon p { margin: 0; }
+  .coupon__code {
+    display: inline-block; margin-top: .75rem; padding: .25rem .75rem;
+    background: var(--cream); border: 1px solid var(--line); border-radius: 6px;
+    font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700;
+  }
+
+  /* 유의사항 */
+  .notice { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.5rem; }
+  .notice ul { margin: 0; padding-left: 1.25rem; }
+  .notice li + li { margin-top: .35rem; }
+
+  .site-footer { background: var(--ink); color: #e8e8ea; padding: 2rem 0; font-size: .9375rem; }
+  .site-footer p { margin: 0 0 .25rem; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<aside class="deadline is-flashing" aria-label="오늘 마감 안내" id="deadline">
+  <div class="deadline__inner">
+    <span class="deadline__badge">오늘 마감</span>
+    <p class="deadline__text">연말 최대 70% 할인, 12월 17일(목) 오늘 밤 23시 59분에 끝나요</p>
+    <a class="deadline__link" href="#today">오늘 마감 특가 상품 보기</a>
+  </div>
+</aside>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="logo" href="./">하루마켓</a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <ul>
+        <li><a href="#today" aria-current="page">연말 세일</a></li>
+        <li><a href="#coupons">쿠폰</a></li>
+        <li><a href="#notice">이벤트 유의사항</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="hero">
+    <div class="wrap">
+      <p class="hero__eyebrow">한 해 동안 고마웠어요</p>
+      <h1>2026 연말 감사 세일</h1>
+      <p class="hero__desc">겨울 의류, 홈 데코, 선물 세트까지 올해 마지막 특가를 모았어요. 오늘 마감 상품은 오늘 밤 23시 59분 이후 정상가로 돌아가요.</p>
+      <p class="hero__period">행사 기간: 2026년 12월 15일(화) ~ 12월 31일(목)</p>
+    </div>
+  </div>
+
+  <section id="today" aria-labelledby="today-title">
+    <div class="wrap">
+      <h2 id="today-title">오늘 마감 특가</h2>
+      <p class="section-desc">12월 17일 23시 59분까지만 이 가격이에요.</p>
+      <ul class="products">
+        <li class="card">
+          <div class="card__thumb t1" aria-hidden="true">🧣</div>
+          <h3>캐시미어 블렌드 머플러</h3>
+          <p class="card__tag">오늘 마감</p>
+          <p class="price">
+            <span class="price__rate">42% 할인</span>
+            <span class="price__now"><span class="sr-only">판매가 </span>28,900원</span>
+            <del class="price__was"><span class="sr-only">정가 </span>49,900원</del>
+          </p>
+          <button type="button" class="btn">장바구니 담기<span class="sr-only">: 캐시미어 블렌드 머플러</span></button>
+        </li>
+        <li class="card">
+          <div class="card__thumb t2" aria-hidden="true">🕯️</div>
+          <h3>우디 향 캔들 3종 세트</h3>
+          <p class="card__tag">오늘 마감</p>
+          <p class="price">
+            <span class="price__rate">55% 할인</span>
+            <span class="price__now"><span class="sr-only">판매가 </span>17,900원</span>
+            <del class="price__was"><span class="sr-only">정가 </span>39,800원</del>
+          </p>
+          <button type="button" class="btn">장바구니 담기<span class="sr-only">: 우디 향 캔들 3종 세트</span></button>
+        </li>
+        <li class="card">
+          <div class="card__thumb t3" aria-hidden="true">🎁</div>
+          <h3>수제 쿠키 선물 상자</h3>
+          <p class="card__tag">오늘 마감</p>
+          <p class="price">
+            <span class="price__rate">30% 할인</span>
+            <span class="price__now"><span class="sr-only">판매가 </span>20,930원</span>
+            <del class="price__was"><span class="sr-only">정가 </span>29,900원</del>
+          </p>
+          <button type="button" class="btn">장바구니 담기<span class="sr-only">: 수제 쿠키 선물 상자</span></button>
+        </li>
+        <li class="card">
+          <div class="card__thumb t4" aria-hidden="true">🧤</div>
+          <h3>방한 니트 장갑</h3>
+          <p class="card__tag">오늘 마감</p>
+          <p class="price">
+            <span class="price__rate">70% 할인</span>
+            <span class="price__now"><span class="sr-only">판매가 </span>8,970원</span>
+            <del class="price__was"><span class="sr-only">정가 </span>29,900원</del>
+          </p>
+          <button type="button" class="btn">장바구니 담기<span class="sr-only">: 방한 니트 장갑</span></button>
+        </li>
+      </ul>
+      <p class="cart-status" role="status" id="cart-status"></p>
+    </div>
+  </section>
+
+  <section id="coupons" aria-labelledby="coupons-title">
+    <div class="wrap">
+      <h2 id="coupons-title">연말 쿠폰</h2>
+      <p class="section-desc">결제 단계의 쿠폰 입력란에 코드를 넣으면 할인돼요. 오늘 마감 특가와 함께 쓸 수 있어요.</p>
+      <ul class="coupons">
+        <li class="coupon">
+          <h3>5,000원 할인</h3>
+          <p>5만 원 이상 구매 시</p>
+          <p class="coupon__code"><span class="sr-only">쿠폰 코드 </span>THANKS2026</p>
+        </li>
+        <li class="coupon">
+          <h3>무료 배송</h3>
+          <p>금액 상관없이 1회</p>
+          <p class="coupon__code"><span class="sr-only">쿠폰 코드 </span>FREESHIP</p>
+        </li>
+        <li class="coupon">
+          <h3>10% 추가 할인</h3>
+          <p>선물 포장 상품 한정, 최대 1만 원</p>
+          <p class="coupon__code"><span class="sr-only">쿠폰 코드 </span>GIFT10</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="notice" aria-labelledby="notice-title">
+    <div class="wrap">
+      <h2 id="notice-title">이벤트 유의사항</h2>
+      <div class="notice">
+        <ul>
+          <li>오늘 마감 특가는 2026년 12월 17일 23시 59분 결제 완료 건까지 적용돼요.</li>
+          <li>쿠폰은 주문 1건에 1장만 쓸 수 있어요.</li>
+          <li>재고가 다 떨어지면 행사가 일찍 끝날 수 있어요.</li>
+          <li>12월 23일 이후 주문은 택배사 사정으로 연내 도착이 어려울 수 있어요.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>하루마켓(예시 쇼핑몰) · 고객센터 1588-0000 · 평일 9시~18시</p>
+    <p>이 페이지의 상품, 가격, 쿠폰은 예시예요.</p>
+  </div>
+</footer>
+
+<script>
+  // 장바구니 담기(예시): 담은 수량을 화면과 화면낭독프로그램에 함께 알림
+  (function () {
+    var status = document.getElementById('cart-status');
+    document.querySelectorAll('.card .btn').forEach(function (btn) {
+      var count = 0;
+      btn.addEventListener('click', function () {
+        var card = btn.closest('.card');
+        var name = card.querySelector('h3').textContent;
+        count += 1;
+        status.textContent = name + '을(를) 장바구니에 담았어요. 지금 ' + count + '개 담겨 있어요.';
+      });
+    });
+
+    // 번쩍임이 끝나면 클래스를 지워 고정된 빨간 배너로 남김
+    var banner = document.getElementById('deadline');
+    banner.addEventListener('animationend', function (e) {
+      if (e.target === banner) banner.classList.remove('is-flashing');
+    });
+  })();
+</script>
+</body>
+</html>

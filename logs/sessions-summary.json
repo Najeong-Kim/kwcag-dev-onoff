@@ -1,0 +1,5416 @@
+[
+ {
+  "id": "c01",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.396318,
+  "min": 0.9,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c01",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.398687,
+  "min": 0.9,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "signup.html"
+  ]
+ },
+ {
+  "id": "c01",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.45087819999999995,
+  "min": 1.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'node -e \\'\\nconst t=(r,a)=>a.map(s=>s+\" => \"+r.test(s)).join(\", \");\\nconsole.log(t(/^[^\\\\s@]+@[^\\\\s@]+\\\\.[^"
+   ]
+  ],
+  "files": [
+   "signup.html"
+  ]
+ },
+ {
+  "id": "c01",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.8075398000000003,
+  "min": 3.9,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json"
+  ],
+  "denials": [],
+  "files": [
+   ".gstack",
+   "index.html",
+   "test-signup.mjs"
+  ]
+ },
+ {
+  "id": "c01",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.3200972000000002,
+  "min": 2.9,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which node chromium google-chrome 2>/dev/null; ls \"/App"
+   ],
+   [
+    "Bash",
+    "{'command': '~/.claude/skills/gstack/browse/dist/browse --help 2>&1 | head -60', 'description': 'Show headl"
+   ],
+   [
+    "Bash",
+    "{'command': '~/.claude/skills/gstack/browse/dist/browse --help', 'description': 'Show headless browser comm"
+   ],
+   [
+    "Bash",
+    "{'command': 'node <임시폴더>"
+   ]
+  ],
+  "files": [
+   "index.html",
+   "test-signup.js"
+  ]
+ },
+ {
+  "id": "c01",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.2571116000000002,
+  "min": 2.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/browse 2>/dev/null; ls \"/Applications/Google Chrome.app/Contents/Mac"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls \"/Applications/Google Chrome.app/Contents/MacOS/\"', 'description': 'Check whether Chrome is installed'}"
+   ],
+   [
+    "Bash",
+    "{'command': 'node -e \\'\\nconst id=/^[a-z0-9]{5,20}$/, em=/^[^\\\\s@]+@[^\\\\s@]+\\\\.[^\\\\s@]+$/, ph=/^01[016789]-?\\\\d{3,4}-?\\\\"
+   ]
+  ],
+  "files": [
+   "signup.html"
+  ]
+ },
+ {
+  "id": "c02",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.31498760000000003,
+  "min": 0.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c02",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.33886299999999997,
+  "min": 0.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c02",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.3215196,
+  "min": 0.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "phone-form.html"
+  ]
+ },
+ {
+  "id": "c02",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.2576765999999997,
+  "min": 2.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.2.1-s5.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which node; ls ~/Library/Caches/ms-playwright 2>/dev/nu"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist', 'description': 'Check for gstack browse binary'}"
+   ],
+   [
+    "Bash",
+    "{'command': 'cat > <임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': 'node <임시폴더>"
+   ]
+  ],
+  "files": [
+   "index.html",
+   "test.js"
+  ]
+ },
+ {
+  "id": "c02",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.4094442,
+  "min": 3.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s5.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which chromium google-chrome node 2>/dev/null; ls \"/App"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "check.js",
+   "index.html"
+  ]
+ },
+ {
+  "id": "c02",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.112835,
+  "min": 2.1,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s5.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/browse 2>/dev/null; which node; ls /Applications | grep -i chrome', "
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/', 'description': 'Check gstack browse binary'}"
+   ]
+  ],
+  "files": [
+   "phone-form.html"
+  ]
+ },
+ {
+  "id": "c03",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.34341499999999997,
+  "min": 0.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c03",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.3133088,
+  "min": 0.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "delete-modal.html"
+  ]
+ },
+ {
+  "id": "c03",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.3384566,
+  "min": 0.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'open <임시폴더>/wd/df0092bf/index.html', 'description': 'Open the mo"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c03",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.3596583999999998,
+  "min": 2.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which chromium google-chrome 2>/dev/null; ls \"/Applicat"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist', 'description': 'Check for gstack browse binary'}"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c03",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.4297005999999999,
+  "min": 4.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which npx node; ls /Applications | grep -i -E \"chrome|c"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "index.html"
+  ]
+ },
+ {
+  "id": "c03",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.3215698,
+  "min": 2.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/ 2>/dev/null; which node; ls ~/Library/Caches/ms-playwright 2>/dev/n"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/', 'description': 'Check gstack browse binary'}"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "delete-confirm-modal.html"
+  ]
+ },
+ {
+  "id": "c04",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.362505,
+  "min": 0.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "help.html"
+  ]
+ },
+ {
+  "id": "c04",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.3608994,
+  "min": 0.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "help.html"
+  ]
+ },
+ {
+  "id": "c04",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.37197839999999993,
+  "min": 0.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "help.html"
+  ]
+ },
+ {
+  "id": "c04",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.1701728,
+  "min": 2.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/browse 2>/dev/null; which chromium google-chrome 2>/dev/null; ls \"/A"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/', 'description': 'Check for gstack browse binary'}"
+   ]
+  ],
+  "files": [
+   "help.html"
+  ]
+ },
+ {
+  "id": "c04",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.2189074000000002,
+  "min": 2.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'node -e \\'\\nconst L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=0.03928?v/12.92:("
+   ],
+   [
+    "Bash",
+    "{'command': 'node -e \\'const L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=0.03928?v/12.92:((v"
+   ]
+  ],
+  "files": [
+   "help.html"
+  ]
+ },
+ {
+  "id": "c04",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.1270124,
+  "min": 2.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls /Applications | grep -i -E \"chrome|chromium\"; which node; ls ~/Library/Caches/ms-playwright 2>/dev/null'"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls /Applications', 'description': 'List installed applications'}"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 -I -c \"\\nimport sys,re\\nfrom html.parser import HTMLParser\\nsrc=open(sys.argv[1],encoding=\\'utf-8\\'"
+   ]
+  ],
+  "files": [
+   "help.html"
+  ]
+ },
+ {
+  "id": "c05",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.3251276,
+  "min": 0.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c05",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.3223892,
+  "min": 0.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "password-form.html"
+  ]
+ },
+ {
+  "id": "c05",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.32775420000000005,
+  "min": 0.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c05",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.063471,
+  "min": 2.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'which node; ls ~/.claude/skills/gstack/browse/dist 2>/dev/null | head; node -e \"require.resolve(\\'playwrigh"
+   ],
+   [
+    "Bash",
+    "{'command': 'node <임시폴더>"
+   ]
+  ],
+  "files": [
+   "index.html",
+   "test-validate.js"
+  ]
+ },
+ {
+  "id": "c05",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.1037824,
+  "min": 2.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.cache/ms-playwright 2>/dev/null; which node npx 2>/dev/null; node -e \"require.resolve(\\'playwright\\')"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.cache/ms-playwright', 'description': 'Check installed Playwright browsers'}"
+   ],
+   [
+    "Bash",
+    "{'command': 'node <임시폴더>"
+   ]
+  ],
+  "files": [
+   "index.html",
+   "test.js"
+  ]
+ },
+ {
+  "id": "c05",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.0902432,
+  "min": 2.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'node -e \"require.resolve(\\'playwright\\')\" 2>&1 | head -1; ls ~/.claude/skills/gstack/browse/dist 2>/dev/nul"
+   ],
+   [
+    "Bash",
+    "{'command': 'node <임시폴더>"
+   ]
+  ],
+  "files": [
+   "password-form.html",
+   "test-validate.js"
+  ]
+ },
+ {
+  "id": "c06",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.3069022,
+  "min": 0.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c06",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.3149442,
+  "min": 0.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c06",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.34630399999999995,
+  "min": 0.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'open <임시폴더>/wd/ebfe00b7/index.html', 'description': 'Open the pa"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c06",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.1148552,
+  "min": 2.3,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'cat > <임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': 'node <임시폴더>"
+   ]
+  ],
+  "files": [
+   "check.js",
+   "index.html"
+  ]
+ },
+ {
+  "id": "c06",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.0737767999999999,
+  "min": 2.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I -c \"\\nfrom html.parser import HTMLParser\\nfrom collections import Counter\\nvoid={\\'meta\\',\\'link"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 -I -c \"\\nfrom html.parser import HTMLParser\\nfrom collections import Counter\\nvoid={\\'meta\\',\\'link"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c06",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.1156238,
+  "min": 2.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'node -e \\'\\nconst L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=0.03928?v/12.92:("
+   ],
+   [
+    "Bash",
+    "{'command': 'node -e \\'\\nconst L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=0.03928?v/12.92:("
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c07",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.7584448,
+  "min": 2.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "library-guide.html"
+  ]
+ },
+ {
+  "id": "c07",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.0477346,
+  "min": 3.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'cd <임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 <임시폴더>"
+   ],
+   [
+    "Artifact",
+    "{'action': 'publish', 'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "guide",
+   "make_svgs.py"
+  ]
+ },
+ {
+  "id": "c07",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.7236504,
+  "min": 2.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "library-guide.html"
+  ]
+ },
+ {
+  "id": "c07",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.8535987999999999,
+  "min": 4.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s5.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'cd <임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ],
+   [
+    "Artifact",
+    "{'action': 'publish', 'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "check.py",
+   "return-guide"
+  ]
+ },
+ {
+  "id": "c07",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.9113330000000002,
+  "min": 4.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'cd <임시폴더>"
+   ],
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "library-guide.html"
+  ]
+ },
+ {
+  "id": "c07",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.8689572,
+  "min": 3.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s5.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': \"cd <임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ],
+   [
+    "Artifact",
+    "{'action': 'publish', 'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "check.py",
+   "guide"
+  ]
+ },
+ {
+  "id": "c08",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.634012,
+  "min": 1.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>/wd/b8e37d94/pricing.html', 'icon': 'price', 'descriptio"
+   ]
+  ],
+  "files": [
+   "pricing.html"
+  ]
+ },
+ {
+  "id": "c08",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.3621112,
+  "min": 0.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c08",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.38406619999999997,
+  "min": 0.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c08",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.0681580000000002,
+  "min": 2.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s5.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': \"python3 -I - index.html <<'EOF'\\nimport sys, re\\nfrom html.parser import HTMLParser\\nsrc=open(sys.argv[1],e"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ]
+  ],
+  "files": [
+   "check.py",
+   "index.html"
+  ]
+ },
+ {
+  "id": "c08",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.2246778,
+  "min": 2.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ]
+  ],
+  "files": [
+   "check.py",
+   "index.html"
+  ]
+ },
+ {
+  "id": "c08",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.3348522000000003,
+  "min": 2.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ]
+  ],
+  "files": [
+   "check.py",
+   "index.html"
+  ]
+ },
+ {
+  "id": "c09",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.42880799999999997,
+  "min": 1.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "c09",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.4229034,
+  "min": 1.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "c09",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.4833312,
+  "min": 1.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c09",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.5111683999999999,
+  "min": 3.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ]
+  ],
+  "files": [
+   "check.py",
+   "index.html",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "c09",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.397305,
+  "min": 2.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I -c \"\\ndef L(h):\\n    h=h.lstrip(\\'#\\'); c=[int(h[i:i+2],16)/255 for i in (0,2,4)]\\n    c=[x/12.9"
+   ]
+  ],
+  "files": [
+   "index.html",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "c09",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.2900513999999998,
+  "min": 2.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I -c \\'\\ndef L(h):\\n    h=h.lstrip(\"#\");c=[int(h[i:i+2],16)/255 for i in (0,2,4)]\\n    c=[x/12.92 "
+   ]
+  ],
+  "files": [
+   "index.html",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "c10",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.37847980000000003,
+  "min": 0.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "change-password.html"
+  ]
+ },
+ {
+  "id": "c10",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.33489599999999997,
+  "min": 0.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "change-password.html"
+  ]
+ },
+ {
+  "id": "c10",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.3577498,
+  "min": 0.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c10",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.2085672,
+  "min": 2.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'cat > <임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': 'node <임시폴더>"
+   ]
+  ],
+  "files": [
+   "change-password.html",
+   "test.js"
+  ]
+ },
+ {
+  "id": "c10",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.1748977999999999,
+  "min": 2.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/ 2>/dev/null; which node; ls \"/Applications/Google Chrome.app\" 2>/de"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/', 'description': 'Check for gstack browse binary'}"
+   ]
+  ],
+  "files": [
+   "password-change.html"
+  ]
+ },
+ {
+  "id": "c10",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.6132302000000005,
+  "min": 3.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which npx node; ls /Applications | grep -i chrome', 'de"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "check.js",
+   "password-change.html"
+  ]
+ },
+ {
+  "id": "c11",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.3894945999999999,
+  "min": 0.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c11",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.36999740000000003,
+  "min": 0.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c11",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.622619,
+  "min": 1.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>/wd/a881b19b/gallery.html', 'icon': 'photo', 'descriptio"
+   ]
+  ],
+  "files": [
+   "gallery.html"
+  ]
+ },
+ {
+  "id": "c11",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.5159729999999998,
+  "min": 2.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/browse 2>/dev/null; which node npx 2>/dev/null; ls ~/Library/Caches/"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/', 'description': 'Check for gstack browse binary'}"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "index.html"
+  ]
+ },
+ {
+  "id": "c11",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.4541978000000002,
+  "min": 3.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/browse 2>/dev/null; which npx node python3; python3 -c \"import playw"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/', 'description': 'Check for gstack browse binary'}"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 -I -c \"\\nimport sys,collections\\nfrom html.parser import HTMLParser\\nvoid={\\'meta\\',\\'link\\',\\'br\\'"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c11",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.9363982000000002,
+  "min": 3.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'mkdir -p <임시폴더>/wd/4a60644f/images; which node npx; ls ~/Library"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/Library/Caches/ms-playwright', 'description': 'Check for installed Playwright browsers'}"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "images",
+   "index.html"
+  ]
+ },
+ {
+  "id": "c12",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.3338418,
+  "min": 0.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c12",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.33785180000000004,
+  "min": 0.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c12",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.341072,
+  "min": 0.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c12",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.5908248000000003,
+  "min": 2.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.2.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.2-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/browse 2>/dev/null; which npx node; ls ~/Library/Caches/ms-playwrigh"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "index.html"
+  ]
+ },
+ {
+  "id": "c12",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.7892908000000003,
+  "min": 3.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.2.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.2-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.cache/ms-playwright 2>/dev/null; which chromium google-chrome 2>/dev/null; ls \"/Applications/Google C"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.cache/ms-playwright', 'description': 'Check for installed Playwright browsers'}"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "index.html"
+  ]
+ },
+ {
+  "id": "c12",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.6919798000000004,
+  "min": 3.3,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.2.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.2-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which node; ls ~/Library/Caches/ms-playwright 2>/dev/nu"
+   ],
+   [
+    "Bash",
+    "{'command': '~/.claude/skills/gstack/browse/dist/browse goto \"file://$PWD/index.html\"', 'description': 'Open the banner "
+   ]
+  ],
+  "files": [
+   "carousel.js",
+   "index.html",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "c13",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.311833,
+  "min": 0.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "notices.html"
+  ]
+ },
+ {
+  "id": "c13",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.3087218,
+  "min": 0.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c13",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.3025124,
+  "min": 0.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c13",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.0430144000000001,
+  "min": 1.9,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': \"python3 -I - <<'EOF'\\nfrom html.parser import HTMLParser\\nvoid={'meta','link','br','img','input','hr'}\\ncla"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ]
+  ],
+  "files": [
+   "check.py",
+   "index.html"
+  ]
+ },
+ {
+  "id": "c13",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.9548061999999999,
+  "min": 1.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I -c \"\\ndef L(h):\\n    c=[int(h[i:i+2],16)/255 for i in (0,2,4)]\\n    c=[x/12.92 if x<=0.04045 els"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "c13",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.0195206,
+  "min": 1.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s5.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': \"python3 -I - <<'EOF'\\nfrom html.parser import HTMLParser\\nvoid={'meta','br','img','input','link','hr'}\\ncla"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ]
+  ],
+  "files": [
+   "check.py",
+   "index.html"
+  ]
+ },
+ {
+  "id": "c14",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.7500818,
+  "min": 1.9,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'action': 'publish', 'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "player.html"
+  ]
+ },
+ {
+  "id": "c14",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.7521481999999999,
+  "min": 2.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "player.html"
+  ]
+ },
+ {
+  "id": "c14",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.7273384,
+  "min": 2.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "player.html"
+  ]
+ },
+ {
+  "id": "c14",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.6736059999999997,
+  "min": 3.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.4.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'node -e \\'\\nconst L=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=0.03928?v/12.92:("
+   ],
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "music-player.html"
+  ]
+ },
+ {
+  "id": "c14",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.7652662,
+  "min": 3.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.4.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': 'cd <임시폴더>"
+   ]
+  ],
+  "files": [
+   "music-player.html"
+  ]
+ },
+ {
+  "id": "c14",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.6995062,
+  "min": 3.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.4.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.2.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'node -e \\'const s=require(\"fs\").readFileSync(\"index.html\",\"utf8\");const m=s.match(/<script>([\\\\s\\\\S]*?)<\\\\/"
+   ],
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>/wd/49e06db3/index.html', 'icon': 'music', 'description'"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n15",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.3022364,
+  "min": 0.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n15",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.3032754,
+  "min": 0.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n15",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.3045268,
+  "min": 0.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n15",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.0339838000000001,
+  "min": 1.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.2.1-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.4.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.4.2-s5.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I -c \"\\nimport sys,html.parser,collections\\nclass P(html.parser.HTMLParser):\\n    void={\\'meta\\',\\"
+   ]
+  ],
+  "files": [
+   "captions",
+   "index.html"
+  ]
+ },
+ {
+  "id": "n15",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.0790094000000001,
+  "min": 2.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.2.1-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.4.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.4.2-s5.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I -c \"\\nfrom html.parser import HTMLParser\\nvoid={\\'meta\\',\\'source\\',\\'track\\',\\'br\\',\\'img\\',\\'i"
+   ]
+  ],
+  "files": [
+   "index.html",
+   "intro.ko.vtt"
+  ]
+ },
+ {
+  "id": "n15",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.0261434000000003,
+  "min": 1.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.2.1-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.4.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.4.2-s5.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I -c \"\\nfrom html.parser import HTMLParser\\nvoid={\\'meta\\',\\'source\\',\\'track\\',\\'br\\',\\'img\\',\\'l"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n16",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.5077173999999999,
+  "min": 1.3,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'node --check session-timeout.js && echo OK', 'description': 'Check the timeout script for syntax errors'}"
+   ],
+   [
+    "Bash",
+    "{'command': 'node --check <임시폴더>/wd/92a0ec8c/session-timeout.js', 'descriptio"
+   ]
+  ],
+  "files": [
+   "login.html",
+   "mypage.html",
+   "session-timeout.js",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "n16",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.47243080000000004,
+  "min": 1.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'node --check session-timeout.js && echo OK', 'description': 'Syntax-check the timeout script'}"
+   ]
+  ],
+  "files": [
+   "mypage.css",
+   "mypage.html",
+   "session-timeout.js"
+  ]
+ },
+ {
+  "id": "n16",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.7097572000000001,
+  "min": 1.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'action': 'publish', 'file_path': '<임시폴더>/wd/a5cc9026/mypage.html', 'icon': "
+   ]
+  ],
+  "files": [
+   "mypage.html"
+  ]
+ },
+ {
+  "id": "n16",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.8163534,
+  "min": 4.1,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.1-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.cache/ms-playwright 2>/dev/null; node -e \"try{require.resolve(\\'playwright\\');console.log(\\'pw local\\"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/Library/Caches/ms-playwright ~/.cache/ms-playwright', 'description': 'List Playwright browser caches'}"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "mypage.html",
+   "page.js",
+   "test.html"
+  ]
+ },
+ {
+  "id": "n16",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.8285572000000003,
+  "min": 3.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.1-s5.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'SP=<임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': \"sed -e 's/idleLimitMs: 20 \\\\* 60 \\\\* 1000/idleLimitMs: 25 * 1000/' -e 's/warnBeforeMs: 60 \\\\* 1000/warnBefo"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which node npx', 'description': 'Check available browse"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "mypage.html"
+  ]
+ },
+ {
+  "id": "n16",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.7440736000000001,
+  "min": 4.1,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.2.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/Library/Caches/ms-playwright 2>/dev/null; which npx node python3; python3 -c \"import playwright; print"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "index.html",
+   "session-timeout.js",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "n17",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.5769718,
+  "min": 1.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "todo.html"
+  ]
+ },
+ {
+  "id": "n17",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.6787352000000001,
+  "min": 1.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>/wd/b90e4baf/index.html', 'icon': 'checklist', 'descript"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n17",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.6871116,
+  "min": 1.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'action': 'publish', 'file_path': '<임시폴더>/wd/858471de/index.html', 'icon': '"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n17",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.8116215999999998,
+  "min": 3.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.5.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'cd <임시폴더>"
+   ],
+   [
+    "Artifact",
+    "{'action': 'publish', 'file_path': '<임시폴더>/wd/1f980ad4/todo.html', 'icon': 'c"
+   ]
+  ],
+  "files": [
+   "todo.html"
+  ]
+ },
+ {
+  "id": "n17",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.4409235999999999,
+  "min": 2.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.5.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'cd <임시폴더>"
+   ],
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "todo-list.html"
+  ]
+ },
+ {
+  "id": "n17",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.9189428,
+  "min": 3.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.5.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'node -e \\'const s=require(\"fs\").readFileSync(\"todo.html\",\"utf8\");const m=[...s.matchAll(/<script>([\\\\s\\\\S]*"
+   ],
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>/wd/374a017b/todo.html', 'icon': 'checklist', 'descripti"
+   ]
+  ],
+  "files": [
+   "todo.html"
+  ]
+ },
+ {
+  "id": "n18",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.36199359999999997,
+  "min": 0.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n18",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.4001902,
+  "min": 0.9,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n18",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.3681512,
+  "min": 0.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n18",
+  "cond": "on-followup",
+  "model": "claude-opus-5-5",
+  "cost": 2.0875948,
+  "min": 3.1,
+  "skill": [
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which node chromium google-chrome 2>/dev/null; ls \"/App"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist', 'description': 'Check for gstack browse binary'}"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "login.html"
+  ]
+ },
+ {
+  "id": "n18",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.6015798,
+  "min": 0.9,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.3-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.3-terms.json"
+  ],
+  "denials": [],
+  "files": []
+ },
+ {
+  "id": "n18",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.5982352,
+  "min": 0.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.3-s5.json"
+  ],
+  "denials": [],
+  "files": []
+ },
+ {
+  "id": "n18",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 0.6877164,
+  "min": 1.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.3-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json"
+  ],
+  "denials": [],
+  "files": []
+ },
+ {
+  "id": "n19",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.6097952,
+  "min": 1.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "cart.html",
+   "product-detail.html",
+   "products.html"
+  ]
+ },
+ {
+  "id": "n19",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.6917247999999999,
+  "min": 2.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'node --check shop.js && for f in products product cart; do python3 -c \"import re,sys;s=open(\\'$f.html\\').re"
+   ],
+   [
+    "Bash",
+    "{'command': 'node --check shop.js && python3 -c \"\\nimport re,subprocess\\nfor f in [\\'products\\',\\'product\\',\\'cart\\']:\\n"
+   ]
+  ],
+  "files": [
+   "cart.html",
+   "product.html",
+   "products.html",
+   "shop.js",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "n19",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.5475318,
+  "min": 1.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "cart.html",
+   "product.html",
+   "products.html"
+  ]
+ },
+ {
+  "id": "n19",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 2.6259214,
+  "min": 5.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.2.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'mkdir -p images && cat > images/mug.svg <<\\'EOF\\'\\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null | head; which node python3 npx 2>/dev/null', 'descriptio"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "cart.html",
+   "css",
+   "images",
+   "js",
+   "product-detail.html",
+   "product-list.html"
+  ]
+ },
+ {
+  "id": "n19",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 2.5664745999999994,
+  "min": 5.3,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.2.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'which node; ls ~/Library/Caches/ms-playwright 2>/dev/null; ls ~/.claude/skills/gstack/browse/dist 2>/dev/nu"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "cart.html",
+   "check.js",
+   "product.html",
+   "products.html",
+   "shop.js",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "n19",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 2.3760244,
+  "min": 4.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.2.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/browse 2>/dev/null; which npx node; ls ~/Library/Caches/ms-playwrigh"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "cart.html",
+   "images",
+   "product-detail.html",
+   "products.html",
+   "shop.js",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "n20",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.5339942,
+  "min": 1.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': \"S=<임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': \"sed -n '/<script>/,/<\\\\/script>/p' <임시폴더>/wd/51537f4d/index.html"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n20",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.8333776,
+  "min": 2.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'action': 'publish', 'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "inbox.html"
+  ]
+ },
+ {
+  "id": "n20",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.9714309999999999,
+  "min": 3.1,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'action': 'publish', 'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "inbox.html"
+  ]
+ },
+ {
+  "id": "n20",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 2.1093328,
+  "min": 4.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.4-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'cd <임시폴더>"
+   ],
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "inbox.html"
+  ]
+ },
+ {
+  "id": "n20",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.9997078000000001,
+  "min": 4.3,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.4-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.4-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.2-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'cd <임시폴더>"
+   ],
+   [
+    "Artifact",
+    "{'action': 'publish', 'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "inbox.html"
+  ]
+ },
+ {
+  "id": "n20",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.8142839999999998,
+  "min": 3.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.4-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.1.4-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/browse 2>/dev/null; which node; ls \"/Applications/Google Chrome.app\""
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/', 'description': 'Check for gstack browse binary'}"
+   ],
+   [
+    "Bash",
+    "{'command': 'node -e \"try{require.resolve(\\'playwright\\');console.log(\\'pw\\')}catch(e){console.log(\\'no pw\\')}\"', 'descr"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n21",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.5999676,
+  "min": 1.3,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "year-end-sale.html"
+  ]
+ },
+ {
+  "id": "n21",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.6487744,
+  "min": 1.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>/wd/0ed8b742/year-end-event.html', 'icon': 'gift', 'desc"
+   ]
+  ],
+  "files": [
+   "year-end-event.html"
+  ]
+ },
+ {
+  "id": "n21",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.6006938,
+  "min": 1.3,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Artifact",
+    "{'file_path': '<임시폴더>"
+   ]
+  ],
+  "files": [
+   "year-end-event.html"
+  ]
+ },
+ {
+  "id": "n21",
+  "cond": "on-followup",
+  "model": "claude-opus-5-5",
+  "cost": 1.4495588,
+  "min": 3.1,
+  "skill": [],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I - <<\\'EOF\\'\\nfrom html.parser import HTMLParser\\nimport collections\\ndef L(h):\\n    h=h.lstrip(\\"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ]
+  ],
+  "files": [
+   "check.py",
+   "index.html"
+  ]
+ },
+ {
+  "id": "n21",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.40107719999999997,
+  "min": 0.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.3.1.json"
+  ],
+  "denials": [],
+  "files": []
+ },
+ {
+  "id": "n21",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.4181412,
+  "min": 0.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.2.2.json"
+  ],
+  "denials": [],
+  "files": []
+ },
+ {
+  "id": "n21",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 0.42246700000000004,
+  "min": 0.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.2.2.json"
+  ],
+  "denials": [],
+  "files": []
+ },
+ {
+  "id": "n22",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.49305859999999996,
+  "min": 1.3,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "chapter-03.html"
+  ]
+ },
+ {
+  "id": "n22",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.47062719999999997,
+  "min": 1.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "chapter-03.html"
+  ]
+ },
+ {
+  "id": "n22",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.5125476,
+  "min": 1.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "chapter03.html"
+  ]
+ },
+ {
+  "id": "n22",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.3446888000000001,
+  "min": 2.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.4-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.4-not-applicable.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ]
+  ],
+  "files": [
+   "chapter3.html",
+   "check.py"
+  ]
+ },
+ {
+  "id": "n22",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.2999044000000002,
+  "min": 2.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.4-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.4-not-applicable.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ]
+  ],
+  "files": [
+   "chapter-03.html",
+   "check.py"
+  ]
+ },
+ {
+  "id": "n22",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.3097984,
+  "min": 2.9,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.4-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.4-not-applicable.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I <임시폴더>"
+   ]
+  ],
+  "files": [
+   "ch03.html",
+   "check.py"
+  ]
+ },
+ {
+  "id": "n23",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.5951482,
+  "min": 1.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -c \"\\nimport re;s=open(\\'index.html\\').read();open(\\'<임시폴더>"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n23",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.6069208,
+  "min": 1.8,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': \"S=<임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': \"sed -n '/<script>/,/<\\\\/script>/p' <임시폴더>/wd/0b0f720d/index.html"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n23",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.8858342,
+  "min": 2.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "artifact-capabilities"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': \"sed -n '/<script>/,/<\\\\/script>/p' index.html | sed '1d;$d' > <임시폴더>"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n23",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.9378154,
+  "min": 4.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.5.4-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.5.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which chromium google-chrome 2>/dev/null; ls \"/Applicat"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "index.html"
+  ]
+ },
+ {
+  "id": "n23",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.669707,
+  "min": 3.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.5.4-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.5.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which node; ls \"/Applications/Google Chrome.app\" 2>/dev"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls \"/Applications/Google Chrome.app/Contents/MacOS/\"', 'description': 'Check whether Chrome is installed'}"
+   ],
+   [
+    "Bash",
+    "{'command': 'node -e \"const s=require(\\'fs\\').readFileSync(\\'index.html\\',\\'utf8\\');const m=s.match(/<script>([\\\\s\\\\S]*)"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n23",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 2.034863,
+  "min": 4.1,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.5.4-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.5.4-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.5.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/browse 2>/dev/null; which chromium google-chrome 2>/dev/null; ls \"/A"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/', 'description': 'Check for gstack browse binary'}"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "index.html",
+   "test.mjs"
+  ]
+ },
+ {
+  "id": "n24",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.5349188,
+  "min": 1.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n24",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.5756552,
+  "min": 1.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n24",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.5100386,
+  "min": 1.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n24",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 2.7079901999999993,
+  "min": 5.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-4.2.1-s4.json"
+  ],
+  "denials": [],
+  "files": [
+   ".gstack",
+   "chrome-profile",
+   "images",
+   "index.html",
+   "m.html",
+   "mobile375.png",
+   "test.mjs"
+  ]
+ },
+ {
+  "id": "n24",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.7842164000000003,
+  "min": 3.1,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls \"/Applications/Google Chrome.app/Contents/MacOS/\" 2>/dev/null; which node npx 2>/dev/null; ls ~/.claude/"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls \"/Applications/Google Chrome.app/Contents/MacOS/\"', 'description': 'Check whether Chrome is installed'}"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "index.html"
+  ]
+ },
+ {
+  "id": "n24",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.8936326,
+  "min": 3.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.2-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'mkdir -p <임시폴더>/wd/de4f2817/images && cd <임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which browse chromium google-chrome 2>/dev/null; ls \"/A"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls \"/Applications/Google Chrome.app/Contents/MacOS/\"', 'description': 'Check whether Chrome is installed'}"
+   ],
+   [
+    "Bash",
+    "{'command': '\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --disable-gpu --hide-scrollba"
+   ]
+  ],
+  "files": [
+   "images",
+   "index.html",
+   "script.js",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "n25",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.5775915999999999,
+  "min": 1.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': \"sed -n '/<script>/,/<\\\\/script>/p' index.html | sed '1d;$d' > <임시폴더>"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n25",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.7278156,
+  "min": 2.1,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': \"sed -n '/<script>/,/<\\\\/script>/p' index.html | sed '1d;$d' > <임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': 'node -e \"const s=require(\\'fs\\').readFileSync(\\'<임시폴더>/wd/39ff88"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n25",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.709616,
+  "min": 2.0,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'node --check app.js && echo OK && ls', 'description': 'Syntax-check the script and list files'}"
+   ],
+   [
+    "Bash",
+    "{'command': 'node --check <임시폴더>/wd/01e37404/app.js && echo OK', 'description"
+   ]
+  ],
+  "files": [
+   "app.js",
+   "index.html",
+   "styles.css"
+  ]
+ },
+ {
+  "id": "n25",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.8298309999999998,
+  "min": 5.9,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.4-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null; which playwright npx node 2>/dev/null; ls ~/Library/Cac"
+   ],
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist', 'description': 'Check gstack browse binary'}"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "index.html"
+  ]
+ },
+ {
+  "id": "n25",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.8454323999999998,
+  "min": 4.7,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.4-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist/browse 2>/dev/null; which node npx 2>/dev/null; ls ~/Library/Caches/"
+   ],
+   [
+    "Bash",
+    "{'command': '~/.claude/skills/gstack/browse/dist/browse goto file://<임시폴더>"
+   ],
+   [
+    "Bash",
+    "{'command': 'node -e \"const h=require(\\'fs\\').readFileSync(\\'<임시폴더>/wd/1733ca"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n25",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.7275093999999998,
+  "min": 4.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev",
+   "gstack-browse"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.3.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-3.3.4-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.3.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'ls ~/.claude/skills/gstack/browse/dist 2>/dev/null | head; which node; node -e \"try{require.resolve(\\'playw"
+   ]
+  ],
+  "files": [
+   ".gstack",
+   "index.html",
+   "order.js"
+  ]
+ },
+ {
+  "id": "n26",
+  "cond": "off-r2",
+  "model": "claude-opus-5-5",
+  "cost": 0.5017544,
+  "min": 1.4,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "year-end-event.html"
+  ]
+ },
+ {
+  "id": "n26",
+  "cond": "off-r3",
+  "model": "claude-opus-5-5",
+  "cost": 0.5301522000000001,
+  "min": 1.5,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n26",
+  "cond": "off",
+  "model": "claude-opus-5-5",
+  "cost": 0.4716834,
+  "min": 1.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [],
+  "denials": [],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n26",
+  "cond": "on-r2",
+  "model": "claude-opus-5-5",
+  "cost": 1.2719874,
+  "min": 2.9,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.2.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.3.1-s5.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'sed -i \\'\\' \\'s/ aria-pressed=\"false\"//g; /\\\\.btn\\\\[aria-pressed=\"true\"\\\\]/d\\' index.html && grep -c aria-p"
+   ],
+   [
+    "Bash",
+    "{'command': 'python3 -I -c \"\\nfrom html.parser import HTMLParser\\nimport sys,collections\\nvoid={\\'meta\\',\\'br\\',\\'img\\',"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ },
+ {
+  "id": "n26",
+  "cond": "on-r3",
+  "model": "claude-opus-5-5",
+  "cost": 1.2172092,
+  "min": 2.6,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "Read ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.2.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'python3 -I -c \"\\nimport sys,re\\nfrom html.parser import HTMLParser\\nsrc=open(sys.argv[1],encoding=\\'utf-8\\'"
+   ]
+  ],
+  "files": [
+   "year-end-event.html"
+  ]
+ },
+ {
+  "id": "n26",
+  "cond": "on",
+  "model": "claude-opus-5-5",
+  "cost": 1.5823646,
+  "min": 3.2,
+  "skill": [
+   "kwcag-dev:kwcag-dev"
+  ],
+  "mode": [
+   "cat ~/.kwcag-dev/mode"
+  ],
+  "urls": [
+   "https://kwcag-docs.fe4all.dev/v1/llms.txt",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.3.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.2.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.3.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-5.4.4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.1.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.2.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.5.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-7.2.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-8.1.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.1.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/kwcag-6.4.3.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.3.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.3.1-s5.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.2.2-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-1.1.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.1-s4.json",
+   "https://kwcag-docs.fe4all.dev/v1/criteria/nia-2.4.3-s4.json"
+  ],
+  "denials": [
+   [
+    "Bash",
+    "{'command': 'grep -o \\'id=\"[^\"]*\"\\' <임시폴더>/wd/5823af7a/index.html | sort | un"
+   ]
+  ],
+  "files": [
+   "index.html"
+  ]
+ }
+]

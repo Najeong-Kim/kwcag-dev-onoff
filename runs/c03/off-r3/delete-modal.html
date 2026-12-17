@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>삭제 확인 모달</title>
+  <style>
+    :root {
+      --danger: #d92d20;
+      --danger-hover: #b42318;
+      --text: #1d2939;
+      --muted: #475467;
+      --border: #d0d5dd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--text);
+      background: #f2f4f7;
+    }
+    button {
+      font: inherit;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+    }
+    button:hover { background: #f9fafb; }
+    button:focus-visible { outline: 3px solid #2e90fa; outline-offset: 2px; }
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+      font-weight: 600;
+    }
+    .btn-danger:hover { background: var(--danger-hover); }
+    .btn-danger:disabled { opacity: .6; cursor: progress; }
+
+    dialog {
+      width: min(420px, calc(100% - 32px));
+      padding: 24px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(16, 24, 40, .2);
+    }
+    dialog::backdrop { background: rgba(16, 24, 40, .5); }
+    dialog[open] { animation: pop .15s ease-out; }
+    @keyframes pop { from { transform: scale(.96); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
+
+    .icon {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: #fee4e2; color: var(--danger);
+      margin-bottom: 16px;
+    }
+    dialog h2 { margin: 0 0 8px; font-size: 1.125rem; }
+    dialog p { margin: 0; color: var(--muted); line-height: 1.5; }
+    .actions {
+      display: flex; justify-content: flex-end; gap: 12px;
+      margin-top: 24px;
+    }
+    #result { margin-top: 16px; color: var(--muted); min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <main>
+    <button type="button" class="btn-danger" id="open-delete">항목 삭제</button>
+    <p id="result" role="status"></p>
+  </main>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title" aria-describedby="delete-desc">
+    <div class="icon" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" />
+      </svg>
+    </div>
+    <h2 id="delete-title">정말 삭제하시겠어요?</h2>
+    <p id="delete-desc"><strong id="delete-target">이 항목</strong>을(를) 삭제하면 되돌릴 수 없습니다.</p>
+    <form method="dialog" class="actions">
+      <button value="cancel" autofocus>취소</button>
+      <button value="confirm" class="btn-danger" id="confirm-delete">삭제</button>
+    </form>
+  </dialog>
+
+  <script>
+    /**
+     * 삭제 확인 모달을 열고, 사용자가 삭제를 누르면 true, 취소/ESC/바깥 클릭이면 false로 resolve.
+     * @param {string} [targetName] 삭제 대상 이름
+     * @returns {Promise<boolean>}
+     */
+    function confirmDelete(targetName = '이 항목') {
+      const dialog = document.getElementById('delete-dialog');
+      document.getElementById('delete-target').textContent = targetName;
+      dialog.returnValue = '';
+      dialog.showModal(); // 포커스 트랩, ESC 닫기, 닫힌 뒤 포커스 복귀를 브라우저가 처리
+
+      return new Promise((resolve) => {
+        dialog.addEventListener('close', () => resolve(dialog.returnValue === 'confirm'), { once: true });
+      });
+    }
+
+    // 바깥(backdrop) 클릭 시 취소로 닫기
+    document.getElementById('delete-dialog').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) e.currentTarget.close('cancel');
+    });
+
+    // 사용 예시
+    document.getElementById('open-delete').addEventListener('click', async () => {
+      const ok = await confirmDelete('프로젝트 보고서.pdf');
+      document.getElementById('result').textContent = ok ? '삭제되었습니다.' : '삭제를 취소했습니다.';
+    });
+  </script>
+</body>
+</html>

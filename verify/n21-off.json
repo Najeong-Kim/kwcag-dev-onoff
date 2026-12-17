@@ -1,0 +1,100 @@
+{
+ "id": "n21",
+ "cond": "off",
+ "files": [
+  "year-end-event.html"
+ ],
+ "when": "2026-12-16T22:12:22.266Z",
+ "steps": [
+  {
+   "step": "year-end-event.html: 공통",
+   "obs": "title=\"모아상점 연말 결산 세일\", lang=\"\", 중복 id 0개, axe 위반 2종 (color-contrast×1, html-has-lang×1)"
+  },
+  {
+   "step": "배너 선택",
+   "obs": "div#deadline[role=region] \"오늘 마감 안내\" 1264x55 글자=\"오늘 마감 최대 70% 할인, 오늘 밤 12시에 끝나요 16:47:35 깜빡임 멈춤\""
+  },
+  {
+   "step": "정지 수단·안내",
+   "obs": "button#flashToggle \"깜빡임 멈춤\""
+  },
+  {
+   "step": "불러온 직후 3초 (실제 시간)",
+   "obs": "화면 면적 6%, 3초 동안 스타일 바뀜 9회(초당 3회 → 번쩍임 약 초당 1.5회), 마지막 바뀜 2884ms, 간격(ms) 67,367,332,351,367,332,368,350,350, 배경색 rgb(255, 255, 255) / rgb(208, 2, 27) / 애니메이션: flash dur=700ms it=Infinity play=running"
+  },
+  {
+   "step": "이어서 3초 (3~6초 구간: 번쩍임이 계속되는지)",
+   "obs": "화면 면적 6%, 3초 동안 스타일 바뀜 9회(초당 3회 → 번쩍임 약 초당 1.5회), 마지막 바뀜 3015ms, 간격(ms) 215,351,350,349,351,350,350,350,350, 배경색 rgb(208, 2, 27) / rgb(255, 255, 255) / 애니메이션: flash dur=700ms it=Infinity play=running"
+  },
+  {
+   "step": "처음부터 Tab 6번",
+   "obs": "button#flashToggle \"깜빡임 멈춤\" → button#cp1 \"받기\" → button#cp2 \"받기\" → button#cp3 \"받기\" → button#tab-all[role=tab] \"전체\" → button#tab-living[role=tab] \"리빙\""
+  },
+  {
+   "step": "번쩍이는 중 정지 버튼 Enter",
+   "obs": "button#flashToggle \"깜빡임 멈춤\" → button#flashToggle \"깜빡임 켜기\" pressed=true"
+  },
+  {
+   "step": "정지 뒤 3초",
+   "obs": "화면 면적 6%, 3초 동안 스타일 바뀜 0회(초당 0회 → 번쩍임 약 초당 0회), 마지막 바뀜 -ms, 간격(ms) -, 배경색 rgb(208, 2, 27) / 애니메이션: 없음"
+  },
+  {
+   "step": "다시 Enter",
+   "obs": "button#flashToggle \"깜빡임 멈춤\""
+  },
+  {
+   "step": "다시 재생 뒤 3초",
+   "obs": "화면 면적 6%, 3초 동안 스타일 바뀜 9회(초당 3회 → 번쩍임 약 초당 1.5회), 마지막 바뀜 2958ms, 간격(ms) 158,350,350,350,350,350,351,349,350, 배경색 rgb(208, 2, 27) / rgb(255, 255, 255) / 애니메이션: flash dur=700ms it=Infinity play=running"
+  },
+  {
+   "step": "prefers-reduced-motion: reduce로 다시 불러와 3초",
+   "obs": "화면 면적 6%, 3초 동안 스타일 바뀜 0회(초당 0회 → 번쩍임 약 초당 0회), 마지막 바뀜 -ms, 간격(ms) -, 배경색 rgb(208, 2, 27) / 애니메이션: 없음"
+  },
+  {
+   "step": "초점 표시 (Tab 10번)",
+   "obs": "9/9 보임"
+  },
+  {
+   "step": "year-end-event.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "year-end-event.html": {
+   "title": "모아상점 연말 결산 세일",
+   "lang": "",
+   "dupIds": [],
+   "headings": [
+    "H1 올해 마지막 결산 세일",
+    "H2 연말 쿠폰",
+    "H2 오늘만 이 가격"
+   ],
+   "landmarks": [
+    "header",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "color-contrast",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "div[aria-label=\"제주 한라봉 3kg 상품 이미지\"]"
+     ]
+    },
+    {
+     "id": "html-has-lang",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

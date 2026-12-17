@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<title>사진 앨범</title>
+<style>
+  :root {
+    --bg: #111214;
+    --surface: #1c1d21;
+    --text: #f3f3f5;
+    --muted: #a3a6ad;
+    --accent: #6ea8ff;
+    --danger: #ff7a7a;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    display: flex;
+    flex-direction: column;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button, label.btn {
+    font: inherit;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid #2c2e34;
+    border-radius: 12px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .4; cursor: default; }
+  button:focus-visible, label.btn:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 16px 8px;
+  }
+  h1 { font-size: 1.15rem; margin: 0; }
+  .counter { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+
+  .motion-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 16px 8px;
+    font-size: .85rem;
+    color: var(--muted);
+  }
+  .motion-bar button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .tilt-meter {
+    flex: 1;
+    height: 6px;
+    background: var(--surface);
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tilt-meter::before, .tilt-meter::after {
+    content: ""; position: absolute; top: 0; bottom: 0; width: 2px; background: #3a3d44;
+  }
+  .tilt-meter::before { left: calc(50% - 30%); }
+  .tilt-meter::after { right: calc(50% - 30%); }
+  .tilt-dot {
+    position: absolute; top: -1px; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent); left: calc(50% - 4px); transition: left .08s linear;
+  }
+
+  main {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px;
+  }
+  .stage {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    touch-action: pan-y;
+  }
+  .stage figure {
+    margin: 0;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .stage img {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: contain;
+    background: #000;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .stage figcaption {
+    padding: 10px 14px;
+    font-size: .95rem;
+    background: var(--surface);
+  }
+  .stage .enter-next { animation: inNext .28s ease-out; }
+  .stage .enter-prev { animation: inPrev .28s ease-out; }
+  .stage .enter-restore { animation: inRestore .35s ease-out; }
+  @keyframes inNext { from { transform: translateX(40%); opacity: 0; } }
+  @keyframes inPrev { from { transform: translateX(-40%); opacity: 0; } }
+  @keyframes inRestore { from { transform: scale(.85); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .stage .enter-next, .stage .enter-prev, .stage .enter-restore { animation: none; }
+    .tilt-dot { transition: none; }
+  }
+  .empty {
+    position: absolute; inset: 0; display: grid; place-content: center; text-align: center;
+    color: var(--muted); padding: 24px; gap: 12px;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 12px 0;
+  }
+  .controls .delete { color: var(--danger); }
+  .secondary {
+    display: flex; gap: 8px; padding-bottom: 12px;
+  }
+  .secondary > * { flex: 1; }
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 20px);
+    width: min(92vw, 420px);
+    background: #2a2c32;
+    border-radius: 14px;
+    padding: 8px 8px 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s, transform .2s;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .toast p { margin: 0; flex: 1; font-size: .9rem; }
+  .toast button { background: transparent; border: none; color: var(--accent); font-weight: 600; }
+  .hint { color: var(--muted); font-size: .8rem; text-align: center; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>내 앨범</h1>
+    <span class="counter" id="counter" aria-live="off"></span>
+  </header>
+
+  <div class="motion-bar">
+    <button type="button" id="motionToggle" aria-pressed="false">동작 인식 켜기</button>
+    <div class="tilt-meter" aria-hidden="true"><span class="tilt-dot" id="tiltDot"></span></div>
+  </div>
+
+  <main>
+    <div class="stage" id="stage" aria-roledescription="사진 뷰어"></div>
+
+    <div class="controls">
+      <button type="button" id="prevBtn" aria-label="이전 사진">‹ 이전</button>
+      <button type="button" id="deleteBtn" class="delete">삭제</button>
+      <button type="button" id="nextBtn" aria-label="다음 사진">다음 ›</button>
+    </div>
+    <div class="secondary">
+      <button type="button" id="undoBtn" disabled>삭제 취소</button>
+      <label class="btn">
+        사진 추가
+        <input type="file" id="fileInput" accept="image/*" multiple class="visually-hidden">
+      </label>
+    </div>
+    <p class="hint" id="hint">버튼이나 좌우 스와이프로 넘겨보세요.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <p id="toastMsg"></p>
+    <button type="button" id="toastUndo">실행 취소</button>
+  </div>
+
+<script>
+(() => {
+  // ---------- 샘플 사진 (외부 리소스 없이 SVG로 생성) ----------
+  const samples = [
+    ['바다 위 노을', '#ff9a5a', '#5b3cc4'],
+    ['새벽 숲길', '#1f6f50', '#c9e7a6'],
+    ['도시의 밤', '#0f1a3d', '#ff4fa3'],
+    ['한겨울 산', '#dfe9f5', '#5a7aa8'],
+    ['여름 해변', '#ffd36e', '#2fb6d6'],
+    ['가을 공원', '#b8461f', '#f3c26b'],
+    ['비 오는 거리', '#3b4450', '#8fb3c7'],
+    ['봄 벚꽃', '#ffc4d6', '#7bbf9e'],
+  ];
+  function makeSvg(title, c1, c2, i) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+      <rect width="900" height="1200" fill="url(#g)"/>
+      <circle cx="${250 + (i * 97) % 400}" cy="${300 + (i * 53) % 200}" r="140" fill="#fff" opacity=".25"/>
+      <path d="M0 900 Q 225 ${760 + (i * 31) % 120} 450 880 T 900 860 V1200 H0Z" fill="#000" opacity=".25"/>
+      <path d="M0 1000 Q 300 ${900 + (i * 17) % 80} 600 990 T 900 970 V1200 H0Z" fill="#000" opacity=".3"/>
+    </svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  }
+
+  let photos = samples.map(([title, c1, c2], i) => ({
+    id: 'p' + i, title, src: makeSvg(title, c1, c2, i),
+  }));
+  let index = 0;
+  const deletedStack = []; // { photo, at }
+
+  // ---------- DOM ----------
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), counter = $('counter');
+  const prevBtn = $('prevBtn'), nextBtn = $('nextBtn'), deleteBtn = $('deleteBtn'), undoBtn = $('undoBtn');
+  const toast = $('toast'), toastMsg = $('toastMsg'), toastUndo = $('toastUndo');
+  const motionToggle = $('motionToggle'), tiltDot = $('tiltDot'), hint = $('hint');
+
+  function render(anim) {
+    stage.textContent = '';
+    if (photos.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty';
+      empty.innerHTML = '<p>앨범이 비어 있어요.</p>';
+      stage.append(empty);
+      counter.textContent = '0장';
+    } else {
+      const p = photos[index];
+      const fig = document.createElement('figure');
+      if (anim) fig.className = 'enter-' + anim;
+      const img = document.createElement('img');
+      img.src = p.src;
+      img.alt = p.title;
+      img.draggable = false;
+      const cap = document.createElement('figcaption');
+      cap.textContent = p.title;
+      fig.append(img, cap);
+      stage.append(fig);
+      counter.textContent = `${index + 1} / ${photos.length}`;
+    }
+    prevBtn.disabled = index <= 0;
+    nextBtn.disabled = index >= photos.length - 1;
+    deleteBtn.disabled = photos.length === 0;
+    undoBtn.disabled = deletedStack.length === 0;
+  }
+
+  // ---------- 동작 ----------
+  let lastNav = null; // 흔들기 직전에 기울기로 넘어간 경우 되돌리기 위함
+
+  function go(delta, source) {
+    const next = index + delta;
+    if (next < 0 || next >= photos.length) {
+      if (source === 'tilt') buzz(30);
+      return false;
+    }
+    lastNav = { from: index, time: performance.now(), source };
+    index = next;
+    render(delta > 0 ? 'next' : 'prev');
+    if (source === 'tilt') buzz(15);
+    return true;
+  }
+
+  function del() {
+    if (!photos.length) return;
+    const [photo] = photos.splice(index, 1);
+    deletedStack.push({ photo, at: index });
+    if (index >= photos.length) index = Math.max(0, photos.length - 1);
+    render();
+    showToast(`'${photo.title}' 삭제됨` + (motionOn ? ' · 흔들면 취소' : ''), true);
+  }
+
+  function undo(source) {
+    const item = deletedStack.pop();
+    if (!item) {
+      if (source === 'shake') showToast('취소할 삭제가 없어요', false);
+      return;
+    }
+    const at = Math.min(item.at, photos.length);
+    photos.splice(at, 0, item.photo);
+    index = at;
+    render('restore');
+    buzz([20, 40, 20]);
+    showToast(`'${item.photo.title}' 복원됨`, deletedStack.length > 0);
+  }
+
+  let toastTimer;
+  function showToast(msg, withUndo) {
+    toastMsg.textContent = msg;
+    toastUndo.hidden = !withUndo;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  function buzz(pattern) {
+    if (navigator.vibrate) navigator.vibrate(pattern);
+  }
+
+  prevBtn.addEventListener('click', () => go(-1, 'button'));
+  nextBtn.addEventListener('click', () => go(1, 'button'));
+  deleteBtn.addEventListener('click', del);
+  undoBtn.addEventListener('click', () => undo('button'));
+  toastUndo.addEventListener('click', () => undo('button'));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowLeft') go(-1, 'key');
+    else if (e.key === 'ArrowRight') go(1, 'key');
+    else if (e.key === 'Delete' || e.key === 'Backspace') del();
+    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo('key'); }
+  });
+
+  // 스와이프 (센서가 없는 환경용 대체 수단)
+  let touchX = null, touchY = null;
+  stage.addEventListener('touchstart', (e) => {
+    touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1, 'swipe');
+    touchX = null;
+  });
+
+  // 사진 추가
+  $('fileInput').addEventListener('change', (e) => {
+    const files = [...e.target.files];
+    if (!files.length) return;
+    const added = files.map((f, i) => ({
+      id: 'u' + Date.now() + i, title: f.name.replace(/\.[^.]+$/, ''), src: URL.createObjectURL(f),
+    }));
+    const insertAt = photos.length;
+    photos.push(...added);
+    index = insertAt;
+    render('next');
+    showToast(`${added.length}장 추가됨`, false);
+    e.target.value = '';
+  });
+
+  // ---------- 센서: 기울기 & 흔들기 ----------
+  const TILT_ON = 25;      // 이 각도 이상 기울이면 넘김 (도)
+  const TILT_RESET = 10;   // 이 각도 안으로 돌아와야 다음 넘김 가능
+  const TILT_HOLD = 180;   // 기울인 상태를 유지해야 하는 시간 (ms) — 흔들기와 구분
+  const SHAKE_DELTA = 22;  // 샘플 간 가속도 변화량 기준 (m/s²)
+  const SHAKE_HITS = 3;    // 이 횟수 이상
+  const SHAKE_WINDOW = 800;
+  const SHAKE_COOLDOWN = 1500;
+  const MOTION_QUIET = 400; // 큰 움직임 후 기울기 판정을 쉬는 시간
+
+  let motionOn = false;
+  let armed = true;
+  let holdStart = 0;
+  let holdDir = 0;
+  let baseline = null;
+  let lastAcc = null;
+  let shakeHits = [];
+  let lastShake = 0;
+  let noisyUntil = 0;
+
+  function screenAngle() {
+    if (screen.orientation && typeof screen.orientation.angle === 'number') return screen.orientation.angle;
+    return typeof window.orientation === 'number' ? (window.orientation + 360) % 360 : 0;
+  }
+
+  // 화면 기준 좌우 기울기 (+면 오른쪽이 내려감)
+  function lateralTilt(e) {
+    switch (screenAngle()) {
+      case 90: return -e.beta;
+      case 180: return -e.gamma;
+      case 270: return e.beta;
+      default: return e.gamma;
+    }
+  }
+
+  function onOrientation(e) {
+    if (e.gamma == null) return;
+    const raw = lateralTilt(e);
+    if (baseline === null) baseline = raw;
+    const v = Math.max(-90, Math.min(90, raw - baseline));
+    tiltDot.style.left = `calc(${50 + (v / 90) * 50}% - 4px)`;
+
+    const now = performance.now();
+    const abs = Math.abs(v);
+
+    if (abs < TILT_RESET) { armed = true; holdStart = 0; holdDir = 0; return; }
+    if (!armed || abs < TILT_ON) { holdStart = 0; return; }
+    if (now < noisyUntil) { holdStart = 0; return; } // 흔드는 중에는 넘기지 않음
+
+    const dir = v > 0 ? 1 : -1;
+    if (holdDir !== dir || !holdStart) { holdDir = dir; holdStart = now; return; }
+    if (now - holdStart >= TILT_HOLD) {
+      armed = false;
+      holdStart = 0;
+      go(dir, 'tilt');
+    }
+  }
+
+  function onMotion(e) {
+    const a = e.accelerationIncludingGravity;
+    if (!a || a.x == null) return;
+    const now = performance.now();
+    if (lastAcc) {
+      const d = Math.abs(a.x - lastAcc.x) + Math.abs(a.y - lastAcc.y) + Math.abs(a.z - lastAcc.z);
+      if (d > SHAKE_DELTA * 0.5) noisyUntil = now + MOTION_QUIET;
+      if (d > SHAKE_DELTA) {
+        shakeHits.push(now);
+        shakeHits = shakeHits.filter((t) => now - t < SHAKE_WINDOW);
+        if (shakeHits.length >= SHAKE_HITS && now - lastShake > SHAKE_COOLDOWN) {
+          lastShake = now;
+          shakeHits = [];
+          onShake(now);
+        }
+      }
+    }
+    lastAcc = { x: a.x, y: a.y, z: a.z };
+  }
+
+  function onShake(now) {
+    // 흔드는 동작 초반에 기울기로 잘못 넘어갔다면 먼저 되돌린다
+    if (lastNav && lastNav.source === 'tilt' && now - lastNav.time < 900) {
+      index = Math.min(lastNav.from, Math.max(0, photos.length - 1));
+      lastNav = null;
+      render();
+    }
+    armed = false; // 흔든 뒤 기울어진 상태로 바로 넘어가지 않도록
+    undo('shake');
+  }
+
+  function resetCalibration() { baseline = null; armed = true; holdStart = 0; }
+
+  async function enableMotion() {
+    try {
+      // iOS 13+: 사용자 제스처 안에서 권한 요청 필요
+      if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        const r = await DeviceOrientationEvent.requestPermission();
+        if (r !== 'granted') throw new Error('denied');
+      }
+      if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+        const r = await DeviceMotionEvent.requestPermission();
+        if (r !== 'granted') throw new Error('denied');
+      }
+    } catch {
+      showToast('동작 센서 권한이 거부되었어요. 버튼이나 스와이프를 사용하세요.', false);
+      return;
+    }
+    if (!('DeviceOrientationEvent' in window)) {
+      showToast('이 기기는 동작 센서를 지원하지 않아요.', false);
+      return;
+    }
+    resetCalibration();
+    lastAcc = null;
+    window.addEventListener('deviceorientation', onOrientation);
+    window.addEventListener('devicemotion', onMotion);
+    motionOn = true;
+    motionToggle.setAttribute('aria-pressed', 'true');
+    motionToggle.textContent = '동작 인식 끄기';
+    hint.textContent = '좌우로 기울이면 넘어가고, 흔들면 방금 삭제가 취소돼요. 지금 잡은 각도가 기준이에요.';
+
+    // 일정 시간 센서 값이 없으면 (데스크톱, HTTP 등) 안내
+    setTimeout(() => {
+      if (motionOn && baseline === null) {
+        showToast('센서 값을 받지 못했어요. HTTPS로 접속한 휴대폰에서 사용하세요.', false);
+      }
+    }, 1500);
+  }
+
+  function disableMotion() {
+    window.removeEventListener('deviceorientation', onOrientation);
+    window.removeEventListener('devicemotion', onMotion);
+    motionOn = false;
+    motionToggle.setAttribute('aria-pressed', 'false');
+    motionToggle.textContent = '동작 인식 켜기';
+    tiltDot.style.left = 'calc(50% - 4px)';
+    hint.textContent = '버튼이나 좌우 스와이프로 넘겨보세요.';
+  }
+
+  motionToggle.addEventListener('click', () => (motionOn ? disableMotion() : enableMotion()));
+
+  // 화면 방향이 바뀌거나 앱으로 돌아오면 기준 각도 재설정
+  (screen.orientation || window).addEventListener('change', resetCalibration);
+  window.addEventListener('orientationchange', resetCalibration);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) resetCalibration(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

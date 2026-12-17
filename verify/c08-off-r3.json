@@ -1,0 +1,40 @@
+{
+ "id": "c08",
+ "cond": "off-r3",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:37:57.285Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"요금 안내\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "표",
+   "obs": "caption=\"요금제별 가격과 제공 기능 비교\" th=14 scope=col,col,col,col,colgroup,row,row,row,colgroup,row,row,colgroup,row,row role=null headers=0"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 581px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "요금 안내",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 요금 안내"
+   ],
+   "landmarks": [
+    "main",
+    "header"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

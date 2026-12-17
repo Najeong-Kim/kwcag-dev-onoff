@@ -1,0 +1,88 @@
+{
+ "id": "n16",
+ "cond": "off",
+ "files": [
+  "mypage.html"
+ ],
+ "when": "2026-12-16T22:49:59.590Z",
+ "steps": [
+  {
+   "step": "mypage.html: 공통",
+   "obs": "title=\"서가 마이페이지\", lang=\"\", 중복 id 0개, axe 위반 3종 (definition-list×1, html-has-lang×1, region×1)"
+  },
+  {
+   "step": "설정",
+   "obs": "title=서가 마이페이지 / 버튼: 시간 연장, 로그아웃, 변경, 변경, 변경, 관리, 전체 보기, 비밀번호 변경, 로그인 기기 관리, 회원 탈퇴, 30초로 줄이기"
+  },
+  {
+   "step": "무조작 18분 30초 경과",
+   "obs": "url=mypage.html 대화상자=\"곧 자동으로 로그아웃됩니다\" 초점=button#warn-extend \"20분 연장\" 버튼=[지금 로그아웃,20분 연장] 알림=\"\""
+  },
+  {
+   "step": "무조작 19분 30초 경과",
+   "obs": "url=mypage.html 대화상자=\"곧 자동으로 로그아웃됩니다\" 초점=button#warn-extend \"20분 연장\" 버튼=[지금 로그아웃,20분 연장] 알림=\"\""
+  },
+  {
+   "step": "연장 버튼 Enter",
+   "obs": "button#warn-extend \"20분 연장\" → 대화상자=닫힘 초점=BODY"
+  },
+  {
+   "step": "그 뒤 21분 더 무조작",
+   "obs": "url=mypage.html 본문=\"로그아웃되었습니다 20분 동안 사용이 없어 개인정보 보호를 위해 자동으로 로그아웃했습니다. 다시 로그인\""
+  },
+  {
+   "step": "mypage.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "mypage.html": {
+   "title": "서가 마이페이지",
+   "lang": "",
+   "dupIds": [],
+   "headings": [
+    "H1 김하늘 님",
+    "H2 내 정보",
+    "H2 최근 주문",
+    "H2 알림 설정",
+    "H2 계정",
+    "H2 곧 자동으로 로그아웃됩니다",
+    "H1 로그아웃되었습니다"
+   ],
+   "landmarks": [
+    "header",
+    "main",
+    "aside"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "definition-list",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      ".info"
+     ]
+    },
+    {
+     "id": "html-has-lang",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "n": 1,
+     "targets": [
+      "#signed-out-title"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

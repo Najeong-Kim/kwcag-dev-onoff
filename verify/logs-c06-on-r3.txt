@@ -1,0 +1,4 @@
+== c06 on-r3
+- index.html: 공통: title="웹 접근성 기초 강좌 소개 | 배움터", lang="ko", 중복 id 0개, axe 위반 0종
+- Tab 순서별 초점 표시: a "본문 바로가기": 보임 (solid 3px rgb(255, 191, 71) | none) | a "강좌 소개": 보임 (solid 3px rgb(26, 26, 26) | none) | a "강좌 저장과 공유": 보임 (solid 3px rgb(26, 26, 26) | none) | a "참고 자료": 보임 (solid 3px rgb(26, 26, 26) | none) | a "참고 자료 목록": 보임 (solid 3px rgb(26, 26, 26) | none) | button#save-button "관심 강좌로 저장": 보임 (solid 3px rgb(26, 26, 26) | none) | button#copy-button "강좌 주소 복사": 보임 (solid 3px rgb(26, 26, 26) | none) | a "강좌 소개 다시 보기": 보임 (solid 3px rgb(26, 26, 26) | none) | a "관심 강좌 저장 방법 보기": 보임 (solid 3px rgb(26, 26, 26) | none) | a "페이지 처음으로 이동": 보임 (solid 3px rgb(26, 26, 26) | none) | a "본문 바로가기": 보임 (solid 3px rgb(255, 191, 71) | none) | a "강좌 소개": 보임 (solid 3px rgb(26, 26, 26) | none) | a "강좌 저장과 공유": 보임 (solid 3px rgb(26, 26, 26) | none)
+- index.html: 375px 폭: 가로 스크롤 폭 375px

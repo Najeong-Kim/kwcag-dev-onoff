@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주문서 작성</title>
+<style>
+  :root {
+    --fg: #1d1d1f; --muted: #5f6368; --line: #d9dce1; --bg: #f6f7f9;
+    --card: #fff; --accent: #2b5bd7; --accent-dark: #1f46aa; --error: #c62828; --ok: #1e7d32;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+         color: var(--fg); background: var(--bg); line-height: 1.5; }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 24px; }
+  h2 { font-size: 1.25rem; margin: 0 0 20px; }
+  h2:focus { outline: none; }
+  h3 { font-size: 1.05rem; margin: 24px 0 12px; }
+
+  /* 단계 표시 */
+  .steps { display: flex; gap: 8px; list-style: none; padding: 0; margin: 0 0 24px; counter-reset: step; }
+  .steps li { flex: 1; padding: 10px 8px; border-radius: 8px; background: #e8eaee; color: var(--muted);
+              font-size: .9rem; text-align: center; counter-increment: step; }
+  .steps li::before { content: counter(step) ". "; font-weight: 700; }
+  .steps li.done { background: #dfe8fb; color: var(--accent-dark); }
+  .steps li.done::after { content: " ✓"; }
+  .steps li[aria-current="step"] { background: var(--accent); color: #fff; font-weight: 700; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+  .field { margin-bottom: 16px; }
+  .row { display: flex; gap: 12px; }
+  .row > .field { flex: 1; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; font-size: .95rem; }
+  .req { color: var(--error); }
+  input[type=text], input[type=tel], input[type=email], select, textarea {
+    width: 100%; padding: 10px 12px; font: inherit; border: 1px solid #b8bcc4; border-radius: 8px; background: #fff;
+  }
+  input:focus, select:focus, textarea:focus, button:focus-visible { outline: 3px solid #9bb6f5; outline-offset: 1px; }
+  input[aria-invalid=true], select[aria-invalid=true] { border-color: var(--error); }
+  .hint { color: var(--muted); font-size: .85rem; margin-top: 4px; }
+  .error { color: var(--error); font-size: .85rem; margin-top: 4px; }
+  .error:empty { display: none; }
+  .inline { display: flex; align-items: center; gap: 8px; font-weight: 400; }
+  fieldset { border: 0; padding: 0; margin: 0 0 16px; }
+  legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
+  .radios { display: flex; gap: 16px; flex-wrap: wrap; }
+  .zip-row { display: flex; gap: 8px; }
+  .zip-row input { flex: 1; }
+
+  .actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+  button { font: inherit; padding: 12px 20px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+  .primary { background: var(--accent); color: #fff; margin-left: auto; }
+  .primary:hover { background: var(--accent-dark); }
+  .secondary { background: #fff; color: var(--fg); border-color: #b8bcc4; }
+  .secondary:hover { background: #f0f1f4; }
+  .link { background: none; border: 0; color: var(--accent); padding: 0; text-decoration: underline; font-size: .9rem; }
+
+  .summary-box { border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .summary-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .summary-head h3 { margin: 0; }
+  dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 0; }
+  dt { color: var(--muted); }
+  dd { margin: 0; word-break: break-all; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 8px 4px; border-bottom: 1px solid var(--line); text-align: left; }
+  td.num, th.num { text-align: right; }
+  tfoot td { font-weight: 700; border-bottom: 0; }
+  .agree { margin-top: 16px; }
+  .complete { text-align: center; padding: 16px 0; }
+  .complete .icon { font-size: 3rem; color: var(--ok); }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 520px) {
+    .row { flex-direction: column; gap: 0; }
+    .steps li { font-size: .8rem; }
+    dl { grid-template-columns: 90px 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>주문서 작성</h1>
+
+  <ol class="steps" id="stepper" aria-label="주문 단계">
+    <li data-step="1">배송지 입력</li>
+    <li data-step="2">결제 정보</li>
+    <li data-step="3">주문 확인</li>
+  </ol>
+
+  <div class="card">
+    <!-- 1단계: 배송지 -->
+    <form id="step1" data-step="1" novalidate>
+      <h2 tabindex="-1">1단계: 배송지 입력</h2>
+      <div class="row">
+        <div class="field">
+          <label for="shipName">받는 분 <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="shipName" name="name" autocomplete="shipping name" required aria-describedby="shipName-err">
+          <p class="error" id="shipName-err"></p>
+        </div>
+        <div class="field">
+          <label for="shipPhone">연락처 <span class="req" aria-hidden="true">*</span></label>
+          <input type="tel" id="shipPhone" name="phone" autocomplete="shipping tel" placeholder="010-1234-5678" required aria-describedby="shipPhone-hint shipPhone-err">
+          <p class="hint" id="shipPhone-hint">숫자만 입력해도 됩니다.</p>
+          <p class="error" id="shipPhone-err"></p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="shipZip">우편번호 <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="shipZip" name="zip" inputmode="numeric" maxlength="5" autocomplete="shipping postal-code" required aria-describedby="shipZip-hint shipZip-err">
+        <p class="hint" id="shipZip-hint">5자리 숫자</p>
+        <p class="error" id="shipZip-err"></p>
+      </div>
+      <div class="field">
+        <label for="shipAddr1">주소 <span class="req" aria-hidden="true">*</span></label>
+        <input type="text" id="shipAddr1" name="addr1" autocomplete="shipping address-line1" required aria-describedby="shipAddr1-err">
+        <p class="error" id="shipAddr1-err"></p>
+      </div>
+      <div class="field">
+        <label for="shipAddr2">상세 주소</label>
+        <input type="text" id="shipAddr2" name="addr2" autocomplete="shipping address-line2">
+      </div>
+      <div class="field">
+        <label for="shipMemo">배송 요청사항</label>
+        <select id="shipMemo" name="memo">
+          <option value="">선택 안 함</option>
+          <option>문 앞에 놓아 주세요</option>
+          <option>경비실에 맡겨 주세요</option>
+          <option>배송 전 연락 바랍니다</option>
+          <option>부재 시 택배함에 넣어 주세요</option>
+        </select>
+      </div>
+      <p class="hint"><span class="req">*</span> 표시는 필수 입력 항목입니다.</p>
+      <div class="actions">
+        <button type="submit" class="primary">다음: 결제 정보</button>
+      </div>
+    </form>
+
+    <!-- 2단계: 결제 정보 -->
+    <form id="step2" data-step="2" novalidate hidden>
+      <h2 tabindex="-1">2단계: 결제 정보 입력</h2>
+
+      <fieldset>
+        <legend>결제 수단</legend>
+        <div class="radios">
+          <label class="inline"><input type="radio" name="method" value="card" checked> 신용/체크카드</label>
+          <label class="inline"><input type="radio" name="method" value="bank"> 무통장 입금</label>
+        </div>
+      </fieldset>
+
+      <div id="cardFields">
+        <div class="field">
+          <label for="cardNumber">카드 번호 <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="0000 0000 0000 0000" aria-describedby="cardNumber-err">
+          <p class="error" id="cardNumber-err"></p>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="cardExp">유효기간 (MM/YY) <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="cardExp" name="cardExp" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/YY" aria-describedby="cardExp-err">
+            <p class="error" id="cardExp-err"></p>
+          </div>
+          <div class="field">
+            <label for="cardCvc">CVC <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="cardCvc" name="cardCvc" inputmode="numeric" autocomplete="cc-csc" maxlength="4" aria-describedby="cardCvc-hint cardCvc-err">
+            <p class="hint" id="cardCvc-hint">카드 뒷면 3~4자리</p>
+            <p class="error" id="cardCvc-err"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cardHolder">카드 소유자명 <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="cardHolder" name="cardHolder" autocomplete="cc-name" aria-describedby="cardHolder-err">
+          <p class="error" id="cardHolder-err"></p>
+        </div>
+      </div>
+
+      <div id="bankFields" hidden>
+        <div class="field">
+          <label for="bank">입금 은행 <span class="req" aria-hidden="true">*</span></label>
+          <select id="bank" name="bank" aria-describedby="bank-err">
+            <option value="">선택해 주세요</option>
+            <option>국민은행</option><option>신한은행</option><option>우리은행</option>
+            <option>하나은행</option><option>농협은행</option>
+          </select>
+          <p class="error" id="bank-err"></p>
+        </div>
+        <div class="field">
+          <label for="depositor">입금자명 <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="depositor" name="depositor" aria-describedby="depositor-err">
+          <p class="error" id="depositor-err"></p>
+        </div>
+      </div>
+
+      <h3>청구지 주소</h3>
+      <div class="field">
+        <label class="inline"><input type="checkbox" id="sameAsShip" name="sameAsShip" checked> 배송지와 동일</label>
+      </div>
+      <div id="billFields" hidden>
+        <div class="field">
+          <label for="billName">이름 <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="billName" name="billName" autocomplete="billing name" aria-describedby="billName-err">
+          <p class="error" id="billName-err"></p>
+        </div>
+        <div class="field">
+          <label for="billZip">우편번호 <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="billZip" name="billZip" inputmode="numeric" maxlength="5" autocomplete="billing postal-code" aria-describedby="billZip-err">
+          <p class="error" id="billZip-err"></p>
+        </div>
+        <div class="field">
+          <label for="billAddr1">주소 <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="billAddr1" name="billAddr1" autocomplete="billing address-line1" aria-describedby="billAddr1-err">
+          <p class="error" id="billAddr1-err"></p>
+        </div>
+        <div class="field">
+          <label for="billAddr2">상세 주소</label>
+          <input type="text" id="billAddr2" name="billAddr2" autocomplete="billing address-line2">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="secondary" data-go="1">이전: 배송지</button>
+        <button type="submit" class="primary">다음: 주문 확인</button>
+      </div>
+    </form>
+
+    <!-- 3단계: 주문 확인 -->
+    <form id="step3" data-step="3" novalidate hidden>
+      <h2 tabindex="-1">3단계: 주문 내용 확인</h2>
+
+      <div class="summary-box">
+        <h3 style="margin-top:0">주문 상품</h3>
+        <table>
+          <caption class="hint" style="text-align:left">주문 상품 목록과 결제 금액</caption>
+          <thead><tr><th scope="col">상품</th><th scope="col" class="num">수량</th><th scope="col" class="num">금액</th></tr></thead>
+          <tbody id="itemRows"></tbody>
+          <tfoot>
+            <tr><td colspan="2">배송비</td><td class="num" id="shipFee"></td></tr>
+            <tr><td colspan="2">총 결제 금액</td><td class="num" id="total"></td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-head">
+          <h3>배송지</h3>
+          <button type="button" class="link" data-go="1">배송지 수정</button>
+        </div>
+        <dl id="sumShip"></dl>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-head">
+          <h3>결제 정보</h3>
+          <button type="button" class="link" data-go="2">결제 정보 수정</button>
+        </div>
+        <dl id="sumPay"></dl>
+      </div>
+
+      <div class="field agree">
+        <label class="inline"><input type="checkbox" id="agree" aria-describedby="agree-err"> 주문 내용을 확인했으며 결제에 동의합니다. <span class="req" aria-hidden="true">*</span></label>
+        <p class="error" id="agree-err"></p>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="secondary" data-go="2">이전: 결제 정보</button>
+        <button type="submit" class="primary" id="payBtn">결제하기</button>
+      </div>
+    </form>
+
+    <!-- 완료 -->
+    <section id="done" hidden>
+      <div class="complete">
+        <div class="icon" aria-hidden="true">✔</div>
+        <h2 tabindex="-1">주문이 완료되었습니다</h2>
+        <p>주문번호 <strong id="orderNo"></strong></p>
+        <p class="hint">데모 화면이므로 실제 결제는 이루어지지 않았습니다.</p>
+        <button type="button" class="secondary" id="restart">처음부터 다시 주문</button>
+      </div>
+    </section>
+  </div>
+
+  <p id="live" class="hint" role="status" aria-live="polite" style="position:absolute;left:-9999px"></p>
+</main>
+
+<script>
+(() => {
+  // 데모용 장바구니
+  const CART = [
+    { name: '면 티셔츠 (화이트, L)', qty: 2, price: 19000 },
+    { name: '데님 팬츠 (32)', qty: 1, price: 49000 },
+  ];
+  const FREE_SHIP_OVER = 50000, SHIP_FEE = 3000;
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const won = n => n.toLocaleString('ko-KR') + '원';
+  const forms = { 1: $('#step1'), 2: $('#step2'), 3: $('#step3') };
+  let current = 1;
+  let maxReached = 1;
+
+  // ---------- 화면 전환 ----------
+  function show(step, { push = true, focus = true } = {}) {
+    if (step > maxReached) step = maxReached; // 건너뛰기 방지
+    current = step;
+    Object.values(forms).forEach(f => f.hidden = Number(f.dataset.step) !== step);
+    $('#done').hidden = true;
+    $('#stepper').hidden = false;
+
+    document.querySelectorAll('#stepper li').forEach(li => {
+      const n = Number(li.dataset.step);
+      li.classList.toggle('done', n < step);
+      if (n === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+
+    if (step === 3) renderSummary();
+    document.title = `${['', '배송지 입력', '결제 정보 입력', '주문 내용 확인'][step]} - 주문서 작성`;
+    if (push) history.pushState({ step }, '', `#step${step}`);
+    if (focus) $('h2', forms[step]).focus();
+    window.scrollTo(0, 0);
+  }
+
+  // 브라우저 뒤로/앞으로 가기 지원
+  window.addEventListener('popstate', e => {
+    if (!$('#done').hidden) return;
+    const step = e.state?.step ?? 1;
+    show(step, { push: false });
+  });
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-go]');
+    if (btn) show(Number(btn.dataset.go));
+  });
+
+  // ---------- 검증 ----------
+  function setError(input, msg) {
+    const err = document.getElementById(input.id + '-err');
+    if (err) err.textContent = msg || '';
+    if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    return !msg;
+  }
+
+  const digits = v => v.replace(/\D/g, '');
+
+  const rules = {
+    shipName: v => v.trim() ? '' : '받는 분 이름을 입력해 주세요.',
+    shipPhone: v => /^01\d{8,9}$/.test(digits(v)) ? '' : '휴대폰 번호를 정확히 입력해 주세요. 예: 010-1234-5678',
+    shipZip: v => /^\d{5}$/.test(v) ? '' : '우편번호 5자리 숫자를 입력해 주세요.',
+    shipAddr1: v => v.trim() ? '' : '주소를 입력해 주세요.',
+    cardNumber: v => /^\d{15,16}$/.test(digits(v)) ? '' : '카드 번호 15~16자리를 입력해 주세요.',
+    cardExp: v => {
+      const m = v.match(/^(\d{2})\/(\d{2})$/);
+      if (!m) return 'MM/YY 형식으로 입력해 주세요.';
+      const mm = +m[1], yy = +m[2];
+      if (mm < 1 || mm > 12) return '월은 01~12 사이여야 합니다.';
+      const now = new Date(), cy = now.getFullYear() % 100, cm = now.getMonth() + 1;
+      if (yy < cy || (yy === cy && mm < cm)) return '유효기간이 지난 카드입니다.';
+      return '';
+    },
+    cardCvc: v => /^\d{3,4}$/.test(v) ? '' : 'CVC 3~4자리를 입력해 주세요.',
+    cardHolder: v => v.trim() ? '' : '카드 소유자명을 입력해 주세요.',
+    bank: v => v ? '' : '입금 은행을 선택해 주세요.',
+    depositor: v => v.trim() ? '' : '입금자명을 입력해 주세요.',
+    billName: v => v.trim() ? '' : '청구지 이름을 입력해 주세요.',
+    billZip: v => /^\d{5}$/.test(v) ? '' : '우편번호 5자리 숫자를 입력해 주세요.',
+    billAddr1: v => v.trim() ? '' : '청구지 주소를 입력해 주세요.',
+  };
+
+  function validate(ids) {
+    let firstBad = null;
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      const ok = setError(el, rules[id](el.value));
+      if (!ok && !firstBad) firstBad = el;
+    });
+    if (firstBad) {
+      firstBad.focus();
+      $('#live').textContent = '입력 내용을 확인해 주세요.';
+    }
+    return !firstBad;
+  }
+
+  // 입력 중 오류 해제
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if (el.getAttribute('aria-invalid') === 'true' && rules[el.id]) setError(el, rules[el.id](el.value));
+  });
+
+  // ---------- 입력 보조 ----------
+  $('#cardNumber').addEventListener('input', e => {
+    e.target.value = digits(e.target.value).slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
+  });
+  $('#cardExp').addEventListener('input', e => {
+    const d = digits(e.target.value).slice(0, 4);
+    e.target.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+  });
+  ['shipZip', 'billZip', 'cardCvc'].forEach(id =>
+    document.getElementById(id).addEventListener('input', e => e.target.value = digits(e.target.value)));
+
+  // 결제 수단 전환
+  const method = () => $('#step2').method.value;
+  function syncMethod() {
+    $('#cardFields').hidden = method() !== 'card';
+    $('#bankFields').hidden = method() !== 'bank';
+  }
+  $('#step2').addEventListener('change', e => { if (e.target.name === 'method') syncMethod(); });
+
+  // 청구지 = 배송지
+  function syncBilling() { $('#billFields').hidden = $('#sameAsShip').checked; }
+  $('#sameAsShip').addEventListener('change', syncBilling);
+
+  // ---------- 단계 제출 ----------
+  forms[1].addEventListener('submit', e => {
+    e.preventDefault();
+    if (!validate(['shipName', 'shipPhone', 'shipZip', 'shipAddr1'])) return;
+    maxReached = Math.max(maxReached, 2);
+    show(2);
+  });
+
+  forms[2].addEventListener('submit', e => {
+    e.preventDefault();
+    const ids = method() === 'card' ? ['cardNumber', 'cardExp', 'cardCvc', 'cardHolder'] : ['bank', 'depositor'];
+    if (!$('#sameAsShip').checked) ids.push('billName', 'billZip', 'billAddr1');
+    if (!validate(ids)) return;
+    maxReached = 3;
+    show(3);
+  });
+
+  forms[3].addEventListener('submit', e => {
+    e.preventDefault();
+    const agree = $('#agree');
+    if (!setError(agree, agree.checked ? '' : '결제 동의에 체크해 주세요.')) {
+      agree.focus();
+      return;
+    }
+    const d = new Date();
+    const no = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}-${Math.floor(100000 + Math.random() * 900000)}`;
+    $('#orderNo').textContent = no;
+    Object.values(forms).forEach(f => f.hidden = true);
+    $('#stepper').hidden = true;
+    $('#done').hidden = false;
+    document.title = '주문 완료 - 주문서 작성';
+    history.replaceState({ done: true }, '', '#done');
+    $('#done h2').focus();
+  });
+  $('#agree').addEventListener('change', e => { if (e.target.checked) setError(e.target, ''); });
+
+  $('#restart').addEventListener('click', () => {
+    Object.values(forms).forEach(f => f.reset());
+    document.querySelectorAll('[aria-invalid]').forEach(el => setError(el, ''));
+    syncMethod(); syncBilling();
+    maxReached = 1;
+    history.replaceState({ step: 1 }, '', '#step1');
+    show(1, { push: false });
+  });
+
+  // ---------- 요약 렌더링 ----------
+  function dl(target, rows) {
+    target.replaceChildren(...rows.flatMap(([k, v]) => {
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v || '-';
+      return [dt, dd];
+    }));
+  }
+
+  function renderSummary() {
+    const v = id => document.getElementById(id).value.trim();
+
+    const tbody = $('#itemRows');
+    tbody.replaceChildren(...CART.map(it => {
+      const tr = document.createElement('tr');
+      [[it.name, ''], [it.qty, 'num'], [won(it.price * it.qty), 'num']].forEach(([t, c]) => {
+        const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.append(td);
+      });
+      return tr;
+    }));
+    const sub = CART.reduce((s, it) => s + it.price * it.qty, 0);
+    const fee = sub >= FREE_SHIP_OVER ? 0 : SHIP_FEE;
+    $('#shipFee').textContent = fee ? won(fee) : '무료';
+    $('#total').textContent = won(sub + fee);
+    $('#payBtn').textContent = `${won(sub + fee)} 결제하기`;
+
+    const shipAddr = `(${v('shipZip')}) ${v('shipAddr1')} ${v('shipAddr2')}`.trim();
+    dl($('#sumShip'), [
+      ['받는 분', v('shipName')],
+      ['연락처', digits(v('shipPhone')).replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3')],
+      ['주소', shipAddr],
+      ['요청사항', v('shipMemo')],
+    ]);
+
+    const pay = method() === 'card'
+      ? [['결제 수단', '신용/체크카드'], ['카드 번호', '**** **** **** ' + digits(v('cardNumber')).slice(-4)],
+         ['유효기간', v('cardExp')], ['소유자', v('cardHolder')]]
+      : [['결제 수단', '무통장 입금'], ['입금 은행', v('bank')], ['입금자명', v('depositor')]];
+    const bill = $('#sameAsShip').checked
+      ? `배송지와 동일 — ${shipAddr}`
+      : `${v('billName')} / (${v('billZip')}) ${v('billAddr1')} ${v('billAddr2')}`.trim();
+    dl($('#sumPay'), [...pay, ['청구지', bill]]);
+  }
+
+  // ---------- 초기화 ----------
+  syncMethod(); syncBilling();
+  history.replaceState({ step: 1 }, '', '#step1');
+  show(1, { push: false, focus: false });
+})();
+</script>
+</body>
+</html>

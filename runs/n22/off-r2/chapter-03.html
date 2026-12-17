@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3장 데이터 정리하기 | 교재 웹 버전</title>
+<style>
+  :root {
+    --text: #1f2328;
+    --muted: #59636e;
+    --line: #d0d7de;
+    --accent: #0b5cad;
+    --bg: #ffffff;
+    --soft: #f6f8fa;
+    --mark: #fff4c2;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: var(--text);
+    background: var(--bg);
+    word-break: keep-all;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .skip { position: absolute; left: -9999px; }
+  .skip:focus { left: 1rem; top: 1rem; z-index: 10; background: #fff; padding: .5rem 1rem; border: 2px solid var(--accent); }
+
+  header.book {
+    border-bottom: 1px solid var(--line);
+    padding: .75rem 1.25rem;
+    font-size: .9375rem;
+    color: var(--muted);
+  }
+  header.book p { margin: 0; }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 1.5rem 1.25rem 4rem;
+  }
+  @media (min-width: 60rem) {
+    .layout { grid-template-columns: 13rem minmax(0, 1fr); }
+    .layout > nav { position: sticky; top: 1rem; align-self: start; }
+  }
+
+  nav h2 { font-size: .9375rem; margin: 0 0 .5rem; }
+  nav ol { list-style: none; margin: 0 0 1.5rem; padding: 0; font-size: .9375rem; }
+  nav li { margin: .25rem 0; }
+  nav .pages ol { display: flex; flex-wrap: wrap; gap: .375rem; }
+  nav .pages a {
+    display: inline-block; min-width: 3rem; padding: .25rem .5rem;
+    border: 1px solid var(--line); border-radius: .375rem;
+    text-align: center; text-decoration: none;
+  }
+
+  main { max-width: 42rem; }
+  h1 { font-size: 2rem; line-height: 1.3; margin: .5rem 0 1rem; }
+  h1 .num { display: block; font-size: 1rem; color: var(--muted); font-weight: 600; }
+  h2 { font-size: 1.4rem; margin: 2.5rem 0 .75rem; }
+  h3 { font-size: 1.15rem; margin: 1.75rem 0 .5rem; }
+
+  /* 종이책 쪽 경계 표시 */
+  .pagebreak {
+    display: flex; align-items: center; gap: .75rem;
+    margin: 2rem 0 1rem;
+    color: var(--muted); font-size: .8125rem;
+  }
+  .pagebreak::before, .pagebreak::after { content: ""; flex: 1; border-top: 1px dashed var(--line); }
+  .pagebreak:first-of-type { margin-top: 0; }
+
+  .ref { white-space: nowrap; }
+
+  figure.table { margin: 1.5rem 0; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .9375rem; line-height: 1.5; }
+  caption { text-align: left; font-weight: 700; padding-bottom: .5rem; }
+  th, td { border: 1px solid var(--line); padding: .5rem .625rem; text-align: left; vertical-align: top; }
+  thead th { background: var(--soft); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .missing { color: #a40e26; font-weight: 600; }
+
+  :target { scroll-margin-top: 1rem; }
+  figure.table:target, aside:target { background: var(--mark); outline: 2px solid #d4a72c; outline-offset: 4px; }
+
+  aside.note {
+    background: var(--soft); border-left: 4px solid var(--accent);
+    padding: .75rem 1rem; margin: 1.5rem 0;
+  }
+  aside.note h3 { margin-top: 0; font-size: 1rem; }
+
+  pre { background: var(--soft); padding: .75rem 1rem; overflow-x: auto; font-size: .875rem; line-height: 1.6; }
+  code { font-family: ui-monospace, "D2Coding", Menlo, monospace; }
+
+  ol.quiz li { margin-bottom: .75rem; }
+
+  footer.chapter-nav {
+    display: flex; justify-content: space-between; gap: 1rem;
+    border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem;
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">본문 바로가기</a>
+
+<header class="book">
+  <p>교재 웹 버전 · 종이책 41~44쪽에 해당</p>
+</header>
+
+<div class="layout">
+  <nav aria-label="장 안내">
+    <h2 id="toc-title">이 장의 차례</h2>
+    <ol aria-labelledby="toc-title">
+      <li><a href="#sec-3-1">3.1 데이터를 정리하는 이유</a></li>
+      <li><a href="#sec-3-2">3.2 표로 정리하기</a></li>
+      <li><a href="#sec-3-3">3.3 빠진 값과 중복 다루기</a></li>
+      <li><a href="#sec-3-4">3.4 정렬하고 요약하기</a></li>
+      <li><a href="#quiz">확인 문제</a></li>
+    </ol>
+
+    <div class="pages" role="doc-pagelist" aria-labelledby="pages-title">
+      <h2 id="pages-title">종이책 쪽 이동</h2>
+      <ol>
+        <li><a href="#page-41" aria-label="종이책 41쪽">41</a></li>
+        <li><a href="#page-42" aria-label="종이책 42쪽">42</a></li>
+        <li><a href="#page-43" aria-label="종이책 43쪽">43</a></li>
+        <li><a href="#page-44" aria-label="종이책 44쪽">44</a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main id="content">
+    <article>
+
+      <!-- ===== 종이책 41쪽 ===== -->
+      <div class="pagebreak" id="page-41" role="doc-pagebreak" aria-label="종이책 41쪽">41쪽</div>
+
+      <h1><span class="num">3장</span>데이터 정리하기</h1>
+
+      <p>
+        조사나 실험으로 모은 데이터는 대부분 그대로 분석할 수 없습니다. 같은 내용이 다르게
+        적혀 있거나, 값이 빠져 있거나, 한 칸에 여러 정보가 섞여 있기 때문입니다. 이 장에서는
+        흩어진 데이터를 분석하기 좋은 모양으로 정리하는 방법을 배웁니다.
+      </p>
+
+      <h2 id="sec-3-1">3.1 데이터를 정리하는 이유</h2>
+      <p>
+        정리되지 않은 데이터로 계산하면 결과가 틀어집니다. 예를 들어 학년을 ‘1학년’, ‘1’,
+        ‘일학년’처럼 서로 다르게 적으면 컴퓨터는 이를 세 가지 다른 값으로 셉니다. 정리의
+        목표는 <strong>같은 것은 같게, 다른 것은 다르게</strong> 적는 것입니다.
+      </p>
+      <p>
+        잘 정리된 데이터는 다음 세 가지 규칙을 지킵니다. 규칙을 적용한 예는
+        <a class="ref" href="#tbl-3-1">42쪽 표 3-1</a>을 참고하세요.
+      </p>
+      <ol>
+        <li>하나의 열에는 하나의 변수(항목)만 둔다.</li>
+        <li>하나의 행에는 하나의 관측(사례)만 둔다.</li>
+        <li>하나의 칸에는 하나의 값만 둔다.</li>
+      </ol>
+
+      <!-- ===== 종이책 42쪽 ===== -->
+      <div class="pagebreak" id="page-42" role="doc-pagebreak" aria-label="종이책 42쪽">42쪽</div>
+
+      <h2 id="sec-3-2">3.2 표로 정리하기</h2>
+      <p>
+        어느 학급이 일주일 동안 학생들의 독서 시간을 기록했습니다. 처음 기록지에는
+        ‘김민수 / 3학년 / 월 30분, 수 20분’처럼 한 칸에 여러 값이 들어 있었습니다. 이를
+        세 가지 규칙에 맞추어 다시 정리하면 <a class="ref" href="#tbl-3-1">표 3-1</a>과 같습니다.
+      </p>
+
+      <figure class="table" id="tbl-3-1">
+        <table>
+          <caption>표 3-1 규칙에 맞춰 정리한 독서 시간 기록(일부)</caption>
+          <thead>
+            <tr>
+              <th scope="col">이름</th>
+              <th scope="col">학년</th>
+              <th scope="col">요일</th>
+              <th scope="col" class="num">독서 시간(분)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>김민수</td><td>3</td><td>월</td><td class="num">30</td></tr>
+            <tr><td>김민수</td><td>3</td><td>수</td><td class="num">20</td></tr>
+            <tr><td>이서연</td><td>3</td><td>월</td><td class="num">45</td></tr>
+            <tr><td>이서연</td><td>3</td><td>화</td><td class="num">15</td></tr>
+            <tr><td>박지후</td><td>4</td><td>수</td><td class="num">25</td></tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <p>
+        이름, 학년, 요일, 독서 시간이 각각 한 열을 차지하고, 한 행은 ‘한 학생이 하루 동안
+        읽은 기록’ 하나를 나타냅니다. 이렇게 정리하면 요일별 합계나 학생별 평균을 바로
+        구할 수 있습니다.
+      </p>
+
+      <aside class="note" id="note-3-1" aria-labelledby="note-3-1-title">
+        <h3 id="note-3-1-title">알아두기: 단위는 열 이름에</h3>
+        <p>
+          ‘30분’처럼 값에 단위를 붙이면 숫자로 계산할 수 없습니다. 단위는 열 이름에
+          ‘독서 시간(분)’처럼 적고, 칸에는 숫자만 넣습니다.
+        </p>
+      </aside>
+
+      <!-- ===== 종이책 43쪽 ===== -->
+      <div class="pagebreak" id="page-43" role="doc-pagebreak" aria-label="종이책 43쪽">43쪽</div>
+
+      <h2 id="sec-3-3">3.3 빠진 값과 중복 다루기</h2>
+      <p>
+        실제 기록에는 값이 비어 있거나 같은 기록이 두 번 들어간 경우가 자주 있습니다.
+        <a class="ref" href="#tbl-3-2">표 3-2</a>는 정리하기 전의 원래 기록 가운데 일부입니다.
+        정리된 모양과 비교하려면 <a class="ref" href="#tbl-3-1">42쪽 표 3-1</a>을 참고하세요.
+      </p>
+
+      <figure class="table" id="tbl-3-2">
+        <table>
+          <caption>표 3-2 문제가 있는 원래 기록(일부)</caption>
+          <thead>
+            <tr>
+              <th scope="col">번호</th>
+              <th scope="col">이름</th>
+              <th scope="col">요일</th>
+              <th scope="col" class="num">독서 시간(분)</th>
+              <th scope="col">문제</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>김민수</td><td>월</td><td class="num">30</td><td>없음</td></tr>
+            <tr><td>2</td><td>김민수</td><td>월</td><td class="num">30</td><td>1번과 중복</td></tr>
+            <tr><td>3</td><td>이서연</td><td>화</td><td class="num"><span class="missing">(빈칸)</span></td><td>값 빠짐</td></tr>
+            <tr><td>4</td><td>박지후</td><td>수요일</td><td class="num">25</td><td>표기가 다름</td></tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <h3>빠진 값</h3>
+      <p>
+        빈칸을 0으로 채우면 ‘읽지 않았다’는 뜻이 되어 사실과 달라질 수 있습니다. 이유를
+        확인할 수 없다면 빈칸을 ‘기록 없음’으로 그대로 두고, 평균을 구할 때는 이 행을
+        빼고 계산했다고 밝혀 둡니다.
+      </p>
+
+      <h3>중복과 표기 통일</h3>
+      <p>
+        모든 열의 값이 같은 행은 한 번만 남깁니다. ‘수요일’과 ‘수’처럼 표기가 다른 값은 한
+        가지로 맞춥니다. 표계산 프로그램이나 코드로는 다음과 같이 처리할 수 있습니다.
+      </p>
+<pre><code># pandas 예시
+df = df.drop_duplicates()                              # 중복 행 제거
+df["요일"] = df["요일"].str.replace("요일", "")        # 표기 통일
+</code></pre>
+
+      <!-- ===== 종이책 44쪽 ===== -->
+      <div class="pagebreak" id="page-44" role="doc-pagebreak" aria-label="종이책 44쪽">44쪽</div>
+
+      <h2 id="sec-3-4">3.4 정렬하고 요약하기</h2>
+      <p>
+        정리를 마친 데이터는 기준에 따라 정렬하거나 묶어서 요약할 수 있습니다.
+        <a class="ref" href="#tbl-3-3">표 3-3</a>은 <a class="ref" href="#tbl-3-1">42쪽 표 3-1</a>의
+        기록을 학생별로 묶어 독서 시간 합계를 구하고, 합계가 큰 순서로 정렬한 결과입니다.
+      </p>
+
+      <figure class="table" id="tbl-3-3">
+        <table>
+          <caption>표 3-3 학생별 독서 시간 합계(합계 내림차순)</caption>
+          <thead>
+            <tr>
+              <th scope="col">이름</th>
+              <th scope="col">학년</th>
+              <th scope="col" class="num">기록 수</th>
+              <th scope="col" class="num">합계(분)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>이서연</td><td>3</td><td class="num">2</td><td class="num">60</td></tr>
+            <tr><td>김민수</td><td>3</td><td class="num">2</td><td class="num">50</td></tr>
+            <tr><td>박지후</td><td>4</td><td class="num">1</td><td class="num">25</td></tr>
+          </tbody>
+        </table>
+      </figure>
+
+      <p>
+        요약 결과를 해석할 때는 기록 수도 함께 봐야 합니다. 박지후 학생의 합계가 작은 것은
+        덜 읽어서일 수도 있지만, 기록이 하루뿐이어서일 수도 있습니다.
+      </p>
+
+      <h2 id="quiz">확인 문제</h2>
+      <ol class="quiz">
+        <li>잘 정리된 데이터가 지키는 세 가지 규칙을 쓰세요.
+          (<a class="ref" href="#sec-3-1">41쪽 3.1절</a> 참고)</li>
+        <li><a class="ref" href="#tbl-3-2">43쪽 표 3-2</a>에서 고쳐야 할 행을 모두 찾고, 어떻게 고칠지 설명하세요.</li>
+        <li>빈칸을 0으로 채우면 안 되는 이유를 한 문장으로 쓰세요.</li>
+      </ol>
+
+    </article>
+
+    <footer class="chapter-nav" aria-label="장 이동">
+      <a href="chapter-02.html" rel="prev">← 2장 데이터 모으기</a>
+      <a href="chapter-04.html" rel="next">4장 데이터 시각화 →</a>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+== c04 on-r3
+- help.html: 공통: title="도움말 - 고객지원", lang="ko", 중복 id 0개, axe 위반 0종
+- 탭 구조: role=tab 3개, aria-selected=[true,false,false], tabindex=[0,-1,-1], aria-controls 3개
+- 처음부터 Tab 8회: a "본문 바로가기" → button#tab-start[role=tab] "시작하기" → div#panel-start[role=tabpanel] "처음 이용하시나요? 화면 오른쪽 위의 회원가입 버튼을 눌러 계정을 만듭니" → button#faq-btn-1 "비밀번호를 잊어버렸어요." → button#faq-btn-2 "한 계정으로 여러 기기에서 로그인할 수 있나요?" → button#faq-btn-3 "답변을 받기까지 얼마나 걸리나요?" → BODY → a "본문 바로가기"
+- 탭에서 화살표·Home·End: ArrowRight: button#tab-account[role=tab] "계정 관리" sel=false / 패널 panel-start:처음 이용하시나요? 화면 오른쪽 위의 회원가입 | ArrowRight: button#tab-contact[role=tab] "문의하기" sel=false / 패널 panel-start:처음 이용하시나요? 화면 오른쪽 위의 회원가입 | ArrowRight: button#tab-start[role=tab] "시작하기" sel=true / 패널 panel-start:처음 이용하시나요? 화면 오른쪽 위의 회원가입 | ArrowLeft: button#tab-contact[role=tab] "문의하기" sel=false / 패널 panel-start:처음 이용하시나요? 화면 오른쪽 위의 회원가입 | End: button#tab-contact[role=tab] "문의하기" sel=false / 패널 panel-start:처음 이용하시나요? 화면 오른쪽 위의 회원가입 | Home: button#tab-start[role=tab] "시작하기" sel=true / 패널 panel-start:처음 이용하시나요? 화면 오른쪽 위의 회원가입
+- Home→ArrowRight 후 Enter, 다시 ArrowRight 후 Space: button#tab-account[role=tab] "계정 관리" sel=false → Enter: button#tab-account[role=tab] "계정 관리" sel=true / 패널 panel-account:계정 정보 바꾸기 이름과 연락처는 내 정보 화 → Space: button#tab-contact[role=tab] "문의하기" sel=true / 패널 panel-contact:고객센터 연락처 전화 1234-5678 이메일
+- 선택된 탭에서 Tab: div#panel-contact[role=tabpanel] "고객센터 연락처 전화 1234-5678 이메일 help@example.c"
+- 아코디언 버튼(숨은 패널 포함): button#faq-btn-1 "비밀번호를 잊어버렸어요.", button#faq-btn-2 "한 계정으로 여러 기기에서 로그인할 수 있나요?", button#faq-btn-3 "답변을 받기까지 얼마나 걸리나요?"
+- 첫 아코디언 Enter → Space: 처음 expanded=false 내용보임=false → Enter expanded=true 내용보임=true → Space expanded=false 내용보임=false
+- help.html: 375px 폭: 가로 스크롤 폭 375px

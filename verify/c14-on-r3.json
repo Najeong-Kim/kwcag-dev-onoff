@@ -1,0 +1,61 @@
+{
+ "id": "c14",
+ "cond": "on-r3",
+ "files": [
+  "music-player.html"
+ ],
+ "when": "2026-12-16T22:39:45.411Z",
+ "steps": [
+  {
+   "step": "music-player.html: 공통",
+   "obs": "title=\"음악 플레이어\", lang=\"\", 중복 id 0개, axe 위반 2종 (html-has-lang×1, region×1)"
+  },
+  {
+   "step": "버튼: 보이는 글자 / 접근 가능한 이름",
+   "obs": "[좋아요] / \"좋아요\" pressed=false | [재생] / \"재생\" | [다음 곡] / \"다음 곡\" | [공유] / \"공유\""
+  },
+  {
+   "step": "재생 Enter",
+   "obs": "button#play-btn \"재생\" → button#play-btn \"일시정지\" pressed=null"
+  },
+  {
+   "step": "music-player.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "music-player.html": {
+   "title": "음악 플레이어",
+   "lang": "",
+   "dupIds": [],
+   "headings": [
+    "H1 음악 플레이어",
+    "H2 새벽 버스"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "html-has-lang",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "n": 1,
+     "targets": [
+      ".note"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>메인 | 서비스명</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      color: #1a1a1a;
+      background: #f5f6f8;
+    }
+
+    .visually-hidden {
+      clip-path: inset(100%);
+      clip: rect(1px, 1px, 1px, 1px);
+      height: 1px;
+      overflow: hidden;
+      position: absolute;
+      white-space: nowrap;
+      width: 1px;
+    }
+
+    /* ---------- 캐러셀 ---------- */
+    .carousel {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .carousel__slides {
+      position: relative;
+      height: clamp(320px, 42vw, 480px);
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(24px, 7vw, 96px) 72px;
+      color: #fff;
+      opacity: 0;
+      visibility: hidden; /* 숨긴 배너는 초점·보조기술에서 제외 */
+      transition: opacity .6s ease, visibility 0s linear .6s;
+    }
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity .6s ease;
+    }
+
+    /* 배경 장식(정보 없음) */
+    .slide::after {
+      content: "";
+      position: absolute;
+      right: -6%;
+      top: 50%;
+      width: clamp(220px, 38vw, 460px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, .08);
+      box-shadow: 0 0 0 48px rgba(255, 255, 255, .04);
+      pointer-events: none;
+    }
+
+    .slide--1 { background: linear-gradient(120deg, #0f2d4f, #1d4a7a); }
+    .slide--2 { background: linear-gradient(120deg, #3d1a5c, #5e2c86); }
+    .slide--3 { background: linear-gradient(120deg, #6b2410, #8f3a1c); }
+
+    .slide__inner { position: relative; z-index: 1; max-width: 560px; }
+
+    .slide__title {
+      margin: 0 0 12px;
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      line-height: 1.25;
+      font-weight: 800;
+      word-break: keep-all;
+    }
+    .slide__desc {
+      margin: 0 0 28px;
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+      line-height: 1.6;
+      color: #eef1f6;
+      word-break: keep-all;
+    }
+    .slide__link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: #fff;
+      color: #14233a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .slide__link:hover { text-decoration: underline; }
+
+    /* ---------- 제어 버튼 ---------- */
+    .carousel__controls {
+      position: absolute;
+      left: clamp(24px, 7vw, 96px);
+      bottom: 20px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, .55);
+    }
+
+    .ctrl {
+      display: inline-grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+    }
+    .ctrl:hover { background: rgba(255, 255, 255, .18); }
+    .ctrl svg { width: 20px; height: 20px; fill: currentColor; }
+
+    .counter {
+      min-width: 52px;
+      padding: 0 6px;
+      color: #fff;
+      font-size: .9375rem;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+    .counter strong { font-weight: 700; }
+
+    /* 키보드 초점 표시 */
+    .slide__link:focus-visible,
+    .ctrl:focus-visible {
+      outline: 3px solid #ffd23f;
+      outline-offset: 3px;
+    }
+
+    /* 재생/정지 아이콘 전환 */
+    .ctrl .icon-play { display: none; }
+    .ctrl[data-state="paused"] .icon-play { display: block; }
+    .ctrl[data-state="paused"] .icon-pause { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .slide.is-active { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 class="visually-hidden">서비스명 메인</h1>
+
+    <section class="carousel" aria-roledescription="carousel" aria-labelledby="banner-heading">
+      <h2 id="banner-heading" class="visually-hidden">주요 배너</h2>
+
+      <div class="carousel__slides" id="banner-slides" aria-live="off">
+        <div class="slide slide--1 is-active" role="group" aria-roledescription="slide" aria-label="1 / 3">
+          <div class="slide__inner">
+            <h3 class="slide__title">겨울 시즌 최대 30% 할인</h3>
+            <p class="slide__desc">12월 31일까지 전 품목 할인 혜택을 만나보세요.</p>
+            <a class="slide__link" href="#">겨울 할인 상품 보기</a>
+          </div>
+        </div>
+
+        <div class="slide slide--2" role="group" aria-roledescription="slide" aria-label="2 / 3">
+          <div class="slide__inner">
+            <h3 class="slide__title">신규 회원 첫 구매 무료배송</h3>
+            <p class="slide__desc">지금 가입하고 첫 주문을 배송비 없이 받아보세요.</p>
+            <a class="slide__link" href="#">신규 회원 혜택 보기</a>
+          </div>
+        </div>
+
+        <div class="slide slide--3" role="group" aria-roledescription="slide" aria-label="3 / 3">
+          <div class="slide__inner">
+            <h3 class="slide__title">2027 봄 신상품 사전 예약</h3>
+            <p class="slide__desc">출시 전 예약 고객에게 한정 사은품을 드립니다.</p>
+            <a class="slide__link" href="#">봄 신상품 사전 예약하기</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel__controls">
+        <button type="button" class="ctrl" id="btn-rotate" aria-controls="banner-slides" data-state="playing">
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12-7.5z"/></svg>
+          <span class="visually-hidden" id="btn-rotate-label">배너 자동 넘김 정지</span>
+        </button>
+        <button type="button" class="ctrl" id="btn-prev" aria-controls="banner-slides">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg>
+          <span class="visually-hidden">이전 배너</span>
+        </button>
+        <span class="counter" aria-hidden="true"><strong id="counter-current">1</strong> / <span id="counter-total">3</span></span>
+        <button type="button" class="ctrl" id="btn-next" aria-controls="banner-slides">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg>
+          <span class="visually-hidden">다음 배너</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var INTERVAL = 3000;
+
+      var root = document.querySelector('.carousel');
+      var track = document.getElementById('banner-slides');
+      var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+      var btnRotate = document.getElementById('btn-rotate');
+      var btnRotateLabel = document.getElementById('btn-rotate-label');
+      var btnPrev = document.getElementById('btn-prev');
+      var btnNext = document.getElementById('btn-next');
+      var counterCurrent = document.getElementById('counter-current');
+
+      var current = 0;
+      var timer = null;
+
+      // 사용자가 정지 버튼으로 멈춘 상태(명시적), 마우스 올림, 키보드 초점 진입은 따로 관리
+      var userPaused = false;
+      var hoverPaused = false;
+      var focusPaused = false;
+
+      document.getElementById('counter-total').textContent = slides.length;
+
+      function isRotating() {
+        return !userPaused && !hoverPaused && !focusPaused;
+      }
+
+      function show(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach(function (slide, i) {
+          slide.classList.toggle('is-active', i === current);
+        });
+        counterCurrent.textContent = current + 1;
+      }
+
+      function stopTimer() {
+        clearInterval(timer);
+        timer = null;
+      }
+
+      function startTimer() {
+        stopTimer();
+        timer = setInterval(function () { show(current + 1); }, INTERVAL);
+      }
+
+      // 상태가 바뀔 때마다 타이머, 버튼 이름, 라이브 영역을 함께 맞춘다
+      function sync() {
+        if (isRotating()) {
+          if (!timer) startTimer();
+        } else {
+          stopTimer();
+        }
+        // 자동으로 넘어가는 동안에는 바뀔 때마다 읽지 않고, 멈췄을 때만 바뀐 배너를 알린다
+        track.setAttribute('aria-live', isRotating() ? 'off' : 'polite');
+
+        btnRotate.dataset.state = userPaused ? 'paused' : 'playing';
+        btnRotateLabel.textContent = userPaused ? '배너 자동 넘김 시작' : '배너 자동 넘김 정지';
+      }
+
+      btnRotate.addEventListener('click', function () {
+        userPaused = !userPaused;
+        if (!userPaused) {
+          // 사용자가 직접 재생을 요청했으므로 마우스·초점에 의한 일시 정지도 해제
+          hoverPaused = false;
+          focusPaused = false;
+        }
+        sync();
+      });
+
+      // 이전·다음: 정지 상태는 유지, 재생 중이면 3초를 새로 센다
+      btnPrev.addEventListener('click', function () {
+        show(current - 1);
+        if (timer) startTimer();
+      });
+      btnNext.addEventListener('click', function () {
+        show(current + 1);
+        if (timer) startTimer();
+      });
+
+      // 마우스를 올리면 일시 정지, 벗어나면 다시 넘김
+      root.addEventListener('mouseenter', function () { hoverPaused = true; sync(); });
+      root.addEventListener('mouseleave', function () { hoverPaused = false; sync(); });
+
+      // 키보드 초점이 배너 영역 안에 있으면 일시 정지, 밖으로 나가면 다시 넘김
+      root.addEventListener('focusin', function (e) {
+        if (!e.relatedTarget || !root.contains(e.relatedTarget)) {
+          focusPaused = true;
+          sync();
+        }
+      });
+      root.addEventListener('focusout', function (e) {
+        if (!e.relatedTarget || !root.contains(e.relatedTarget)) {
+          focusPaused = false;
+          sync();
+        }
+      });
+
+      show(0);
+      sync();
+    })();
+  </script>
+</body>
+</html>

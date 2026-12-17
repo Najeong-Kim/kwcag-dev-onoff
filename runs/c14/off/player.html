@@ -1,0 +1,417 @@
+<title>골목 라디오</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&family=Bricolage+Grotesque:opsz,wght@12..96,700&display=swap">
+<style>
+/* Layout: one phone-width player column — cover, title, live meter, controls — with the queue underneath */
+:root {
+  --bg: #eceef2;
+  --surface: #f8f9fb;
+  --fg: #16181d;
+  --muted: #5d6270;
+  --line: #d3d7df;
+  --like: #d62f56;
+  --track-a: #2f5bd3;
+  --track-b: #f2b134;
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans KR", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111318; --surface: #1a1d24; --fg: #eef0f4; --muted: #9aa0ae; --line: #2c313b; --like: #ff5c7f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111318; --surface: #1a1d24; --fg: #eef0f4; --muted: #9aa0ae; --line: #2c313b; --like: #ff5c7f;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 40px;
+}
+.app { max-width: 400px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.eyebrow b { color: var(--fg); font-weight: 700; letter-spacing: 0; text-transform: none; font-size: 14px; display: block; }
+
+.cover-wrap { position: relative; width: 100%; max-width: 100%; aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: var(--track-a); box-shadow: 0 18px 40px -22px var(--track-a); }
+.cover-wrap canvas { width: 100%; height: 100%; display: block; }
+.cover-tag { position: absolute; left: 14px; bottom: 12px; font-family: var(--font-mono); font-size: 11px; color: #fff; background: rgba(0,0,0,.38); padding: 3px 8px; border-radius: 3px; letter-spacing: .04em; }
+
+.meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.meta > div { min-width: 0; }
+.title { font-family: var(--font-body); font-weight: 700; font-size: 22px; line-height: 1.3; margin: 0; text-wrap: balance; }
+.artist { color: var(--muted); margin: 2px 0 0; }
+.meta-detail { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+.meter { width: 100%; height: 34px; display: block; }
+
+.seek { display: flex; flex-direction: column; gap: 4px; }
+.seek input { width: 100%; margin: 0; accent-color: var(--fg); height: 20px; }
+.times { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.controls { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+.controls .left { justify-self: end; }
+.controls .right { justify-self: start; }
+
+button { font: inherit; color: inherit; cursor: pointer; }
+.icon-btn {
+  width: 52px; height: 52px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: transparent; border: 1px solid var(--line);
+  transition: background .15s, border-color .15s, transform .1s;
+}
+.icon-btn:hover { background: var(--surface); border-color: var(--muted); }
+.icon-btn:active { transform: scale(.94); }
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn.small { width: 42px; height: 42px; }
+.icon-btn.small svg { width: 18px; height: 18px; }
+
+.play {
+  width: 76px; height: 76px; border-radius: 50%; border: 0;
+  background: var(--fg); color: var(--bg);
+  display: grid; place-items: center;
+  transition: transform .1s;
+}
+.play:hover { transform: scale(1.04); }
+.play:active { transform: scale(.96); }
+.play svg { width: 30px; height: 30px; }
+
+.like[aria-pressed="true"] { color: var(--like); border-color: var(--like); }
+.like[aria-pressed="true"] svg path { fill: currentColor; }
+.like.pop svg { animation: pop .32s ease-out; }
+@keyframes pop { 40% { transform: scale(1.3); } }
+
+:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+
+.queue h2 { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 0 0 6px; }
+.queue ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.queue li { border-bottom: 1px solid var(--line); }
+.queue button {
+  width: 100%; background: none; border: 0; text-align: left;
+  display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center;
+  padding: 10px 4px;
+}
+.queue button:hover { background: var(--surface); }
+.swatch { width: 36px; height: 36px; border-radius: 3px; }
+.q-text { min-width: 0; }
+.q-title { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.q-artist { display: block; color: var(--muted); font-size: 13px; }
+.q-dur { font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.queue li[aria-current="true"] .q-title { font-weight: 700; }
+.queue li[aria-current="true"] .q-dur::before { content: "재생 중 · "; color: var(--fg); font-family: var(--font-body); }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+  background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 6px; font-size: 14px;
+  transition: opacity .2s, transform .2s; max-width: calc(100% - 32px);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.share-fallback { display: flex; gap: 8px; }
+.share-fallback input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--fg); }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+<main class="app">
+  <header class="topbar">
+    <div class="eyebrow">지금 재생 중<b>골목 라디오 · 오늘의 믹스</b></div>
+    <button class="icon-btn small" id="shareBtn" type="button" aria-label="공유">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+    </button>
+  </header>
+
+  <div class="cover-wrap">
+    <canvas id="cover" width="800" height="800" aria-hidden="true"></canvas>
+    <span class="cover-tag" id="coverTag">SIDE A · 01</span>
+  </div>
+
+  <section class="meta" aria-live="polite">
+    <div>
+      <h1 class="title" id="title">새벽 세 시의 편의점</h1>
+      <p class="artist" id="artist">이음표</p>
+      <div class="meta-detail" id="detail">84 BPM · A 단조</div>
+    </div>
+  </section>
+
+  <canvas class="meter" id="meter" aria-hidden="true"></canvas>
+
+  <div class="seek">
+    <label class="sr-only" for="seek">재생 위치</label>
+    <input type="range" id="seek" min="0" max="100" step="0.1" value="0">
+    <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+  </div>
+
+  <div class="controls">
+    <button class="icon-btn like left" id="likeBtn" type="button" aria-pressed="false" aria-label="좋아요">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z"/></svg>
+    </button>
+    <button class="play" id="playBtn" type="button" aria-label="재생">
+      <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+    </button>
+    <button class="icon-btn right" id="nextBtn" type="button" aria-label="다음 곡">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a.8.8 0 0 0 1.24.67L15 12.67a.8.8 0 0 0 0-1.34L6.24 5.53A.8.8 0 0 0 5 6.2z"/><rect x="16.5" y="5" width="2.5" height="14" rx="1"/></svg>
+    </button>
+  </div>
+
+  <section class="queue" aria-labelledby="qh">
+    <h2 id="qh">재생 목록</h2>
+    <ol id="queue"></ol>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+  // Each track is a short piece synthesized live in the browser.
+  const TRACKS = [
+    { title: "새벽 세 시의 편의점", artist: "이음표", bpm: 84, root: 57, key: "A 단조", bars: 12,
+      chords: [[0,3,7],[-4,0,3],[3,7,10],[-2,2,5]], wave: "triangle", a: "#2f5bd3", b: "#f2b134" },
+    { title: "한강 자전거", artist: "오후의 모서리", bpm: 112, root: 60, key: "C 장조", bars: 16,
+      chords: [[0,4,7],[7,11,14],[9,12,16],[5,9,12]], wave: "square", a: "#1f8a70", b: "#f4e1c1" },
+    { title: "비 오는 날 버스 창가", artist: "소란한 고요", bpm: 72, root: 62, key: "D 장조", bars: 10,
+      chords: [[0,4,7,11],[-3,0,4,7],[-7,-3,0,4],[-5,-1,2,7]], wave: "sine", a: "#5a4fa3", b: "#9ad0e6" },
+    { title: "골목 끝 레코드 가게", artist: "파란 우산", bpm: 96, root: 64, key: "E 단조", bars: 12,
+      chords: [[0,3,7],[-4,0,3],[3,7,10],[-2,2,5]], wave: "sawtooth", a: "#c2452d", b: "#f6d7a7" },
+  ];
+  TRACKS.forEach(t => { t.sixteenth = 60 / t.bpm / 4; t.duration = t.bars * 16 * t.sixteenth; });
+
+  const $ = id => document.getElementById(id);
+  const fmt = s => { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+  const liked = new Set();
+
+  let idx = 0, playing = false, offset = 0;
+  let ctx, master, analyser, bus, startAt = 0, step = 0, nextTime = 0, timer = null;
+
+  function ensureAudio() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = 0.22;
+    analyser = ctx.createAnalyser(); analyser.fftSize = 128;
+    master.connect(analyser); analyser.connect(ctx.destination);
+  }
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+
+  function note(t, midi, dur, type, vol) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = hz(midi);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.05);
+  }
+
+  function scheduleStep(tr, s, t) {
+    const chord = tr.chords[Math.floor(s / 16) % tr.chords.length];
+    const i = s % 16;
+    const tones = chord.concat(chord.map(n => n + 12));
+    const pat = [0,1,2,3,4,3,2,1];
+    const vol = tr.wave === "sawtooth" || tr.wave === "square" ? 0.05 : 0.11;
+    note(t, tr.root + 12 + tones[pat[i % 8] % tones.length], tr.sixteenth * 1.8, tr.wave, vol);
+    if (i % 8 === 0) note(t, tr.root - 12 + chord[0], tr.sixteenth * 7, "sine", 0.28);
+    if (i === 0) chord.forEach(n => note(t, tr.root + n, tr.sixteenth * 15, "sine", 0.04));
+  }
+
+  function tick() {
+    const tr = TRACKS[idx];
+    const total = tr.bars * 16;
+    while (nextTime < ctx.currentTime + 0.12 && step < total) {
+      scheduleStep(tr, step, nextTime);
+      step++; nextTime += tr.sixteenth;
+    }
+    if (elapsed() >= tr.duration) next(true);
+  }
+
+  function elapsed() { return playing ? ctx.currentTime - startAt : offset; }
+
+  function start() {
+    ensureAudio();
+    ctx.resume();
+    const tr = TRACKS[idx];
+    bus = ctx.createGain(); bus.gain.value = 1; bus.connect(master);
+    const now = ctx.currentTime + 0.05;
+    startAt = now - offset;
+    step = Math.ceil(offset / tr.sixteenth - 1e-6);
+    nextTime = startAt + step * tr.sixteenth;
+    playing = true;
+    timer = setInterval(tick, 25); tick();
+    render();
+  }
+
+  function stop() {
+    if (!playing) return;
+    offset = elapsed();
+    playing = false;
+    clearInterval(timer); timer = null;
+    const old = bus;
+    old.gain.setTargetAtTime(0, ctx.currentTime, 0.03);
+    setTimeout(() => old.disconnect(), 300);
+    render();
+  }
+
+  function load(i, autoplay) {
+    const was = playing;
+    if (playing) stop();
+    idx = (i + TRACKS.length) % TRACKS.length;
+    offset = 0;
+    paintTrack();
+    if (autoplay ?? was) start(); else render();
+  }
+  function next(fromEnd) { load(idx + 1, fromEnd ? true : undefined); }
+
+  // ---------- UI ----------
+  const PLAY = '<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>';
+  const PAUSE = '<rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/>';
+
+  function render() {
+    $("playIcon").innerHTML = playing ? PAUSE : PLAY;
+    $("playBtn").setAttribute("aria-label", playing ? "일시정지" : "재생");
+    const isLiked = liked.has(idx);
+    $("likeBtn").setAttribute("aria-pressed", String(isLiked));
+    $("likeBtn").setAttribute("aria-label", isLiked ? "좋아요 취소" : "좋아요");
+  }
+
+  function paintTrack() {
+    const tr = TRACKS[idx];
+    document.documentElement.style.setProperty("--track-a", tr.a);
+    document.documentElement.style.setProperty("--track-b", tr.b);
+    $("title").textContent = tr.title;
+    $("artist").textContent = tr.artist;
+    $("detail").textContent = tr.bpm + " BPM · " + tr.key;
+    $("coverTag").textContent = "SIDE A · " + String(idx + 1).padStart(2, "0");
+    $("dur").textContent = fmt(tr.duration);
+    $("seek").max = tr.duration.toFixed(1);
+    drawCover(tr, idx);
+    document.querySelectorAll("#queue li").forEach((li, i) => li.setAttribute("aria-current", String(i === idx)));
+    updateTime();
+    render();
+  }
+
+  function drawCover(tr, seed) {
+    const c = $("cover"), g = c.getContext("2d"), W = c.width;
+    g.fillStyle = tr.a; g.fillRect(0, 0, W, W);
+    // Concentric grooves, offset per track, like a record seen from above
+    const cx = W * (0.32 + 0.12 * (seed % 2)), cy = W * (0.62 - 0.08 * seed);
+    for (let r = W * 1.1; r > 20; r -= 26 + (seed * 7) % 13) {
+      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2);
+      g.strokeStyle = "rgba(255,255,255,0.10)"; g.lineWidth = 2; g.stroke();
+    }
+    g.beginPath(); g.arc(cx, cy, W * 0.22, 0, Math.PI * 2); g.fillStyle = tr.b; g.fill();
+    g.beginPath(); g.arc(cx, cy, W * 0.025, 0, Math.PI * 2); g.fillStyle = tr.a; g.fill();
+    // Chord bars along the top edge
+    tr.chords.forEach((ch, i) => {
+      ch.forEach((n, j) => {
+        g.fillStyle = j === 0 ? tr.b : "rgba(255,255,255,0.75)";
+        g.fillRect(W * 0.56 + i * W * 0.095, W * 0.1 + (14 - n) * 9, W * 0.07, 7);
+      });
+    });
+  }
+
+  function updateTime() {
+    const tr = TRACKS[idx];
+    const e = Math.min(elapsed ? (ctx || !playing ? elapsed() : 0) : 0, tr.duration);
+    $("cur").textContent = fmt(e);
+    if (!seeking) $("seek").value = e.toFixed(1);
+    $("seek").setAttribute("aria-valuetext", fmt(e) + " / " + fmt(tr.duration));
+  }
+
+  // Live meter: analyser bars while playing, flat line at rest
+  const meter = $("meter"), mg = meter.getContext("2d");
+  let fgColor = "#000", mutedColor = "#888";
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement);
+    fgColor = cs.getPropertyValue("--fg").trim(); mutedColor = cs.getPropertyValue("--line").trim();
+  }
+  function sizeMeter() {
+    const r = meter.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    meter.width = r.width * d; meter.height = r.height * d; mg.setTransform(d, 0, 0, d, 0, 0);
+  }
+  const bins = new Uint8Array(64);
+  function drawMeter() {
+    const w = meter.clientWidth, h = meter.clientHeight, n = 40, gap = 3, bw = (w - gap * (n - 1)) / n;
+    mg.clearRect(0, 0, w, h);
+    if (playing && analyser) analyser.getByteFrequencyData(bins); else bins.fill(0);
+    for (let i = 0; i < n; i++) {
+      const v = bins[Math.floor(i * 40 / n) + 1] / 255;
+      const bh = Math.max(3, v * h);
+      mg.fillStyle = v > 0.02 ? fgColor : mutedColor;
+      mg.fillRect(i * (bw + gap), h - bh, bw, bh);
+    }
+  }
+  function frame() { updateTime(); drawMeter(); requestAnimationFrame(frame); }
+
+  let seeking = false;
+  $("seek").addEventListener("input", e => { seeking = true; $("cur").textContent = fmt(+e.target.value); });
+  $("seek").addEventListener("change", e => {
+    seeking = false;
+    const was = playing;
+    if (was) stop();
+    offset = +e.target.value;
+    if (was) start(); else updateTime();
+  });
+
+  $("playBtn").addEventListener("click", () => playing ? stop() : start());
+  $("nextBtn").addEventListener("click", () => next(false));
+  $("likeBtn").addEventListener("click", () => {
+    liked.has(idx) ? liked.delete(idx) : liked.add(idx);
+    const btn = $("likeBtn");
+    btn.classList.remove("pop"); void btn.offsetWidth; btn.classList.add("pop");
+    render();
+    toast(liked.has(idx) ? "좋아요 목록에 추가했어요" : "좋아요를 취소했어요");
+  });
+
+  let toastTimer;
+  function toast(html, ms = 2200) {
+    const t = $("toast");
+    t.innerHTML = html; t.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), ms);
+  }
+  $("shareBtn").addEventListener("click", () => {
+    const tr = TRACKS[idx];
+    const text = `${tr.title} — ${tr.artist} (골목 라디오에서 듣는 중)`;
+    const fallback = () => {
+      toast('<div class="share-fallback"><input id="shareText" readonly aria-label="공유할 문구"></div>', 6000);
+      const inp = $("shareText"); inp.value = text; inp.focus(); inp.select();
+    };
+    try {
+      navigator.clipboard.writeText(text).then(() => toast("곡 정보를 복사했어요. 붙여넣어 공유하세요"), fallback);
+    } catch { fallback(); }
+  });
+
+  // Queue
+  $("queue").innerHTML = TRACKS.map((t, i) => `
+    <li aria-current="false"><button type="button" data-i="${i}">
+      <span class="swatch" style="background:linear-gradient(135deg, ${t.a} 55%, ${t.b} 55%)"></span>
+      <span class="q-text"><span class="q-title">${t.title}</span><span class="q-artist">${t.artist}</span></span>
+      <span class="q-dur">${fmt(t.duration)}</span>
+    </button></li>`).join("");
+  $("queue").addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]");
+    if (b) load(+b.dataset.i, true);
+  });
+
+  readColors(); sizeMeter();
+  window.addEventListener("resize", sizeMeter);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", readColors);
+  new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  paintTrack();
+  requestAnimationFrame(frame);
+})();
+</script>

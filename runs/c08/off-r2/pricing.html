@@ -1,0 +1,360 @@
+<title>모음 요금제</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: 좁은 머리말 → 4열 요금 카드(추천 1개만 강조) → 기능 비교표 → 자주 묻는 질문 */
+:root {
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --fg: #16211e;
+  --muted: #5a6964;
+  --line: #dde4e1;
+  --accent: #1f6f5c;
+  --accent-ink: #ffffff;
+  --accent-soft: #e3f0ec;
+  --font-text: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101614; --surface: #17201d; --fg: #e6edea; --muted: #9aaba5;
+    --line: #2a3632; --accent: #5cc4a6; --accent-ink: #0c1512; --accent-soft: #1c332c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101614; --surface: #17201d; --fg: #e6edea; --muted: #9aaba5;
+  --line: #2a3632; --accent: #5cc4a6; --accent-ink: #0c1512; --accent-soft: #1c332c;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-text); font-size: 1rem; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 3rem 4rem;
+}
+.wrap { max-width: 72rem; margin: 0 auto; display: grid; gap: 3.5rem; }
+h1, h2, h3 { text-wrap: balance; margin: 0; line-height: 1.3; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+/* 머리말 */
+header { display: grid; gap: 1rem; max-width: 40rem; }
+.eyebrow { font-size: .8125rem; font-weight: 600; color: var(--accent); letter-spacing: .04em; }
+h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; }
+.lead { color: var(--muted); font-size: 1.0625rem; }
+
+/* 결제 주기 전환 */
+.billing { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .5rem; }
+.seg { display: inline-flex; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label {
+  padding: .45rem 1.1rem; border-radius: 999px; cursor: pointer;
+  font-weight: 500; font-size: .9375rem; color: var(--muted);
+}
+.seg input:checked + label { background: var(--fg); color: var(--bg); }
+.seg input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+.save { font-size: .875rem; color: var(--accent); font-weight: 600; }
+
+/* 요금 카드 */
+.plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
+@media (max-width: 64rem) { .plans { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .plans { grid-template-columns: 1fr; } }
+.plan {
+  display: flex; flex-direction: column; gap: 1.25rem;
+  padding: 1.5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  min-width: 0;
+}
+.plan.featured { border: 2px solid var(--accent); }
+.plan-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 1.75rem; }
+.plan h3 { font-size: 1.125rem; font-weight: 600; }
+.badge {
+  font-size: .75rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px;
+  background: var(--accent); color: var(--accent-ink);
+}
+.desc { color: var(--muted); font-size: .9375rem; min-height: 3em; }
+.price { display: grid; gap: .25rem; }
+.amount { display: flex; align-items: baseline; gap: .35rem; flex-wrap: wrap; }
+.amount strong { font-family: var(--font-num); font-size: 2rem; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.amount span { color: var(--muted); font-size: .875rem; }
+.note { color: var(--muted); font-size: .8125rem; min-height: 1.3em; font-variant-numeric: tabular-nums; }
+.cta {
+  display: block; width: 100%; text-align: center; padding: .7rem 1rem; border-radius: 8px;
+  font: inherit; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--fg);
+}
+.cta:hover { border-color: var(--fg); }
+.featured .cta { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.featured .cta:hover { filter: brightness(1.08); }
+.plan ul { list-style: none; margin: 0; padding: 1.25rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .6rem; font-size: .9375rem; }
+.plan li { display: grid; grid-template-columns: 1.1rem 1fr; gap: .5rem; }
+.plan li::before { content: "✓"; color: var(--accent); font-weight: 700; }
+.plan li.inherit { color: var(--muted); }
+.plan li.inherit::before { content: "+"; color: var(--muted); }
+
+/* 비교표 */
+section { display: grid; gap: 1.25rem; }
+h2 { font-size: 1.5rem; font-weight: 700; }
+.sub { color: var(--muted); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { width: 100%; min-width: 44rem; border-collapse: collapse; font-size: .9375rem; }
+caption { text-align: left; padding: 1rem 1.25rem; font-weight: 600; caption-side: top; }
+th, td { padding: .85rem 1.25rem; text-align: center; border-top: 1px solid var(--line); }
+thead th { font-weight: 600; background: var(--bg); position: sticky; top: 0; }
+th[scope="row"] { text-align: left; font-weight: 500; }
+tbody tr.group th { text-align: left; font-size: .8125rem; font-weight: 600; color: var(--muted); letter-spacing: .04em; background: var(--bg); }
+td.hl, th.hl { background: var(--accent-soft); }
+td { font-variant-numeric: tabular-nums; }
+.yes { color: var(--accent); font-weight: 700; }
+.no { color: var(--muted); }
+
+/* FAQ */
+.faq { display: grid; gap: .5rem; max-width: 48rem; }
+details { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 0 1.25rem; }
+summary { cursor: pointer; padding: 1rem 0; font-weight: 600; }
+details p { padding-bottom: 1rem; color: var(--muted); max-width: 65ch; }
+
+.contact { color: var(--muted); font-size: .9375rem; }
+.contact code { font-family: var(--font-num); color: var(--fg); user-select: all; }
+.toast { color: var(--accent); font-weight: 600; font-size: .9375rem; min-height: 1.5em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .amount strong { transition: opacity .15s; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">모음 · 팀 문서 협업</p>
+    <h1>팀 규모에 맞는 요금제를 고르세요</h1>
+    <p class="lead">모든 요금제는 14일 동안 무료로 써볼 수 있습니다. 언제든 요금제를 바꾸거나 해지할 수 있고, 남은 기간은 일할 계산해 돌려드립니다.</p>
+    <div class="billing">
+      <div class="seg" role="radiogroup" aria-label="결제 주기">
+        <input type="radio" name="cycle" id="cycle-month" value="month">
+        <label for="cycle-month">월간 결제</label>
+        <input type="radio" name="cycle" id="cycle-year" value="year" checked>
+        <label for="cycle-year">연간 결제</label>
+      </div>
+      <span class="save">연간 결제 시 20% 할인</span>
+    </div>
+  </header>
+
+  <div class="plans">
+    <article class="plan">
+      <div class="plan-head"><h3>무료</h3></div>
+      <p class="desc">혼자 또는 작은 모임에서 가볍게 시작할 때</p>
+      <div class="price">
+        <div class="amount"><strong>0원</strong></div>
+        <p class="note">신용카드 등록 없이 사용</p>
+      </div>
+      <button class="cta" type="button" data-plan="무료">무료로 시작하기</button>
+      <ul>
+        <li>멤버 최대 5명</li>
+        <li>워크스페이스 저장 공간 5GB</li>
+        <li>문서 버전 기록 7일</li>
+        <li>모바일·데스크톱 앱</li>
+      </ul>
+    </article>
+
+    <article class="plan">
+      <div class="plan-head"><h3>스탠다드</h3></div>
+      <p class="desc">함께 문서를 쓰고 정리하는 소규모 팀</p>
+      <div class="price">
+        <div class="amount"><strong data-month="8000" data-year="6400">6,400원</strong><span>/ 사용자 · 월</span></div>
+        <p class="note" data-note></p>
+      </div>
+      <button class="cta" type="button" data-plan="스탠다드">14일 무료 체험</button>
+      <ul>
+        <li class="inherit">무료 요금제의 모든 기능</li>
+        <li>멤버 수 제한 없음</li>
+        <li>사용자당 저장 공간 100GB</li>
+        <li>문서 버전 기록 90일</li>
+        <li>게스트 초대 50명</li>
+      </ul>
+    </article>
+
+    <article class="plan featured">
+      <div class="plan-head"><h3>비즈니스</h3><span class="badge">가장 많이 선택</span></div>
+      <p class="desc">권한 관리와 보안이 필요한 성장하는 조직</p>
+      <div class="price">
+        <div class="amount"><strong data-month="14000" data-year="11200">11,200원</strong><span>/ 사용자 · 월</span></div>
+        <p class="note" data-note></p>
+      </div>
+      <button class="cta" type="button" data-plan="비즈니스">14일 무료 체험</button>
+      <ul>
+        <li class="inherit">스탠다드의 모든 기능</li>
+        <li>사용자당 저장 공간 1TB</li>
+        <li>문서 버전 기록 무제한</li>
+        <li>SAML SSO · 2단계 인증 강제</li>
+        <li>감사 로그 1년 보관</li>
+      </ul>
+    </article>
+
+    <article class="plan">
+      <div class="plan-head"><h3>엔터프라이즈</h3></div>
+      <p class="desc">대규모 조직, 공공·금융 등 규제 대응이 필요한 곳</p>
+      <div class="price">
+        <div class="amount"><strong>별도 협의</strong></div>
+        <p class="note">100명 이상 계약 기준</p>
+      </div>
+      <button class="cta" type="button" data-plan="엔터프라이즈">도입 문의하기</button>
+      <ul>
+        <li class="inherit">비즈니스의 모든 기능</li>
+        <li>저장 공간 무제한</li>
+        <li>국내 리전 전용 데이터 보관</li>
+        <li>전담 고객 성공 매니저</li>
+        <li>SLA 99.9% 보장</li>
+      </ul>
+    </article>
+  </div>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <section aria-labelledby="compare-title">
+    <div>
+      <h2 id="compare-title">요금제별 기능 비교</h2>
+      <p class="sub">표가 화면보다 넓으면 옆으로 밀어서 볼 수 있습니다.</p>
+    </div>
+    <div class="table-scroll" tabindex="0" aria-labelledby="compare-title">
+      <table>
+        <caption>요금 및 기능 비교 (가격은 부가세 별도)</caption>
+        <thead>
+          <tr>
+            <th scope="col" style="text-align:left">항목</th>
+            <th scope="col">무료</th>
+            <th scope="col">스탠다드</th>
+            <th scope="col" class="hl">비즈니스</th>
+            <th scope="col">엔터프라이즈</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th scope="rowgroup" colspan="5">가격</th></tr>
+          <tr>
+            <th scope="row">월간 결제 (사용자당 월)</th>
+            <td>0원</td><td>8,000원</td><td class="hl">14,000원</td><td>별도 협의</td>
+          </tr>
+          <tr>
+            <th scope="row">연간 결제 (사용자당 월)</th>
+            <td>0원</td><td>6,400원</td><td class="hl">11,200원</td><td>별도 협의</td>
+          </tr>
+
+          <tr class="group"><th scope="rowgroup" colspan="5">사용량</th></tr>
+          <tr>
+            <th scope="row">멤버 수</th>
+            <td>5명</td><td>제한 없음</td><td class="hl">제한 없음</td><td>제한 없음</td>
+          </tr>
+          <tr>
+            <th scope="row">저장 공간</th>
+            <td>워크스페이스 5GB</td><td>사용자당 100GB</td><td class="hl">사용자당 1TB</td><td>무제한</td>
+          </tr>
+          <tr>
+            <th scope="row">파일 1개 업로드 한도</th>
+            <td>20MB</td><td>2GB</td><td class="hl">10GB</td><td>50GB</td>
+          </tr>
+          <tr>
+            <th scope="row">문서 버전 기록</th>
+            <td>7일</td><td>90일</td><td class="hl">무제한</td><td>무제한</td>
+          </tr>
+          <tr>
+            <th scope="row">게스트 초대</th>
+            <td><span class="no" aria-label="제공 안 함">—</span></td><td>50명</td><td class="hl">250명</td><td>제한 없음</td>
+          </tr>
+
+          <tr class="group"><th scope="rowgroup" colspan="5">보안·관리</th></tr>
+          <tr>
+            <th scope="row">2단계 인증</th>
+            <td><span class="yes" aria-label="제공">✓</span></td><td><span class="yes" aria-label="제공">✓</span></td><td class="hl">조직 전체 강제</td><td>조직 전체 강제</td>
+          </tr>
+          <tr>
+            <th scope="row">SAML SSO</th>
+            <td><span class="no" aria-label="제공 안 함">—</span></td><td><span class="no" aria-label="제공 안 함">—</span></td><td class="hl"><span class="yes" aria-label="제공">✓</span></td><td><span class="yes" aria-label="제공">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">감사 로그</th>
+            <td><span class="no" aria-label="제공 안 함">—</span></td><td><span class="no" aria-label="제공 안 함">—</span></td><td class="hl">1년 보관</td><td>최대 7년 보관</td>
+          </tr>
+          <tr>
+            <th scope="row">국내 리전 전용 보관</th>
+            <td><span class="no" aria-label="제공 안 함">—</span></td><td><span class="no" aria-label="제공 안 함">—</span></td><td class="hl"><span class="no" aria-label="제공 안 함">—</span></td><td><span class="yes" aria-label="제공">✓</span></td>
+          </tr>
+
+          <tr class="group"><th scope="rowgroup" colspan="5">결제·지원</th></tr>
+          <tr>
+            <th scope="row">세금계산서 발행</th>
+            <td><span class="no" aria-label="제공 안 함">—</span></td><td><span class="yes" aria-label="제공">✓</span></td><td class="hl"><span class="yes" aria-label="제공">✓</span></td><td><span class="yes" aria-label="제공">✓</span></td>
+          </tr>
+          <tr>
+            <th scope="row">결제 수단</th>
+            <td><span class="no" aria-label="해당 없음">—</span></td><td>카드</td><td class="hl">카드 · 계좌이체</td><td>카드 · 계좌이체 · 후불</td>
+          </tr>
+          <tr>
+            <th scope="row">고객 지원</th>
+            <td>도움말 센터</td><td>이메일 (영업일 1일 내)</td><td class="hl">이메일·채팅 (4시간 내)</td><td>전담 매니저 · 24시간</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>요금은 어떻게 계산되나요?</summary>
+        <p>워크스페이스에 참여한 멤버 수에 사용자당 요금을 곱해 청구합니다. 게스트는 요금에 포함되지 않습니다. 표시된 금액은 부가세 10% 별도입니다.</p>
+      </details>
+      <details>
+        <summary>중간에 멤버가 늘어나면요?</summary>
+        <p>추가된 날부터 남은 결제 기간만큼 일할 계산해 다음 청구서에 더합니다. 멤버가 줄어들면 다음 결제 주기부터 반영됩니다.</p>
+      </details>
+      <details>
+        <summary>무료 체험이 끝나면 자동으로 결제되나요?</summary>
+        <p>체험 시작 시 결제 수단을 등록하지 않았다면 자동 결제되지 않고 무료 요금제로 바뀝니다. 체험 종료 3일 전에 이메일로 알려 드립니다.</p>
+      </details>
+      <details>
+        <summary>비영리 단체나 교육 기관 할인이 있나요?</summary>
+        <p>비영리 단체와 초·중·고, 대학교는 스탠다드·비즈니스 요금제를 50% 할인된 가격으로 이용할 수 있습니다. 증빙 서류를 보내 주시면 영업일 3일 안에 적용해 드립니다.</p>
+      </details>
+    </div>
+    <p class="contact">도입 상담: <code>sales@moeum.example</code> · 평일 09:00–18:00</p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var fmt = function (n) { return n.toLocaleString("ko-KR") + "원"; };
+  function render(cycle) {
+    document.querySelectorAll(".plan").forEach(function (plan) {
+      var amt = plan.querySelector("strong[data-month]");
+      var note = plan.querySelector("[data-note]");
+      if (!amt) return;
+      var m = Number(amt.dataset.month), y = Number(amt.dataset.year);
+      amt.textContent = fmt(cycle === "year" ? y : m);
+      if (note) {
+        note.textContent = cycle === "year"
+          ? "연 " + fmt(y * 12) + " 일시 결제 · 부가세 별도"
+          : "매월 결제 · 부가세 별도";
+      }
+    });
+  }
+  document.querySelectorAll('input[name="cycle"]').forEach(function (r) {
+    r.addEventListener("change", function () { render(r.value); });
+  });
+  render(document.querySelector('input[name="cycle"]:checked').value);
+
+  var toast = document.getElementById("toast");
+  document.querySelectorAll(".cta").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = b.dataset.plan;
+      toast.textContent = p === "엔터프라이즈"
+        ? "도입 문의는 아래 영업팀 주소로 보내 주세요."
+        : p + " 요금제를 선택했습니다. (예시 화면이라 실제 가입은 진행되지 않습니다)";
+    });
+  });
+})();
+</script>

@@ -1,0 +1,4 @@
+== c08 off-r3
+- index.html: 공통: title="요금 안내", lang="ko", 중복 id 0개, axe 위반 0종
+- 표: caption="요금제별 가격과 제공 기능 비교" th=14 scope=col,col,col,col,colgroup,row,row,row,colgroup,row,row,colgroup,row,row role=null headers=0
+- index.html: 375px 폭: 가로 스크롤 폭 581px (가로 넘침)

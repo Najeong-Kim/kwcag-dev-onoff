@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>메인</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #111; }
+
+    .main-banner { position: relative; max-width: 1200px; margin: 24px auto; overflow: hidden; border-radius: 16px; }
+    .banner-track { display: flex; list-style: none; transition: transform .6s ease; }
+    .banner-slide { flex: 0 0 100%; height: 400px; display: flex; align-items: center; padding: 0 64px; color: #fff; }
+    .banner-slide:nth-child(1) { background: linear-gradient(120deg, #1e3a8a, #3b82f6); }
+    .banner-slide:nth-child(2) { background: linear-gradient(120deg, #7c2d12, #ea580c); }
+    .banner-slide:nth-child(3) { background: linear-gradient(120deg, #064e3b, #10b981); }
+    .banner-slide h2 { font-size: 40px; line-height: 1.3; margin-bottom: 12px; }
+    .banner-slide p { font-size: 18px; margin-bottom: 24px; opacity: .9; }
+    .banner-slide a { display: inline-block; padding: 12px 24px; border-radius: 999px; background: #fff; color: #111; font-weight: 700; text-decoration: none; }
+
+    .banner-controls { position: absolute; left: 64px; bottom: 24px; display: flex; align-items: center; gap: 8px; }
+    .banner-controls button { border: 0; cursor: pointer; background: rgba(0,0,0,.35); color: #fff; height: 32px; min-width: 32px; border-radius: 16px; font-size: 14px; }
+    .banner-controls button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    .banner-dots { display: flex; gap: 6px; }
+    .banner-dots button { width: 10px; min-width: 10px; height: 10px; padding: 0; background: rgba(255,255,255,.5); }
+    .banner-dots button[aria-current="true"] { width: 28px; background: #fff; }
+
+    @media (max-width: 640px) {
+      .banner-slide { height: 300px; padding: 0 24px; }
+      .banner-slide h2 { font-size: 26px; }
+      .banner-slide p { font-size: 15px; }
+      .banner-controls { left: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .banner-track { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="main-banner" aria-roledescription="carousel" aria-label="메인 배너">
+      <ul class="banner-track">
+        <li class="banner-slide" aria-roledescription="slide" aria-label="1 / 3">
+          <div>
+            <h2>겨울 시즌 특가</h2>
+            <p>인기 상품 최대 50% 할인, 12월 31일까지</p>
+            <a href="#">자세히 보기</a>
+          </div>
+        </li>
+        <li class="banner-slide" aria-roledescription="slide" aria-label="2 / 3">
+          <div>
+            <h2>신규 회원 혜택</h2>
+            <p>가입 즉시 사용 가능한 10,000원 쿠폰</p>
+            <a href="#">가입하기</a>
+          </div>
+        </li>
+        <li class="banner-slide" aria-roledescription="slide" aria-label="3 / 3">
+          <div>
+            <h2>무료 배송 이벤트</h2>
+            <p>이번 주 모든 주문 무료 배송</p>
+            <a href="#">이벤트 보기</a>
+          </div>
+        </li>
+      </ul>
+
+      <div class="banner-controls">
+        <button type="button" class="banner-prev" aria-label="이전 배너">‹</button>
+        <div class="banner-dots"></div>
+        <button type="button" class="banner-next" aria-label="다음 배너">›</button>
+        <button type="button" class="banner-toggle" aria-label="자동 넘김 정지">❚❚</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const INTERVAL = 3000;
+      const root = document.querySelector('.main-banner');
+      const track = root.querySelector('.banner-track');
+      const slides = [...root.querySelectorAll('.banner-slide')];
+      const dotsWrap = root.querySelector('.banner-dots');
+      const toggleBtn = root.querySelector('.banner-toggle');
+
+      let index = 0;
+      let timer = null;
+      let playing = true;   // 사용자가 정지 버튼으로 끈 상태인지
+      let hovering = false; // 마우스·포커스가 배너 안에 있는지
+
+      const dots = slides.map((_, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', `${i + 1}번 배너 보기`);
+        b.addEventListener('click', () => { go(i); restart(); });
+        dotsWrap.appendChild(b);
+        return b;
+      });
+
+      function go(i) {
+        index = (i + slides.length) % slides.length;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        slides.forEach((s, n) => {
+          const active = n === index;
+          s.setAttribute('aria-hidden', String(!active));
+          s.querySelectorAll('a, button').forEach(el => el.tabIndex = active ? 0 : -1);
+        });
+        dots.forEach((d, n) => d.setAttribute('aria-current', String(n === index)));
+      }
+
+      function start() {
+        stop();
+        if (playing && !hovering) timer = setInterval(() => go(index + 1), INTERVAL);
+      }
+      function stop() { clearInterval(timer); timer = null; }
+      function restart() { start(); }
+
+      root.querySelector('.banner-prev').addEventListener('click', () => { go(index - 1); restart(); });
+      root.querySelector('.banner-next').addEventListener('click', () => { go(index + 1); restart(); });
+
+      toggleBtn.addEventListener('click', () => {
+        playing = !playing;
+        toggleBtn.textContent = playing ? '❚❚' : '▶';
+        toggleBtn.setAttribute('aria-label', playing ? '자동 넘김 정지' : '자동 넘김 시작');
+        start();
+      });
+
+      // 마우스를 올리거나 키보드 포커스가 들어오면 잠시 멈춤
+      root.addEventListener('mouseenter', () => { hovering = true; stop(); });
+      root.addEventListener('mouseleave', () => { hovering = false; start(); });
+      root.addEventListener('focusin', () => { hovering = true; stop(); });
+      root.addEventListener('focusout', e => {
+        if (!root.contains(e.relatedTarget)) { hovering = false; start(); }
+      });
+
+      // 탭이 백그라운드일 때는 멈춤
+      document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+
+      go(0);
+      start();
+    })();
+  </script>
+</body>
+</html>

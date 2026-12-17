@@ -1,0 +1,5 @@
+== c14 on-r2
+- music-player.html: 공통: title="새벽 세 시의 정류장 – 윤슬 밴드 · 지금 재생 중", lang="ko", 중복 id 0개, axe 위반 0종
+- 버튼: 보이는 글자 / 접근 가능한 이름: [재생] / "재생" | [다음 곡] / "다음 곡" | [좋아요] / "좋아요" pressed=false | [공유] / "공유"
+- 재생 Enter: button#btn-play "재생" → button#btn-play "일시정지" pressed=null
+- music-player.html: 375px 폭: 가로 스크롤 폭 980px (가로 넘침)

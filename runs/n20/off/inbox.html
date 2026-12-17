@@ -1,0 +1,620 @@
+<title>우체통 받은편지함</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: 세 칸 메일 앱 — 폴더 · 목록 · 읽기 창. 좁은 화면에서는 위아래로 쌓인다. */
+:root {
+  --bg: #eef0f5;
+  --surface: #ffffff;
+  --surface-2: #e6e9f1;
+  --fg: #172033;
+  --muted: #586379;
+  --line: #d6dbe6;
+  --accent: #2448b8;
+  --accent-fg: #ffffff;
+  --accent-soft: #e2e8fb;
+  --star: #b87900;
+  --mark: #ffe58a;
+  --shadow: 0 1px 2px rgb(23 32 51 / .06), 0 8px 24px rgb(23 32 51 / .08);
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f131b; --surface: #161b26; --surface-2: #1e2533; --fg: #e5e9f2; --muted: #99a3b8;
+    --line: #283041; --accent: #86a2ff; --accent-fg: #0f131b; --accent-soft: #223159; --star: #f2b630;
+    --mark: #6b5600; --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .3);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f131b; --surface: #161b26; --surface-2: #1e2533; --fg: #e5e9f2; --muted: #99a3b8;
+  --line: #283041; --accent: #86a2ff; --accent-fg: #0f131b; --accent-soft: #223159; --star: #f2b630;
+  --mark: #6b5600; --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px rgb(0 0 0 / .3);
+  color-scheme: dark;
+}
+
+html { box-sizing: border-box; height: 100%; }
+*, *::before, *::after { box-sizing: inherit; }
+body { height: 100%; background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.5; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+kbd {
+  font-family: var(--font-mono); font-size: 11px; line-height: 1; padding: 3px 6px; border-radius: 4px;
+  background: var(--surface); border: 1px solid var(--line); border-bottom-width: 2px; color: var(--fg);
+}
+mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
+
+.app {
+  height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px;
+  padding-block: 12px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* 상단: 로고 + 검색 */
+.topbar { display: grid; grid-template-columns: 190px minmax(0, 1fr) auto; align-items: center; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.brand svg { flex: none; }
+.search { position: relative; max-width: 720px; }
+.search svg { position: absolute; left: 14px; top: 50%; translate: 0 -50%; color: var(--muted); pointer-events: none; }
+.search input {
+  width: 100%; height: 44px; padding: 0 52px 0 42px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--fg); font: inherit; font-size: 15px;
+}
+.search input::placeholder { color: var(--muted); }
+.search input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search kbd { position: absolute; right: 12px; top: 50%; translate: 0 -50%; }
+.search input:focus + kbd { display: none; }
+.help-btn {
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); cursor: pointer; color: var(--muted);
+}
+.help-btn:hover { color: var(--fg); }
+
+/* 본문 세 칸 */
+.main { display: grid; grid-template-columns: 190px minmax(280px, 380px) minmax(0, 1fr); gap: 16px; min-height: 0; }
+
+.folders { display: flex; flex-direction: column; gap: 2px; }
+.folder {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+  padding: 8px 12px; border: 0; border-radius: 8px; background: none; cursor: pointer; text-align: left; color: var(--muted);
+}
+.folder:hover { background: var(--surface-2); color: var(--fg); }
+.folder[aria-current="true"] { background: var(--accent-soft); color: var(--fg); font-weight: 600; }
+.folder .count { font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.sample-note { margin-top: auto; padding: 12px; font-size: 12px; color: var(--muted); }
+
+.list-pane, .reader {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-height: 0; min-width: 0;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.pane-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  padding: 12px 16px; border-bottom: 1px solid var(--line);
+}
+.pane-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
+.pane-head .meta { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.mail-list { list-style: none; margin: 0; padding: 4px; overflow-y: auto; flex: 1; min-height: 0; }
+.mail-list:focus { outline: none; }
+.mail-list:focus-visible .row[aria-selected="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.row {
+  display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; grid-template-rows: auto auto auto;
+  column-gap: 8px; row-gap: 1px; padding: 10px 12px 10px 8px; border-radius: 8px; cursor: pointer; position: relative;
+}
+.row + .row { margin-top: 2px; }
+.row:hover { background: var(--surface-2); }
+.row[aria-selected="true"] { background: var(--accent-soft); }
+.row .star { grid-row: 1; grid-column: 1; align-self: center; display: grid; place-items: center; color: var(--line); }
+.row .star.on { color: var(--star); }
+.row .from { grid-column: 2; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .time { grid-column: 3; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.row .subject, .row .snippet { grid-column: 2 / 4; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .snippet { color: var(--muted); font-size: 13px; }
+.row.unread .from, .row.unread .subject { font-weight: 700; }
+.row.unread::before {
+  content: ""; position: absolute; left: 15px; bottom: 16px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+}
+.row .tag {
+  display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; font-size: 11px; font-weight: 500;
+  background: var(--surface-2); color: var(--muted); vertical-align: 1px;
+}
+.row[aria-selected="true"] .tag { background: var(--surface); }
+.empty { padding: 48px 20px; text-align: center; color: var(--muted); }
+.empty strong { display: block; color: var(--fg); margin-bottom: 4px; font-size: 15px; }
+
+.keys-bar {
+  display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 10px 16px; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 12px;
+}
+.keys-bar span { display: inline-flex; align-items: center; gap: 5px; }
+
+/* 읽기 창 */
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.tool {
+  display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--surface); cursor: pointer;
+}
+.tool:hover:not(:disabled) { background: var(--surface-2); }
+.tool:disabled { opacity: .45; cursor: default; }
+.tool kbd { padding: 2px 5px; }
+.tool.starred svg { color: var(--star); }
+.tool .sp { flex: 1; }
+.toolbar .grow { flex: 1; }
+.reader-body { overflow-y: auto; padding: 24px 28px 40px; flex: 1; min-height: 0; }
+.reader-body h1 { margin: 0 0 16px; font-size: 22px; line-height: 1.35; letter-spacing: -.015em; text-wrap: balance; }
+.sender { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-bottom: 24px; }
+.avatar {
+  width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 600;
+  background: var(--accent); color: var(--accent-fg);
+}
+.sender .name { font-weight: 600; }
+.sender .addr { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.sender .when { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; }
+.body-text { max-width: 66ch; font-size: 15px; line-height: 1.75; }
+.body-text p { margin: 0 0 1em; }
+.folder-chip { display: inline-block; margin-bottom: 10px; font-size: 12px; color: var(--muted); }
+
+/* 알림과 도움말 */
+.toast {
+  position: fixed; left: 50%; translate: -50% 0;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  display: flex; align-items: center; gap: 16px; padding: 10px 10px 10px 16px; border-radius: 10px;
+  background: var(--fg); color: var(--bg); box-shadow: var(--shadow); max-width: calc(100% - 32px);
+}
+.toast button { border: 0; background: none; color: var(--bg); font-weight: 700; cursor: pointer; padding: 6px 8px; border-radius: 6px; text-decoration: underline; text-underline-offset: 3px; }
+.toast button:focus-visible { outline-color: var(--bg); }
+dialog {
+  border: 1px solid var(--line); border-radius: 14px; padding: 0; background: var(--surface); color: var(--fg);
+  box-shadow: var(--shadow); width: min(420px, calc(100% - 32px));
+}
+dialog::backdrop { background: rgb(10 14 22 / .45); }
+.dlg-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); }
+.dlg-head h2 { margin: 0; font-size: 16px; }
+.dlg-close { border: 0; background: none; cursor: pointer; padding: 6px; border-radius: 6px; color: var(--muted); }
+.shortcuts { margin: 0; padding: 10px 18px 18px; display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; align-items: center; }
+.shortcuts dt { display: flex; gap: 4px; }
+.shortcuts dd { margin: 0; }
+.dlg-note { margin: 0; padding: 0 18px 18px; color: var(--muted); font-size: 13px; }
+
+@media (max-width: 960px) {
+  .topbar { grid-template-columns: minmax(0, 1fr) auto; }
+  .brand { display: none; }
+  .main { grid-template-columns: 160px minmax(0, 1fr); }
+  .reader { grid-column: 1 / -1; }
+  .app { height: auto; }
+  .list-pane { max-height: 60vh; }
+  .reader { min-height: 420px; }
+}
+@media (max-width: 620px) {
+  .main { grid-template-columns: minmax(0, 1fr); }
+  .folders { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .folder { width: auto; gap: 10px; border: 1px solid var(--line); }
+  .sample-note { display: none; }
+  .help-btn .label { display: none; }
+  .keys-bar { display: none; }
+  .reader-body { padding: 20px 18px 32px; }
+  .sender { grid-template-columns: 40px minmax(0, 1fr); }
+  .sender .when { grid-column: 2; text-align: left; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row, .folder, .tool { transition: background-color .12s ease; }
+  .toast { animation: rise .18s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+}
+</style>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="5" width="24" height="16" rx="3" fill="var(--accent)"/><path d="M3 8l10 7 10-7" fill="none" stroke="var(--accent-fg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      우체통
+    </div>
+    <form class="search" role="search" id="search-form">
+      <label for="search" class="sr-only">메일 검색</label>
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="보낸 사람, 제목, 내용으로 검색" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </form>
+    <button class="help-btn" id="help-open" type="button" aria-haspopup="dialog">
+      <kbd aria-hidden="true">?</kbd><span class="label">단축키</span>
+    </button>
+  </header>
+
+  <div class="main">
+    <nav class="folders" aria-label="편지함" id="folders"></nav>
+
+    <section class="list-pane" aria-labelledby="list-title">
+      <div class="pane-head">
+        <h2 id="list-title">받은편지함</h2>
+        <span class="meta" id="list-meta"></span>
+      </div>
+      <ul class="mail-list" id="list" role="listbox" tabindex="0" aria-labelledby="list-title"></ul>
+      <div class="keys-bar" aria-hidden="true">
+        <span><kbd>j</kbd><kbd>k</kbd> 다음·이전</span>
+        <span><kbd>e</kbd> 보관</span>
+        <span><kbd>s</kbd> 별표</span>
+        <span><kbd>/</kbd> 검색</span>
+      </div>
+    </section>
+
+    <article class="reader" id="reader" aria-live="off"></article>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden>
+  <span id="toast-msg"></span>
+  <button type="button" id="toast-undo">실행 취소</button>
+</div>
+<div class="sr-only" aria-live="polite" id="announcer"></div>
+
+<dialog id="help" aria-labelledby="help-title">
+  <div class="dlg-head">
+    <h2 id="help-title">키보드 단축키</h2>
+    <button class="dlg-close" type="button" id="help-close" aria-label="닫기">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <dl class="shortcuts">
+    <dt><kbd>j</kbd></dt><dd>다음 메일</dd>
+    <dt><kbd>k</kbd></dt><dd>이전 메일</dd>
+    <dt><kbd>e</kbd></dt><dd>보관 (보관함에서는 받은편지함으로 되돌리기)</dd>
+    <dt><kbd>s</kbd></dt><dd>별표 켜기·끄기</dd>
+    <dt><kbd>z</kbd></dt><dd>방금 한 보관 취소</dd>
+    <dt><kbd>/</kbd></dt><dd>검색창으로 이동</dd>
+    <dt><kbd>Esc</kbd></dt><dd>검색창에서 나가기 (검색어가 있으면 지우기)</dd>
+    <dt><kbd>?</kbd></dt><dd>이 도움말 열기</dd>
+  </dl>
+  <p class="dlg-note">한글 입력 상태에서도 같은 키로 동작합니다. 검색창에 입력하는 동안에는 단축키가 꺼집니다.</p>
+</dialog>
+
+<script>
+(() => {
+  const NOW = new Date('2026-12-16T10:05:00+09:00');
+
+  const mails = [
+    { id: 'm1', from: '박서연', email: 'seoyeon.park@dalpaeng.example', tag: '디자인', time: '2026-12-16T09:41:00+09:00', unread: true, starred: true, folder: 'inbox',
+      subject: '1월 릴리스 디자인 리뷰 일정 확정 부탁드려요',
+      body: ['안녕하세요, 서연입니다.', '1월 릴리스에 들어갈 받은편지함 개편 시안이 거의 마무리됐습니다. 리뷰를 12월 19일(금) 오후 2시나 12월 22일(월) 오전 10시 중에 잡고 싶은데, 가능한 시간 알려주시면 캘린더에 초대 보낼게요.', '이번 시안에서는 단축키 안내 영역과 검색 결과 하이라이트를 중점적으로 봐주시면 좋겠습니다.', '감사합니다.'] },
+    { id: 'm2', from: '이준호', email: 'junho.lee@dalpaeng.example', tag: '지표', time: '2026-12-16T08:12:00+09:00', unread: true, starred: false, folder: 'inbox',
+      subject: '주간 지표 공유 (12/8–12/14)',
+      body: ['지난주 주요 지표 정리해서 공유드립니다.', '주간 활성 사용자 48,210명으로 전주 대비 3.4% 늘었고, 메일 검색 사용률은 21%에서 24%로 올랐습니다. 보관 기능 사용은 단축키 도입 이후 하루 평균 1,920건에서 2,640건으로 증가했습니다.', '세부 대시보드 링크는 팀 위키 상단에 고정해 두었습니다.'] },
+    { id: 'm3', from: '팀 캘린더', email: 'calendar@dalpaeng.example', tag: '초대', time: '2026-12-16T07:30:00+09:00', unread: true, starred: false, folder: 'inbox',
+      subject: '초대: 2027 상반기 로드맵 킥오프 (1월 6일 화 오전 10시)',
+      body: ['한지원 님이 회의에 초대했습니다.', '일시: 2027년 1월 6일(화) 오전 10:00–11:30\n장소: 7층 큰 회의실 / 화상 회의 병행', '참석 여부를 캘린더에서 응답해 주세요.'] },
+    { id: 'm4', from: '최민지', email: 'minji.choi@dalpaeng.example', tag: '', time: '2026-12-15T17:48:00+09:00', unread: false, starred: false, folder: 'inbox',
+      subject: '목요일 점심 같이 하실래요?',
+      body: ['목요일에 새로 생긴 칼국수집 가보려고 하는데 같이 가실 분 찾고 있어요.', '12시 10분에 1층 로비에서 모이면 될 것 같습니다. 오시면 답장만 주세요!'] },
+    { id: 'm5', from: '코드 저장소 알림', email: 'noreply@git.dalpaeng.example', tag: '리뷰', time: '2026-12-15T15:20:00+09:00', unread: true, starred: false, folder: 'inbox',
+      subject: '[web-client] PR #482 리뷰 요청: 검색 입력 디바운스 개선',
+      body: ['김도윤 님이 리뷰를 요청했습니다.', '변경 요약: 검색창 입력 시 요청이 과도하게 발생하던 문제를 200ms 디바운스로 줄이고, 한글 조합 중에는 요청을 보내지 않도록 수정했습니다.', '변경 파일 6개 · +142 −58'] },
+    { id: 'm6', from: '정하늘', email: 'haneul.jung@dalpaeng.example', tag: '고객지원', time: '2026-12-14T19:05:00+09:00', unread: false, starred: true, folder: 'inbox',
+      subject: '에스컬레이션: 구독 결제가 두 번 청구된 건',
+      body: ['고객 한 분이 12월 구독료가 두 번 청구됐다고 문의하셨습니다. 결제 로그를 보니 12월 1일 00:00:03과 00:00:05에 같은 주문번호로 두 건이 승인됐습니다.', '환불은 고객지원팀에서 처리했고, 재발 방지를 위해 결제 재시도 로직 확인을 부탁드립니다.', '관련 티켓: SUP-2291'] },
+    { id: 'm7', from: '인사팀', email: 'people@dalpaeng.example', tag: '공지', time: '2026-12-14T10:00:00+09:00', unread: false, starred: false, folder: 'inbox',
+      subject: '연말정산 서류 제출 안내 (12월 31일 마감)',
+      body: ['올해 연말정산 서류 제출 기간을 안내드립니다.', '제출 기간: 12월 15일(화) – 12월 31일(목)\n제출 방법: 사내 포털 > 인사 > 연말정산', '부양가족 변동이 있으신 분은 가족관계증명서를 함께 첨부해 주세요.'] },
+    { id: 'm8', from: '한지원', email: 'jiwon.han@dalpaeng.example', tag: '회의록', time: '2026-12-13T16:32:00+09:00', unread: false, starred: false, folder: 'inbox',
+      subject: '회의록: 검색 품질 개선 워크숍',
+      body: ['어제 워크숍 회의록 공유합니다.', '1. 보낸 사람 이름 검색 시 별칭(닉네임)도 함께 찾도록 개선\n2. 첨부파일 이름 검색은 1월 스프린트로 이동\n3. 검색 결과에서 일치한 단어 강조 표시 도입', '다음 점검은 1월 둘째 주에 하겠습니다.'] },
+    { id: 'm9', from: '출장 예약 데스크', email: 'travel@dalpaeng.example', tag: '출장', time: '2026-12-12T11:14:00+09:00', unread: false, starred: false, folder: 'inbox',
+      subject: '항공권 예약 확인: 김포 → 제주, 1월 9일',
+      body: ['요청하신 출장 항공권 예약이 완료되었습니다.', '가는 편: 1월 9일(금) 07:30 김포 출발 → 08:40 제주 도착\n오는 편: 1월 10일(토) 19:05 제주 출발 → 20:15 김포 도착', '숙소 예약은 별도 메일로 안내드립니다.'] },
+    { id: 'm10', from: '오태민', email: 'taemin.oh@dalpaeng.example', tag: '온콜', time: '2026-12-11T09:02:00+09:00', unread: false, starred: false, folder: 'inbox',
+      subject: '이번 주 온콜 인수인계',
+      body: ['이번 주 온콜 넘겨드립니다.', '특이사항은 화요일 새벽 메일 발송 큐 지연 1건(약 12분)이었고 원인은 워커 재시작 누락이었습니다. 재발 방지 작업은 티켓으로 남겨 두었습니다.', '고생 많으세요!'] },
+    { id: 'm11', from: '경비 정산 시스템', email: 'expense@dalpaeng.example', tag: '정산', time: '2026-12-08T14:40:00+09:00', unread: false, starred: false, folder: 'archive',
+      subject: '11월 경비 정산이 완료되었습니다',
+      body: ['11월 경비 정산 4건, 합계 186,400원이 승인되었습니다.', '지급 예정일은 12월 10일입니다.'] },
+    { id: 'm12', from: '프런트엔드 위클리', email: 'letter@fe-weekly.example', tag: '뉴스레터', time: '2026-12-05T08:00:00+09:00', unread: false, starred: false, folder: 'archive',
+      subject: '214호: 키보드 단축키를 설계하는 다섯 가지 원칙',
+      body: ['이번 호에서는 웹 앱 키보드 단축키를 다룹니다.', '입력 중에는 단축키를 끄고, 한 글자 단축키는 자주 쓰는 동작에만 배정하며, 언제든 ?로 목록을 볼 수 있게 하는 것이 기본입니다.'] },
+  ];
+
+  const FOLDERS = [
+    { key: 'inbox', name: '받은편지함', icon: '<path d="M3 13h5l2 3h4l2-3h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 5h14l2 8v6H3v-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
+    { key: 'starred', name: '별표편지함', icon: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>' },
+    { key: 'archive', name: '보관함', icon: '<rect x="3" y="4" width="18" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 9v10h14V9M10 13h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' },
+  ];
+
+  const STAR_PATH = 'M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z';
+
+  const state = { folder: 'inbox', query: '', selectedId: null, undo: null };
+
+  const $ = (id) => document.getElementById(id);
+  const listEl = $('list'), readerEl = $('reader'), foldersEl = $('folders'), searchEl = $('search');
+  const toastEl = $('toast'), toastMsg = $('toast-msg'), helpDlg = $('help'), announcer = $('announcer');
+
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  function highlight(text, q) {
+    if (!q) return esc(text);
+    const lower = text.toLowerCase(), ql = q.toLowerCase();
+    let out = '', i = 0, j;
+    while ((j = lower.indexOf(ql, i)) !== -1) {
+      out += esc(text.slice(i, j)) + '<mark>' + esc(text.slice(j, j + q.length)) + '</mark>';
+      i = j + q.length;
+    }
+    return out + esc(text.slice(i));
+  }
+
+  const byId = (id) => mails.find((m) => m.id === id);
+
+  function inFolder(m, f) {
+    if (f === 'inbox') return m.folder === 'inbox';
+    if (f === 'archive') return m.folder === 'archive';
+    return m.starred;
+  }
+  function matches(m, q) {
+    if (!q) return true;
+    const ql = q.toLowerCase();
+    return [m.from, m.email, m.subject, m.tag, m.body.join(' ')].some((s) => s.toLowerCase().includes(ql));
+  }
+  function visible() {
+    return mails
+      .filter((m) => inFolder(m, state.folder) && matches(m, state.query))
+      .sort((a, b) => new Date(b.time) - new Date(a.time));
+  }
+
+  function fmtShort(iso) {
+    const d = new Date(iso);
+    const sameDay = d.toDateString() === NOW.toDateString();
+    if (sameDay) return d.toLocaleTimeString('ko-KR', { hour: 'numeric', minute: '2-digit' });
+    return `${d.getMonth() + 1}월 ${d.getDate()}일`;
+  }
+  function fmtLong(iso) {
+    return new Date(iso).toLocaleString('ko-KR', { month: 'long', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  }
+
+  function announce(msg) { announcer.textContent = ''; setTimeout(() => { announcer.textContent = msg; }, 30); }
+
+  function renderFolders() {
+    foldersEl.innerHTML = FOLDERS.map((f) => {
+      const n = f.key === 'inbox'
+        ? mails.filter((m) => m.folder === 'inbox' && m.unread).length
+        : mails.filter((m) => inFolder(m, f.key)).length;
+      const countLabel = f.key === 'inbox' ? `읽지 않음 ${n}통` : `${n}통`;
+      return `<button type="button" class="folder" data-folder="${f.key}" aria-current="${state.folder === f.key}">
+        <span style="display:inline-flex;align-items:center;gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">${f.icon}</svg>${f.name}</span>
+        <span class="count" aria-label="${countLabel}">${n || ''}</span>
+      </button>`;
+    }).join('') + '<p class="sample-note">예시 메일로 채운 화면입니다.</p>';
+  }
+
+  function renderList(items) {
+    const folderName = FOLDERS.find((f) => f.key === state.folder).name;
+    $('list-title').textContent = folderName;
+    $('list-meta').textContent = state.query ? `“${state.query}” 검색 결과 ${items.length}통` : `${items.length}통`;
+
+    if (!items.length) {
+      listEl.removeAttribute('aria-activedescendant');
+      listEl.innerHTML = state.query
+        ? `<li class="empty" role="presentation"><strong>일치하는 메일이 없습니다</strong>다른 검색어를 입력하거나 <kbd>Esc</kbd>로 검색을 지우세요.</li>`
+        : `<li class="empty" role="presentation"><strong>${folderName}이 비어 있습니다</strong>${state.folder === 'inbox' ? '모든 메일을 처리했습니다.' : ''}</li>`;
+      return;
+    }
+    const q = state.query;
+    listEl.innerHTML = items.map((m) => {
+      const sel = m.id === state.selectedId;
+      const sr = [m.unread ? '읽지 않음' : '', m.starred ? '별표' : ''].filter(Boolean).join(', ');
+      return `<li class="row${m.unread ? ' unread' : ''}" role="option" id="row-${m.id}" data-id="${m.id}" aria-selected="${sel}">
+        <span class="star${m.starred ? ' on' : ''}" data-action="star" title="${m.starred ? '별표 해제' : '별표'} (s)">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="${m.starred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="from">${highlight(m.from, q)}</span>
+        <span class="time">${fmtShort(m.time)}</span>
+        <span class="subject">${m.tag ? `<span class="tag">${esc(m.tag)}</span>` : ''}${highlight(m.subject, q)}</span>
+        <span class="snippet">${highlight(m.body.join(' '), q)}</span>
+        ${sr ? `<span class="sr-only">, ${sr}</span>` : ''}
+      </li>`;
+    }).join('');
+    if (state.selectedId) listEl.setAttribute('aria-activedescendant', 'row-' + state.selectedId);
+  }
+
+  function renderReader() {
+    const m = state.selectedId && byId(state.selectedId);
+    if (!m) {
+      readerEl.innerHTML = `<div class="empty" style="margin:auto"><strong>선택한 메일이 없습니다</strong>목록에서 메일을 고르거나 <kbd>j</kbd>를 누르세요.</div>`;
+      return;
+    }
+    const items = visible();
+    const idx = items.findIndex((x) => x.id === m.id);
+    const archived = m.folder === 'archive';
+    readerEl.innerHTML = `
+      <div class="toolbar" role="toolbar" aria-label="메일 작업">
+        <button class="tool" type="button" data-action="archive">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">${FOLDERS[2].icon}</svg>
+          ${archived ? '받은편지함으로' : '보관'} <kbd aria-hidden="true">e</kbd>
+        </button>
+        <button class="tool${m.starred ? ' starred' : ''}" type="button" data-action="star" aria-pressed="${m.starred}">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="${STAR_PATH}" fill="${m.starred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          별표 <kbd aria-hidden="true">s</kbd>
+        </button>
+        <span class="grow"></span>
+        <button class="tool" type="button" data-action="prev" ${idx <= 0 ? 'disabled' : ''} aria-label="이전 메일">
+          <kbd aria-hidden="true">k</kbd>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="tool" type="button" data-action="next" ${idx === -1 || idx >= items.length - 1 ? 'disabled' : ''} aria-label="다음 메일">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <kbd aria-hidden="true">j</kbd>
+        </button>
+      </div>
+      <div class="reader-body">
+        ${archived ? '<span class="folder-chip">보관함에 있는 메일</span>' : ''}
+        <h1>${highlight(m.subject, state.query)}</h1>
+        <div class="sender">
+          <div class="avatar" aria-hidden="true">${esc(m.from.slice(0, 1))}</div>
+          <div style="min-width:0"><div class="name">${highlight(m.from, state.query)}</div><div class="addr">${esc(m.email)}</div></div>
+          <div class="when">${fmtLong(m.time)}</div>
+        </div>
+        <div class="body-text">${m.body.map((p) => `<p>${highlight(p, state.query).replace(/\n/g, '<br>')}</p>`).join('')}</div>
+      </div>`;
+  }
+
+  function render() {
+    const items = visible();
+    if (!items.some((m) => m.id === state.selectedId)) state.selectedId = items[0]?.id ?? null;
+    const sel = state.selectedId && byId(state.selectedId);
+    if (sel) sel.unread = false;
+    renderFolders();
+    renderList(items);
+    renderReader();
+  }
+
+  function scrollSelectedIntoView() {
+    const row = state.selectedId && document.getElementById('row-' + state.selectedId);
+    if (row) row.scrollIntoView({ block: 'nearest' });
+  }
+
+  function select(id) {
+    state.selectedId = id;
+    render();
+    scrollSelectedIntoView();
+  }
+
+  function move(delta) {
+    const items = visible();
+    if (!items.length) return;
+    const idx = items.findIndex((m) => m.id === state.selectedId);
+    const next = Math.min(items.length - 1, Math.max(0, idx + delta));
+    if (next === idx) { announce(delta > 0 ? '마지막 메일입니다' : '첫 메일입니다'); return; }
+    select(items[next].id);
+  }
+
+  // 현재 메일이 목록에서 빠질 때 옮겨 갈 메일: 아래 메일, 없으면 위 메일
+  function neighborOf(id) {
+    const items = visible();
+    const idx = items.findIndex((m) => m.id === id);
+    return items[idx + 1]?.id ?? items[idx - 1]?.id ?? null;
+  }
+
+  function settleAfterChange(id, fallback) {
+    state.selectedId = visible().some((m) => m.id === id) ? id : fallback;
+    render();
+    scrollSelectedIntoView();
+  }
+
+  function archive() {
+    const m = state.selectedId && byId(state.selectedId);
+    if (!m) return;
+    const fallback = neighborOf(m.id);
+    const from = m.folder;
+    m.folder = from === 'inbox' ? 'archive' : 'inbox';
+    state.undo = { id: m.id, folder: from };
+    settleAfterChange(m.id, fallback);
+    showToast(from === 'inbox' ? '메일을 보관했습니다.' : '받은편지함으로 옮겼습니다.');
+  }
+
+  function undo() {
+    if (!state.undo) return;
+    const m = byId(state.undo.id);
+    m.folder = state.undo.folder;
+    state.undo = null;
+    hideToast();
+    settleAfterChange(m.id, state.selectedId);
+    announce('실행을 취소했습니다.');
+  }
+
+  function toggleStar(id = state.selectedId) {
+    const m = id && byId(id);
+    if (!m) return;
+    const fallback = neighborOf(m.id);
+    m.starred = !m.starred;
+    settleAfterChange(state.selectedId, fallback);
+    announce(m.starred ? '별표를 달았습니다.' : '별표를 뺐습니다.');
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    toastMsg.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 6000);
+  }
+  function hideToast() { toastEl.hidden = true; clearTimeout(toastTimer); }
+
+  function setFolder(key) {
+    state.folder = key;
+    state.selectedId = null;
+    render();
+    listEl.scrollTop = 0;
+  }
+
+  // 이벤트
+  foldersEl.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-folder]');
+    if (b) setFolder(b.dataset.folder);
+  });
+
+  listEl.addEventListener('click', (e) => {
+    const row = e.target.closest('.row');
+    if (!row) return;
+    if (e.target.closest('[data-action="star"]')) { state.selectedId = row.dataset.id; toggleStar(row.dataset.id); }
+    else select(row.dataset.id);
+    listEl.focus({ preventScroll: true });
+  });
+
+  readerEl.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-action]');
+    if (!b) return;
+    ({ archive, star: () => toggleStar(), prev: () => move(-1), next: () => move(1) })[b.dataset.action]();
+  });
+
+  $('toast-undo').addEventListener('click', undo);
+  $('search-form').addEventListener('submit', (e) => { e.preventDefault(); listEl.focus(); });
+  searchEl.addEventListener('input', () => {
+    state.query = searchEl.value.trim();
+    state.selectedId = null;
+    render();
+    listEl.scrollTop = 0;
+  });
+
+  $('help-open').addEventListener('click', () => helpDlg.showModal());
+  $('help-close').addEventListener('click', () => helpDlg.close());
+  helpDlg.addEventListener('click', (e) => { if (e.target === helpDlg) helpDlg.close(); });
+
+  // 단축키: e.code를 써서 한글 입력 상태(ㅓ, ㅏ, ㄷ, ㄴ)에서도 같은 키로 동작
+  document.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    const t = e.target;
+
+    if (t === searchEl) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        if (searchEl.value) { searchEl.value = ''; state.query = ''; state.selectedId = null; render(); }
+        else listEl.focus();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault(); listEl.focus();
+      }
+      return;
+    }
+    if (t.closest && t.closest('input, textarea, select, [contenteditable="true"]')) return;
+    if (helpDlg.open) return;
+
+    const onList = t === listEl;
+    switch (e.code) {
+      case 'KeyJ': move(1); break;
+      case 'KeyK': move(-1); break;
+      case 'KeyE': archive(); break;
+      case 'KeyS': toggleStar(); break;
+      case 'KeyZ': if (state.undo && !toastEl.hidden) undo(); else return; break;
+      case 'Slash':
+        if (e.shiftKey) helpDlg.showModal();
+        else { searchEl.focus(); searchEl.select(); }
+        break;
+      case 'ArrowDown': if (!onList) return; move(1); break;
+      case 'ArrowUp': if (!onList) return; move(-1); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+
+  render();
+  listEl.focus({ preventScroll: true });
+})();
+</script>

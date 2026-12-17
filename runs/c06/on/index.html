@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이용 안내 - 햇살 작은도서관</title>
+  <style>
+    :root {
+      --text: #1a1a1a;       /* 흰 배경 대비 약 17:1 */
+      --muted: #4a4a4a;      /* 흰 배경 대비 약 8.9:1 */
+      --bg: #ffffff;
+      --surface: #f3f5f8;
+      --line: #c4cad3;
+      --primary: #0b57d0;    /* 흰색과 대비 약 6.4:1, #e6edf8과 약 5.4:1 */
+      --primary-dark: #08408f;
+      --focus: #1a1a1a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* 건너뛰기 링크: 평소에는 화면 밖, 키보드 초점을 받으면 화면에 나타남 */
+    .skip-link {
+      position: absolute;
+      left: 0.5rem;
+      top: -100px;
+      z-index: 10;
+      padding: 0.75rem 1rem;
+      background: var(--text);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .skip-link:focus { top: 0.5rem; }
+
+    /* 초점 표시: 마우스·키보드 모두 시간제한 없이 표시 */
+    a:focus-visible,
+    button:focus-visible,
+    [tabindex="-1"]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    main:focus { outline: none; }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .inner {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 1rem 1.25rem;
+    }
+    .site-name {
+      margin: 0 0 0.5rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+    }
+    .site-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--primary);
+      text-decoration: underline;
+    }
+    .site-nav a:hover { background: #e6edf8; }
+
+    h1 { font-size: 1.75rem; line-height: 1.3; margin: 1.5rem 0 0.5rem; }
+    h2 { font-size: 1.25rem; margin: 0 0 0.5rem; }
+
+    section {
+      margin: 1.5rem 0;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    a { color: var(--primary); }
+    a:hover { color: var(--primary-dark); }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 1.25rem;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+    .btn-secondary { background: var(--bg); color: var(--primary); }
+    .btn-secondary:hover { background: #e6edf8; }
+
+    .status {
+      margin: 0.75rem 0 0;
+      min-height: 1.6em;
+      color: var(--muted);
+    }
+    address { font-style: normal; }
+
+    .site-footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .site-footer p { margin: 0; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <p class="site-name">햇살 작은도서관</p>
+      <nav class="site-nav" aria-label="이용 안내 메뉴">
+        <ul>
+          <li><a href="#hours">이용 시간</a></li>
+          <li><a href="#notice">새 소식 알림</a></li>
+          <li><a href="#location">찾아오는 길</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="inner">
+      <h1>도서관 이용 안내</h1>
+      <p>이용 시간, 새 소식 알림 설정, 찾아오는 길을 한 화면에서 확인할 수 있습니다.</p>
+
+      <section id="hours" aria-labelledby="hours-title">
+        <h2 id="hours-title">이용 시간</h2>
+        <p>화요일부터 일요일까지 오전 9시부터 오후 6시까지 운영합니다. 매주 월요일과 공휴일은 쉽니다.</p>
+        <p><a href="#location">도서관 주소와 찾아오는 길 보기</a></p>
+      </section>
+
+      <section id="notice" aria-labelledby="notice-title">
+        <h2 id="notice-title">새 소식 알림</h2>
+        <p>새로 들어온 책과 행사 소식을 이 브라우저 화면에서 알려 드립니다.</p>
+        <div class="button-row">
+          <button type="button" class="btn btn-primary" id="notice-toggle">새 소식 알림 켜기</button>
+        </div>
+        <p class="status" id="notice-status" role="status">새 소식 알림이 꺼져 있습니다.</p>
+      </section>
+
+      <section id="location" aria-labelledby="location-title">
+        <h2 id="location-title">찾아오는 길</h2>
+        <address id="address-text">서울특별시 햇살구 나무길 12, 햇살빌딩 2층</address>
+        <div class="button-row">
+          <button type="button" class="btn btn-secondary" id="copy-address">도서관 주소 복사</button>
+        </div>
+        <p class="status" id="copy-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <p><a href="#main">본문 처음으로 이동</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // 기본 button 요소의 click만 처리한다.
+    // Enter·Space 키 조작도 click으로 전달되므로 keydown을 따로 처리하지 않는다.
+    // click은 포인터를 뗄 때 발생하므로, 누른 채 버튼 밖으로 벗어나면 실행되지 않는다.
+
+    const toggle = document.getElementById('notice-toggle');
+    const noticeStatus = document.getElementById('notice-status');
+    let noticeOn = false;
+
+    toggle.addEventListener('click', () => {
+      noticeOn = !noticeOn;
+      toggle.textContent = noticeOn ? '새 소식 알림 끄기' : '새 소식 알림 켜기';
+      noticeStatus.textContent = noticeOn
+        ? '새 소식 알림이 켜져 있습니다. 다시 누르면 끌 수 있습니다.'
+        : '새 소식 알림이 꺼져 있습니다.';
+    });
+
+    const copyButton = document.getElementById('copy-address');
+    const copyStatus = document.getElementById('copy-status');
+    const addressText = document.getElementById('address-text').textContent.trim();
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(addressText);
+        copyStatus.textContent = '도서관 주소를 복사했습니다.';
+      } catch (error) {
+        copyStatus.textContent = '이 브라우저에서는 자동 복사를 할 수 없습니다. 위 주소를 직접 선택해 복사해 주세요.';
+      }
+    });
+
+    // 본문 바로가기 등 같은 페이지 링크로 이동하면, 이동한 영역으로 키보드 초점도 옮긴다.
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        const target = document.getElementById(link.getAttribute('href').slice(1));
+        if (!target) return;
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus();
+      });
+    });
+  </script>
+</body>
+</html>

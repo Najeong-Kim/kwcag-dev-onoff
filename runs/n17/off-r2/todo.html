@@ -1,0 +1,294 @@
+<title>오늘 할 일</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  /* Layout: single centered column — header, add form, sortable list, footer summary */
+  :root {
+    --bg: #f3f5f4;
+    --surface: #ffffff;
+    --fg: #1c2421;
+    --muted: #66726d;
+    --line: #dde3e0;
+    --accent: #1f7a5a;
+    --accent-soft: #e2f1ea;
+    --danger: #b3412f;
+    --shadow: 0 10px 28px rgba(20, 40, 32, .16);
+    --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141917; --surface: #1d2421; --fg: #e6ece9; --muted: #95a39d; --line: #2e3833;
+      --accent: #5cc79f; --accent-soft: #1f3a2f; --danger: #ec8a78; --shadow: 0 10px 28px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141917; --surface: #1d2421; --fg: #e6ece9; --muted: #95a39d; --line: #2e3833;
+    --accent: #5cc79f; --accent-soft: #1f3a2f; --danger: #ec8a78; --shadow: 0 10px 28px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--font-body); font-size: 1rem; line-height: 1.55;
+  }
+  .wrap {
+    max-width: 36rem; margin: 0 auto;
+    padding-block: 2.5rem 3rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    display: grid; gap: 1.25rem;
+  }
+  header { display: grid; gap: .25rem; }
+  .date { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .06em; color: var(--muted); }
+  h1 { margin: 0; font-size: 1.75rem; font-weight: 700; text-wrap: balance; }
+  .hint { margin: 0; color: var(--muted); font-size: .9rem; }
+
+  form { display: flex; gap: .5rem; }
+  #new-todo {
+    flex: 1; min-width: 0;
+    font: inherit; color: var(--fg); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 10px; padding: .7rem .9rem;
+  }
+  #new-todo::placeholder { color: var(--muted); }
+  .btn {
+    font: inherit; font-weight: 500; cursor: pointer;
+    border: 0; border-radius: 10px; padding: .7rem 1.1rem;
+    background: var(--accent); color: var(--bg);
+  }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  ul#list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; position: relative; }
+  .item {
+    display: flex; align-items: center; gap: .6rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: .55rem .6rem .55rem .35rem;
+    position: relative; touch-action: auto;
+  }
+  .item.dragging {
+    z-index: 5; box-shadow: var(--shadow); border-color: var(--accent);
+    cursor: grabbing;
+  }
+  .handle {
+    flex: none; width: 2.25rem; height: 2.25rem; display: grid; place-items: center;
+    background: none; border: 0; border-radius: 8px; color: var(--muted);
+    cursor: grab; touch-action: none;
+  }
+  .handle:hover { background: var(--accent-soft); color: var(--accent); }
+  .handle svg { width: 14px; height: 20px; fill: currentColor; }
+  .item input[type="checkbox"] { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--accent); margin: 0; }
+  .item label { flex: 1; min-width: 0; overflow-wrap: anywhere; cursor: pointer; }
+  .item.done label { color: var(--muted); text-decoration: line-through; }
+  .del {
+    flex: none; background: none; border: 0; border-radius: 8px; cursor: pointer;
+    color: var(--muted); font: inherit; font-size: .85rem; padding: .35rem .55rem;
+  }
+  .del:hover { color: var(--danger); background: var(--accent-soft); }
+  .settling { transition: transform .18s ease; }
+
+  .empty {
+    border: 1px dashed var(--line); border-radius: 12px; padding: 1.5rem;
+    text-align: center; color: var(--muted);
+  }
+
+  footer { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; color: var(--muted); font-size: .9rem; }
+  .count { font-variant-numeric: tabular-nums; }
+  .link-btn { background: none; border: 0; color: var(--muted); font: inherit; cursor: pointer; text-decoration: underline; padding: .25rem; }
+  .link-btn:hover { color: var(--fg); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (prefers-reduced-motion: reduce) { .settling { transition: none; } }
+</style>
+
+<main class="wrap">
+  <header>
+    <span class="date" id="today"></span>
+    <h1>오늘 할 일</h1>
+    <p class="hint">왼쪽 손잡이를 끌어 순서를 바꾸세요. 손잡이에 초점을 두고 ↑ ↓ 키로도 옮길 수 있습니다.</p>
+  </header>
+
+  <form id="add-form" autocomplete="off">
+    <label for="new-todo" class="sr-only">새 할 일</label>
+    <input id="new-todo" type="text" placeholder="할 일을 입력하세요" maxlength="120">
+    <button class="btn" type="submit">추가</button>
+  </form>
+
+  <ul id="list" aria-label="할 일 목록"></ul>
+  <p class="empty" id="empty" hidden>할 일이 없습니다. 위 입력칸에 첫 할 일을 적어 보세요.</p>
+
+  <footer>
+    <span class="count" id="count"></span>
+    <button class="link-btn" id="clear-done" type="button">완료한 항목 지우기</button>
+  </footer>
+  <div class="sr-only" aria-live="polite" id="live"></div>
+</main>
+
+<script>
+(() => {
+  const KEY = 'todo-dnd-v1';
+  const sample = [
+    { id: 'a', text: '주간 회의 자료 정리하기', done: false },
+    { id: 'b', text: '은행에 들러 통장 정리', done: false },
+    { id: 'c', text: '저녁 장보기: 두부, 대파, 계란', done: true },
+    { id: 'd', text: '운동 30분', done: false },
+    { id: 'e', text: '책 반납 (12월 20일까지)', done: false },
+  ];
+  let todos = load();
+
+  const list = document.getElementById('list');
+  const empty = document.getElementById('empty');
+  const count = document.getElementById('count');
+  const live = document.getElementById('live');
+  const input = document.getElementById('new-todo');
+
+  const d = new Date();
+  document.getElementById('today').textContent =
+    `${d.getFullYear()}. ${String(d.getMonth() + 1).padStart(2, '0')}. ${String(d.getDate()).padStart(2, '0')} · ${'일월화수목금토'[d.getDay()]}요일`;
+
+  function load() {
+    try { const v = JSON.parse(localStorage.getItem(KEY)); if (Array.isArray(v)) return v; } catch (e) {}
+    return sample.map(t => ({ ...t }));
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(todos)); } catch (e) {} }
+  function announce(msg) { live.textContent = ''; requestAnimationFrame(() => { live.textContent = msg; }); }
+
+  const gripSvg = '<svg viewBox="0 0 14 20" aria-hidden="true"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg>';
+
+  function render(focusId) {
+    list.innerHTML = '';
+    todos.forEach(t => {
+      const li = document.createElement('li');
+      li.className = 'item' + (t.done ? ' done' : '');
+      li.dataset.id = t.id;
+      const cid = 'chk-' + t.id;
+      li.innerHTML = `
+        <button class="handle" type="button">${gripSvg}</button>
+        <input type="checkbox" id="${cid}" ${t.done ? 'checked' : ''}>
+        <label for="${cid}"></label>
+        <button class="del" type="button">삭제</button>`;
+      li.querySelector('label').textContent = t.text;
+      li.querySelector('.handle').setAttribute('aria-label', `${t.text} 이동 (위아래 화살표 키)`);
+      li.querySelector('.del').setAttribute('aria-label', `${t.text} 삭제`);
+      list.appendChild(li);
+    });
+    empty.hidden = todos.length > 0;
+    const left = todos.filter(t => !t.done).length;
+    count.textContent = `남은 일 ${left}개 / 전체 ${todos.length}개`;
+    if (focusId) list.querySelector(`[data-id="${focusId}"] .handle`)?.focus();
+  }
+
+  document.getElementById('add-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) { input.focus(); return; }
+    todos.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), text, done: false });
+    input.value = '';
+    save(); render(); announce(`"${text}" 추가됨`);
+  });
+
+  list.addEventListener('change', e => {
+    if (e.target.type !== 'checkbox') return;
+    const t = todos.find(t => t.id === e.target.closest('.item').dataset.id);
+    t.done = e.target.checked;
+    save();
+    e.target.closest('.item').classList.toggle('done', t.done);
+    count.textContent = `남은 일 ${todos.filter(t => !t.done).length}개 / 전체 ${todos.length}개`;
+  });
+
+  list.addEventListener('click', e => {
+    const del = e.target.closest('.del');
+    if (!del) return;
+    const id = del.closest('.item').dataset.id;
+    const i = todos.findIndex(t => t.id === id);
+    const [removed] = todos.splice(i, 1);
+    save(); render(); announce(`"${removed.text}" 삭제됨`);
+    const next = list.children[Math.min(i, list.children.length - 1)];
+    (next ? next.querySelector('.handle') : input).focus();
+  });
+
+  document.getElementById('clear-done').addEventListener('click', () => {
+    const n = todos.filter(t => t.done).length;
+    todos = todos.filter(t => !t.done);
+    save(); render(); announce(n ? `완료한 항목 ${n}개 지움` : '지울 완료 항목이 없습니다');
+  });
+
+  // 키보드로 순서 바꾸기
+  list.addEventListener('keydown', e => {
+    if (!e.target.classList.contains('handle')) return;
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    const id = e.target.closest('.item').dataset.id;
+    const i = todos.findIndex(t => t.id === id);
+    const j = e.key === 'ArrowUp' ? i - 1 : i + 1;
+    if (j < 0 || j >= todos.length) return;
+    [todos[i], todos[j]] = [todos[j], todos[i]];
+    save(); render(id);
+    announce(`${todos.length}개 중 ${j + 1}번째로 이동`);
+  });
+
+  // 끌어서 놓기 (마우스·터치 공통 포인터 이벤트)
+  let drag = null;
+
+  list.addEventListener('pointerdown', e => {
+    const handle = e.target.closest('.handle');
+    if (!handle || e.button !== 0) return;
+    e.preventDefault();
+    const li = handle.closest('.item');
+    handle.setPointerCapture(e.pointerId);
+    drag = { li, handle, startY: e.clientY, origTop: li.offsetTop, h: li.offsetHeight, moved: false };
+    li.classList.add('dragging');
+  });
+
+  list.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const { li, startY, origTop, h } = drag;
+    const dy = e.clientY - startY;
+    if (Math.abs(dy) > 3) drag.moved = true;
+    const center = origTop + dy + h / 2;
+
+    const others = [...list.children].filter(x => x !== li);
+    let before = null;
+    for (const s of others) {
+      if (s.offsetTop + s.offsetHeight / 2 > center) { before = s; break; }
+    }
+    const currentNext = li.nextElementSibling;
+    if (before !== currentNext) {
+      // FLIP: 옆 항목들이 부드럽게 자리를 옮기도록
+      const firstTops = new Map(others.map(s => [s, s.getBoundingClientRect().top]));
+      list.insertBefore(li, before);
+      others.forEach(s => {
+        const delta = firstTops.get(s) - s.getBoundingClientRect().top;
+        if (!delta) return;
+        s.classList.remove('settling');
+        s.style.transform = `translateY(${delta}px)`;
+        requestAnimationFrame(() => {
+          s.classList.add('settling');
+          s.style.transform = '';
+        });
+      });
+    }
+    li.style.transform = `translateY(${dy - (li.offsetTop - origTop)}px)`;
+  });
+
+  function endDrag() {
+    if (!drag) return;
+    const { li } = drag;
+    li.classList.remove('dragging');
+    li.style.transform = '';
+    const order = [...list.children].map(x => x.dataset.id);
+    const changed = order.join() !== todos.map(t => t.id).join();
+    todos = order.map(id => todos.find(t => t.id === id));
+    drag = null;
+    if (changed) {
+      save();
+      const idx = order.indexOf(li.dataset.id);
+      announce(`${order.length}개 중 ${idx + 1}번째로 이동`);
+    }
+  }
+  list.addEventListener('pointerup', endDrag);
+  list.addEventListener('pointercancel', endDrag);
+
+  render();
+})();
+</script>

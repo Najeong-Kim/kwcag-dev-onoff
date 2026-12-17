@@ -1,0 +1,43 @@
+{
+ "id": "c13",
+ "cond": "off-r3",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:39:25.594Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"공지사항\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "링크 이름",
+   "obs": "\"자세히 보기: 서비스 정기 점검 안내\" | \"자세히 보기: 개인정보 처리방침 개정 안내\" | \"자세히 보기: 연말 고객센터 운영 시간 변경\" | \"자세히 보기: 신규 기능 업데이트 소식\""
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "공지사항",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 공지사항",
+    "H2 중요서비스 정기 점검 안내",
+    "H2 개인정보 처리방침 개정 안내",
+    "H2 연말 고객센터 운영 시간 변경",
+    "H2 신규 기능 업데이트 소식"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

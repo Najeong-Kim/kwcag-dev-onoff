@@ -1,0 +1,44 @@
+{
+ "id": "c14",
+ "cond": "on-r2",
+ "files": [
+  "music-player.html"
+ ],
+ "when": "2026-12-16T22:39:36.687Z",
+ "steps": [
+  {
+   "step": "music-player.html: 공통",
+   "obs": "title=\"새벽 세 시의 정류장 – 윤슬 밴드 · 지금 재생 중\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "버튼: 보이는 글자 / 접근 가능한 이름",
+   "obs": "[재생] / \"재생\" | [다음 곡] / \"다음 곡\" | [좋아요] / \"좋아요\" pressed=false | [공유] / \"공유\""
+  },
+  {
+   "step": "재생 Enter",
+   "obs": "button#btn-play \"재생\" → button#btn-play \"일시정지\" pressed=null"
+  },
+  {
+   "step": "music-player.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "music-player.html": {
+   "title": "새벽 세 시의 정류장 – 윤슬 밴드 · 지금 재생 중",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 지금 재생 중",
+    "H2 새벽 세 시의 정류장"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

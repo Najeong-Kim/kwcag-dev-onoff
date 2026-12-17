@@ -1,0 +1,561 @@
+{
+ "load": {
+  "5.1.1-bad.html": {
+   "errors": [],
+   "title": "5.1.1 안 지킨 예 (설명용)"
+  },
+  "5.1.1-good.html": {
+   "errors": [],
+   "title": "5.1.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "5.2.1-bad.html": {
+   "errors": [],
+   "title": "5.2.1 안 지킨 예 (설명용)"
+  },
+  "5.2.1-good.html": {
+   "errors": [],
+   "title": "5.2.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "5.3.1-bad.html": {
+   "errors": [],
+   "title": "5.3.1 안 지킨 예 (설명용)"
+  },
+  "5.3.1-good.html": {
+   "errors": [],
+   "title": "5.3.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "5.3.2-bad.html": {
+   "errors": [],
+   "title": "5.3.2 안 지킨 예 (설명용)"
+  },
+  "5.3.2-good.html": {
+   "errors": [],
+   "title": "5.3.2 지킨 예 (설명용)",
+   "axe": []
+  },
+  "5.3.3-bad.html": {
+   "errors": [],
+   "title": "5.3.3 안 지킨 예 (설명용)"
+  },
+  "5.3.3-good.html": {
+   "errors": [],
+   "title": "5.3.3 지킨 예 (설명용)",
+   "axe": []
+  },
+  "5.4.1-bad.html": {
+   "errors": [],
+   "title": "5.4.1 안 지킨 예 (설명용)"
+  },
+  "5.4.1-good.html": {
+   "errors": [],
+   "title": "5.4.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "5.4.2-bad.html": {
+   "errors": [],
+   "title": "5.4.2 안 지킨 예 (설명용)"
+  },
+  "5.4.2-good.html": {
+   "errors": [],
+   "title": "5.4.2 지킨 예 (설명용)",
+   "axe": []
+  },
+  "5.4.3-bad.html": {
+   "errors": [],
+   "title": "5.4.3 안 지킨 예 (설명용)"
+  },
+  "5.4.3-good.html": {
+   "errors": [],
+   "title": "5.4.3 지킨 예 (설명용)",
+   "axe": []
+  },
+  "5.4.4-bad.html": {
+   "errors": [],
+   "title": "5.4.4 안 지킨 예 (설명용)"
+  },
+  "5.4.4-good.html": {
+   "errors": [],
+   "title": "5.4.4 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.1.1-bad.html": {
+   "errors": [],
+   "title": "6.1.1 안 지킨 예 (설명용)"
+  },
+  "6.1.1-good.html": {
+   "errors": [],
+   "title": "6.1.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.1.2-bad.html": {
+   "errors": [],
+   "title": "6.1.2 안 지킨 예 (설명용)"
+  },
+  "6.1.2-good.html": {
+   "errors": [],
+   "title": "6.1.2 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.1.3-bad.html": {
+   "errors": [],
+   "title": "6.1.3 안 지킨 예 (설명용)"
+  },
+  "6.1.3-good.html": {
+   "errors": [],
+   "title": "6.1.3 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.1.4-bad.html": {
+   "errors": [],
+   "title": "6.1.4 안 지킨 예 (설명용)"
+  },
+  "6.1.4-good.html": {
+   "errors": [],
+   "title": "6.1.4 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.2.1-bad.html": {
+   "errors": [],
+   "title": "6.2.1 안 지킨 예 (설명용)"
+  },
+  "6.2.1-good.html": {
+   "errors": [],
+   "title": "6.2.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.2.2-bad.html": {
+   "errors": [],
+   "title": "6.2.2 안 지킨 예 (설명용)"
+  },
+  "6.2.2-good.html": {
+   "errors": [],
+   "title": "6.2.2 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.3.1-bad.html": {
+   "errors": [],
+   "title": "6.3.1 안 지킨 예 (설명용)"
+  },
+  "6.3.1-good.html": {
+   "errors": [],
+   "title": "6.3.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.4.1-bad.html": {
+   "errors": [],
+   "title": "6.4.1 안 지킨 예 (설명용)"
+  },
+  "6.4.1-good.html": {
+   "errors": [],
+   "title": "6.4.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.4.2-bad.html": {
+   "errors": [],
+   "title": "페이지"
+  },
+  "6.4.2-good.html": {
+   "errors": [],
+   "title": "공지사항 - 윈터마켓",
+   "axe": []
+  },
+  "6.4.3-bad.html": {
+   "errors": [],
+   "title": "6.4.3 안 지킨 예 (설명용)"
+  },
+  "6.4.3-good.html": {
+   "errors": [],
+   "title": "6.4.3 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.4.4-bad.html": {
+   "errors": [],
+   "title": "6.4.4 안 지킨 예 (설명용)"
+  },
+  "6.4.4-good.html": {
+   "errors": [],
+   "title": "6.4.4 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.5.1-bad.html": {
+   "errors": [],
+   "title": "6.5.1 안 지킨 예 (설명용)"
+  },
+  "6.5.1-good.html": {
+   "errors": [],
+   "title": "6.5.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.5.2-bad.html": {
+   "errors": [],
+   "title": "6.5.2 안 지킨 예 (설명용)"
+  },
+  "6.5.2-good.html": {
+   "errors": [],
+   "title": "6.5.2 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.5.3-bad.html": {
+   "errors": [],
+   "title": "6.5.3 안 지킨 예 (설명용)"
+  },
+  "6.5.3-good.html": {
+   "errors": [],
+   "title": "6.5.3 지킨 예 (설명용)",
+   "axe": []
+  },
+  "6.5.4-bad.html": {
+   "errors": [],
+   "title": "6.5.4 안 지킨 예 (설명용)"
+  },
+  "6.5.4-good.html": {
+   "errors": [],
+   "title": "6.5.4 지킨 예 (설명용)",
+   "axe": []
+  },
+  "7.1.1-bad.html": {
+   "errors": [],
+   "title": "7.1.1 안 지킨 예 (설명용)"
+  },
+  "7.1.1-good.html": {
+   "errors": [],
+   "title": "7.1.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "7.2.1-bad.html": {
+   "errors": [],
+   "title": "7.2.1 안 지킨 예 (설명용)"
+  },
+  "7.2.1-good.html": {
+   "errors": [],
+   "title": "7.2.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "7.2.2-bad.html": {
+   "errors": [],
+   "title": "7.2.2 안 지킨 예 (설명용)"
+  },
+  "7.2.2-good.html": {
+   "errors": [],
+   "title": "7.2.2 지킨 예 (설명용)",
+   "axe": []
+  },
+  "7.3.1-bad.html": {
+   "errors": [],
+   "title": "7.3.1 안 지킨 예 (설명용)"
+  },
+  "7.3.1-good.html": {
+   "errors": [],
+   "title": "7.3.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "7.3.2-bad.html": {
+   "errors": [],
+   "title": "7.3.2 안 지킨 예 (설명용)"
+  },
+  "7.3.2-good.html": {
+   "errors": [],
+   "title": "7.3.2 지킨 예 (설명용)",
+   "axe": []
+  },
+  "7.3.3-bad.html": {
+   "errors": [],
+   "title": "7.3.3 안 지킨 예 (설명용)"
+  },
+  "7.3.3-good.html": {
+   "errors": [],
+   "title": "7.3.3 지킨 예 (설명용)",
+   "axe": []
+  },
+  "7.3.4-bad.html": {
+   "errors": [],
+   "title": "7.3.4 안 지킨 예 (설명용)"
+  },
+  "7.3.4-good.html": {
+   "errors": [],
+   "title": "7.3.4 지킨 예 (설명용)",
+   "axe": []
+  },
+  "8.1.1-bad.html": {
+   "errors": [],
+   "title": "8.1.1 안 지킨 예 (설명용)"
+  },
+  "8.1.1-good.html": {
+   "errors": [],
+   "title": "8.1.1 지킨 예 (설명용)",
+   "axe": []
+  },
+  "8.2.1-bad.html": {
+   "errors": [],
+   "title": "8.2.1 안 지킨 예 (설명용)"
+  },
+  "8.2.1-good.html": {
+   "errors": [],
+   "title": "8.2.1 지킨 예 (설명용)",
+   "axe": []
+  }
+ },
+ "behave": [
+  {
+   "no": "5.3.2",
+   "kind": "bad",
+   "what": "Tab 순서",
+   "pass": true,
+   "detail": "a \"③ 구매하기\" → a \"② 옵션 선택\" → a \"① 상품 사진\""
+  },
+  {
+   "no": "5.3.2",
+   "kind": "good",
+   "what": "Tab 순서",
+   "pass": true,
+   "detail": "a \"① 상품 사진\" → a \"② 옵션 선택\" → a \"③ 구매하기\""
+  },
+  {
+   "no": "6.1.1",
+   "kind": "bad",
+   "what": "Tab으로 버튼에 못 감",
+   "pass": true,
+   "detail": "BODY → BODY"
+  },
+  {
+   "no": "6.1.1",
+   "kind": "good",
+   "what": "Tab+Enter로 실행",
+   "pass": true,
+   "detail": "장바구니에 담았습니다."
+  },
+  {
+   "no": "6.1.2",
+   "kind": "bad",
+   "what": "초점 표시",
+   "pass": true,
+   "detail": "none 3px"
+  },
+  {
+   "no": "6.1.2",
+   "kind": "good",
+   "what": "초점 표시",
+   "pass": true,
+   "detail": "solid 3px"
+  },
+  {
+   "no": "6.1.4",
+   "kind": "bad",
+   "what": "검색창에 dog 입력 뒤 남은 메일 수",
+   "pass": true,
+   "detail": 2
+  },
+  {
+   "no": "6.1.4",
+   "kind": "good",
+   "what": "검색창에 dog 입력 뒤 남은 메일 수",
+   "pass": true,
+   "detail": 3
+  },
+  {
+   "no": "6.1.4",
+   "kind": "good",
+   "what": "목록 초점에서 d",
+   "pass": true
+  },
+  {
+   "no": "6.2.1",
+   "kind": "good",
+   "what": "20초 남았을 때 알림",
+   "pass": true,
+   "detail": "20초 뒤 입력이 사라집니다. 더 필요하면 연장하세요."
+  },
+  {
+   "no": "6.2.1",
+   "kind": "good",
+   "what": "연장",
+   "pass": true,
+   "detail": "79"
+  },
+  {
+   "no": "6.2.2",
+   "kind": "good",
+   "what": "정지 뒤 3.5초 유지",
+   "pass": true,
+   "detail": "1 / 3 · 겨울 세일 최대 50%"
+  },
+  {
+   "no": "6.3.1",
+   "kind": "bad",
+   "what": "움직이는 애니메이션 없음",
+   "pass": true
+  },
+  {
+   "no": "6.3.1",
+   "kind": "good",
+   "what": "애니메이션 2초 주기, 2회 반복(4초)",
+   "pass": true,
+   "detail": "[[2000,2]]"
+  },
+  {
+   "no": "6.3.1",
+   "kind": "good",
+   "what": "동작 줄이기에서 애니메이션 없음",
+   "pass": true
+  },
+  {
+   "no": "6.4.1",
+   "kind": "bad",
+   "what": "첫 Tab",
+   "pass": true,
+   "detail": "a \"홈\""
+  },
+  {
+   "no": "6.4.1",
+   "kind": "good",
+   "what": "첫 Tab",
+   "pass": true,
+   "detail": "a \"본문 바로가기\""
+  },
+  {
+   "no": "6.4.1",
+   "kind": "good",
+   "what": "Enter 뒤 초점",
+   "pass": true,
+   "detail": "main#main \"회사 소개 연혁 보기\""
+  },
+  {
+   "no": "6.5.1",
+   "kind": "good",
+   "what": "‘아래로’로 순서 변경",
+   "pass": true,
+   "detail": "장보기을(를) 2번째로 옮겼습니다."
+  },
+  {
+   "no": "6.5.2",
+   "kind": "bad",
+   "what": "누른 채 밖에서 놓기",
+   "pass": true,
+   "detail": "사진을 삭제했습니다. 취소할 수 없습니다."
+  },
+  {
+   "no": "6.5.2",
+   "kind": "good",
+   "what": "누른 채 밖에서 놓기",
+   "pass": true,
+   "detail": "(삭제 안 됨)"
+  },
+  {
+   "no": "7.1.1",
+   "kind": "bad",
+   "what": "lang",
+   "pass": true,
+   "detail": "(없음)"
+  },
+  {
+   "no": "7.1.1",
+   "kind": "good",
+   "what": "lang",
+   "pass": true,
+   "detail": "ko"
+  },
+  {
+   "no": "7.2.1",
+   "kind": "bad",
+   "what": "화살표만으로 페이지 바뀜",
+   "pass": true,
+   "detail": "부산 지점 페이지로 이동했습니다.\n\n처음으로"
+  },
+  {
+   "no": "7.2.1",
+   "kind": "good",
+   "what": "화살표로는 안 바뀜",
+   "pass": true
+  },
+  {
+   "no": "7.3.1",
+   "kind": "good",
+   "what": "제출 뒤 초점·문구",
+   "pass": true,
+   "detail": "input#e \"\" / 이메일을 입력하세요. 예: name@example.com"
+  },
+  {
+   "no": "7.3.1",
+   "kind": "bad",
+   "what": "제출 뒤",
+   "pass": true,
+   "detail": "입력 오류가 있습니다."
+  },
+  {
+   "no": "7.3.4",
+   "kind": "good",
+   "what": "같음 체크 뒤 주소",
+   "pass": true
+  },
+  {
+   "no": "8.1.1",
+   "kind": "bad",
+   "what": "‘받는 분 이름’ 레이블 클릭 → 초점 칸",
+   "pass": true,
+   "detail": "첫째 칸(주문자)"
+  },
+  {
+   "no": "8.1.1",
+   "kind": "good",
+   "what": "‘받는 분 이름’ 레이블 클릭 → 초점 칸",
+   "pass": true,
+   "detail": "둘째 칸(받는 분)"
+  },
+  {
+   "no": "8.2.1",
+   "kind": "bad",
+   "what": "Tab으로 스위치에 못 감",
+   "pass": true,
+   "detail": "BODY"
+  },
+  {
+   "no": "8.2.1",
+   "kind": "good",
+   "what": "Space로 켜짐",
+   "pass": true,
+   "detail": "button#s[role=switch] \"알림 받기\""
+  },
+  {
+   "no": "5.4.2",
+   "kind": "bad",
+   "what": "열고 2초 뒤",
+   "pass": true,
+   "detail": "재생 중 0:02"
+  },
+  {
+   "no": "5.4.2",
+   "kind": "good",
+   "what": "열고 2초 뒤",
+   "pass": true,
+   "detail": "정지됨"
+  },
+  {
+   "no": "6.1.3",
+   "kind": "bad",
+   "what": "−·+ 버튼 크기(대각선 px)",
+   "pass": true,
+   "detail": "[[12,12,\"17.0\"],[12,12,\"17.0\"]]"
+  },
+  {
+   "no": "6.5.2",
+   "kind": "good",
+   "what": "키보드 Enter로 삭제",
+   "pass": true
+  },
+  {
+   "no": "6.5.2",
+   "kind": "bad",
+   "what": "키보드 Enter로는 작동 안 함",
+   "pass": true
+  },
+  {
+   "no": "6.5.3",
+   "kind": "bad",
+   "what": "버튼 이름",
+   "pass": true
+  }
+ ]
+}

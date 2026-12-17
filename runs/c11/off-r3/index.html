@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>사진 갤러리</title>
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --card: #ffffff;
+      --text: #1d1d1f;
+      --muted: #5f6368;
+      --border: #e3e3e0;
+      --accent: #d93025;
+      --focus: #1a73e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 8px;
+    }
+    h1 { margin: 0 0 4px; font-size: 1.75rem; }
+    header p { margin: 0; color: var(--muted); }
+    main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+    .gallery {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: #ddd;
+    }
+    .card-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 12px 12px 16px;
+    }
+    .card h2 { margin: 0; font-size: 1rem; }
+    .card .meta { margin: 2px 0 0; font-size: .85rem; color: var(--muted); }
+
+    .actions { display: flex; gap: 4px; flex-shrink: 0; }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      display: inline-grid;
+      place-items: center;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+    .icon-btn:hover { background: #f0f0ee; color: var(--text); }
+    .icon-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .icon-btn svg { width: 22px; height: 22px; }
+    .icon-btn[aria-pressed="true"] { color: var(--accent); }
+    .icon-btn[aria-pressed="true"] svg path { fill: currentColor; }
+    .icon-btn.delete:hover { color: var(--accent); }
+
+    .empty { text-align: center; color: var(--muted); padding: 60px 0; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      background: #222;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: .9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s;
+    }
+    .toast.show { opacity: 1; }
+
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>사진 갤러리</h1>
+    <p id="count">사진 6장</p>
+  </header>
+
+  <main>
+    <ul class="gallery" id="gallery"></ul>
+    <p class="empty" id="empty" hidden>사진이 없습니다.</p>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const photos = [
+      { id: 1, title: "산 위의 아침",  place: "강원 평창",   seed: "mountain" },
+      { id: 2, title: "바닷가 산책",   place: "제주 협재",   seed: "beach" },
+      { id: 3, title: "도시의 밤",     place: "서울 종로",   seed: "city" },
+      { id: 4, title: "숲길",          place: "전남 담양",   seed: "forest" },
+      { id: 5, title: "호숫가 노을",   place: "충북 청풍",   seed: "lake" },
+      { id: 6, title: "골목 카페",     place: "부산 영도",   seed: "cafe" },
+    ];
+
+    const icons = {
+      like: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>',
+      share: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/></g></svg>',
+      del: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></g></svg>',
+    };
+
+    const gallery = document.getElementById("gallery");
+    const empty = document.getElementById("empty");
+    const count = document.getElementById("count");
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function render() {
+      gallery.innerHTML = photos.map(p => `
+        <li class="card" data-id="${p.id}">
+          <img src="https://picsum.photos/seed/${p.seed}/600/450" alt="${p.title} 사진" loading="lazy" />
+          <div class="card-body">
+            <div>
+              <h2>${p.title}</h2>
+              <p class="meta">${p.place}</p>
+            </div>
+            <div class="actions">
+              <button type="button" class="icon-btn like" aria-pressed="${!!p.liked}" aria-label="${p.title} 좋아요">${icons.like}</button>
+              <button type="button" class="icon-btn share" aria-label="${p.title} 공유">${icons.share}</button>
+              <button type="button" class="icon-btn delete" aria-label="${p.title} 삭제">${icons.del}</button>
+            </div>
+          </div>
+        </li>`).join("");
+      count.textContent = `사진 ${photos.length}장`;
+      empty.hidden = photos.length > 0;
+    }
+
+    gallery.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      const card = btn.closest(".card");
+      const idx = photos.findIndex(p => p.id === Number(card.dataset.id));
+      const photo = photos[idx];
+
+      if (btn.classList.contains("like")) {
+        photo.liked = !photo.liked;
+        btn.setAttribute("aria-pressed", String(photo.liked));
+        showToast(photo.liked ? `‘${photo.title}’에 좋아요를 눌렀습니다.` : `‘${photo.title}’ 좋아요를 취소했습니다.`);
+      }
+
+      if (btn.classList.contains("share")) {
+        const url = `https://picsum.photos/seed/${photo.seed}/1200/900`;
+        try {
+          if (navigator.share) {
+            await navigator.share({ title: photo.title, url });
+          } else {
+            await navigator.clipboard.writeText(url);
+            showToast("사진 링크를 복사했습니다.");
+          }
+        } catch (err) {
+          if (err.name !== "AbortError") showToast("공유하지 못했습니다.");
+        }
+      }
+
+      if (btn.classList.contains("delete")) {
+        if (!confirm(`‘${photo.title}’ 사진을 삭제할까요?`)) return;
+        photos.splice(idx, 1);
+        render();
+        // 삭제 후 다음(또는 이전) 카드의 삭제 버튼으로 포커스 이동
+        const next = gallery.querySelectorAll(".delete")[Math.min(idx, photos.length - 1)];
+        if (next) next.focus();
+        showToast(`‘${photo.title}’ 사진을 삭제했습니다.`);
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

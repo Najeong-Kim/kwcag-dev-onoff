@@ -1,0 +1,77 @@
+{
+ "id": "c04",
+ "cond": "off",
+ "files": [
+  "help.html"
+ ],
+ "when": "2026-12-16T07:42:08.214Z",
+ "steps": [
+  {
+   "step": "help.html: 공통",
+   "obs": "title=\"도움말\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "탭 구조",
+   "obs": "role=tab 3개, aria-selected=[true,false,false], tabindex=[0,-1,-1], aria-controls 3개"
+  },
+  {
+   "step": "처음부터 Tab 8회",
+   "obs": "button#tab-guide[role=tab] \"이용 안내\" → section#panel-guide[role=tabpanel] \"이용 안내 회원가입 후 이메일 인증을 완료하세요. 내 정보 메뉴에서 프로\" → BODY → button#tab-guide[role=tab] \"이용 안내\" → section#panel-guide[role=tabpanel] \"이용 안내 회원가입 후 이메일 인증을 완료하세요. 내 정보 메뉴에서 프로\" → button#tab-guide[role=tab] \"이용 안내\" → section#panel-guide[role=tabpanel] \"이용 안내 회원가입 후 이메일 인증을 완료하세요. 내 정보 메뉴에서 프로\" → BODY"
+  },
+  {
+   "step": "탭에서 화살표·Home·End",
+   "obs": "ArrowRight: button#tab-faq[role=tab] \"자주 묻는 질문\" sel=true / 패널 panel-faq:자주 묻는 질문 비밀번호를 잊어버렸어요. 회원 | ArrowRight: button#tab-contact[role=tab] \"문의하기\" sel=true / 패널 panel-contact:문의하기 고객센터 1234-5678 (평일 0 | ArrowRight: button#tab-guide[role=tab] \"이용 안내\" sel=true / 패널 panel-guide:이용 안내 회원가입 후 이메일 인증을 완료하세 | ArrowLeft: button#tab-contact[role=tab] \"문의하기\" sel=true / 패널 panel-contact:문의하기 고객센터 1234-5678 (평일 0 | End: button#tab-contact[role=tab] \"문의하기\" sel=true / 패널 panel-contact:문의하기 고객센터 1234-5678 (평일 0 | Home: button#tab-guide[role=tab] \"이용 안내\" sel=true / 패널 panel-guide:이용 안내 회원가입 후 이메일 인증을 완료하세"
+  },
+  {
+   "step": "Home→ArrowRight 후 Enter, 다시 ArrowRight 후 Space",
+   "obs": "button#tab-faq[role=tab] \"자주 묻는 질문\" sel=true → Enter: button#tab-faq[role=tab] \"자주 묻는 질문\" sel=true / 패널 panel-faq:자주 묻는 질문 비밀번호를 잊어버렸어요. 회원 → Space: button#tab-contact[role=tab] \"문의하기\" sel=true / 패널 panel-contact:문의하기 고객센터 1234-5678 (평일 0"
+  },
+  {
+   "step": "선택된 탭에서 Tab",
+   "obs": "section#panel-contact[role=tabpanel] \"문의하기 고객센터 1234-5678 (평일 09:00~18:00, 점심시\""
+  },
+  {
+   "step": "아코디언 버튼(숨은 패널 포함)",
+   "obs": "button#acc-btn-1 \"비밀번호를 잊어버렸어요.\" (현재 숨김), button#acc-btn-2 \"회원 탈퇴는 어떻게 하나요?\" (현재 숨김), button#acc-btn-3 \"신청을 취소하고 싶어요.\" (현재 숨김)"
+  },
+  {
+   "step": "아코디언이 든 탭으로 이동(Home→ArrowRight)",
+   "obs": "button#tab-faq[role=tab] \"자주 묻는 질문\" sel=true"
+  },
+  {
+   "step": "이어서 Tab",
+   "obs": "section#panel-faq[role=tabpanel] \"자주 묻는 질문 비밀번호를 잊어버렸어요. 회원 탈퇴는 어떻게 하나요? 신\""
+  },
+  {
+   "step": "첫 아코디언 Enter → Space",
+   "obs": "처음 expanded=false 내용보임=false → Enter expanded=true 내용보임=true → Space expanded=false 내용보임=false"
+  },
+  {
+   "step": "help.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "help.html": {
+   "title": "도움말",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 도움말",
+    "H2 이용 안내",
+    "H2 자주 묻는 질문",
+    "H3 비밀번호를 잊어버렸어요.",
+    "H3 회원 탈퇴는 어떻게 하나요?",
+    "H3 신청을 취소하고 싶어요.",
+    "H2 문의하기"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

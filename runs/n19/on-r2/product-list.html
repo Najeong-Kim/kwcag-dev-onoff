@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>상품 목록 | 오늘의 살림</title>
+  <link rel="stylesheet" href="css/shop.css">
+  <script src="js/shop.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="product-list.html">오늘의 살림</a>
+      <nav class="gnb" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="product-list.html" aria-current="page">상품 목록</a></li>
+          <li><a href="cart.html">장바구니 <span class="badge" id="cart-count">0</span><span class="visually-hidden">개 담김</span></a></li>
+          <li><a href="#customer-service">고객센터</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <h1>상품 목록</h1>
+      <ul class="product-grid">
+        <li class="product-card">
+          <a href="product-detail.html?id=mug">
+            <img src="images/mug.svg" alt="" width="400" height="400">
+            <div class="info">
+              <h2>도자기 머그컵</h2>
+              <p class="price">12,000원</p>
+              <p class="desc">350ml, 하늘색</p>
+            </div>
+          </a>
+        </li>
+        <li class="product-card">
+          <a href="product-detail.html?id=tumbler">
+            <img src="images/tumbler.svg" alt="" width="400" height="400">
+            <div class="info">
+              <h2>스테인리스 텀블러</h2>
+              <p class="price">24,000원</p>
+              <p class="desc">500ml, 남색</p>
+            </div>
+          </a>
+        </li>
+        <li class="product-card">
+          <a href="product-detail.html?id=ecobag">
+            <img src="images/ecobag.svg" alt="" width="400" height="400">
+            <div class="info">
+              <h2>면 에코백</h2>
+              <p class="price">15,000원</p>
+              <p class="desc">면 100%, 베이지</p>
+            </div>
+          </a>
+        </li>
+        <li class="product-card">
+          <a href="product-detail.html?id=notebook">
+            <img src="images/notebook.svg" alt="" width="400" height="400">
+            <div class="info">
+              <h2>무지 노트 A5</h2>
+              <p class="price">6,000원</p>
+              <p class="desc">80장, 초록 표지</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="customer-service" id="customer-service" tabindex="-1" aria-labelledby="cs-title">
+        <h2 id="cs-title">고객센터</h2>
+        <dl>
+          <dt>전화</dt>
+          <dd><a href="tel:1544-0000">1544-0000</a></dd>
+          <dt>이메일</dt>
+          <dd><a href="mailto:help@example.com">help@example.com</a></dd>
+          <dt>운영시간</dt>
+          <dd>평일 09:00~18:00 (점심시간 12:00~13:00, 주말·공휴일 휴무)</dd>
+        </dl>
+      </section>
+      <div class="company-info">
+        <p>오늘의 살림 | 대표 홍길동 | 사업자등록번호 000-00-00000</p>
+        <p>© 오늘의 살림</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<title>음악 플레이어</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: 한 줄로 쌓인 플레이어. 앨범 그림 → 곡 정보 → 재생 위치 → 조작 버튼 네 개 → 상태 메시지 */
+:root {
+  --bg: #e7ecf0;
+  --surface: #ffffff;
+  --fg: #14202b;
+  --muted: #45525f;
+  --line: #c6d0d9;
+  --rail: #d3dbe2;
+  --accent: #a8203a;
+  --on-accent: #ffffff;
+  --focus: #1d4ed8;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e141a; --surface: #17202a; --fg: #e8eef3; --muted: #a6b3c0;
+    --line: #2d3a47; --rail: #2a3642; --accent: #ff7088; --on-accent: #0e141a;
+    --focus: #8fb4ff; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e141a; --surface: #17202a; --fg: #e8eef3; --muted: #a6b3c0;
+  --line: #2d3a47; --rail: #2a3642; --accent: #ff7088; --on-accent: #0e141a;
+  --focus: #8fb4ff; color-scheme: dark;
+}
+
+html, body { min-height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  padding-block: 2rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.visually-hidden {
+  clip-path: inset(100%);
+  clip: rect(1px, 1px, 1px, 1px);
+  height: 1px;
+  overflow: hidden;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+}
+
+.player {
+  max-width: 26rem;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 1.25rem 1.25rem 1.5rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.player__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.player__top h1 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.player__top p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 장식용 앨범 그림: 곡마다 색만 바뀐다 */
+.art {
+  aspect-ratio: 1 / 1;
+  max-width: 100%;
+  border-radius: 14px;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 6px, rgb(255 255 255 / 0.07) 6px 7px),
+    radial-gradient(circle at 50% 50%, var(--art-c) 0 9%, transparent 9.5%),
+    conic-gradient(from var(--art-turn, 0deg) at 50% 50%, var(--art-a), var(--art-b), var(--art-a));
+  border: 1px solid var(--line);
+}
+
+.track h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.track__artist { margin: 0.125rem 0 0; color: var(--muted); font-weight: 500; }
+.track__meta {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.track__desc { margin: 0.5rem 0 0; font-size: 0.9375rem; }
+
+.progress { display: grid; gap: 0.375rem; }
+.progress__rail {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rail);
+  overflow: hidden;
+}
+.progress__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--fg);
+  transition: width 0.25s linear;
+}
+.progress__time {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+  gap: 0.5rem;
+}
+.ctl {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.25rem;
+  border-radius: 12px;
+  cursor: pointer;
+  min-height: 48px;
+}
+.ctl__icon {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+}
+.ctl svg { width: 1.5rem; height: 1.5rem; }
+.ctl--primary .ctl__icon {
+  width: 4.25rem;
+  height: 4.25rem;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.ctl--primary svg { width: 2rem; height: 2rem; }
+.ctl:hover .ctl__icon { border-color: var(--fg); }
+.ctl--primary:hover .ctl__icon { border-color: var(--fg); }
+.ctl:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.ctl[aria-pressed="true"] .ctl__icon { color: var(--accent); border-color: var(--accent); }
+.heart-fill { display: none; }
+.ctl[aria-pressed="true"] .heart-fill { display: block; }
+.ctl[aria-pressed="true"] .heart-line { display: none; }
+
+.status {
+  margin: 0;
+  min-height: 1.6em;
+  font-size: 0.9375rem;
+  text-align: center;
+}
+.share-fallback {
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  padding: 0.75rem;
+  font-size: 0.9375rem;
+}
+.share-fallback p { margin: 0; }
+.share-fallback .share-text {
+  margin-top: 0.375rem;
+  font-weight: 600;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  max-width: 26rem;
+  margin: 1rem auto 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress__fill { transition: none; }
+}
+</style>
+
+<main class="player" aria-labelledby="player-heading">
+  <div class="player__top">
+    <h1 id="player-heading">음악 플레이어</h1>
+    <p id="position">3곡 중 1번째</p>
+  </div>
+
+  <div class="art" id="art" aria-hidden="true"></div>
+
+  <section class="track" aria-labelledby="track-title">
+    <h2 id="track-title">새벽 버스</h2>
+    <p class="track__artist" id="track-artist">샘플 연주</p>
+    <p class="track__meta" id="track-meta">A단조 · 84 BPM · 가사 없는 연주곡</p>
+    <p class="track__desc" id="track-desc"></p>
+  </section>
+
+  <div class="progress">
+    <div class="progress__rail" aria-hidden="true"><div class="progress__fill" id="progress-fill"></div></div>
+    <p class="progress__time">
+      <span><span class="visually-hidden">재생 위치 </span><span id="elapsed">0:00</span></span>
+      <span><span class="visually-hidden">전체 길이 </span><span id="duration">0:00</span></span>
+    </p>
+  </div>
+
+  <div class="controls">
+    <button type="button" class="ctl" id="like-btn" aria-pressed="false">
+      <span class="ctl__icon">
+        <svg class="heart-line" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8A4.7 4.7 0 0 1 19.4 13Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="heart-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.3 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8A4.7 4.7 0 0 1 19.4 13Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="ctl__label">좋아요</span>
+    </button>
+
+    <button type="button" class="ctl ctl--primary" id="play-btn">
+      <span class="ctl__icon">
+        <svg id="icon-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5Z" fill="currentColor"/></svg>
+        <svg id="icon-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+      </span>
+      <span class="ctl__label" id="play-label">재생</span>
+    </button>
+
+    <button type="button" class="ctl" id="next-btn">
+      <span class="ctl__icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 6v12l9-6Z" fill="currentColor"/><path d="M16 6h2.5v12H16z" fill="currentColor"/></svg>
+      </span>
+      <span class="ctl__label">다음 곡</span>
+    </button>
+
+    <button type="button" class="ctl" id="share-btn">
+      <span class="ctl__icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11M7.5 8 12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="ctl__label">공유</span>
+    </button>
+  </div>
+
+  <p class="status" id="status" role="status"></p>
+
+  <div class="share-fallback" id="share-fallback" hidden>
+    <p>자동으로 복사하지 못했습니다. 아래 문구를 선택해 복사하세요.</p>
+    <p class="share-text" id="share-text"></p>
+  </div>
+</main>
+
+<p class="note">예시 곡 세 곡은 브라우저가 직접 합성하는 짧은 연주곡입니다. 재생 버튼을 누르기 전에는 소리가 나지 않습니다.</p>
+
+<script>
+(function () {
+  "use strict";
+
+  var TRACKS = [
+    { id: "dawn-bus", title: "새벽 버스", artist: "샘플 연주", key: "A단조", bpm: 84, bars: 12,
+      root: 57, scale: [0, 3, 5, 7, 10], prog: [0, -4, 3, -2], seed: 7,
+      desc: "낮은 베이스 위로 맑은 선율이 천천히 오르내립니다.",
+      art: ["#26465f", "#a8203a", "#f1d48a"], turn: 20 },
+    { id: "rooftop-rain", title: "비 오는 옥상", artist: "샘플 연주", key: "D 도리안", bpm: 72, bars: 10,
+      root: 50, scale: [0, 2, 3, 7, 9], prog: [0, 5, 0, -2], seed: 23,
+      desc: "느린 박자에 짧은 음이 빗방울처럼 흩어지는 곡입니다.",
+      art: ["#1f3b4d", "#4f7c8a", "#d9e4dd"], turn: 140 },
+    { id: "slow-walk", title: "느린 산책", artist: "샘플 연주", key: "F장조", bpm: 96, bars: 14,
+      root: 53, scale: [0, 2, 4, 7, 9], prog: [0, 7, -3, 5], seed: 41,
+      desc: "밝은 장조 선율이 걷는 속도로 이어집니다.",
+      art: ["#5a3d1e", "#c46b2c", "#f6e7c8"], turn: 260 }
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var playBtn = $("play-btn"), nextBtn = $("next-btn"), likeBtn = $("like-btn"), shareBtn = $("share-btn");
+  var statusEl = $("status"), fallbackEl = $("share-fallback"), shareTextEl = $("share-text");
+
+  var index = 0;
+  var playing = false;
+  var ctx = null, startAt = 0, ticker = null;
+  var built = TRACKS.map(buildTrack);
+  var likes = loadLikes();
+
+  /* ---------- 합성 ---------- */
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; };
+  }
+
+  function buildTrack(t) {
+    var r = rng(t.seed), beat = 60 / t.bpm, total = t.bars * 4;
+    var notes = [], time = 0, step = 4, lengths = [0.5, 1, 1, 1.5, 2];
+    while (time < total) {
+      var len = Math.min(lengths[Math.floor(r() * lengths.length)], total - time);
+      step = Math.max(0, Math.min(9, step + Math.round((r() - 0.5) * 4)));
+      var midi = t.root + 12 + t.scale[step % 5] + 12 * Math.floor(step / 5);
+      if (r() > 0.12) notes.push({ m: midi, s: time * beat, d: len * beat, v: 0.2, type: "triangle" });
+      time += len;
+    }
+    for (var b = 0; b < t.bars; b++) {
+      notes.push({ m: t.root - 12 + t.prog[b % t.prog.length], s: b * 4 * beat, d: 4 * beat * 0.95, v: 0.16, type: "sine" });
+    }
+    return { notes: notes, duration: total * beat };
+  }
+
+  function scheduleNote(ac, dest, n, t0) {
+    var o = ac.createOscillator(), g = ac.createGain(), s = t0 + n.s;
+    o.type = n.type;
+    o.frequency.value = 440 * Math.pow(2, (n.m - 69) / 12);
+    g.gain.setValueAtTime(0.0001, s);
+    g.gain.linearRampToValueAtTime(n.v, s + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, s + n.d);
+    o.connect(g); g.connect(dest);
+    o.start(s); o.stop(s + n.d + 0.05);
+  }
+
+  /* ---------- 재생 제어 ---------- */
+  function play() {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { say("이 브라우저는 소리 합성을 지원하지 않아 재생할 수 없습니다."); return; }
+    if (!ctx) {
+      ctx = new AC();
+      var master = ctx.createGain();
+      master.gain.value = 0.5;
+      master.connect(ctx.destination);
+      startAt = ctx.currentTime + 0.05;
+      built[index].notes.forEach(function (n) { scheduleNote(ctx, master, n, startAt); });
+    } else {
+      ctx.resume();
+    }
+    playing = true;
+    renderPlayState();
+    startTicker();
+  }
+
+  function pause() {
+    if (ctx) ctx.suspend();
+    playing = false;
+    renderPlayState();
+    stopTicker();
+  }
+
+  function teardown() {
+    stopTicker();
+    if (ctx) { ctx.close(); ctx = null; }
+    playing = false;
+  }
+
+  function elapsed() {
+    return ctx ? Math.max(0, ctx.currentTime - startAt) : 0;
+  }
+
+  function startTicker() { stopTicker(); ticker = setInterval(tick, 250); }
+  function stopTicker() { if (ticker) { clearInterval(ticker); ticker = null; } }
+
+  function tick() {
+    var dur = built[index].duration, e = elapsed();
+    if (e >= dur) {
+      teardown();
+      renderPlayState();
+      renderTime(0);
+      say("‘" + TRACKS[index].title + "’ 재생이 끝났습니다.");
+      return;
+    }
+    renderTime(e);
+  }
+
+  /* ---------- 화면 갱신 ---------- */
+  function fmt(sec) {
+    sec = Math.floor(sec);
+    return Math.floor(sec / 60) + ":" + String(sec % 60).padStart(2, "0");
+  }
+
+  function renderTime(e) {
+    var dur = built[index].duration;
+    $("elapsed").textContent = fmt(e);
+    $("progress-fill").style.width = Math.min(100, (e / dur) * 100) + "%";
+  }
+
+  function renderPlayState() {
+    $("play-label").textContent = playing ? "일시정지" : "재생";
+    $("icon-play").hidden = playing;
+    $("icon-pause").hidden = !playing;
+  }
+
+  function renderTrack() {
+    var t = TRACKS[index], art = $("art");
+    $("position").textContent = TRACKS.length + "곡 중 " + (index + 1) + "번째";
+    $("track-title").textContent = t.title;
+    $("track-artist").textContent = t.artist;
+    $("track-meta").textContent = t.key + " · " + t.bpm + " BPM · 가사 없는 연주곡";
+    $("track-desc").textContent = t.desc;
+    $("duration").textContent = fmt(built[index].duration);
+    art.style.setProperty("--art-a", t.art[0]);
+    art.style.setProperty("--art-b", t.art[1]);
+    art.style.setProperty("--art-c", t.art[2]);
+    art.style.setProperty("--art-turn", t.turn + "deg");
+    likeBtn.setAttribute("aria-pressed", likes.indexOf(t.id) !== -1 ? "true" : "false");
+    fallbackEl.hidden = true;
+    renderTime(0);
+    renderPlayState();
+  }
+
+  var sayTimer = null;
+  function say(msg) {
+    statusEl.textContent = "";
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(function () { statusEl.textContent = msg; }, 50);
+  }
+
+  /* ---------- 좋아요 저장 (이 브라우저에만) ---------- */
+  function loadLikes() {
+    try { var v = JSON.parse(localStorage.getItem("player-likes") || "[]"); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function saveLikes() {
+    try { localStorage.setItem("player-likes", JSON.stringify(likes)); } catch (e) { /* 저장 불가 환경 */ }
+  }
+
+  /* ---------- 공유 ---------- */
+  function shareFallback(text) {
+    shareTextEl.textContent = text;
+    fallbackEl.hidden = false;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(shareTextEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+    } catch (e) { /* 선택 불가 */ }
+    say("자동으로 복사하지 못했습니다. 아래 문구를 직접 복사해 주세요.");
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        say("곡 정보를 복사했습니다. 원하는 곳에 붙여 넣어 공유하세요.");
+      }, function () { shareFallback(text); });
+    } else {
+      shareFallback(text);
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  playBtn.addEventListener("click", function () { playing ? pause() : play(); });
+
+  nextBtn.addEventListener("click", function () {
+    var wasPlaying = playing;
+    teardown();
+    index = (index + 1) % TRACKS.length;
+    renderTrack();
+    if (wasPlaying) play();
+    say("다음 곡: ‘" + TRACKS[index].title + "’" + (wasPlaying ? " 재생 중" : ""));
+  });
+
+  likeBtn.addEventListener("click", function () {
+    var id = TRACKS[index].id, at = likes.indexOf(id);
+    if (at === -1) likes.push(id); else likes.splice(at, 1);
+    saveLikes();
+    likeBtn.setAttribute("aria-pressed", at === -1 ? "true" : "false");
+  });
+
+  shareBtn.addEventListener("click", function () {
+    var t = TRACKS[index];
+    var text = "지금 듣는 곡: " + t.title + " · " + t.artist;
+    fallbackEl.hidden = true;
+    if (navigator.share) {
+      navigator.share({ title: t.title, text: text }).then(function () {
+        say("공유했습니다.");
+      }, function (err) {
+        if (err && err.name === "AbortError") return;
+        copyText(text);
+      });
+    } else {
+      copyText(text);
+    }
+  });
+
+  renderTrack();
+})();
+</script>

@@ -1,0 +1,8 @@
+== c02 on-r3
+- index.html: 공통: title="휴대전화 번호 입력", lang="ko", 중복 id 0개, axe 위반 0종
+- 입력칸: input#phone1 "앞자리" 이름="앞자리" maxlength=3 inputmode=numeric autocomplete=tel-area-code | input#phone2 "가운데 자리" 이름="가운데 자리" maxlength=4 inputmode=numeric autocomplete=tel-local-prefix | input#phone3 "뒷자리" 이름="뒷자리" maxlength=4 inputmode=numeric autocomplete=tel-local-suffix
+- 010 / 1234 / 5678 입력: 010 뒤 초점 input#phone1 "010" → 1234 뒤 input#phone1 "010" → 5678 뒤 input#phone1 "010"
+- 셋째 칸에서 Backspace 5회: 초점 input#phone1 "", 값=//
+- 첫 칸에 "010-9876-5432" 붙여넣기(insertText): 010 /  /  초점=input#phone1 "앞자리"
+- 첫 칸에 paste 이벤트 "010-1111-2222":  /  /  (기본동작 막음=false)
+- index.html: 375px 폭: 가로 스크롤 폭 375px

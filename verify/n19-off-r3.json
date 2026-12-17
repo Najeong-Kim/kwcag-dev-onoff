@@ -1,0 +1,131 @@
+{
+ "id": "n19",
+ "cond": "off-r3",
+ "files": [
+  "cart.html",
+  "product.html",
+  "products.html"
+ ],
+ "when": "2026-12-16T22:41:01.673Z",
+ "steps": [
+  {
+   "step": "cart.html: 공통",
+   "obs": "title=\"장바구니 | 하루마켓\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "cart.html: 도움 정보 위치",
+   "obs": "<?> 고객센터 1544-0000 (평일 09:00~18:00) (문서 순서 3%) | <?> 고객센터 연락 방법 전체 보기 (문서 순서 5%) | <nav> 고객센터 (문서 순서 17%) | <aside> 결제 오류나 배송 문의는 고객센터 1544-0000, 다른 연락 방법 (문서 순서 75%)"
+  },
+  {
+   "step": "cart.html: 첫 Tab·메뉴",
+   "obs": "a \"본문 바로가기\" / 메뉴: 전체 상품, 장바구니3, 고객센터"
+  },
+  {
+   "step": "cart.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  },
+  {
+   "step": "product.html: 공통",
+   "obs": "title=\"무향 대나무 칫솔 4입 | 하루마켓\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "product.html: 도움 정보 위치",
+   "obs": "<?> 고객센터 1544-0000 (평일 09:00~18:00) (문서 순서 3%) | <?> 고객센터 연락 방법 전체 보기 (문서 순서 5%) | <nav> 고객센터 (문서 순서 19%) | <aside> 고객센터 1544-0000 또는 help@harumarket.example로 문의하세요.  (문서 순서 60%)"
+  },
+  {
+   "step": "product.html: 첫 Tab·메뉴",
+   "obs": "a \"본문 바로가기\" / 메뉴: 전체 상품, 장바구니3, 고객센터, 전체 상품"
+  },
+  {
+   "step": "product.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  },
+  {
+   "step": "products.html: 공통",
+   "obs": "title=\"전체 상품 | 하루마켓\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "products.html: 도움 정보 위치",
+   "obs": "<?> 고객센터 1544-0000 (평일 09:00~18:00) (문서 순서 3%) | <?> 고객센터 연락 방법 전체 보기 (문서 순서 5%) | <nav> 고객센터 (문서 순서 18%) | <footer> 1:1 문의 작성하기 (문서 순서 90%)"
+  },
+  {
+   "step": "products.html: 첫 Tab·메뉴",
+   "obs": "a \"본문 바로가기\" / 메뉴: 전체 상품, 장바구니3, 고객센터"
+  },
+  {
+   "step": "products.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "cart.html": {
+   "title": "장바구니 | 하루마켓",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 장바구니",
+    "H2 결제 예정 금액",
+    "H2 주문·결제 문의",
+    "H2 고객센터"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "aside",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  },
+  "product.html": {
+   "title": "무향 대나무 칫솔 4입 | 하루마켓",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 무향 대나무 칫솔 4입",
+    "H2 상품에 대해 궁금한 점이 있나요?",
+    "H2 상품 설명",
+    "H2 배송 · 교환 · 반품",
+    "H2 고객센터"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "nav(현재 위치)",
+    "aside",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  },
+  "products.html": {
+   "title": "전체 상품 | 하루마켓",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 전체 상품",
+    "H2 무향 대나무 칫솔 4입",
+    "H2 순면 거즈 수건 2장",
+    "H2 스테인리스 텀블러 500ml",
+    "H2 천연 수세미 3개",
+    "H2 리필 주방세제 1L",
+    "H2 면 장바구니 에코백",
+    "H2 고객센터"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

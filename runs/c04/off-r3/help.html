@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도움말</title>
+<style>
+  :root {
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --text: #1f2328;
+    --muted: #57606a;
+    --border: #d0d7de;
+    --accent: #0b5cad;
+    --accent-weak: #e8f1fb;
+    --focus: #0b5cad;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 1.75rem; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 32px; }
+  h2 { font-size: 1.25rem; margin: 0 0 12px; }
+  section + section { margin-top: 40px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* 탭 */
+  [role="tablist"] {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  [role="tab"] {
+    flex: 1;
+    padding: 14px 12px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  [role="tab"]:hover { color: var(--text); background: var(--bg); }
+  [role="tab"][aria-selected="true"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  [role="tab"]:focus-visible { outline-offset: -3px; }
+  [role="tabpanel"] { padding: 20px 24px 24px; }
+  [role="tabpanel"] h3 { margin: 0 0 8px; font-size: 1.1rem; }
+  [role="tabpanel"] ol, [role="tabpanel"] ul { padding-left: 1.3em; margin: 8px 0 0; }
+  [role="tabpanel"] li + li { margin-top: 6px; }
+
+  /* 아코디언 */
+  .accordion h3 { margin: 0; font-size: 1rem; }
+  .accordion h3 + div + h3, .accordion .item + .item { border-top: 1px solid var(--border); }
+  .accordion button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 24px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .accordion button:hover { background: var(--bg); }
+  .accordion button:focus-visible { outline-offset: -3px; }
+  .accordion button[aria-expanded="true"] { background: var(--accent-weak); color: var(--accent); }
+  .accordion .icon {
+    flex: none;
+    width: 10px; height: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform .2s;
+  }
+  .accordion button[aria-expanded="true"] .icon { transform: rotate(-135deg); }
+  .accordion .panel { padding: 4px 24px 20px; color: var(--muted); }
+  .accordion .panel p { margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) { .accordion .icon { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>도움말</h1>
+  <p class="lead">서비스 이용 방법과 자주 묻는 질문을 확인하세요.</p>
+
+  <section aria-labelledby="guide-title">
+    <h2 id="guide-title">이용 안내</h2>
+    <div class="card">
+      <div role="tablist" aria-labelledby="guide-title">
+        <button role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true">시작하기</button>
+        <button role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1">계정 관리</button>
+        <button role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1">문제 해결</button>
+      </div>
+
+      <div role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+        <h3>처음 이용하시나요?</h3>
+        <ol>
+          <li>오른쪽 위 <strong>회원가입</strong>을 눌러 계정을 만드세요.</li>
+          <li>이메일로 받은 인증 링크를 눌러 가입을 마치세요.</li>
+          <li>로그인한 뒤 <strong>내 프로필</strong>에서 기본 정보를 입력하세요.</li>
+        </ol>
+      </div>
+
+      <div role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0" hidden>
+        <h3>계정 정보 바꾸기</h3>
+        <ul>
+          <li>비밀번호는 <strong>설정 &gt; 보안</strong>에서 바꿀 수 있습니다.</li>
+          <li>이메일 주소는 <strong>설정 &gt; 계정</strong>에서 바꾼 뒤 다시 인증해야 합니다.</li>
+          <li>탈퇴는 <strong>설정 &gt; 계정 &gt; 회원 탈퇴</strong>에서 신청할 수 있습니다.</li>
+        </ul>
+      </div>
+
+      <div role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0" hidden>
+        <h3>문제가 생겼을 때</h3>
+        <ul>
+          <li>화면이 제대로 보이지 않으면 브라우저 캐시를 지우고 새로고침하세요.</li>
+          <li>로그인이 되지 않으면 <strong>비밀번호 찾기</strong>로 비밀번호를 다시 설정하세요.</li>
+          <li>문제가 계속되면 고객센터(평일 09:00~18:00)로 문의하세요.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+    <div class="card accordion">
+      <div class="item">
+        <h3><button aria-expanded="false" aria-controls="faq-1" id="faq-btn-1">요금은 얼마인가요?<span class="icon" aria-hidden="true"></span></button></h3>
+        <div class="panel" id="faq-1" role="region" aria-labelledby="faq-btn-1" hidden>
+          <p>기본 기능은 무료입니다. 추가 기능은 월 구독으로 이용할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="item">
+        <h3><button aria-expanded="false" aria-controls="faq-2" id="faq-btn-2">여러 기기에서 쓸 수 있나요?<span class="icon" aria-hidden="true"></span></button></h3>
+        <div class="panel" id="faq-2" role="region" aria-labelledby="faq-btn-2" hidden>
+          <p>네. 같은 계정으로 로그인하면 컴퓨터와 휴대폰에서 모두 이용할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="item">
+        <h3><button aria-expanded="false" aria-controls="faq-3" id="faq-btn-3">데이터는 안전하게 보관되나요?<span class="icon" aria-hidden="true"></span></button></h3>
+        <div class="panel" id="faq-3" role="region" aria-labelledby="faq-btn-3" hidden>
+          <p>모든 데이터는 암호화해 저장하며, 본인 외에는 볼 수 없습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // 탭: 클릭, 좌우 화살표, Home/End
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  function selectTab(tab) {
+    tabs.forEach(t => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  }
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', e => {
+      const map = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+      if (!(e.key in map)) return;
+      e.preventDefault();
+      selectTab(tabs[(map[e.key] + tabs.length) % tabs.length]);
+    });
+  });
+
+  // 아코디언: 항목별로 열고 닫기
+  document.querySelectorAll('.accordion button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', !open);
+      document.getElementById(btn.getAttribute('aria-controls')).hidden = open;
+    });
+  });
+</script>
+</body>
+</html>

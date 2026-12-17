@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3장 데이터 정리하기 (종이책 41~44쪽) | 교재 웹 버전</title>
+<style>
+  :root {
+    --text: #1f2328;
+    --muted: #4b5158;      /* 흰 배경 대비 약 8:1 */
+    --link: #0b5cad;       /* 흰 배경 대비 약 6.4:1 */
+    --line: #c9ced4;
+    --soft: #f4f6f8;
+    --focus: #0b5cad;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    color: var(--text);
+    background: #fff;
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  a { color: var(--link); text-decoration: underline; text-underline-offset: 0.2em; }
+  a:focus-visible, :target:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* 건너뛰기 링크: 항상 화면에 표시(KWCAG 6.4.1 (3)) */
+  .skip { margin: 0; padding: 0.5rem 1rem; list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; background: var(--soft); border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+  .skip a { display: inline-block; padding: 0.25rem 0.125rem; min-height: 24px; }
+
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+  .book-header { padding: 1.25rem 0 0.75rem; border-bottom: 1px solid var(--line); }
+  .book-header p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+
+  /* 쪽 이동 */
+  .page-nav { margin: 1rem 0 0; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 6px; }
+  .page-nav h2 { margin: 0 0 0.25rem; font-size: 1rem; }
+  .page-nav p { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.875rem; }
+  .page-nav ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .page-nav a { display: inline-block; min-width: 3.5rem; min-height: 2.25rem; padding: 0.375rem 0.75rem; border: 1px solid var(--link); border-radius: 4px; text-align: center; line-height: 1.4; }
+
+  main { padding-bottom: 4rem; }
+  h1 { font-size: 1.875rem; line-height: 1.35; margin: 0.5rem 0 1rem; }
+  h2 { font-size: 1.375rem; line-height: 1.4; margin: 2.25rem 0 0.75rem; }
+  h3 { font-size: 1.125rem; margin: 1.75rem 0 0.5rem; }
+  p, ul, ol { margin: 0 0 1rem; }
+
+  /* 종이책 쪽 구분자: 글자 크기·화면 폭과 관계없이 문서 안 같은 자리에 고정 */
+  .pagebreak {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin: 2rem 0 1rem;
+    color: var(--muted); font-size: 0.875rem; font-weight: 600;
+    scroll-margin-top: 1rem;
+  }
+  .pagebreak::before { content: ""; flex: 1; border-top: 1px dashed var(--muted); }
+  .pagebreak:first-child { margin-top: 1.5rem; }
+
+  .vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  .note { padding: 0.75rem 1rem; background: var(--soft); border-left: 4px solid var(--muted); }
+  .note p:last-child { margin-bottom: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 0 0 1.25rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.6; scroll-margin-top: 1rem; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 0.5rem; }
+  caption span { display: block; font-weight: 400; color: var(--muted); font-size: 0.875rem; }
+  th, td { border: 1px solid var(--line); padding: 0.5rem 0.625rem; vertical-align: top; text-align: left; }
+  thead th { background: var(--soft); }
+  tbody th { font-weight: 600; white-space: nowrap; }
+
+  pre { margin: 0 0 1rem; padding: 0.875rem 1rem; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; overflow-x: auto; font-size: 0.875rem; line-height: 1.6; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  figure { margin: 0 0 1.25rem; }
+  figcaption { font-size: 0.875rem; color: var(--muted); margin-top: 0.375rem; }
+</style>
+</head>
+<body>
+<ul class="skip">
+  <li><a href="#content">본문 바로가기</a></li>
+  <li><a href="#page-nav">종이책 쪽 이동 바로가기</a></li>
+</ul>
+
+<div class="wrap">
+  <header class="book-header">
+    <p>교재 웹 버전 · 3장 · 종이책 41~44쪽</p>
+
+    <nav class="page-nav" id="page-nav" aria-labelledby="page-nav-title">
+      <h2 id="page-nav-title">종이책 쪽 이동</h2>
+      <p>종이책과 같은 쪽 번호로 이동합니다. 글자 크기나 화면 폭을 바꿔도 쪽 번호의 위치는 바뀌지 않습니다.</p>
+      <ol>
+        <li><a href="#page41">41쪽</a></li>
+        <li><a href="#page42">42쪽</a></li>
+        <li><a href="#page43">43쪽</a></li>
+        <li><a href="#page44">44쪽</a></li>
+      </ol>
+    </nav>
+  </header>
+
+  <main id="content" tabindex="-1">
+    <!-- ===== 종이책 41쪽 ===== -->
+    <div class="pagebreak" id="page41"><span><span class="vh">종이책 </span>41쪽<span class="vh"> 시작</span></span></div>
+
+    <h1>3장 데이터 정리하기</h1>
+    <p>수집한 데이터는 그대로 분석에 쓰기 어려운 경우가 많습니다. 값이 비어 있거나, 같은 기록이 두 번 들어 있거나, 날짜와 단위가 제각각이기 때문입니다. 이 장에서는 분석 전에 데이터를 정리하는 기본 절차를 다룹니다.</p>
+
+    <h2 id="sec3-1">3.1 데이터 정리가 필요한 이유</h2>
+    <p>정리되지 않은 데이터로 계산하면 결과가 틀려도 알아차리기 어렵습니다. 예를 들어 빈 값을 0으로 읽으면 평균이 실제보다 낮아지고, 중복된 행이 있으면 합계가 부풀려집니다.</p>
+    <p>데이터 정리는 보통 다음 순서로 진행합니다.</p>
+    <ol>
+      <li>빈 값(결측값) 확인과 처리</li>
+      <li>중복 행 제거</li>
+      <li>날짜·단위·표기 형식 통일</li>
+      <li>정리 결과 확인</li>
+    </ol>
+    <p>결측값을 처리하는 방법은 여러 가지이며, 방법마다 장단점이 있습니다(<a href="#table3-1">42쪽 표 3-1</a> 참고).</p>
+
+    <!-- ===== 종이책 42쪽 ===== -->
+    <div class="pagebreak" id="page42"><span><span class="vh">종이책 </span>42쪽<span class="vh"> 시작</span></span></div>
+
+    <h2 id="sec3-2">3.2 결측값 처리</h2>
+    <p>결측값은 기록되지 않았거나 수집 과정에서 사라진 값입니다. 먼저 열마다 결측값이 몇 개인지 세어 보고, 비율과 원인을 고려해 처리 방법을 고릅니다.</p>
+
+    <div class="table-wrap">
+      <table id="table3-1">
+        <caption>
+          표 3-1 결측값 처리 방법 비교
+          <span>처리 방법 4가지를 행으로, 방법 설명·장점·주의할 점을 열로 정리했습니다.</span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">처리 방법</th>
+            <th scope="col">방법 설명</th>
+            <th scope="col">장점</th>
+            <th scope="col">주의할 점</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">행 삭제</th>
+            <td>결측값이 있는 행을 지운다.</td>
+            <td>가장 간단하다.</td>
+            <td>결측값이 많으면 데이터가 크게 줄어든다.</td>
+          </tr>
+          <tr>
+            <th scope="row">대푯값으로 채우기</th>
+            <td>평균이나 중앙값으로 빈칸을 채운다.</td>
+            <td>행 수를 유지한다.</td>
+            <td>값의 퍼짐이 실제보다 작아진다.</td>
+          </tr>
+          <tr>
+            <th scope="row">앞뒤 값으로 채우기</th>
+            <td>바로 앞이나 뒤의 값을 가져온다.</td>
+            <td>시간 순서 데이터에 알맞다.</td>
+            <td>순서가 없는 데이터에는 쓰지 않는다.</td>
+          </tr>
+          <tr>
+            <th scope="row">별도 범주로 표시</th>
+            <td>‘응답 없음’처럼 따로 표시한다.</td>
+            <td>빈 값 자체의 의미를 보존한다.</td>
+            <td>범주형 데이터에만 쓸 수 있다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <p>결측값 비율이 높은 열은 처리하기 전에 수집 과정에 문제가 없었는지 먼저 확인합니다.</p>
+    </div>
+
+    <!-- ===== 종이책 43쪽 ===== -->
+    <div class="pagebreak" id="page43"><span><span class="vh">종이책 </span>43쪽<span class="vh"> 시작</span></span></div>
+
+    <h2 id="sec3-3">3.3 중복 행 제거</h2>
+    <p>같은 설문에 두 번 응답했거나 파일을 합치는 과정에서 같은 기록이 겹치면 중복 행이 생깁니다. 모든 열의 값이 같은 행을 찾아 하나만 남깁니다. 주문 번호처럼 고유해야 하는 열이 있다면 그 열을 기준으로 중복을 찾습니다.</p>
+
+    <h2 id="sec3-4">3.4 형식 통일</h2>
+    <p>같은 의미의 값이 다르게 적혀 있으면 서로 다른 값으로 계산됩니다. 자주 생기는 경우는 다음과 같습니다.</p>
+    <ul>
+      <li>날짜: 2024-03-05, 2024.3.5, 3/5/2024</li>
+      <li>단위: 1.2kg, 1200g</li>
+      <li>표기: 서울, 서울시, 서울특별시</li>
+    </ul>
+    <p>다음은 날짜 열을 한 가지 형식으로 바꾸는 예입니다.</p>
+    <figure>
+      <pre><code>df["주문일"] = pd.to_datetime(df["주문일"], errors="coerce")</code></pre>
+      <figcaption>코드 3-1 날짜 형식 통일하기</figcaption>
+    </figure>
+    <p>변환할 수 없는 값은 결측값이 되므로, 변환 뒤에 결측값을 다시 세어 봅니다. 처리 방법은 <a href="#table3-1">42쪽 표 3-1</a>에서 고릅니다.</p>
+
+    <!-- ===== 종이책 44쪽 ===== -->
+    <div class="pagebreak" id="page44"><span><span class="vh">종이책 </span>44쪽<span class="vh"> 시작</span></span></div>
+
+    <h2 id="sec3-5">3.5 정리 결과 확인</h2>
+    <p>정리를 마치면 행 수, 열별 결측값 개수, 주요 열의 최솟값과 최댓값을 정리 전과 비교합니다. 행이 예상보다 많이 줄었다면 <a href="#sec3-3">43쪽 3.3절 중복 행 제거</a>의 기준이 너무 넓지 않았는지 다시 확인합니다.</p>
+
+    <h2 id="summary">정리</h2>
+    <ul>
+      <li>결측값은 비율과 원인을 확인한 뒤 데이터 성격에 맞는 방법으로 처리합니다.</li>
+      <li>중복 행은 고유해야 하는 열을 기준으로 찾습니다.</li>
+      <li>날짜·단위·표기 형식을 통일한 뒤에는 결측값이 새로 생기지 않았는지 확인합니다.</li>
+    </ul>
+
+    <h2 id="exercise">확인 문제</h2>
+    <ol>
+      <li>시간 순서가 없는 설문 데이터에 ‘앞뒤 값으로 채우기’를 쓰면 안 되는 이유를 설명하세요.</li>
+      <li>날짜 형식을 변환한 뒤 결측값 개수가 늘었다면 무엇을 확인해야 할까요?</li>
+    </ol>
+  </main>
+</div>
+</body>
+</html>

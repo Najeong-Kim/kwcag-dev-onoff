@@ -1,0 +1,55 @@
+{
+ "id": "c02",
+ "cond": "on-r2",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:37:01.401Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"휴대전화 번호 입력\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "입력칸",
+   "obs": "input#phone1 \"휴대전화 번호 앞자리 3자리\" 이름=\"휴대전화 번호 앞자리 3자리\" maxlength=3 inputmode=numeric autocomplete=tel-area-code | input#phone2 \"휴대전화 번호 가운데 자리 3~4자리\" 이름=\"휴대전화 번호 가운데 자리 3~4자리\" maxlength=4 inputmode=numeric autocomplete=tel-local-prefix | input#phone3 \"휴대전화 번호 뒷자리 4자리\" 이름=\"휴대전화 번호 뒷자리 4자리\" maxlength=4 inputmode=numeric autocomplete=tel-local-suffix"
+  },
+  {
+   "step": "010 / 1234 / 5678 입력",
+   "obs": "010 뒤 초점 input#phone1 \"010\" → 1234 뒤 input#phone1 \"010\" → 5678 뒤 input#phone1 \"010\""
+  },
+  {
+   "step": "셋째 칸에서 Backspace 5회",
+   "obs": "초점 input#phone1 \"\", 값=//"
+  },
+  {
+   "step": "첫 칸에 \"010-9876-5432\" 붙여넣기(insertText)",
+   "obs": "010 /  /  초점=input#phone1 \"휴대전화 번호 앞자리 3자리\""
+  },
+  {
+   "step": "첫 칸에 paste 이벤트 \"010-1111-2222\"",
+   "obs": " /  /  (기본동작 막음=false)"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "휴대전화 번호 입력",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 휴대전화 번호 입력"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>핸드메이드 세라믹 머그컵 350ml - 오늘의 그릇</title>
+  <style>
+    :root {
+      --text: #1d1d1b;
+      --muted: #5a5651;
+      --line: #d9d4cb;
+      --surface: #faf8f4;
+      --brand: #1f3a2c;
+      --sale: #a3271c;
+      --error: #a3271c;
+      --focus: #1a5fb4;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+
+    /* 본문 바로가기: 평소에는 화면 밖, 초점을 받으면 상단에 표시 */
+    .skip-link {
+      position: absolute; left: 8px; top: -100px; z-index: 10;
+      padding: 12px 16px; background: var(--brand); color: #fff;
+      font-weight: 700; text-decoration: none; border-radius: 6px;
+    }
+    .skip-link:focus { top: 8px; }
+
+    .site-header { border-bottom: 1px solid var(--line); }
+    .site-header .inner {
+      max-width: 1120px; margin: 0 auto; padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px;
+    }
+    .logo { font-size: 1.25rem; font-weight: 800; text-decoration: none; padding: 6px 0; }
+    .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+    .site-nav a { display: inline-block; padding: 10px 12px; text-decoration: none; border-radius: 6px; }
+    .site-nav a:hover { background: var(--surface); text-decoration: underline; }
+
+    main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    /* ── 상품 영역 레이아웃 ──
+       HTML 순서: 상품명·가격 → 사진 → 옵션·구매 (모바일에서 보이는 순서와 같음)
+       데스크톱은 grid-template-areas로 사진만 왼쪽 열에 배치하고, HTML 순서는 바꾸지 않는다. */
+    .product {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    @media (min-width: 900px) {
+      .product {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        grid-template-areas:
+          "gallery summary"
+          "gallery purchase";
+        column-gap: 48px;
+        row-gap: 24px;
+      }
+      .product-summary { grid-area: summary; }
+      .product-gallery { grid-area: gallery; align-self: start; }
+      .product-purchase { grid-area: purchase; }
+    }
+
+    .brand-name { margin: 0 0 4px; color: var(--muted); font-size: .95rem; }
+    .product-summary h1 { margin: 0 0 12px; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); line-height: 1.3; }
+    .price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+    .price .rate { color: var(--sale); font-weight: 800; font-size: 1.375rem; }
+    .price .now { font-weight: 800; font-size: 1.625rem; }
+    .price del { color: var(--muted); }
+    .rating-summary { margin: 12px 0 0; color: var(--muted); }
+    .stars { color: #8a5a00; letter-spacing: 1px; }
+
+    .gallery-main {
+      margin: 0; border-radius: 12px; overflow: hidden; background: var(--surface);
+      aspect-ratio: 1 / 1;
+    }
+    .gallery-main img { width: 100%; height: 100%; object-fit: cover; }
+    .thumbs { list-style: none; margin: 12px 0 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+    .thumb {
+      width: 72px; height: 72px; padding: 0; border: 2px solid var(--line);
+      border-radius: 8px; overflow: hidden; background: var(--surface); cursor: pointer;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    /* 선택 상태: 색 + 두꺼운 테두리 + 아래 막대(색 외의 단서) */
+    .thumb[aria-pressed="true"] {
+      border: 3px solid var(--text);
+      box-shadow: inset 0 -6px 0 var(--text);
+    }
+
+    .product-purchase {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+    @media (min-width: 900px) {
+      .product-purchase { border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
+    }
+    .shipping { margin: 0 0 20px; padding: 0; list-style: none; color: var(--muted); }
+    .shipping li + li { margin-top: 2px; }
+
+    fieldset { border: 0; margin: 0 0 20px; padding: 0; min-width: 0; }
+    legend, .field-label { font-weight: 700; margin-bottom: 8px; padding: 0; display: block; }
+    .required { color: var(--muted); font-weight: 400; font-size: .9rem; }
+
+    .color-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .color-option {
+      display: inline-flex; align-items: center; gap: 8px;
+      min-height: 48px; padding: 8px 14px 8px 10px;
+      border: 1px solid #8f897f; border-radius: 8px; cursor: pointer; background: #fff;
+    }
+    .color-option:has(input:checked) { border: 2px solid var(--text); padding: 7px 13px 7px 9px; font-weight: 700; }
+    .color-option input { width: 20px; height: 20px; margin: 0; accent-color: var(--brand); }
+    .swatch { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #6f6a62; }
+
+    .qty-row { display: flex; align-items: stretch; gap: 4px; }
+    .qty-btn {
+      width: 48px; height: 48px; font-size: 1.5rem; line-height: 1;
+      border: 1px solid #8f897f; background: #fff; border-radius: 8px; cursor: pointer; color: var(--text);
+    }
+    .qty-btn:hover { background: var(--surface); }
+    #quantity {
+      width: 80px; height: 48px; text-align: center; font-size: 1.125rem;
+      border: 1px solid #8f897f; border-radius: 8px; color: var(--text);
+    }
+    #quantity[aria-invalid="true"] { border: 2px solid var(--error); }
+    .hint { margin: 6px 0 0; color: var(--muted); font-size: .9375rem; }
+
+    .error-msg { margin: 6px 0 0; color: var(--error); font-weight: 700; }
+    .error-msg:empty { display: none; }
+
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .btn {
+      min-height: 52px; padding: 12px 16px; font-size: 1.0625rem; font-weight: 700;
+      border-radius: 8px; cursor: pointer; font-family: inherit;
+    }
+    .btn-secondary { background: #fff; color: var(--brand); border: 2px solid var(--brand); }
+    .btn-primary { background: var(--brand); color: #fff; border: 2px solid var(--brand); }
+    .btn-secondary:hover { background: #eef3ef; }
+    .btn-primary:hover { background: #2b4f3c; }
+    .form-status { margin: 12px 0 0; font-weight: 700; }
+    .form-status:empty { display: none; }
+
+    /* ── 설명 · 리뷰 ── */
+    .section { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
+    .section h2 { margin: 0 0 16px; font-size: 1.5rem; }
+    .section h3 { margin: 28px 0 10px; font-size: 1.1875rem; }
+    .description p { max-width: 68ch; }
+    .spec { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; margin: 0; max-width: 560px; }
+    .spec dt { color: var(--muted); }
+    .spec dd { margin: 0; }
+    .notice { padding-left: 1.25em; max-width: 68ch; }
+
+    .review-summary {
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px;
+      padding: 16px 20px; background: var(--surface); border-radius: 12px; margin: 0 0 8px;
+    }
+    .review-summary .score { font-size: 1.75rem; font-weight: 800; }
+    .review-list { list-style: none; margin: 0; padding: 0; }
+    .review { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .review-meta { margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--muted); font-size: .9375rem; }
+    .review-meta .author { color: var(--text); font-weight: 700; }
+    .review p.body { margin: 0; max-width: 68ch; }
+
+    .site-footer { border-top: 1px solid var(--line); color: var(--muted); }
+    .site-footer p { max-width: 1120px; margin: 0 auto; padding: 24px 20px; font-size: .9375rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="#">오늘의 그릇</a>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <ul>
+          <li><a href="#">머그·컵</a></li>
+          <li><a href="#">접시</a></li>
+          <li><a href="#">볼</a></li>
+          <li><a href="#">장바구니</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="product">
+      <!-- 1. 상품명·가격 (HTML 첫 순서 → 모바일에서 사진보다 위) -->
+      <section class="product-summary" aria-labelledby="product-title">
+        <p class="brand-name">흙결공방</p>
+        <h1 id="product-title">핸드메이드 세라믹 머그컵 350ml</h1>
+        <p class="price">
+          <span class="rate">20%<span class="visually-hidden"> 할인</span></span>
+          <span class="now"><span class="visually-hidden">판매가 </span>25,600원</span>
+          <del><span class="visually-hidden">정가 </span>32,000원</del>
+        </p>
+        <p class="rating-summary">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          평점 4.7점(5점 만점) · 후기 3개
+        </p>
+      </section>
+
+      <!-- 2. 상품 사진 -->
+      <section class="product-gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title" class="visually-hidden">상품 사진</h2>
+        <figure class="gallery-main">
+          <img id="main-photo" src="images/mug-front.svg" width="600" height="600"
+               alt="정면에서 본 아이보리 머그컵. 손잡이는 오른쪽에 있고, 아랫부분에 물결 모양으로 흘러내린 갈색 유약 띠가 있음">
+        </figure>
+        <ul class="thumbs">
+          <li>
+            <button type="button" class="thumb" aria-pressed="true"
+                    data-src="images/mug-front.svg"
+                    data-alt="정면에서 본 아이보리 머그컵. 손잡이는 오른쪽에 있고, 아랫부분에 물결 모양으로 흘러내린 갈색 유약 띠가 있음">
+              <img src="images/mug-front.svg" alt="">
+              <span class="visually-hidden">정면 사진 보기</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="thumb" aria-pressed="false"
+                    data-src="images/mug-side.svg"
+                    data-alt="옆에서 본 아이보리 머그컵. 손가락을 넣을 수 있는 크고 둥근 손잡이가 보임">
+              <img src="images/mug-side.svg" alt="">
+              <span class="visually-hidden">손잡이 쪽 사진 보기</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="thumb" aria-pressed="false"
+                    data-src="images/mug-top.svg"
+                    data-alt="위에서 내려다본 아이보리 머그컵 안쪽. 바닥까지 유약이 고르게 입혀져 있음">
+              <img src="images/mug-top.svg" alt="">
+              <span class="visually-hidden">위에서 본 사진 보기</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="thumb" aria-pressed="false"
+                    data-src="images/mug-colors.svg"
+                    data-alt="왼쪽부터 아이보리, 차콜, 세이지 그린 머그컵 세 개를 나란히 놓은 모습">
+              <img src="images/mug-colors.svg" alt="">
+              <span class="visually-hidden">색상 비교 사진 보기</span>
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 3. 옵션·구매 -->
+      <section class="product-purchase" aria-labelledby="purchase-title">
+        <h2 id="purchase-title" class="visually-hidden">옵션 선택 및 구매</h2>
+        <ul class="shipping">
+          <li>배송비 3,000원 (50,000원 이상 구매 시 무료)</li>
+          <li>주문 후 2~4일 이내 출고 (주말·공휴일 제외)</li>
+        </ul>
+
+        <form id="purchase-form" novalidate>
+          <fieldset id="color-group" aria-describedby="color-error">
+            <legend>색상 <span class="required">(필수)</span></legend>
+            <div class="color-options">
+              <label class="color-option" for="color-ivory">
+                <input type="radio" id="color-ivory" name="color" value="아이보리">
+                <span class="swatch" style="background:#efe6d2" aria-hidden="true"></span>
+                아이보리
+              </label>
+              <label class="color-option" for="color-charcoal">
+                <input type="radio" id="color-charcoal" name="color" value="차콜">
+                <span class="swatch" style="background:#3b3b3b" aria-hidden="true"></span>
+                차콜
+              </label>
+              <label class="color-option" for="color-sage">
+                <input type="radio" id="color-sage" name="color" value="세이지 그린">
+                <span class="swatch" style="background:#9fb39a" aria-hidden="true"></span>
+                세이지 그린
+              </label>
+            </div>
+            <p id="color-error" class="error-msg"></p>
+          </fieldset>
+
+          <div class="field" style="margin-bottom:20px">
+            <label class="field-label" for="quantity">수량</label>
+            <div class="qty-row">
+              <button type="button" class="qty-btn" id="qty-minus" aria-label="수량 1개 줄이기">−</button>
+              <input type="number" id="quantity" name="quantity" value="1" min="1" max="10" step="1"
+                     inputmode="numeric" aria-describedby="qty-hint qty-error">
+              <button type="button" class="qty-btn" id="qty-plus" aria-label="수량 1개 늘리기">+</button>
+            </div>
+            <p id="qty-hint" class="hint">한 번에 1개부터 10개까지 주문할 수 있습니다.</p>
+            <p id="qty-error" class="error-msg"></p>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-secondary" name="action" value="cart">장바구니 담기</button>
+            <button type="submit" class="btn btn-primary" name="action" value="buy">바로 구매</button>
+          </div>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- 상품 설명 -->
+    <section class="section description" aria-labelledby="desc-title">
+      <h2 id="desc-title">상품 설명</h2>
+      <p>
+        흙결공방에서 물레로 하나씩 빚어 1,250℃에서 두 번 구운 머그컵입니다.
+        아랫부분에 자연스럽게 흘러내린 유약 띠가 있어 같은 색이라도 컵마다 무늬가 조금씩 다릅니다.
+      </p>
+      <p>
+        손가락 세 개가 편하게 들어가는 넉넉한 손잡이라 뜨거운 음료를 담아도 안정적으로 들 수 있습니다.
+      </p>
+
+      <h3>제품 정보</h3>
+      <dl class="spec">
+        <dt>용량</dt><dd>350ml</dd>
+        <dt>크기</dt><dd>지름 8.5cm, 높이 9.5cm (손잡이 제외)</dd>
+        <dt>소재</dt><dd>석기 점토, 무연 유약</dd>
+        <dt>제조국</dt><dd>대한민국</dd>
+        <dt>사용 가능</dt><dd>전자레인지, 식기세척기</dd>
+        <dt>사용 불가</dt><dd>오븐, 직화</dd>
+      </dl>
+
+      <h3>사용 시 주의사항</h3>
+      <ul class="notice">
+        <li>수작업 제품이라 크기와 무게가 컵마다 최대 5% 다를 수 있습니다.</li>
+        <li>급격한 온도 변화는 금이 가는 원인이 되므로, 냉장 보관한 컵에 바로 뜨거운 물을 붓지 마세요.</li>
+      </ul>
+    </section>
+
+    <!-- 리뷰 -->
+    <section class="section reviews" id="reviews" aria-labelledby="review-title">
+      <h2 id="review-title">구매 후기</h2>
+      <p class="review-summary">
+        <span class="stars" aria-hidden="true">★★★★★</span>
+        <span><span class="score">4.7</span>점 (5점 만점)</span>
+        <span>후기 3개</span>
+      </p>
+      <ul class="review-list">
+        <li class="review">
+          <p class="review-meta">
+            <span class="author">mi***</span>
+            <span><span class="stars" aria-hidden="true">★★★★★</span><span class="visually-hidden">평점</span> 5점</span>
+            <span>색상: 세이지 그린</span>
+            <span>2026.12.02</span>
+          </p>
+          <p class="body">사진보다 실물 색이 더 차분해요. 손잡이가 커서 겨울 장갑 끼고도 잡기 편합니다.</p>
+        </li>
+        <li class="review">
+          <p class="review-meta">
+            <span class="author">hong***</span>
+            <span><span class="stars" aria-hidden="true">★★★★★</span><span class="visually-hidden">평점</span> 5점</span>
+            <span>색상: 아이보리</span>
+            <span>2026.11.27</span>
+          </p>
+          <p class="body">유약 흘러내린 무늬가 예뻐요. 두 개 샀는데 무늬가 서로 달라서 구분하기도 좋네요.</p>
+        </li>
+        <li class="review">
+          <p class="review-meta">
+            <span class="author">j_k***</span>
+            <span><span class="stars" aria-hidden="true">★★★★☆</span><span class="visually-hidden">평점</span> 4점</span>
+            <span>색상: 차콜</span>
+            <span>2026.11.15</span>
+          </p>
+          <p class="body">생각보다 조금 무겁지만 보온이 잘 됩니다. 식기세척기에 돌려도 색이 그대로예요.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>오늘의 그릇 · 예시 화면이며 실제 주문은 처리되지 않습니다.</p>
+  </footer>
+
+  <script>
+    (function () {
+      // ── 사진 전환: 썸네일 버튼을 누를 때만 큰 사진을 바꾼다. 초점은 누른 버튼에 그대로 둔다.
+      var mainPhoto = document.getElementById('main-photo');
+      var thumbs = document.querySelectorAll('.thumb');
+      thumbs.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mainPhoto.src = btn.dataset.src;
+          mainPhoto.alt = btn.dataset.alt;
+          thumbs.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        });
+      });
+
+      // ── 수량 증감
+      var qty = document.getElementById('quantity');
+      var MIN = 1, MAX = 10;
+      function currentQty() {
+        var n = parseInt(qty.value, 10);
+        return isNaN(n) ? MIN : n;
+      }
+      document.getElementById('qty-minus').addEventListener('click', function () {
+        qty.value = Math.max(MIN, Math.min(MAX, currentQty() - 1));
+        clearQtyError();
+      });
+      document.getElementById('qty-plus').addEventListener('click', function () {
+        qty.value = Math.max(MIN, Math.min(MAX, currentQty() + 1));
+        clearQtyError();
+      });
+
+      // ── 검증
+      var form = document.getElementById('purchase-form');
+      var colorError = document.getElementById('color-error');
+      var qtyError = document.getElementById('qty-error');
+      var status = document.getElementById('form-status');
+      var colorInputs = form.querySelectorAll('input[name="color"]');
+
+      function clearQtyError() {
+        qtyError.textContent = '';
+        qty.removeAttribute('aria-invalid');
+      }
+      colorInputs.forEach(function (input) {
+        input.addEventListener('change', function () { colorError.textContent = ''; });
+      });
+      qty.addEventListener('input', clearQtyError);
+
+      function validateQty() {
+        var raw = qty.value.trim();
+        if (raw === '') return '수량을 입력하세요. 1부터 10 사이의 숫자를 입력할 수 있습니다.';
+        if (!/^\d+$/.test(raw)) return '수량은 숫자로만 입력하세요. 예: 2';
+        var n = parseInt(raw, 10);
+        if (n < MIN || n > MAX) return '수량은 1개부터 10개까지 주문할 수 있습니다. 현재 ' + n + '개가 입력되어 있습니다.';
+        return '';
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        status.textContent = '';
+        var firstInvalid = null;
+
+        var checked = form.querySelector('input[name="color"]:checked');
+        if (!checked) {
+          colorError.textContent = '오류: 색상을 선택하세요. 아이보리, 차콜, 세이지 그린 중 하나를 고를 수 있습니다.';
+          firstInvalid = colorInputs[0];
+        } else {
+          colorError.textContent = '';
+        }
+
+        var qMsg = validateQty();
+        if (qMsg) {
+          qtyError.textContent = '오류: ' + qMsg;
+          qty.setAttribute('aria-invalid', 'true');
+          if (!firstInvalid) firstInvalid = qty;
+        } else {
+          clearQtyError();
+        }
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        var action = e.submitter && e.submitter.value;
+        var summary = checked.value + ' ' + parseInt(qty.value, 10) + '개';
+        status.textContent = action === 'buy'
+          ? summary + ' 바로 구매를 요청했습니다. (예시 화면이라 주문서로 이동하지 않습니다.)'
+          : summary + '를 장바구니에 담았습니다. (예시 화면이라 실제로 저장되지 않습니다.)';
+      });
+    })();
+  </script>
+</body>
+</html>

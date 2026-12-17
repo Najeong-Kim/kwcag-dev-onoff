@@ -1,0 +1,73 @@
+{
+ "id": "c11",
+ "cond": "off-r2",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:44:21.955Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"사진 갤러리\", lang=\"ko\", 중복 id 0개, axe 위반 1종 (label-content-name-mismatch×6)"
+  },
+  {
+   "step": "버튼 이름·크기",
+   "obs": "\"산 능선의 아침 좋아요, 24개\" 57×40 pressed=false | \"산 능선의 아침 공유\" 40×40 | \"산 능선의 아침 삭제\" 40×40 | \"푸른 바다 좋아요, 41개\" 55×40 pressed=false | \"푸른 바다 공유\" 40×40 | \"푸른 바다 삭제\" 40×40 | \"도시의 야경 좋아요, 17개\" 54×40 pressed=false | \"도시의 야경 공유\" 40×40 | \"도시의 야경 삭제\" 40×40 | \"숲길 산책 좋아요, 33개\" 57×40 pressed=false | \"숲길 산책 공유\" 40×40 | \"숲길 산책 삭제\" 40×40 | \"사막의 오후 좋아요, 9개\" 49×40 pressed=false | \"사막의 오후 공유\" 40×40 | \"사막의 오후 삭제\" 40×40 | \"고요한 호수 좋아요, 52개\" 56×40 pressed=false | \"고요한 호수 공유\" 40×40 | \"고요한 호수 삭제\" 40×40"
+  },
+  {
+   "step": "카드 구분 스타일",
+   "obs": "li \"안개가 걷히는 새벽 산 능선 산 능선의 아침 2026.11.02\" border=1px solid rgb(227, 230, 235) shadow=none bg=rgb(255, 255, 255) 부모bg=rgb(246, 247, 249)"
+  },
+  {
+   "step": "첫 좋아요 Enter",
+   "obs": "pressed=false 이름=산 능선의 아침 좋아요, 24개 → pressed=true 이름=산 능선의 아침 좋아요, 25개"
+  },
+  {
+   "step": "브라우저 기본 대화상자",
+   "obs": "confirm: \"'산 능선의 아침' 사진을 삭제할까요?\" → 확인"
+  },
+  {
+   "step": "첫 삭제 Enter",
+   "obs": "초점 → button \"푸른 바다 삭제\", 대화상자=없음"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "사진 갤러리",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 사진 갤러리",
+    "H2 산 능선의 아침",
+    "H2 푸른 바다",
+    "H2 도시의 야경",
+    "H2 숲길 산책",
+    "H2 사막의 오후",
+    "H2 고요한 호수"
+   ],
+   "landmarks": [
+    "header",
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "label-content-name-mismatch",
+     "impact": "serious",
+     "n": 6,
+     "targets": [
+      "button[aria-label=\"산 능선의 아침 좋아요, 24개\"]",
+      "button[aria-label=\"푸른 바다 좋아요, 41개\"]",
+      "button[aria-label=\"도시의 야경 좋아요, 17개\"]"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

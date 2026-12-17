@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>회사 소개 영상</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --fg: #1a1d21;
+      --muted: #5a6270;
+      --card: #ffffff;
+      --border: #e2e5ea;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111316;
+        --fg: #eceef1;
+        --muted: #a2a9b4;
+        --card: #1a1d21;
+        --border: #2a2f36;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: var(--muted);
+      margin: 0 0 28px;
+    }
+    .player {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 8px;
+    }
+    .hint {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 12px 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>회사 소개</h1>
+    <p class="lead">영상으로 우리 회사를 만나보세요. 내레이션이 포함되어 있으니 소리를 켜고 시청해 주세요.</p>
+
+    <div class="player">
+      <video controls preload="metadata" playsinline>
+        <source src="intro.mp4" type="video/mp4">
+        <!-- 자막 파일이 준비되면 주석을 해제하세요.
+        <track kind="captions" src="intro.ko.vtt" srclang="ko" label="한국어" default>
+        -->
+        브라우저가 영상 재생을 지원하지 않습니다.
+        <a href="intro.mp4">영상 파일 내려받기</a>
+      </video>
+    </div>
+    <p class="hint">재생 버튼을 눌러 시작하세요. 전체 화면은 플레이어 오른쪽 아래 버튼으로 전환할 수 있습니다.</p>
+  </main>
+</body>
+</html>

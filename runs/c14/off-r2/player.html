@@ -1,0 +1,474 @@
+<title>새벽 라디오 플레이어</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: one-screen player — square cover on the left, transport column on the right; stacks under 720px. */
+:root {
+  --bg: #e9ece6;
+  --surface: #f7f8f4;
+  --fg: #1c2420;
+  --muted: #5d6a63;
+  --line: #cfd6cf;
+  --accent: #d2492a;
+  --accent-ink: #ffffff;
+  --liked: #d2492a;
+  --font-display: "Bricolage Grotesque", "Noto Sans KR", system-ui, sans-serif;
+  --font-body: "Noto Sans KR", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121714; --surface: #1b221e; --fg: #e8ede9; --muted: #98a59d;
+    --line: #2f3933; --accent: #f06a48; --accent-ink: #1a0d08; --liked: #f06a48;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121714; --surface: #1b221e; --fg: #e8ede9; --muted: #98a59d;
+  --line: #2f3933; --accent: #f06a48; --accent-ink: #1a0d08; --liked: #f06a48;
+  color-scheme: dark;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  display: grid;
+  place-items: center;
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  box-sizing: border-box;
+}
+
+.player {
+  width: 100%;
+  max-width: 860px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: clamp(18px, 4vw, 32px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(20px, 4vw, 40px);
+  align-items: center;
+  box-sizing: border-box;
+}
+@media (max-width: 720px) {
+  .player { grid-template-columns: minmax(0, 1fr); max-width: 440px; }
+}
+
+/* Cover */
+.cover {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--c1);
+}
+.cover canvas { width: 100%; height: 100%; display: block; }
+.cover .label {
+  position: absolute; left: 14px; bottom: 12px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em;
+  color: #fff; mix-blend-mode: difference; text-transform: uppercase;
+}
+
+/* Info */
+.side { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted);
+  display: flex; gap: 10px; align-items: center;
+}
+.eq { display: inline-flex; gap: 2px; align-items: flex-end; height: 10px; }
+.eq i { width: 2px; background: var(--accent); height: 3px; border-radius: 1px; }
+.playing .eq i { animation: eq .9s ease-in-out infinite; }
+.playing .eq i:nth-child(2) { animation-delay: -.3s; }
+.playing .eq i:nth-child(3) { animation-delay: -.6s; }
+@keyframes eq { 0%,100% { height: 3px } 50% { height: 10px } }
+
+.title-row { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+.titles { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(26px, 4.2vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.artist { margin: 0; color: var(--muted); font-size: 15px; }
+
+/* Progress */
+.progress { display: flex; flex-direction: column; gap: 8px; }
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 22px; background: transparent; margin: 0; cursor: pointer;
+  --pct: 0%;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) var(--pct), var(--line) var(--pct));
+}
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--line); }
+input[type="range"]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--fg); margin-top: -5px; border: 0;
+}
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--fg); border: 0; }
+input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.times {
+  display: flex; justify-content: space-between;
+  font-family: var(--font-mono); font-size: 12px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Controls */
+.controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.transport { display: flex; align-items: center; gap: 14px; }
+button {
+  font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+  display: inline-grid; place-items: center; border-radius: 50%;
+  transition: transform .12s ease, background-color .15s ease, color .15s ease;
+}
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button:active { transform: scale(.94); }
+button svg { width: 22px; height: 22px; display: block; }
+
+.btn-play {
+  width: 68px; height: 68px; background: var(--accent); color: var(--accent-ink);
+}
+.btn-play svg { width: 28px; height: 28px; }
+.btn-icon { width: 48px; height: 48px; color: var(--fg); }
+.btn-icon:hover { background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.btn-like[aria-pressed="true"] { color: var(--liked); }
+.btn-like[aria-pressed="true"] svg { animation: pop .3s ease; }
+@keyframes pop { 50% { transform: scale(1.25) } }
+
+.secondary { display: flex; gap: 4px; }
+
+/* Up next */
+.next-up {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  display: flex; gap: 12px; align-items: center; min-width: 0;
+}
+.next-up .mini { width: 40px; height: 40px; border-radius: 6px; flex: none; }
+.next-up .txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.next-up .k { font-family: var(--font-mono); font-size: 11px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.next-up .v { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Toast */
+.toast {
+  position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(12px);
+  background: var(--fg); color: var(--bg);
+  padding: 10px 16px; border-radius: 10px; font-size: 14px;
+  max-width: calc(100% - 32px); box-sizing: border-box;
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  user-select: text;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+
+<main class="player" id="player">
+  <div class="cover" id="cover">
+    <canvas id="art" width="600" height="600" aria-hidden="true"></canvas>
+    <span class="label" id="coverLabel">Side A · 01</span>
+  </div>
+
+  <section class="side" aria-label="재생 중인 곡">
+    <div class="eyebrow"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="status">일시정지됨</span></div>
+
+    <div class="title-row">
+      <div class="titles">
+        <h1 id="title">Loading</h1>
+        <p class="artist" id="artist"></p>
+      </div>
+    </div>
+
+    <div class="progress">
+      <label for="seek" class="sr-only">재생 위치</label>
+      <input type="range" id="seek" min="0" max="100" step="0.1" value="0">
+      <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+    </div>
+
+    <div class="controls">
+      <div class="transport">
+        <button class="btn-play" id="playBtn" type="button" aria-label="재생">
+          <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+        </button>
+        <button class="btn-icon" id="nextBtn" type="button" aria-label="다음 곡">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 6.2v11.6a.8.8 0 0 0 1.25.66l8.4-5.8a.8.8 0 0 0 0-1.32l-8.4-5.8A.8.8 0 0 0 5 6.2z"/><rect x="16.5" y="5.5" width="2.5" height="13" rx="1"/></svg>
+        </button>
+      </div>
+      <div class="secondary">
+        <button class="btn-icon btn-like" id="likeBtn" type="button" aria-label="좋아요" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path id="heart" d="M12 20.3s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.6c0 5.5-7.5 10.1-7.5 10.1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="btn-icon" id="shareBtn" type="button" aria-label="공유">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M6 12v6.5A1.5 1.5 0 0 0 7.5 20h9a1.5 1.5 0 0 0 1.5-1.5V12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="next-up">
+      <div class="mini" id="nextMini" aria-hidden="true"></div>
+      <div class="txt">
+        <span class="k">다음 곡</span>
+        <span class="v" id="nextTxt"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  // Example tracks — each is synthesized live with Web Audio.
+  const TRACKS = [
+    { title: "새벽 세 시의 편의점", artist: "모노레일", bpm: 92, root: 57, scale: [0,2,3,5,7,8,10],
+      chords: [0, 5, 3, 4], melody: [0,null,2,4, null,4,3,2, 0,null,null,2, 1,null,0,null],
+      colors: ["#1f3b4d", "#e2a84b", "#f4ede1"], dur: 72, wave: "triangle" },
+    { title: "한강 북단 자전거길", artist: "윤슬 클럽", bpm: 112, root: 60, scale: [0,2,4,5,7,9,11],
+      chords: [0, 4, 5, 3], melody: [4,null,4,5, 6,null,4,null, 2,3,4,null, 1,null,null,null],
+      colors: ["#2d6a4f", "#f2c14e", "#f7f3e3"], dur: 64, wave: "square" },
+    { title: "Paper Moon Tram", artist: "Hana Ito", bpm: 80, root: 55, scale: [0,2,4,7,9],
+      chords: [0, 3, 1, 4], melody: [0,null,1,null, 2,null,4,3, 2,null,null,null, 1,0,null,null],
+      colors: ["#5a2a4a", "#ef8354", "#f5e6d3"], dur: 80, wave: "sine" },
+    { title: "마지막 버스, 종점", artist: "모노레일", bpm: 100, root: 52, scale: [0,2,3,5,7,8,10],
+      chords: [0, 6, 5, 4], melody: [7,null,6,4, null,3,4,null, 2,null,3,4, 6,null,null,null],
+      colors: ["#22223b", "#c9ada7", "#f2e9e4"], dur: 70, wave: "triangle" },
+  ];
+
+  const $ = id => document.getElementById(id);
+  const ui = {
+    player: $("player"), art: $("art"), label: $("coverLabel"), status: $("status"),
+    title: $("title"), artist: $("artist"), seek: $("seek"), cur: $("cur"), dur: $("dur"),
+    play: $("playBtn"), playIcon: $("playIcon"), next: $("nextBtn"),
+    like: $("likeBtn"), heart: $("heart"), share: $("shareBtn"),
+    nextMini: $("nextMini"), nextTxt: $("nextTxt"), toast: $("toast"),
+  };
+
+  let liked = new Set();
+  try { liked = new Set(JSON.parse(localStorage.getItem("liked") || "[]")); } catch {}
+
+  let idx = 0, playing = false, pausedPos = 0, startCtx = 0, ctx = null, master = null;
+  let stepIdx = 0, nextStepTime = 0, timer = null, raf = 0, seeking = false;
+
+  const fmt = s => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; };
+  const track = () => TRACKS[idx];
+  const pos = () => playing ? ctx.currentTime - startCtx : pausedPos;
+  const stepLen = t => 60 / t.bpm / 2;
+
+  // ---------- Cover art ----------
+  function drawArt(t, i) {
+    const c = ui.art.getContext("2d"), W = 600;
+    const [a, b, p] = t.colors;
+    c.fillStyle = a; c.fillRect(0, 0, W, W);
+    // grooves
+    c.strokeStyle = p; c.globalAlpha = .14; c.lineWidth = 2;
+    for (let r = 40; r < 520; r += 14) { c.beginPath(); c.arc(W*0.62, W*0.42, r, 0, Math.PI*2); c.stroke(); }
+    c.globalAlpha = 1;
+    // sun
+    c.fillStyle = b; c.beginPath(); c.arc(W*0.62, W*0.42, 120 + i*12, 0, Math.PI*2); c.fill();
+    // bars from melody
+    c.fillStyle = p;
+    t.melody.forEach((n, k) => {
+      if (n === null) return;
+      const h = 30 + n * 22, x = 40 + k * 33;
+      c.fillRect(x, W - 60 - h, 18, h);
+    });
+  }
+
+  // ---------- Render ----------
+  function render() {
+    const t = track(), n = TRACKS[(idx + 1) % TRACKS.length];
+    ui.title.textContent = t.title;
+    ui.artist.textContent = t.artist;
+    ui.dur.textContent = fmt(t.dur);
+    ui.seek.max = t.dur;
+    ui.label.textContent = `Side A · ${String(idx + 1).padStart(2, "0")} · ${t.bpm} BPM`;
+    ui.nextTxt.textContent = `${n.title} — ${n.artist}`;
+    ui.nextMini.style.background = `radial-gradient(circle at 62% 42%, ${n.colors[1]} 0 34%, ${n.colors[0]} 35%)`;
+    drawArt(t, idx);
+    const isLiked = liked.has(t.title);
+    ui.like.setAttribute("aria-pressed", String(isLiked));
+    ui.like.setAttribute("aria-label", isLiked ? "좋아요 취소" : "좋아요");
+    ui.heart.setAttribute("fill", isLiked ? "currentColor" : "none");
+    document.title = `${t.title} · 새벽 라디오`;
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const t = track(), p = Math.min(pos(), t.dur);
+    if (!seeking) ui.seek.value = p;
+    ui.seek.style.setProperty("--pct", (ui.seek.value / t.dur * 100) + "%");
+    ui.cur.textContent = fmt(seeking ? ui.seek.value : p);
+  }
+
+  function setPlayUI() {
+    ui.player.classList.toggle("playing", playing);
+    ui.status.textContent = playing ? "재생 중" : "일시정지됨";
+    ui.play.setAttribute("aria-label", playing ? "일시정지" : "재생");
+    ui.playIcon.innerHTML = playing
+      ? '<rect x="6.5" y="5" width="4" height="14" rx="1.2"/><rect x="13.5" y="5" width="4" height="14" rx="1.2"/>'
+      : '<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>';
+  }
+
+  // ---------- Audio ----------
+  function ensureCtx() {
+    if (ctx) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    rebuildMaster();
+  }
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12);
+  const deg = (t, d) => { const s = t.scale, o = Math.floor(d / s.length); return t.root + s[((d % s.length) + s.length) % s.length] + 12 * o; };
+
+  function note(midi, time, len, type, vol) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = hz(midi);
+    g.gain.setValueAtTime(0, time);
+    g.gain.linearRampToValueAtTime(vol, time + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0008, time + len);
+    o.connect(g).connect(master);
+    o.start(time); o.stop(time + len + 0.05);
+  }
+
+  function playStep(t, step, time) {
+    const sl = stepLen(t), bar = Math.floor(step / 16) % t.chords.length, s16 = step % 16;
+    const chord = t.chords[bar];
+    const m = t.melody[s16];
+    if (m !== null) note(deg(t, m + 7), time, sl * 1.8, t.wave, t.wave === "square" ? 0.12 : 0.35);
+    if (s16 % 4 === 0) note(deg(t, chord) - 12, time, sl * 3.5, "sine", 0.5);
+    if (s16 % 8 === 0) [0, 2, 4].forEach(d => note(deg(t, chord + d), time, sl * 7, "sine", 0.08));
+    if (s16 % 2 === 1) { // soft hat
+      const b = ctx.createBuffer(1, 2205, 44100), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+      const src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
+      hp.type = "highpass"; hp.frequency.value = 7000; g.gain.value = 0.12;
+      src.buffer = b; src.connect(hp).connect(g).connect(master); src.start(time);
+    }
+  }
+
+  function scheduler() {
+    const t = track();
+    while (nextStepTime < ctx.currentTime + 0.12) {
+      if (nextStepTime - startCtx < t.dur) playStep(t, stepIdx, nextStepTime);
+      stepIdx++; nextStepTime += stepLen(t);
+    }
+  }
+
+  function syncSequencer() {
+    const t = track(), sl = stepLen(t), p = pos();
+    stepIdx = Math.ceil(p / sl - 1e-6);
+    nextStepTime = startCtx + stepIdx * sl;
+  }
+
+  function tick() {
+    if (!playing) return;
+    if (pos() >= track().dur) { next(true); return; }
+    updateProgress();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    ensureCtx();
+    if (ctx.state === "suspended") ctx.resume();
+    playing = true;
+    startCtx = ctx.currentTime - pausedPos;
+    syncSequencer();
+    clearInterval(timer); timer = setInterval(scheduler, 25); scheduler();
+    setPlayUI(); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  }
+
+  function pause() {
+    if (!playing) return;
+    pausedPos = pos(); playing = false;
+    clearInterval(timer); cancelAnimationFrame(raf);
+    // fade out notes already scheduled, then swap in a fresh output bus
+    const old = master, g = old.gain;
+    g.cancelScheduledValues(ctx.currentTime);
+    g.setValueAtTime(g.value, ctx.currentTime); g.linearRampToValueAtTime(0, ctx.currentTime + 0.08);
+    setTimeout(() => old.disconnect(), 150);
+    rebuildMaster();
+    setPlayUI(); updateProgress();
+  }
+
+  function rebuildMaster() {
+    master = ctx.createGain(); master.gain.value = 0.18;
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 3200;
+    master.connect(lp).connect(ctx.destination);
+  }
+
+  function next(auto) {
+    const wasPlaying = playing || auto;
+    if (playing) pause();
+    idx = (idx + 1) % TRACKS.length; pausedPos = 0;
+    render();
+    if (wasPlaying) play();
+  }
+
+  // ---------- Events ----------
+  ui.play.addEventListener("click", () => playing ? pause() : play());
+  ui.next.addEventListener("click", () => next(false));
+
+  ui.seek.addEventListener("input", () => { seeking = true; updateProgress(); });
+  ui.seek.addEventListener("change", () => {
+    seeking = false;
+    const v = parseFloat(ui.seek.value);
+    if (playing) { pause(); pausedPos = v; play(); } else { pausedPos = v; updateProgress(); }
+  });
+
+  ui.like.addEventListener("click", () => {
+    const t = track().title;
+    const on = !liked.has(t);
+    on ? liked.add(t) : liked.delete(t);
+    try { localStorage.setItem("liked", JSON.stringify([...liked])); } catch {}
+    render();
+    toast(on ? "좋아요 목록에 추가했어요" : "좋아요를 취소했어요");
+  });
+
+  ui.share.addEventListener("click", () => {
+    const t = track();
+    const text = `🎧 ${t.title} — ${t.artist} (${fmt(pos())}부터 듣는 중)`;
+    const fallback = () => toast(text, true);
+    try {
+      navigator.clipboard.writeText(text).then(() => toast("곡 정보를 복사했어요"), fallback);
+    } catch { fallback(); }
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.target.closest("button, input")) return;
+    if (e.code === "Space") { e.preventDefault(); playing ? pause() : play(); }
+    if (e.key === "n" || e.key === "N") next(false);
+  });
+
+  let toastTimer;
+  function toast(msg, selectable) {
+    ui.toast.textContent = msg;
+    ui.toast.classList.add("show");
+    if (selectable) {
+      const r = document.createRange(); r.selectNodeContents(ui.toast);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => ui.toast.classList.remove("show"), selectable ? 5000 : 2200);
+  }
+
+  render(); setPlayUI();
+})();
+</script>

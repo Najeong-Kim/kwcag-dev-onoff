@@ -1,0 +1,82 @@
+{
+ "id": "c12",
+ "cond": "off-r2",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:38:30.671Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"메인\", lang=\"ko\", 중복 id 0개, axe 위반 1종 (page-has-heading-one×1)"
+  },
+  {
+   "step": "자동 전환 (3.6초 대기)",
+   "obs": "첫 번째 배너 제목 첫 번째 배너 설 → 두 번째 배너 제목 두 번째 배너 설 : 바뀜"
+  },
+  {
+   "step": "조작 요소",
+   "obs": "a \"자세히 보기\", a \"자세히 보기\", a \"자세히 보기\", button \"이전 배너\", button \"1번째 배너 보기\", button \"2번째 배너 보기\", button \"3번째 배너 보기\", button \"다음 배너\", button \"자동 재생 정지\""
+  },
+  {
+   "step": "정지 버튼",
+   "obs": "button \"자동 재생 정지\""
+  },
+  {
+   "step": "정지 Enter 후 7초",
+   "obs": "버튼 상태: button \"자동 재생 시작\" pressed=null / 두 번째 배너 제목 두 번째 배너 설 → 두 번째 배너 제목 두 번째 배너 설 : 멈춤 유지"
+  },
+  {
+   "step": "초점·마우스를 다른 곳으로 옮기고 4초",
+   "obs": "두 번째 배너 제목 두 번째 배너 설 → 두 번째 배너 제목 두 번째 배너 설 : 멈춤 유지"
+  },
+  {
+   "step": "다음 버튼 Enter",
+   "obs": "button \"다음 배너\": 두 번째 배너 제목 두 번째 배너 설 → 세 번째 배너 제목 세 번째 배너 설 : 이동"
+  },
+  {
+   "step": "이전 버튼 Enter",
+   "obs": "button \"이전 배너\": 세 번째 배너 제목 세 번째 배너 설 → 두 번째 배너 제목 두 번째 배너 설 : 이동"
+  },
+  {
+   "step": "이전/다음 후 4초 (정지 상태 유지 확인)",
+   "obs": "두 번째 배너 제목 두 번째 배너 설 → 두 번째 배너 제목 두 번째 배너 설 : 멈춤 유지"
+  },
+  {
+   "step": "aria-live 영역",
+   "obs": "없음"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "메인",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H2 첫 번째 배너 제목",
+    "H2 두 번째 배너 제목",
+    "H2 세 번째 배너 제목"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

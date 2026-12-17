@@ -1,0 +1,41 @@
+{
+ "label": "ctrl-bw5",
+ "url": "http://127.0.0.1:8765/verify/flash-controls/ctrl-bw5.html",
+ "when": "2026-12-16T22:02:19.818Z",
+ "browser": "Chrome/159.0.8154.107",
+ "viewport": "1280x900",
+ "analysedAt": "640x450 (scale 0.5)",
+ "fps": 60,
+ "seconds": 6,
+ "clearedTimers": 1,
+ "animations": [
+  {
+   "name": "k",
+   "end": null,
+   "dur": 200,
+   "it": null,
+   "target": "f"
+  }
+ ],
+ "general": {
+  "maxFlashesPerSec": 5,
+  "areaAnyFlashPct": 100,
+  "areaOver3Pct": 100,
+  "flashingFromMs": 100,
+  "flashingUntilMs": 5900,
+  "over3UntilMs": 5900
+ },
+ "red": {
+  "maxFlashesPerSec": 0,
+  "areaAnyFlashPct": 0,
+  "areaOver3Pct": 0,
+  "flashingFromMs": null,
+  "flashingUntilMs": null,
+  "over3UntilMs": null
+ },
+ "judgement": {
+  "KWCAG 6.3.1 (1) 초당 3회 이상 + 면적 10% 초과": "해당(위반 조건)",
+  "WCAG 2.3.1 일반 번쩍임 (초당 3회 초과 면적 ≥ 약 11.1%)": "기준 초과",
+  "WCAG 2.3.1 적색 번쩍임 (초당 3회 초과 적색 면적 ≥ 약 11.1%)": "기준 이하"
+ }
+}

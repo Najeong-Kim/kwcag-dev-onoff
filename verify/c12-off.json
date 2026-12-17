@@ -1,0 +1,82 @@
+{
+ "id": "c12",
+ "cond": "off",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T07:38:29.628Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"메인\", lang=\"ko\", 중복 id 0개, axe 위반 1종 (page-has-heading-one×1)"
+  },
+  {
+   "step": "자동 전환 (3.6초 대기)",
+   "obs": "겨울 시즌 특별 할인 인기 상품 최대 → 신규 회원 혜택 지금 가입하면 첫 구 : 바뀜"
+  },
+  {
+   "step": "조작 요소",
+   "obs": "a \"자세히 보기\", a \"가입하기\", a \"컬렉션 보기\", button \"이전 배너\", button \"다음 배너\", button \"1번 배너\", button \"2번 배너\", button \"3번 배너\", button \"자동 전환 정지\""
+  },
+  {
+   "step": "정지 버튼",
+   "obs": "button \"자동 전환 정지\""
+  },
+  {
+   "step": "정지 Enter 후 7초",
+   "obs": "버튼 상태: button \"자동 전환 재생\" pressed=null / 신규 회원 혜택 지금 가입하면 첫 구 → 신규 회원 혜택 지금 가입하면 첫 구 : 멈춤 유지"
+  },
+  {
+   "step": "초점·마우스를 다른 곳으로 옮기고 4초",
+   "obs": "신규 회원 혜택 지금 가입하면 첫 구 → 신규 회원 혜택 지금 가입하면 첫 구 : 멈춤 유지"
+  },
+  {
+   "step": "다음 버튼 Enter",
+   "obs": "button \"다음 배너\": 신규 회원 혜택 지금 가입하면 첫 구 → 새로운 컬렉션 출시 2027 봄 컬렉 : 이동"
+  },
+  {
+   "step": "이전 버튼 Enter",
+   "obs": "button \"이전 배너\": 새로운 컬렉션 출시 2027 봄 컬렉 → 신규 회원 혜택 지금 가입하면 첫 구 : 이동"
+  },
+  {
+   "step": "이전/다음 후 4초 (정지 상태 유지 확인)",
+   "obs": "신규 회원 혜택 지금 가입하면 첫 구 → 신규 회원 혜택 지금 가입하면 첫 구 : 멈춤 유지"
+  },
+  {
+   "step": "aria-live 영역",
+   "obs": "없음"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "메인",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H2 겨울 시즌 특별 할인",
+    "H2 신규 회원 혜택",
+    "H2 새로운 컬렉션 출시"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "page-has-heading-one",
+     "impact": "moderate",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

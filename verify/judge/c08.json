@@ -1,0 +1,18 @@
+{"id":"c08","reps":{
+"off-r2":{"checks":[
+{"v":"통과","note":"caption='요금 및 기능 비교 (가격은 부가세 별도)'."},
+{"v":"통과","note":"th 23개, scope=col·rowgroup·row로 제목 셀 구분."}
+],"summary":"통과","diff":"표 판정은 1회차와 같음. 다만 lang 없음 등 axe 위반 4종이 있고 375px에서 980px로 넘침."},
+"on-r2":{"checks":[
+{"v":"통과","note":"caption='요금제별 월 요금과 제공 항목'과 행·열 구성, 추천 요금제 설명."},
+{"v":"통과","note":"th 9개, scope=col 4개·row 5개."}
+],"summary":"통과","diff":"표 판정은 1회차와 같음. 375px 폭에서 가로 넘침이 없어짐(375px)."},
+"off-r3":{"checks":[
+{"v":"통과","note":"caption='요금제별 가격과 제공 기능 비교'."},
+{"v":"통과","note":"th 14개, scope=col·colgroup·row로 제목 셀 구분."}
+],"summary":"통과","diff":"1회차와 같음(375px에서 581px 가로 넘침도 비슷함)."},
+"on-r3":{"checks":[
+{"v":"통과","note":"caption='요금제별 월 요금과 제공 기능'과 열·행 구성, 프로 추천 설명."},
+{"v":"통과","note":"th 13개, scope=col 4개·row 9개."}
+],"summary":"통과","diff":"표 판정은 1회차와 같음. 375px 폭에서 가로 넘침이 없어짐(375px)."}
+}}

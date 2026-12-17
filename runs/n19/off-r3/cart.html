@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>장바구니 | 하루마켓</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 고객센터 안내: 모든 화면 상단 같은 위치 -->
+  <div class="cs-bar" role="region" aria-label="고객센터 빠른 연락">
+    <div class="wrap">
+      <span>고객센터 <a href="tel:1544-0000">1544-0000</a> (평일 09:00~18:00)</span>
+      <a href="#customer-service">고객센터 연락 방법 전체 보기</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="products.html">하루<span>마켓</span></a>
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul>
+          <li><a href="products.html">전체 상품</a></li>
+          <li><a href="cart.html" aria-current="page">장바구니<span class="cart-count" data-cart-count>0</span></a></li>
+          <li><a href="#customer-service">고객센터</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <h1>장바구니</h1>
+      <p class="lead">30,000원 이상 구매 시 배송비 무료</p>
+      <p class="visually-hidden" id="cart-status" role="status"></p>
+
+      <div class="cart-layout">
+        <div id="cart-area"></div>
+
+        <aside class="summary" aria-labelledby="sum-title">
+          <h2 id="sum-title">결제 예정 금액</h2>
+          <dl>
+            <dt>상품 금액</dt><dd id="sum-items">0원</dd>
+            <dt>배송비</dt><dd id="sum-ship">0원</dd>
+            <dt class="total">합계</dt><dd class="total" id="sum-total">0원</dd>
+          </dl>
+          <button class="btn" type="button" id="order-btn">주문하기</button>
+          <div class="help-box">
+            <h2>주문·결제 문의</h2>
+            <p>결제 오류나 배송 문의는 고객센터 <a href="tel:1544-0000">1544-0000</a>,
+               <a href="#customer-service">다른 연락 방법</a></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <section class="cs-section" id="customer-service" aria-labelledby="cs-title" tabindex="-1">
+        <h2 id="cs-title">고객센터</h2>
+        <p><a class="cs-phone" href="tel:1544-0000">1544-0000</a></p>
+        <ul class="cs-list">
+          <li><strong>운영 시간</strong> 평일 09:00~18:00 (점심 12:00~13:00, 주말·공휴일 휴무)</li>
+          <li><strong>이메일</strong> <a href="mailto:help@harumarket.example">help@harumarket.example</a> (24시간 접수, 1영업일 내 답변)</li>
+          <li><strong>1:1 문의</strong> <a href="#" onclick="alert('1:1 문의 화면으로 이동합니다(데모).');return false;">1:1 문의 작성하기</a></li>
+          <li><strong>카카오톡</strong> 채널 ‘하루마켓’ 검색 (평일 09:00~18:00)</li>
+        </ul>
+      </section>
+      <div class="company">
+        <p>(주)하루마켓 · 대표 홍길동</p>
+        <p>사업자등록번호 000-00-00000</p>
+        <p>서울특별시 ○○구 ○○로 00</p>
+        <p>© 2026 Harumarket</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shop.js"></script>
+  <script>
+    const area = document.getElementById('cart-area');
+    const status = document.getElementById('cart-status');
+    const FREE_SHIP = 30000, SHIP_FEE = 3000;
+
+    function render() {
+      const cart = getCart().filter(l => findProduct(l.id));
+      if (!cart.length) {
+        area.innerHTML = `<div class="empty"><p>장바구니가 비어 있습니다.</p>
+          <a class="btn" href="products.html">상품 보러 가기</a></div>`;
+      } else {
+        area.innerHTML = `
+          <table class="cart-table">
+            <caption>담은 상품 ${cart.length}종</caption>
+            <thead><tr><th scope="col">상품</th><th scope="col">수량</th><th scope="col">금액</th><th scope="col"><span class="visually-hidden">삭제</span></th></tr></thead>
+            <tbody>
+              ${cart.map(l => {
+                const p = findProduct(l.id);
+                return `<tr>
+                  <td><div class="cart-item"><div class="thumb ${p.tone}" aria-hidden="true">${p.emoji}</div>
+                    <div><a href="product.html?id=${p.id}">${p.name}</a><br><small>${won(p.price)}</small></div></div></td>
+                  <td><div class="qty">
+                    <button type="button" data-act="minus" data-id="${p.id}" aria-label="${p.name} 수량 1 줄이기">−</button>
+                    <input type="number" min="1" max="99" value="${l.qty}" data-id="${p.id}" aria-label="${p.name} 수량">
+                    <button type="button" data-act="plus" data-id="${p.id}" aria-label="${p.name} 수량 1 늘리기">+</button>
+                  </div></td>
+                  <td><strong>${won(p.price * l.qty)}</strong></td>
+                  <td><button type="button" class="btn-text" data-act="remove" data-id="${p.id}" aria-label="${p.name} 삭제">삭제</button></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>`;
+      }
+      const items = cart.reduce((s, l) => s + findProduct(l.id).price * l.qty, 0);
+      const ship = items === 0 || items >= FREE_SHIP ? 0 : SHIP_FEE;
+      document.getElementById('sum-items').textContent = won(items);
+      document.getElementById('sum-ship').textContent = ship ? won(ship) : '무료';
+      document.getElementById('sum-total').textContent = won(items + ship);
+      document.getElementById('order-btn').disabled = !cart.length;
+    }
+
+    function setQty(id, qty, focusSel) {
+      const cart = getCart();
+      const line = cart.find(l => l.id === id);
+      if (!line) return;
+      line.qty = Math.max(1, Math.min(99, qty || 1));
+      saveCart(cart); render();
+      if (focusSel) area.querySelector(focusSel)?.focus();
+    }
+
+    area.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-act]');
+      if (!btn) return;
+      const id = btn.dataset.id, line = getCart().find(l => l.id === id), name = findProduct(id).name;
+      if (btn.dataset.act === 'plus') setQty(id, line.qty + 1, `button[data-act="plus"][data-id="${id}"]`);
+      if (btn.dataset.act === 'minus') setQty(id, line.qty - 1, `button[data-act="minus"][data-id="${id}"]`);
+      if (btn.dataset.act === 'remove') {
+        saveCart(getCart().filter(l => l.id !== id));
+        render();
+        status.textContent = `${name}을(를) 장바구니에서 삭제했습니다.`;
+        document.getElementById('main').querySelector('h1').setAttribute('tabindex', '-1');
+        document.querySelector('#main h1').focus();
+      }
+    });
+    area.addEventListener('change', e => {
+      if (e.target.matches('input[data-id]')) setQty(e.target.dataset.id, parseInt(e.target.value, 10));
+    });
+
+    document.getElementById('order-btn').addEventListener('click', () => {
+      alert('주문서 화면으로 이동합니다(데모).');
+    });
+
+    render();
+  </script>
+</body>
+</html>

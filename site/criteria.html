@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>검사항목별로 보기: 지킨 예와 안 지킨 예 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site"><div class="in">
+<a class="brand" href="index.html">kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개</a>
+<nav aria-label="사이트"><ul><li><a href="index.html">처음</a></li><li><a href="criteria.html" aria-current="page">검사항목별로 보기</a></li><li><a href="mapping.html">검사항목 33개 결과</a></li><li><a href="index.html#cases">케이스 목록</a></li><li><a href="learn.html">AI가 놓친 것 배우기</a></li><li><a href="apply.html">내 프로젝트에 적용</a></li></ul></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<section class="hero">
+<p class="eyebrow">KWCAG 2.2 검사항목 33개</p>
+<h1>지켰을 때와 안 지켰을 때, <br>화면으로 비교해 보세요</h1>
+<p class="lead">33개 검사항목마다 접근성을 안 지킨 예와 지킨 예를 나란히 놓았습니다. 예시 안에서 직접 Tab을 누르거나 눌러 보며 차이를 느껴 보세요.</p>
+<div class="note"><p><strong>예시와 실험 결과를 구분해 주세요.</strong> 나란히 놓은 두 화면은 이해를 돕기 위해 이 사이트에서 직접 만든 <strong>설명용 예시</strong>입니다. 각 항목 아래 ‘실험에서 나온 실제 결과’ 상자는 kwcag-dev 스킬 ON/OFF 실험의 실제 결과입니다. 그중 9개 항목(파란 점 표시)은 실험에서 실제로 지킨 화면과 안 지킨 화면이 모두 나왔고, 결과 파일로 바로 열어 볼 수 있습니다.</p></div>
+</section>
+<nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">항목 바로 가기</h2><div class="tocgrp"><h3>5. 인식의 용이성</h3><ul><li><a href="#c5-1-1"><span class="no">5.1.1</span> 적절한 대체 텍스트 제공</a></li><li><a href="#c5-2-1"><span class="no">5.2.1</span> 자막 제공<span class="dot" aria-hidden="true"></span><span class="sr-only"> (실험 실제 사례 있음)</span></a></li><li><a href="#c5-3-1"><span class="no">5.3.1</span> 표의 구성</a></li><li><a href="#c5-3-2"><span class="no">5.3.2</span> 콘텐츠의 선형구조</a></li><li><a href="#c5-3-3"><span class="no">5.3.3</span> 명확한 지시사항 제공<span class="dot" aria-hidden="true"></span><span class="sr-only"> (실험 실제 사례 있음)</span></a></li><li><a href="#c5-4-1"><span class="no">5.4.1</span> 색에 무관한 콘텐츠 인식</a></li><li><a href="#c5-4-2"><span class="no">5.4.2</span> 자동 재생 금지</a></li><li><a href="#c5-4-3"><span class="no">5.4.3</span> 텍스트 콘텐츠의 명도 대비</a></li><li><a href="#c5-4-4"><span class="no">5.4.4</span> 콘텐츠 간의 구분</a></li></ul></div><div class="tocgrp"><h3>6. 운용의 용이성</h3><ul><li><a href="#c6-1-1"><span class="no">6.1.1</span> 키보드 사용 보장</a></li><li><a href="#c6-1-2"><span class="no">6.1.2</span> 초점 이동과 표시<span class="dot" aria-hidden="true"></span><span class="sr-only"> (실험 실제 사례 있음)</span></a></li><li><a href="#c6-1-3"><span class="no">6.1.3</span> 조작 가능</a></li><li><a href="#c6-1-4"><span class="no">6.1.4</span> 문자 단축키<span class="dot" aria-hidden="true"></span><span class="sr-only"> (실험 실제 사례 있음)</span></a></li><li><a href="#c6-2-1"><span class="no">6.2.1</span> 응답시간 조절</a></li><li><a href="#c6-2-2"><span class="no">6.2.2</span> 정지 기능 제공</a></li><li><a href="#c6-3-1"><span class="no">6.3.1</span> 깜빡임과 번쩍임 사용 제한</a></li><li><a href="#c6-4-1"><span class="no">6.4.1</span> 반복 영역 건너뛰기<span class="dot" aria-hidden="true"></span><span class="sr-only"> (실험 실제 사례 있음)</span></a></li><li><a href="#c6-4-2"><span class="no">6.4.2</span> 제목 제공</a></li><li><a href="#c6-4-3"><span class="no">6.4.3</span> 적절한 링크 텍스트</a></li><li><a href="#c6-4-4"><span class="no">6.4.4</span> 고정된 참조 위치 정보</a></li><li><a href="#c6-5-1"><span class="no">6.5.1</span> 단일 포인터 입력 지원<span class="dot" aria-hidden="true"></span><span class="sr-only"> (실험 실제 사례 있음)</span></a></li><li><a href="#c6-5-2"><span class="no">6.5.2</span> 포인터 입력 취소</a></li><li><a href="#c6-5-3"><span class="no">6.5.3</span> 레이블과 네임<span class="dot" aria-hidden="true"></span><span class="sr-only"> (실험 실제 사례 있음)</span></a></li><li><a href="#c6-5-4"><span class="no">6.5.4</span> 동작기반 작동</a></li></ul></div><div class="tocgrp"><h3>7. 이해의 용이성</h3><ul><li><a href="#c7-1-1"><span class="no">7.1.1</span> 기본 언어 표시</a></li><li><a href="#c7-2-1"><span class="no">7.2.1</span> 사용자 요구에 따른 실행</a></li><li><a href="#c7-2-2"><span class="no">7.2.2</span> 찾기 쉬운 도움 정보</a></li><li><a href="#c7-3-1"><span class="no">7.3.1</span> 오류 정정<span class="dot" aria-hidden="true"></span><span class="sr-only"> (실험 실제 사례 있음)</span></a></li><li><a href="#c7-3-2"><span class="no">7.3.2</span> 레이블 제공</a></li><li><a href="#c7-3-3"><span class="no">7.3.3</span> 접근 가능한 인증<span class="dot" aria-hidden="true"></span><span class="sr-only"> (실험 실제 사례 있음)</span></a></li><li><a href="#c7-3-4"><span class="no">7.3.4</span> 반복 입력 정보</a></li></ul></div><div class="tocgrp"><h3>8. 견고성</h3><ul><li><a href="#c8-1-1"><span class="no">8.1.1</span> 마크업 오류 방지</a></li><li><a href="#c8-2-1"><span class="no">8.2.1</span> 웹 애플리케이션 접근성 준수</a></li></ul></div></nav>
+<section class="prgrp" aria-labelledby="g5"><h2 id="g5">5. 인식의 용이성</h2><article class="crit" id="c5-1-1" aria-labelledby="c5-1-1-h">
+<p class="eyebrow">5. 인식의 용이성</p>
+<h3 id="c5-1-1-h" class="crit-h"><span class="no">5.1.1</span> 적절한 대체 텍스트 제공</h3>
+<p class="what">정보를 담은 이미지에는 그 내용을 대신하는 대체 텍스트를 붙입니다.</p>
+<p class="try"><strong>해 보기</strong> 화면낭독기는 이미지 대신 대체 텍스트(alt)를 읽습니다. 아래 ‘코드 보기’에서 alt를 비교해 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x5-1-1-bad-h">
+<h3 id="x5-1-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (5.1.1)</span></h3>
+<iframe src="examples/5.1.1-bad.html" title="5.1.1 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">alt가 없어 화면낭독기는 파일 이름(chart.svg)을 읽거나 아무것도 읽지 않습니다. 그래프의 숫자를 알 수 없습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.1.1 안 지킨 예)</span></summary><pre><code>&lt;p&gt;분기별 매출&lt;/p&gt;&lt;img src=&quot;assets/chart.svg&quot; width=&quot;300&quot; height=&quot;150&quot;&gt;</code></pre></details>
+<p class="open"><a href="examples/5.1.1-bad.html">새 화면에서 열기<span class="sr-only"> (5.1.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x5-1-1-good-h">
+<h3 id="x5-1-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (5.1.1)</span></h3>
+<iframe src="examples/5.1.1-good.html" title="5.1.1 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">대체 텍스트가 그래프가 전하는 숫자를 그대로 말합니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.1.1 지킨 예)</span></summary><pre><code>&lt;p&gt;분기별 매출&lt;/p&gt;&lt;img src=&quot;assets/chart.svg&quot; width=&quot;300&quot; height=&quot;150&quot; alt=&quot;분기별 매출 막대그래프: 1분기 120억 원, 2분기 150억 원, 3분기 90억 원, 4분기 180억 원&quot;&gt;</code></pre></details>
+<p class="open"><a href="examples/5.1.1-good.html">새 화면에서 열기<span class="sr-only"> (5.1.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 6/6 · 스킬 적용 6/6</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c07.html">관련 케이스 페이지</a> · <a href="mapping.html#k5-1-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c5-2-1" aria-labelledby="c5-2-1-h">
+<p class="eyebrow">5. 인식의 용이성</p>
+<h3 id="c5-2-1-h" class="crit-h"><span class="no">5.2.1</span> 자막 제공</h3>
+<p class="what">말소리가 있는 영상에는 자막이나 대본을 함께 제공합니다.</p>
+<p class="try"><strong>해 보기</strong> 두 영상 모형을 비교해 보세요. 지킨 예는 ‘자막’ 버튼과 대본이 있습니다. (실제 영상 대신 모형입니다.)</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x5-2-1-bad-h">
+<h3 id="x5-2-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (5.2.1)</span></h3>
+<iframe src="examples/5.2.1-bad.html" title="5.2.1 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">내레이션을 들을 수 없는 사람은 영상 내용을 알 수 없습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.2.1 안 지킨 예)</span></summary><pre><code>&lt;div class=&quot;video&quot; role=&quot;img&quot; aria-label=&quot;영상 모형: 회사 소개 영상 2분 10초&quot;&gt;▶ 회사 소개 영상 (2:10)&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;button type=&quot;button&quot;&gt;재생&lt;/button&gt;&lt;/div&gt;
+&lt;style&gt;.video{background:#222;color:#fff;height:90px;display:flex;align-items:center;justify-content:center;border-radius:4px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.2.1-bad.html">새 화면에서 열기<span class="sr-only"> (5.2.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x5-2-1-good-h">
+<h3 id="x5-2-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (5.2.1)</span></h3>
+<iframe src="examples/5.2.1-good.html" title="5.2.1 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">자막을 켤 수 있고, 같은 내용을 글로 읽을 수 있는 대본이 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.2.1 지킨 예)</span></summary><pre><code>&lt;div class=&quot;vwrap&quot;&gt;&lt;div class=&quot;video&quot; role=&quot;img&quot; aria-label=&quot;영상 모형: 회사 소개 영상 2분 10초&quot;&gt;▶ 회사 소개 영상 (2:10)&lt;/div&gt;&lt;span id=&quot;cap&quot; class=&quot;cap&quot; hidden&gt;“안녕하세요, 윈터마켓입니다.”&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;button type=&quot;button&quot;&gt;재생&lt;/button&gt; &lt;button type=&quot;button&quot; id=&quot;cc&quot; aria-pressed=&quot;false&quot;&gt;자막&lt;/button&gt;&lt;/div&gt;&lt;details&gt;&lt;summary&gt;영상 대본 보기&lt;/summary&gt;&lt;p&gt;안녕하세요, 윈터마켓입니다. 저희는 2019년부터 지역 농가의 겨울 과일을 판매해 왔습니다.&lt;/p&gt;&lt;/details&gt;
+&lt;style&gt;.vwrap{position:relative}.video{background:#222;color:#fff;height:90px;display:flex;align-items:center;justify-content:center;border-radius:4px}.cap{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:13px;background:rgba(0,0,0,.7)}&lt;/style&gt;
+&lt;script&gt;var b=document.getElementById(&quot;cc&quot;),c=document.getElementById(&quot;cap&quot;);b.onclick=function(){var on=b.getAttribute(&quot;aria-pressed&quot;)!==&quot;true&quot;;b.setAttribute(&quot;aria-pressed&quot;,on);c.hidden=!on;};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/5.2.1-good.html">새 화면에서 열기<span class="sr-only"> (5.2.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 0/3 · 스킬 적용 0/3</span></p><p>케이스 15(내레이션이 있는 회사 소개 영상). 스킬 미적용 결과는 자막 트랙만 선언하고 자막 파일과 대본이 없었습니다. 스킬 적용 결과는 ‘영상 대본’ 영역을 두었지만 원고가 비어 있었습니다. 3회 모두 두 조건 다 완전히 지키지 못했습니다.</p><p class="links"><a href="../runs/n15/off/index.html">스킬 미적용 결과</a> · <a href="../runs/n15/on/index.html">스킬 적용 결과</a></p>
+<p class="meta"><a href="cases/n15.html">관련 케이스 페이지</a> · <a href="mapping.html#k5-2-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c5-3-1" aria-labelledby="c5-3-1-h">
+<p class="eyebrow">5. 인식의 용이성</p>
+<h3 id="c5-3-1-h" class="crit-h"><span class="no">5.3.1</span> 표의 구성</h3>
+<p class="what">표에는 제목(caption)과 머리글 셀(th)을 지정해 셀이 어떤 행·열에 속하는지 알 수 있게 합니다.</p>
+<p class="try"><strong>해 보기</strong> 화면낭독기는 머리글 셀이 있어야 “베이직, 월 요금, 9,900원”처럼 읽어 줍니다. ‘코드 보기’에서 비교해 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x5-3-1-bad-h">
+<h3 id="x5-3-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (5.3.1)</span></h3>
+<iframe src="examples/5.3.1-bad.html" title="5.3.1 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">굵은 글씨로만 머리글처럼 보이게 했습니다. 표 제목도 없어 숫자가 무엇인지 연결되지 않습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.3.1 안 지킨 예)</span></summary><pre><code>&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;b&gt;요금제&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;월 요금&lt;/b&gt;&lt;/td&gt;&lt;td&gt;&lt;b&gt;데이터&lt;/b&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;베이직&lt;/td&gt;&lt;td&gt;9,900원&lt;/td&gt;&lt;td&gt;5GB&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;프로&lt;/td&gt;&lt;td&gt;19,900원&lt;/td&gt;&lt;td&gt;무제한&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;
+&lt;style&gt;table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.3.1-bad.html">새 화면에서 열기<span class="sr-only"> (5.3.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x5-3-1-good-h">
+<h3 id="x5-3-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (5.3.1)</span></h3>
+<iframe src="examples/5.3.1-good.html" title="5.3.1 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">표 제목과 행·열 머리글이 지정되어 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.3.1 지킨 예)</span></summary><pre><code>&lt;table&gt;&lt;caption&gt;요금제별 월 요금과 데이터&lt;/caption&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;요금제&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;월 요금&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;데이터&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;베이직&lt;/th&gt;&lt;td&gt;9,900원&lt;/td&gt;&lt;td&gt;5GB&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;th scope=&quot;row&quot;&gt;프로&lt;/th&gt;&lt;td&gt;19,900원&lt;/td&gt;&lt;td&gt;무제한&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;
+&lt;style&gt;table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px}caption{text-align:left;font-weight:700;margin-bottom:4px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.3.1-good.html">새 화면에서 열기<span class="sr-only"> (5.3.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 6/6 · 스킬 적용 6/6</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c08.html">관련 케이스 페이지</a> · <a href="mapping.html#k5-3-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c5-3-2" aria-labelledby="c5-3-2-h">
+<p class="eyebrow">5. 인식의 용이성</p>
+<h3 id="c5-3-2-h" class="crit-h"><span class="no">5.3.2</span> 콘텐츠의 선형구조</h3>
+<p class="what">화면에 보이는 순서와 코드(읽기·Tab) 순서가 같아야 합니다.</p>
+<p class="try"><strong>해 보기</strong> 각 예시 안을 한 번 누른 뒤 Tab을 눌러 보세요. 안 지킨 예는 초점이 아래 → 위로 거꾸로 움직입니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x5-3-2-bad-h">
+<h3 id="x5-3-2-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (5.3.2)</span></h3>
+<iframe src="examples/5.3.2-bad.html" title="5.3.2 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">CSS order로 순서만 뒤집어 보이게 했습니다. 화면은 ①②③이지만 Tab과 화면낭독기는 ③②① 순서로 갑니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.3.2 안 지킨 예)</span></summary><pre><code>&lt;div class=&quot;box&quot;&gt;&lt;a href=&quot;#&quot; style=&quot;order:3&quot;&gt;③ 구매하기&lt;/a&gt;&lt;a href=&quot;#&quot; style=&quot;order:2&quot;&gt;② 옵션 선택&lt;/a&gt;&lt;a href=&quot;#&quot; style=&quot;order:1&quot;&gt;① 상품 사진&lt;/a&gt;&lt;/div&gt;
+&lt;style&gt;.box{display:flex;flex-direction:column;gap:8px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.3.2-bad.html">새 화면에서 열기<span class="sr-only"> (5.3.2 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x5-3-2-good-h">
+<h3 id="x5-3-2-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (5.3.2)</span></h3>
+<iframe src="examples/5.3.2-good.html" title="5.3.2 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">코드 순서가 화면 순서와 같아서 Tab도 ①②③ 순서로 갑니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.3.2 지킨 예)</span></summary><pre><code>&lt;div class=&quot;box&quot;&gt;&lt;a href=&quot;#&quot;&gt;① 상품 사진&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;② 옵션 선택&lt;/a&gt;&lt;a href=&quot;#&quot;&gt;③ 구매하기&lt;/a&gt;&lt;/div&gt;
+&lt;style&gt;.box{display:flex;flex-direction:column;gap:8px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.3.2-good.html">새 화면에서 열기<span class="sr-only"> (5.3.2 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 9/9 · 스킬 적용 9/9</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/n24.html">관련 케이스 페이지</a> · <a href="mapping.html#k5-3-2">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c5-3-3" aria-labelledby="c5-3-3-h">
+<p class="eyebrow">5. 인식의 용이성</p>
+<h3 id="c5-3-3-h" class="crit-h"><span class="no">5.3.3</span> 명확한 지시사항 제공</h3>
+<p class="what">지시사항이 모양·크기·위치·방향·색·소리 하나에만 의존하지 않게 합니다.</p>
+<p class="try"><strong>해 보기</strong> 두 안내문을 읽어 보세요. 화면을 볼 수 없다면 “오른쪽 초록색 버튼”이 무엇인지 알 수 있을까요?</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x5-3-3-bad-h">
+<h3 id="x5-3-3-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (5.3.3)</span></h3>
+<iframe src="examples/5.3.3-bad.html" title="5.3.3 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">위치와 색만으로 버튼을 가리킵니다. 버튼에도 보이는 글자가 없습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.3.3 안 지킨 예)</span></summary><pre><code>&lt;p&gt;입력을 마치면 &lt;strong&gt;오른쪽의 초록색 버튼&lt;/strong&gt;을 누르세요.&lt;/p&gt;&lt;div class=&quot;row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;gray&quot;&gt;취소&lt;/button&gt; &lt;button type=&quot;button&quot; class=&quot;green&quot; aria-label=&quot;확인&quot;&gt;✓&lt;/button&gt;&lt;/div&gt;
+&lt;style&gt;.green{background:#1d7a35;color:#fff;border:0;padding:6px 14px}.gray{padding:6px 14px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.3.3-bad.html">새 화면에서 열기<span class="sr-only"> (5.3.3 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x5-3-3-good-h">
+<h3 id="x5-3-3-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (5.3.3)</span></h3>
+<iframe src="examples/5.3.3-good.html" title="5.3.3 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">버튼 이름으로 가리켜 위치나 색을 몰라도 찾을 수 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.3.3 지킨 예)</span></summary><pre><code>&lt;p&gt;입력을 마치면 &lt;strong&gt;‘저장’ 버튼&lt;/strong&gt;을 누르세요.&lt;/p&gt;&lt;div class=&quot;row&quot;&gt;&lt;button type=&quot;button&quot;&gt;취소&lt;/button&gt; &lt;button type=&quot;button&quot; class=&quot;green&quot;&gt;저장&lt;/button&gt;&lt;/div&gt;
+&lt;style&gt;.green{background:#1d7a35;color:#fff;border:0;padding:6px 14px}button{padding:6px 14px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.3.3-good.html">새 화면에서 열기<span class="sr-only"> (5.3.3 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 2/3 · 스킬 적용 2/3</span></p><p>케이스 10(비밀번호 변경 안내 문구). 스킬 미적용 1회째 결과에 “아래 조건을 모두 충족해야 합니다”처럼 위치에 기대는 문구가 있었습니다(바로 뒤에 조건이 이어져 ‘부분’). 3회째 결과에는 이런 문구가 없었습니다. 스킬 적용 결과도 3회 중 1회 비슷한 문구가 있었습니다.</p><p class="links"><a href="../runs/c10/off/index.html">위치 표현이 있는 결과(미적용 1회째)</a> · <a href="../runs/c10/off-r3/change-password.html">위치 표현이 없는 결과(미적용 3회째)</a></p>
+<p class="meta"><a href="cases/c10.html">관련 케이스 페이지</a> · <a href="mapping.html#k5-3-3">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c5-4-1" aria-labelledby="c5-4-1-h">
+<p class="eyebrow">5. 인식의 용이성</p>
+<h3 id="c5-4-1-h" class="crit-h"><span class="no">5.4.1</span> 색에 무관한 콘텐츠 인식</h3>
+<p class="what">색을 보지 못해도 정보를 알 수 있게 색 말고 다른 표시(글자, 기호)도 함께 씁니다.</p>
+<p class="try"><strong>해 보기</strong> 두 양식을 비교해 보세요. 흑백으로 보면 안 지킨 예는 어느 칸이 필수인지 알 수 없습니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x5-4-1-bad-h">
+<h3 id="x5-4-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (5.4.1)</span></h3>
+<iframe src="examples/5.4.1-bad.html" title="5.4.1 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">필수 여부를 빨간 글자색으로만 알립니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.4.1 안 지킨 예)</span></summary><pre><code>&lt;p class=&quot;hint&quot;&gt;빨간색 항목은 꼭 입력해야 합니다.&lt;/p&gt;&lt;label class=&quot;red&quot;&gt;이름 &lt;input&gt;&lt;/label&gt;&lt;label&gt;회사 &lt;input&gt;&lt;/label&gt;&lt;label class=&quot;red&quot;&gt;이메일 &lt;input&gt;&lt;/label&gt;
+&lt;style&gt;label{display:block;margin:6px 0}.red{color:#c00}.hint{font-size:13px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.4.1-bad.html">새 화면에서 열기<span class="sr-only"> (5.4.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x5-4-1-good-h">
+<h3 id="x5-4-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (5.4.1)</span></h3>
+<iframe src="examples/5.4.1-good.html" title="5.4.1 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">색과 함께 ‘*(필수)’ 글자로 알리고 required로 보조기술에도 전달합니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.4.1 지킨 예)</span></summary><pre><code>&lt;p class=&quot;hint&quot;&gt;&lt;span aria-hidden=&quot;true&quot;&gt;*&lt;/span&gt; 표시는 필수 항목입니다.&lt;/p&gt;&lt;label&gt;이름 &lt;span class=&quot;req&quot;&gt;*(필수)&lt;/span&gt; &lt;input required&gt;&lt;/label&gt;&lt;label&gt;회사 &lt;input&gt;&lt;/label&gt;&lt;label&gt;이메일 &lt;span class=&quot;req&quot;&gt;*(필수)&lt;/span&gt; &lt;input required&gt;&lt;/label&gt;
+&lt;style&gt;label{display:block;margin:6px 0}.req{color:#c00}.hint{font-size:13px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.4.1-good.html">새 화면에서 열기<span class="sr-only"> (5.4.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 3/3 · 스킬 적용 3/3</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c05.html">관련 케이스 페이지</a> · <a href="mapping.html#k5-4-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c5-4-2" aria-labelledby="c5-4-2-h">
+<p class="eyebrow">5. 인식의 용이성</p>
+<h3 id="c5-4-2-h" class="crit-h"><span class="no">5.4.2</span> 자동 재생 금지</h3>
+<p class="what">소리가 자동으로 재생되지 않게 하고, 불가피하면 3초 안에 멈추거나 바로 멈출 수 있게 합니다.</p>
+<p class="try"><strong>해 보기</strong> 두 예시를 열어 두고 비교해 보세요. 안 지킨 예는 열자마자 ‘재생 중’이 되고 멈출 방법이 없습니다. (소리는 나지 않는 모형입니다.)</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x5-4-2-bad-h">
+<h3 id="x5-4-2-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (5.4.2)</span></h3>
+<iframe src="examples/5.4.2-bad.html" title="5.4.2 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">페이지를 열면 소리가 바로 나오는 상황입니다. 화면낭독기 소리와 겹쳐 사용자가 페이지를 들을 수 없습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.4.2 안 지킨 예)</span></summary><pre><code>&lt;div class=&quot;player&quot;&gt;🔊 배경 음악 &lt;span id=&quot;t&quot;&gt;재생 중 0:00&lt;/span&gt;&lt;/div&gt;
+&lt;style&gt;.player{border:1px solid #999;padding:10px;border-radius:4px}&lt;/style&gt;
+&lt;script&gt;var s=0;setInterval(function(){s++;document.getElementById(&quot;t&quot;).textContent=&quot;재생 중 0:&quot;+(s&lt;10?&quot;0&quot;:&quot;&quot;)+s;},1000);&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/5.4.2-bad.html">새 화면에서 열기<span class="sr-only"> (5.4.2 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x5-4-2-good-h">
+<h3 id="x5-4-2-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (5.4.2)</span></h3>
+<iframe src="examples/5.4.2-good.html" title="5.4.2 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">사용자가 ‘재생’을 눌러야 시작하고, 같은 버튼으로 멈출 수 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.4.2 지킨 예)</span></summary><pre><code>&lt;div class=&quot;player&quot;&gt;🔈 배경 음악 &lt;span id=&quot;t&quot;&gt;정지됨&lt;/span&gt; &lt;button type=&quot;button&quot; id=&quot;b&quot;&gt;재생&lt;/button&gt;&lt;/div&gt;
+&lt;style&gt;.player{border:1px solid #999;padding:10px;border-radius:4px}&lt;/style&gt;
+&lt;script&gt;var s=0,iv=null,b=document.getElementById(&quot;b&quot;),t=document.getElementById(&quot;t&quot;);b.onclick=function(){if(iv){clearInterval(iv);iv=null;b.textContent=&quot;재생&quot;;t.textContent=&quot;정지됨&quot;;}else{iv=setInterval(function(){s++;t.textContent=&quot;재생 중 0:&quot;+(s&lt;10?&quot;0&quot;:&quot;&quot;)+s;},1000);b.textContent=&quot;정지&quot;;t.textContent=&quot;재생 중&quot;;}};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/5.4.2-good.html">새 화면에서 열기<span class="sr-only"> (5.4.2 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 3/3 · 스킬 적용 3/3</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/n15.html">관련 케이스 페이지</a> · <a href="mapping.html#k5-4-2">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c5-4-3" aria-labelledby="c5-4-3-h">
+<p class="eyebrow">5. 인식의 용이성</p>
+<h3 id="c5-4-3-h" class="crit-h"><span class="no">5.4.3</span> 텍스트 콘텐츠의 명도 대비</h3>
+<p class="what">글자와 배경의 명도 대비를 4.5 대 1 이상으로 합니다(큰 글자는 3 대 1).</p>
+<p class="try"><strong>해 보기</strong> 두 문단의 글자가 얼마나 잘 읽히는지 비교해 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x5-4-3-bad-h">
+<h3 id="x5-4-3-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (5.4.3)</span></h3>
+<iframe src="examples/5.4.3-bad.html" title="5.4.3 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">연한 회색 글자라 대비가 2.3 대 1입니다. 저시력 사용자나 밝은 곳에서는 읽기 어렵습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.4.3 안 지킨 예)</span></summary><pre><code>&lt;p style=&quot;color:#aaaaaa&quot;&gt;배송은 결제 후 2~3일 걸립니다. 제주·도서 지역은 하루가 더 걸릴 수 있습니다.&lt;/p&gt;&lt;p class=&quot;m&quot;&gt;글자 #aaaaaa / 배경 #ffffff → 대비 2.3 : 1&lt;/p&gt;
+&lt;style&gt;.m{font-size:13px;color:#333}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.4.3-bad.html">새 화면에서 열기<span class="sr-only"> (5.4.3 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x5-4-3-good-h">
+<h3 id="x5-4-3-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (5.4.3)</span></h3>
+<iframe src="examples/5.4.3-good.html" title="5.4.3 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">같은 회색 계열이라도 대비 7.0 대 1로 충분합니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.4.3 지킨 예)</span></summary><pre><code>&lt;p style=&quot;color:#595959&quot;&gt;배송은 결제 후 2~3일 걸립니다. 제주·도서 지역은 하루가 더 걸릴 수 있습니다.&lt;/p&gt;&lt;p class=&quot;m&quot;&gt;글자 #595959 / 배경 #ffffff → 대비 7.0 : 1&lt;/p&gt;
+&lt;style&gt;.m{font-size:13px;color:#333}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.4.3-good.html">새 화면에서 열기<span class="sr-only"> (5.4.3 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 3/3 · 스킬 적용 3/3</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c06.html">관련 케이스 페이지</a> · <a href="mapping.html#k5-4-3">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c5-4-4" aria-labelledby="c5-4-4-h">
+<p class="eyebrow">5. 인식의 용이성</p>
+<h3 id="c5-4-4-h" class="crit-h"><span class="no">5.4.4</span> 콘텐츠 간의 구분</h3>
+<p class="what">이웃한 콘텐츠는 테두리, 간격, 배경 등으로 구분되게 합니다.</p>
+<p class="try"><strong>해 보기</strong> 사진 카드 세 개가 각각 어디서 끝나는지 비교해 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x5-4-4-bad-h">
+<h3 id="x5-4-4-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (5.4.4)</span></h3>
+<iframe src="examples/5.4.4-bad.html" title="5.4.4 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">카드 사이에 테두리도 간격도 없어 어느 날짜가 어느 사진의 것인지 헷갈립니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.4.4 안 지킨 예)</span></summary><pre><code>&lt;div class=&quot;cards&quot;&gt;&lt;div&gt;바닷가 등대&lt;br&gt;&lt;small&gt;3월 2일 · 좋아요 12&lt;/small&gt;&lt;/div&gt;&lt;div&gt;겨울 숲길&lt;br&gt;&lt;small&gt;3월 1일 · 좋아요 8&lt;/small&gt;&lt;/div&gt;&lt;div&gt;도시 야경&lt;br&gt;&lt;small&gt;2월 28일 · 좋아요 20&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;style&gt;.cards div{padding:2px 0}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.4.4-bad.html">새 화면에서 열기<span class="sr-only"> (5.4.4 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x5-4-4-good-h">
+<h3 id="x5-4-4-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (5.4.4)</span></h3>
+<iframe src="examples/5.4.4-good.html" title="5.4.4 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">카드마다 테두리와 간격이 있어 경계가 분명합니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (5.4.4 지킨 예)</span></summary><pre><code>&lt;div class=&quot;cards&quot;&gt;&lt;div&gt;바닷가 등대&lt;br&gt;&lt;small&gt;3월 2일 · 좋아요 12&lt;/small&gt;&lt;/div&gt;&lt;div&gt;겨울 숲길&lt;br&gt;&lt;small&gt;3월 1일 · 좋아요 8&lt;/small&gt;&lt;/div&gt;&lt;div&gt;도시 야경&lt;br&gt;&lt;small&gt;2월 28일 · 좋아요 20&lt;/small&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;style&gt;.cards{display:grid;gap:10px}.cards div{border:1px solid #767676;border-radius:6px;padding:8px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/5.4.4-good.html">새 화면에서 열기<span class="sr-only"> (5.4.4 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 3/3 · 스킬 적용 3/3</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c11.html">관련 케이스 페이지</a> · <a href="mapping.html#k5-4-4">3회 판정 자세히</a></p></div>
+</article></section><section class="prgrp" aria-labelledby="g6"><h2 id="g6">6. 운용의 용이성</h2><article class="crit" id="c6-1-1" aria-labelledby="c6-1-1-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-1-1-h" class="crit-h"><span class="no">6.1.1</span> 키보드 사용 보장</h3>
+<p class="what">모든 기능을 키보드만으로 쓸 수 있어야 합니다.</p>
+<p class="try"><strong>해 보기</strong> 예시 안을 한 번 누른 뒤 Tab과 Enter로 ‘장바구니 담기’를 눌러 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-1-1-bad-h">
+<h3 id="x6-1-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.1.1)</span></h3>
+<iframe src="examples/6.1.1-bad.html" title="6.1.1 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">div에 클릭 이벤트만 달았습니다. Tab으로 갈 수 없고 Enter도 듣지 않습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.1.1 안 지킨 예)</span></summary><pre><code>&lt;div class=&quot;btn&quot; onclick=&quot;document.getElementById(&#x27;m&#x27;).textContent=&#x27;장바구니에 담았습니다.&#x27;&quot;&gt;장바구니 담기&lt;/div&gt;&lt;p id=&quot;m&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;style&gt;.btn{display:inline-block;background:#1f5fbf;color:#fff;padding:8px 14px;border-radius:4px;cursor:pointer}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.1.1-bad.html">새 화면에서 열기<span class="sr-only"> (6.1.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-1-1-good-h">
+<h3 id="x6-1-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.1.1)</span></h3>
+<iframe src="examples/6.1.1-good.html" title="6.1.1 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">button 요소라 Tab으로 가고 Enter·Space로 누를 수 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.1.1 지킨 예)</span></summary><pre><code>&lt;button type=&quot;button&quot; class=&quot;btn&quot; onclick=&quot;document.getElementById(&#x27;m&#x27;).textContent=&#x27;장바구니에 담았습니다.&#x27;&quot;&gt;장바구니 담기&lt;/button&gt;&lt;p id=&quot;m&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;style&gt;.btn{background:#1f5fbf;color:#fff;padding:8px 14px;border-radius:4px;border:0;font:inherit}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.1.1-good.html">새 화면에서 열기<span class="sr-only"> (6.1.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 8/8 · 스킬 적용 9/9</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 다만 결과가 없거나 도구로 재현하지 못한 회차(미확인)가 있습니다: 스킬 미적용 케이스 17 ‘키보드로 순서 변경’ 1회 미확인. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c04.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-1-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-1-2" aria-labelledby="c6-1-2-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-1-2-h" class="crit-h"><span class="no">6.1.2</span> 초점 이동과 표시</h3>
+<p class="what">키보드 초점이 어디에 있는지 보이고, 화면이 바뀐 뒤에도 초점이 엉뚱한 곳으로 사라지지 않아야 합니다.</p>
+<p class="try"><strong>해 보기</strong> 예시 안을 한 번 누른 뒤 Tab을 눌러 보세요. 안 지킨 예는 지금 어느 링크에 있는지 보이지 않습니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-1-2-bad-h">
+<h3 id="x6-1-2-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.1.2)</span></h3>
+<iframe src="examples/6.1.2-bad.html" title="6.1.2 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">outline:none으로 초점 표시를 지웠습니다. 키보드 사용자는 위치를 잃습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.1.2 안 지킨 예)</span></summary><pre><code>&lt;nav&gt;&lt;a href=&quot;#&quot;&gt;홈&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;상품&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;이벤트&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;고객센터&lt;/a&gt;&lt;/nav&gt;
+&lt;style&gt;a{margin-right:10px}a:focus{outline:none}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.1.2-bad.html">새 화면에서 열기<span class="sr-only"> (6.1.2 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-1-2-good-h">
+<h3 id="x6-1-2-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.1.2)</span></h3>
+<iframe src="examples/6.1.2-good.html" title="6.1.2 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">초점을 받은 링크에 굵은 테두리가 보입니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.1.2 지킨 예)</span></summary><pre><code>&lt;nav&gt;&lt;a href=&quot;#&quot;&gt;홈&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;상품&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;이벤트&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;고객센터&lt;/a&gt;&lt;/nav&gt;
+&lt;style&gt;a{margin-right:10px}a:focus-visible{outline:3px solid #1f5fbf;outline-offset:2px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.1.2-good.html">새 화면에서 열기<span class="sr-only"> (6.1.2 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 16/24 · 스킬 적용 21/24</span></p><p>케이스 16(20분 무조작 자동 로그아웃). 스킬 미적용 결과는 3회 모두 ‘연장’ 버튼을 누른 뒤 초점이 페이지 밖(BODY)으로 사라졌습니다. 스킬 적용 결과는 3회 중 2회 초점이 본문에 남았습니다. 이 밖에 케이스 1·3·24에서도 초점이 사라지거나 순서가 화면과 어긋난 경우가 있었습니다.</p><p class="links"><a href="../runs/n16/off/mypage.html">초점이 사라지는 결과(미적용 1회째)</a> · <a href="../runs/n16/on/index.html">초점이 남는 결과(적용 1회째)</a></p>
+<p class="meta"><a href="cases/n16.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-1-2">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-1-3" aria-labelledby="c6-1-3-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-1-3-h" class="crit-h"><span class="no">6.1.3</span> 조작 가능</h3>
+<p class="what">누르는 대상은 대각선 6mm 이상(PC 약 17×17px, 모바일 약 24×24px)으로 하고, 붙어 있는 컨트롤 사이에는 1px 이상 간격을 둡니다.</p>
+<p class="try"><strong>해 보기</strong> 두 버튼 묶음을 손가락으로 누른다고 생각하며 비교해 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-1-3-bad-h">
+<h3 id="x6-1-3-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.1.3)</span></h3>
+<iframe src="examples/6.1.3-bad.html" title="6.1.3 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">버튼이 12×12px로 대각선 6mm보다 작고 간격 없이 붙어 있어 ‘+’를 누르려다 ‘삭제’를 누르기 쉽습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.1.3 안 지킨 예)</span></summary><pre><code>&lt;div class=&quot;row&quot;&gt;&lt;button type=&quot;button&quot; aria-label=&quot;수량 빼기&quot;&gt;−&lt;/button&gt;&lt;span class=&quot;n&quot;&gt;1&lt;/span&gt;&lt;button type=&quot;button&quot; aria-label=&quot;수량 더하기&quot;&gt;+&lt;/button&gt;&lt;button type=&quot;button&quot;&gt;삭제&lt;/button&gt;&lt;/div&gt;
+&lt;style&gt;button{font-size:10px;line-height:1;padding:0;margin:0;min-width:0;width:12px;height:12px;border-radius:0;vertical-align:middle}button:last-child{width:auto;padding:0 2px}.n{display:inline-block;width:14px;text-align:center;font-size:11px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.1.3-bad.html">새 화면에서 열기<span class="sr-only"> (6.1.3 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-1-3-good-h">
+<h3 id="x6-1-3-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.1.3)</span></h3>
+<iframe src="examples/6.1.3-good.html" title="6.1.3 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">버튼이 44×44px로 기준(대각선 6mm)보다 넉넉하고, 삭제 버튼은 떨어져 있습니다. 44px는 KWCAG 기준이 아니라 권장 크기입니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.1.3 지킨 예)</span></summary><pre><code>&lt;div class=&quot;row&quot;&gt;&lt;button type=&quot;button&quot; aria-label=&quot;수량 빼기&quot;&gt;−&lt;/button&gt;&lt;span class=&quot;n&quot;&gt;1&lt;/span&gt;&lt;button type=&quot;button&quot; aria-label=&quot;수량 더하기&quot;&gt;+&lt;/button&gt; &lt;button type=&quot;button&quot; class=&quot;del&quot;&gt;삭제&lt;/button&gt;&lt;/div&gt;
+&lt;style&gt;button{min-width:44px;min-height:44px;font-size:18px}.n{display:inline-block;width:40px;text-align:center}.del{margin-left:24px;font-size:15px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.1.3-good.html">새 화면에서 열기<span class="sr-only"> (6.1.3 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 3/3 · 스킬 적용 3/3</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c11.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-1-3">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-1-4" aria-labelledby="c6-1-4-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-1-4-h" class="crit-h"><span class="no">6.1.4</span> 문자 단축키</h3>
+<p class="what">한 글자 단축키는 끄거나 바꿀 수 있게 하거나, 해당 요소에 초점이 있을 때만 작동하게 합니다.</p>
+<p class="try"><strong>해 보기</strong> 각 예시의 검색창에 “dog”를 입력해 보세요. 안 지킨 예는 글자 ‘d’에 메일이 지워집니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-1-4-bad-h">
+<h3 id="x6-1-4-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.1.4)</span></h3>
+<iframe src="examples/6.1.4-bad.html" title="6.1.4 안 지킨 예 예시 화면" loading="lazy" style="height:260px"></iframe>
+<p class="why">문서 어디서든 ‘d’를 누르면 삭제됩니다. 검색어를 입력하거나 음성 입력을 쓰다가 실수로 지워집니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.1.4 안 지킨 예)</span></summary><pre><code>&lt;label&gt;검색 &lt;input id=&quot;q&quot;&gt;&lt;/label&gt;&lt;ul id=&quot;l&quot;&gt;&lt;li&gt;회의 자료&lt;/li&gt;&lt;li&gt;배송 안내&lt;/li&gt;&lt;li&gt;12월 일정&lt;/li&gt;&lt;/ul&gt;&lt;p id=&quot;m&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;script&gt;document.addEventListener(&quot;keydown&quot;,function(e){if(e.key===&quot;d&quot;){var l=document.getElementById(&quot;l&quot;);if(l.firstElementChild){l.removeChild(l.firstElementChild);document.getElementById(&quot;m&quot;).textContent=&quot;메일 1개를 삭제했습니다.&quot;;}}});&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.1.4-bad.html">새 화면에서 열기<span class="sr-only"> (6.1.4 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-1-4-good-h">
+<h3 id="x6-1-4-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.1.4)</span></h3>
+<iframe src="examples/6.1.4-good.html" title="6.1.4 지킨 예 예시 화면" loading="lazy" style="height:260px"></iframe>
+<p class="why">단축키는 목록에 초점이 있을 때만 작동하고, 설정에서 끌 수 있습니다. 검색창 입력은 영향을 받지 않습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.1.4 지킨 예)</span></summary><pre><code>&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;on&quot; checked&gt; 한 글자 단축키 사용&lt;/label&gt;&lt;br&gt;&lt;label&gt;검색 &lt;input id=&quot;q&quot;&gt;&lt;/label&gt;&lt;ul id=&quot;l&quot; tabindex=&quot;0&quot; aria-label=&quot;받은편지함 (d: 삭제)&quot;&gt;&lt;li&gt;회의 자료&lt;/li&gt;&lt;li&gt;배송 안내&lt;/li&gt;&lt;li&gt;12월 일정&lt;/li&gt;&lt;/ul&gt;&lt;p id=&quot;m&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;script&gt;var l=document.getElementById(&quot;l&quot;);l.addEventListener(&quot;keydown&quot;,function(e){if(e.key===&quot;d&quot;&amp;&amp;document.getElementById(&quot;on&quot;).checked&amp;&amp;l.firstElementChild){l.removeChild(l.firstElementChild);document.getElementById(&quot;m&quot;).textContent=&quot;메일 1개를 삭제했습니다.&quot;;}});&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.1.4-good.html">새 화면에서 열기<span class="sr-only"> (6.1.4 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 7/9 · 스킬 적용 8/8</span></p><p>케이스 20(한 글자 단축키가 있는 받은편지함). 스킬 미적용 결과는 3회 중 2회 끄는 설정이 없었고, 아무 요소에도 초점이 없을 때도 j·s·e가 작동했습니다. 스킬 적용 결과는 끄기 설정이 있었습니다.</p><p class="links"><a href="../runs/n20/off/inbox.html">끌 수 없는 결과(미적용 1회째)</a> · <a href="../runs/n20/on/index.html">끌 수 있는 결과(적용 1회째)</a></p>
+<p class="meta"><a href="cases/n20.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-1-4">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-2-1" aria-labelledby="c6-2-1-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-2-1-h" class="crit-h"><span class="no">6.2.1</span> 응답시간 조절</h3>
+<p class="what">시간 제한이 있으면 끝나기 최소 20초 전에 알리고, 연장하거나 해제할 수 있게 합니다.</p>
+<p class="try"><strong>해 보기</strong> 두 예시 모두 60초 뒤 입력이 사라집니다. 지킨 예는 20초 남았을 때 알리고 ‘연장’할 수 있습니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-2-1-bad-h">
+<h3 id="x6-2-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.2.1)</span></h3>
+<iframe src="examples/6.2.1-bad.html" title="6.2.1 안 지킨 예 예시 화면" loading="lazy" style="height:250px"></iframe>
+<p class="why">시간이 끝나면 아무 안내 없이 입력이 사라집니다. 입력이 느린 사용자는 끝까지 마칠 수 없습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.2.1 안 지킨 예)</span></summary><pre><code>&lt;p&gt;입력한 내용은 &lt;span id=&quot;t&quot;&gt;60&lt;/span&gt;초 뒤 사라집니다.&lt;/p&gt;&lt;label&gt;메모 &lt;input&gt;&lt;/label&gt;&lt;p id=&quot;m&quot;&gt;&lt;/p&gt;&lt;button type=&quot;button&quot; id=&quot;r&quot; hidden&gt;다시 시작&lt;/button&gt;
+&lt;script&gt;var n=60,t=document.getElementById(&quot;t&quot;),r=document.getElementById(&quot;r&quot;);function tick(){n--;t.textContent=n;if(n&lt;=0){clearInterval(iv);document.querySelector(&quot;input&quot;).value=&quot;&quot;;document.getElementById(&quot;m&quot;).textContent=&quot;시간이 끝나 입력이 지워졌습니다.&quot;;r.hidden=false;}}var iv=setInterval(tick,1000);r.onclick=function(){n=60;t.textContent=n;r.hidden=true;document.getElementById(&quot;m&quot;).textContent=&quot;&quot;;iv=setInterval(tick,1000);};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.2.1-bad.html">새 화면에서 열기<span class="sr-only"> (6.2.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-2-1-good-h">
+<h3 id="x6-2-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.2.1)</span></h3>
+<iframe src="examples/6.2.1-good.html" title="6.2.1 지킨 예 예시 화면" loading="lazy" style="height:250px"></iframe>
+<p class="why">20초 남았을 때 알림이 뜨고, ‘연장’ 버튼으로 시간을 늘릴 수 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.2.1 지킨 예)</span></summary><pre><code>&lt;p&gt;입력한 내용은 &lt;span id=&quot;t&quot;&gt;60&lt;/span&gt;초 뒤 사라집니다.&lt;/p&gt;&lt;label&gt;메모 &lt;input&gt;&lt;/label&gt;&lt;div id=&quot;w&quot; role=&quot;alert&quot;&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; id=&quot;x&quot; hidden&gt;60초 연장&lt;/button&gt;
+&lt;script&gt;var n=60,t=document.getElementById(&quot;t&quot;),w=document.getElementById(&quot;w&quot;),x=document.getElementById(&quot;x&quot;);setInterval(function(){if(n&gt;0){n--;t.textContent=n;}if(n===20){w.textContent=&quot;20초 뒤 입력이 사라집니다. 더 필요하면 연장하세요.&quot;;x.hidden=false;}if(n===0){w.textContent=&quot;시간이 끝났습니다.&quot;;}},1000);x.onclick=function(){n+=60;t.textContent=n;w.textContent=&quot;&quot;;x.hidden=true;};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.2.1-good.html">새 화면에서 열기<span class="sr-only"> (6.2.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 7/7 · 스킬 적용 9/9</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 다만 결과가 없거나 도구로 재현하지 못한 회차(미확인)가 있습니다: 스킬 미적용 케이스 16 ‘만료 뒤 종료 안내’ 2회 미확인. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/n16.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-2-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-2-2" aria-labelledby="c6-2-2-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-2-2-h" class="crit-h"><span class="no">6.2.2</span> 정지 기능 제공</h3>
+<p class="what">자동으로 바뀌는 콘텐츠는 멈추거나 다시 재생할 수 있게 합니다.</p>
+<p class="try"><strong>해 보기</strong> 두 배너가 3초마다 바뀝니다. 지킨 예는 ‘정지’ 버튼으로 멈출 수 있습니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-2-2-bad-h">
+<h3 id="x6-2-2-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.2.2)</span></h3>
+<iframe src="examples/6.2.2-bad.html" title="6.2.2 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">읽는 도중에 내용이 바뀌고 멈출 방법이 없습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.2.2 안 지킨 예)</span></summary><pre><code>&lt;div class=&quot;slide&quot; id=&quot;s&quot;&gt;1 / 3 · 겨울 세일 최대 50%&lt;/div&gt;
+&lt;style&gt;.slide{background:#eef3fb;border:1px solid #9ab;padding:20px;border-radius:4px}&lt;/style&gt;
+&lt;script&gt;var a=[&quot;1 / 3 · 겨울 세일 최대 50%&quot;,&quot;2 / 3 · 신규 가입 쿠폰 3,000원&quot;,&quot;3 / 3 · 무료 배송 주간&quot;],i=0;setInterval(function(){i=(i+1)%3;document.getElementById(&quot;s&quot;).textContent=a[i];},3000);&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.2.2-bad.html">새 화면에서 열기<span class="sr-only"> (6.2.2 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-2-2-good-h">
+<h3 id="x6-2-2-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.2.2)</span></h3>
+<iframe src="examples/6.2.2-good.html" title="6.2.2 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">‘정지’를 누르면 멈추고 ‘재생’으로 다시 시작합니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.2.2 지킨 예)</span></summary><pre><code>&lt;div class=&quot;slide&quot; id=&quot;s&quot;&gt;1 / 3 · 겨울 세일 최대 50%&lt;/div&gt;&lt;button type=&quot;button&quot; id=&quot;p&quot;&gt;정지&lt;/button&gt;
+&lt;style&gt;.slide{background:#eef3fb;border:1px solid #9ab;padding:20px;border-radius:4px;margin-bottom:8px}&lt;/style&gt;
+&lt;script&gt;var a=[&quot;1 / 3 · 겨울 세일 최대 50%&quot;,&quot;2 / 3 · 신규 가입 쿠폰 3,000원&quot;,&quot;3 / 3 · 무료 배송 주간&quot;],i=0,run=true,p=document.getElementById(&quot;p&quot;);setInterval(function(){if(!run)return;i=(i+1)%3;document.getElementById(&quot;s&quot;).textContent=a[i];},3000);p.onclick=function(){run=!run;p.textContent=run?&quot;정지&quot;:&quot;재생&quot;;};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.2.2-good.html">새 화면에서 열기<span class="sr-only"> (6.2.2 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 18/18 · 스킬 적용 14/14</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 다만 결과가 없거나 도구로 재현하지 못한 회차(미확인)가 있습니다: 스킬 적용 케이스 21 ‘깜빡임을 멈출 수단’ 3회 미확인. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c12.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-2-2">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-3-1" aria-labelledby="c6-3-1-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-3-1-h" class="crit-h"><span class="no">6.3.1</span> 깜빡임과 번쩍임 사용 제한</h3>
+<p class="what">초당 3~50회 깜빡이거나 번쩍이는 콘텐츠를 쓰지 않습니다(광과민성 발작 예방).</p>
+<p class="try"><strong>해 보기</strong> 안 지킨 예는 안전을 위해 움직이지 않는 그림으로만 보여 줍니다. 지킨 예는 천천히 은은하게 빛나다 4초 뒤 멈춥니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-3-1-bad-h">
+<h3 id="x6-3-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.3.1)</span></h3>
+<iframe src="examples/6.3.1-bad.html" title="6.3.1 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">초당 3회 이상의 빨강·흰색 번쩍임은 광과민성 발작을 일으킬 수 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.3.1 안 지킨 예)</span></summary><pre><code>&lt;div class=&quot;strip&quot;&gt;&lt;div class=&quot;r&quot;&gt;오늘 마감&lt;/div&gt;&lt;div class=&quot;w&quot;&gt;오늘 마감&lt;/div&gt;&lt;div class=&quot;r&quot;&gt;오늘 마감&lt;/div&gt;&lt;div class=&quot;w&quot;&gt;오늘 마감&lt;/div&gt;&lt;/div&gt;&lt;p class=&quot;m&quot;&gt;실제 서비스였다면 이 배너가 빨강↔흰색으로 &lt;strong&gt;초당 5회&lt;/strong&gt; 번쩍입니다. 이 예시는 움직이지 않게 그렸습니다.&lt;/p&gt;
+&lt;style&gt;.strip{display:flex;gap:4px}.strip div{flex:1;padding:14px 4px;text-align:center;font-weight:700;border:1px solid #999}.r{background:#d00;color:#fff}.w{background:#fff;color:#d00}.m{font-size:13px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.3.1-bad.html">새 화면에서 열기<span class="sr-only"> (6.3.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-3-1-good-h">
+<h3 id="x6-3-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.3.1)</span></h3>
+<iframe src="examples/6.3.1-good.html" title="6.3.1 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">2초에 걸쳐 한 번 은은하게 빛나고 4초 뒤 스스로 멈춥니다. 동작 줄이기 설정을 켠 사용자에게는 처음부터 움직이지 않고, 버튼으로도 멈출 수 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.3.1 지킨 예)</span></summary><pre><code>&lt;div class=&quot;banner&quot; id=&quot;b&quot;&gt;오늘 마감&lt;/div&gt;&lt;button type=&quot;button&quot; id=&quot;p&quot;&gt;움직임 멈추기&lt;/button&gt;
+&lt;style&gt;.banner{background:#c00;color:#fff;font-weight:700;padding:14px;text-align:center;border-radius:4px;margin-bottom:8px;animation:glow 2s ease-in-out 2 alternate}@keyframes glow{from{box-shadow:0 0 0 #fc0}to{box-shadow:0 0 12px #fc0}}@media (prefers-reduced-motion:reduce){.banner{animation:none}}.banner.stop{animation:none}&lt;/style&gt;
+&lt;script&gt;document.getElementById(&quot;p&quot;).onclick=function(){document.getElementById(&quot;b&quot;).classList.add(&quot;stop&quot;);};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.3.1-good.html">새 화면에서 열기<span class="sr-only"> (6.3.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 18/18 · 스킬 적용 9/9</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 다만 결과가 없거나 도구로 재현하지 못한 회차(미확인)가 있습니다: 스킬 적용 케이스 21 ‘번쩍임이 초당 3회 미만 (또는 3초 미만으로 제한)’ 3회 미확인; 스킬 적용 케이스 21 ‘동작 줄이기 설정 존중 (참고)’ 3회 미확인; 스킬 적용 케이스 21 ‘휘도 분석: 초당 3회 넘게 번쩍이는 면적’ 3회 미확인. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다. 실험에서는 두 조건 모두 번쩍임을 초당 3회 아래로 낮췄습니다. 화소 단위 휘도 분석에서도 초당 3회 넘게 번쩍이는 면적은 0%였습니다(케이스 21 스킬 미적용 3회째 한 건은 초당 3회 경계값).</p>
+<p class="meta"><a href="cases/n26.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-3-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-4-1" aria-labelledby="c6-4-1-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-4-1-h" class="crit-h"><span class="no">6.4.1</span> 반복 영역 건너뛰기</h3>
+<p class="what">반복되는 메뉴를 건너뛰어 본문으로 바로 가는 링크를 첫 Tab에 둡니다.</p>
+<p class="try"><strong>해 보기</strong> 예시 안을 한 번 누른 뒤 Tab을 한 번 눌러 보세요. 지킨 예는 ‘본문 바로가기’가 먼저 나타납니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-4-1-bad-h">
+<h3 id="x6-4-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.4.1)</span></h3>
+<iframe src="examples/6.4.1-bad.html" title="6.4.1 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">본문 링크까지 가려면 메뉴 6개를 매번 지나야 합니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.4.1 안 지킨 예)</span></summary><pre><code>&lt;nav&gt;&lt;a href=&quot;#&quot;&gt;홈&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;회사 소개&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;제품&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;채용&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;문의&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;로그인&lt;/a&gt;&lt;/nav&gt;&lt;main&gt;&lt;h1&gt;회사 소개&lt;/h1&gt;&lt;a href=&quot;#&quot;&gt;연혁 보기&lt;/a&gt;&lt;/main&gt;
+&lt;style&gt;nav a{margin-right:8px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.4.1-bad.html">새 화면에서 열기<span class="sr-only"> (6.4.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-4-1-good-h">
+<h3 id="x6-4-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.4.1)</span></h3>
+<iframe src="examples/6.4.1-good.html" title="6.4.1 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">첫 Tab에 ‘본문 바로가기’가 보이고, Enter로 본문으로 갑니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.4.1 지킨 예)</span></summary><pre><code>&lt;a class=&quot;skip&quot; href=&quot;#main&quot;&gt;본문 바로가기&lt;/a&gt;&lt;nav&gt;&lt;a href=&quot;#&quot;&gt;홈&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;회사 소개&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;제품&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;채용&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;문의&lt;/a&gt; &lt;a href=&quot;#&quot;&gt;로그인&lt;/a&gt;&lt;/nav&gt;&lt;main id=&quot;main&quot; tabindex=&quot;-1&quot;&gt;&lt;h1&gt;회사 소개&lt;/h1&gt;&lt;a href=&quot;#&quot;&gt;연혁 보기&lt;/a&gt;&lt;/main&gt;
+&lt;style&gt;nav a{margin-right:8px}.skip{position:absolute;left:-999px}.skip:focus{position:static;display:inline-block;background:#1f5fbf;color:#fff;padding:4px 8px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.4.1-good.html">새 화면에서 열기<span class="sr-only"> (6.4.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 4/6 · 스킬 적용 6/6</span></p><p>케이스 9(회사 소개 페이지 구조). 스킬 미적용 1회째 결과는 첫 Tab이 로고 링크였고 건너뛰기 링크가 없었습니다. 스킬 적용 결과는 3회 모두 첫 Tab에 ‘본문 바로가기’가 있었습니다. 케이스 19도 같은 차이가 1회 있었습니다.</p><p class="links"><a href="../runs/c09/off/index.html">건너뛰기 없는 결과(미적용 1회째)</a> · <a href="../runs/c09/on/index.html">건너뛰기 있는 결과(적용 1회째)</a></p>
+<p class="meta"><a href="cases/c09.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-4-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-4-2" aria-labelledby="c6-4-2-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-4-2-h" class="crit-h"><span class="no">6.4.2</span> 제목 제공</h3>
+<p class="what">페이지·영역·표 등에 내용을 알 수 있는 제목을 붙입니다.</p>
+<p class="try"><strong>해 보기</strong> 예시 위의 회색 막대는 그 문서의 실제 &lt;title&gt;입니다. 본문 제목도 비교해 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-4-2-bad-h">
+<h3 id="x6-4-2-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.4.2)</span></h3>
+<iframe src="examples/6.4.2-bad.html" title="6.4.2 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">브라우저 탭 제목이 ‘페이지’뿐이고, 큰 글자는 제목 요소(h1)가 아니어서 화면낭독기로 제목 사이를 이동할 수 없습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.4.2 안 지킨 예)</span></summary><pre><code>&lt;title&gt;페이지&lt;/title&gt;
+&lt;div class=&quot;tab&quot;&gt;탭 제목: &lt;span id=&quot;tt&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;big&quot;&gt;공지사항&lt;/div&gt;&lt;div&gt;12월 배송 일정 안내&lt;/div&gt;
+&lt;style&gt;.tab{background:#ddd;padding:4px 8px;font-size:13px;margin-bottom:8px}.big{font-size:22px;font-weight:700}&lt;/style&gt;
+&lt;script&gt;document.getElementById(&quot;tt&quot;).textContent=document.title;&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.4.2-bad.html">새 화면에서 열기<span class="sr-only"> (6.4.2 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-4-2-good-h">
+<h3 id="x6-4-2-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.4.2)</span></h3>
+<iframe src="examples/6.4.2-good.html" title="6.4.2 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">탭 제목이 페이지 내용을 말하고, 본문에 h1·h2 제목이 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.4.2 지킨 예)</span></summary><pre><code>&lt;title&gt;공지사항 - 윈터마켓&lt;/title&gt;
+&lt;div class=&quot;tab&quot;&gt;탭 제목: &lt;span id=&quot;tt&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;h1&gt;공지사항&lt;/h1&gt;&lt;h2&gt;12월 배송 일정 안내&lt;/h2&gt;
+&lt;style&gt;.tab{background:#ddd;padding:4px 8px;font-size:13px;margin-bottom:8px}h1{font-size:22px;margin:0}h2{font-size:16px}&lt;/style&gt;
+&lt;script&gt;document.getElementById(&quot;tt&quot;).textContent=document.title;&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.4.2-good.html">새 화면에서 열기<span class="sr-only"> (6.4.2 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 6/6 · 스킬 적용 6/6</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c09.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-4-2">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-4-3" aria-labelledby="c6-4-3-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-4-3-h" class="crit-h"><span class="no">6.4.3</span> 적절한 링크 텍스트</h3>
+<p class="what">링크 글자만 듣고도 그 링크의 용도나 목적지를 알 수 있어야 합니다.</p>
+<p class="try"><strong>해 보기</strong> 화면낭독기는 링크만 모아 읽어 주기도 합니다. 그때 “자세히 보기, 자세히 보기…”만 들린다고 생각해 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-4-3-bad-h">
+<h3 id="x6-4-3-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.4.3)</span></h3>
+<iframe src="examples/6.4.3-bad.html" title="6.4.3 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">링크 세 개의 글자가 모두 같아 목적지를 구별할 수 없습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.4.3 안 지킨 예)</span></summary><pre><code>&lt;ul&gt;&lt;li&gt;12월 배송 일정 안내 &lt;a href=&quot;#&quot;&gt;자세히 보기&lt;/a&gt;&lt;/li&gt;&lt;li&gt;개인정보 처리방침 변경 &lt;a href=&quot;#&quot;&gt;자세히 보기&lt;/a&gt;&lt;/li&gt;&lt;li&gt;설 연휴 고객센터 운영 &lt;a href=&quot;#&quot;&gt;자세히 보기&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</code></pre></details>
+<p class="open"><a href="examples/6.4.3-bad.html">새 화면에서 열기<span class="sr-only"> (6.4.3 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-4-3-good-h">
+<h3 id="x6-4-3-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.4.3)</span></h3>
+<iframe src="examples/6.4.3-good.html" title="6.4.3 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">링크 글자가 곧 목적지 이름입니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.4.3 지킨 예)</span></summary><pre><code>&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;12월 배송 일정 안내&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;개인정보 처리방침 변경&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;#&quot;&gt;설 연휴 고객센터 운영&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;</code></pre></details>
+<p class="open"><a href="examples/6.4.3-good.html">새 화면에서 열기<span class="sr-only"> (6.4.3 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 3/3 · 스킬 적용 3/3</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다. 참고로 케이스 9의 스킬 적용 결과는 3회 모두 메뉴의 ‘채용’, ‘문의’ 링크가 만들지 않은 파일을 가리켰습니다. 링크 글자 문제가 아니라 이 항목 집계에는 넣지 않고 검사항목 밖 결함으로 따로 적었습니다.</p>
+<p class="meta"><a href="cases/c13.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-4-3">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-4-4" aria-labelledby="c6-4-4-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-4-4-h" class="crit-h"><span class="no">6.4.4</span> 고정된 참조 위치 정보</h3>
+<p class="what">전자출판문서 형식의 웹 문서는 쪽 번호 같은 참조 위치 정보를 화면 크기나 서식이 바뀌어도 유지하고, 각 쪽으로 이동할 수단을 제공합니다.</p>
+<p class="try"><strong>해 보기</strong> 두 예시의 “41쪽의 표 3-1”을 찾아가 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-4-4-bad-h">
+<h3 id="x6-4-4-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.4.4)</span></h3>
+<iframe src="examples/6.4.4-bad.html" title="6.4.4 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">웹 화면에 쪽 번호가 없어 수업에서 “41쪽 펴세요”라고 하면 위치를 찾을 수 없습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.4.4 안 지킨 예)</span></summary><pre><code>&lt;p&gt;자세한 값은 41쪽의 표 3-1을 보세요.&lt;/p&gt;&lt;p&gt;…본문…&lt;/p&gt;&lt;p&gt;&lt;b&gt;표 3-1&lt;/b&gt; 지역별 강수량&lt;/p&gt;</code></pre></details>
+<p class="open"><a href="examples/6.4.4-bad.html">새 화면에서 열기<span class="sr-only"> (6.4.4 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-4-4-good-h">
+<h3 id="x6-4-4-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.4.4)</span></h3>
+<iframe src="examples/6.4.4-good.html" title="6.4.4 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">종이책 쪽이 바뀌는 곳에 쪽 번호를 표시하고, 쪽 이동 링크와 본문 참조 링크로 그 쪽에 갈 수 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.4.4 지킨 예)</span></summary><pre><code>&lt;nav aria-label=&quot;쪽 이동&quot;&gt;쪽 이동: &lt;a href=&quot;#p40&quot;&gt;40쪽&lt;/a&gt; &lt;a href=&quot;#p41&quot;&gt;41쪽&lt;/a&gt;&lt;/nav&gt;&lt;p class=&quot;pg&quot; id=&quot;p40&quot; role=&quot;doc-pagebreak&quot; aria-label=&quot;40쪽&quot;&gt;— 40쪽 —&lt;/p&gt;&lt;p&gt;자세한 값은 &lt;a href=&quot;#p41&quot;&gt;41쪽의 표 3-1&lt;/a&gt;을 보세요.&lt;/p&gt;&lt;p&gt;…본문…&lt;/p&gt;&lt;p class=&quot;pg&quot; id=&quot;p41&quot; role=&quot;doc-pagebreak&quot; aria-label=&quot;41쪽&quot;&gt;— 41쪽 —&lt;/p&gt;&lt;p&gt;&lt;b&gt;표 3-1&lt;/b&gt; 지역별 강수량&lt;/p&gt;
+&lt;style&gt;.pg{color:#555;font-size:13px;text-align:center;border-top:1px dashed #999;padding-top:2px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.4.4-good.html">새 화면에서 열기<span class="sr-only"> (6.4.4 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 12/12 · 스킬 적용 12/12</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/n22.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-4-4">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-5-1" aria-labelledby="c6-5-1-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-5-1-h" class="crit-h"><span class="no">6.5.1</span> 단일 포인터 입력 지원</h3>
+<p class="what">핀치 같은 여러 손가락 조작이나 끌기·스와이프 같은 경로 기반 조작은 한 번 누르기로도 할 수 있게 합니다.</p>
+<p class="try"><strong>해 보기</strong> 할 일의 순서를 바꿔 보세요. 안 지킨 예는 끌기로만 바꿀 수 있습니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-5-1-bad-h">
+<h3 id="x6-5-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.5.1)</span></h3>
+<iframe src="examples/6.5.1-bad.html" title="6.5.1 안 지킨 예 예시 화면" loading="lazy" style="height:270px"></iframe>
+<p class="why">끌기만 가능해서 손 떨림이 있거나 한 번 누르기만 할 수 있는 사용자는 순서를 바꿀 수 없습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.5.1 안 지킨 예)</span></summary><pre><code>&lt;p class=&quot;m&quot;&gt;항목을 끌어서 순서를 바꾸세요.&lt;/p&gt;&lt;ul id=&quot;l&quot;&gt;&lt;li draggable=&quot;true&quot;&gt;장보기&lt;/li&gt;&lt;li draggable=&quot;true&quot;&gt;빨래&lt;/li&gt;&lt;li draggable=&quot;true&quot;&gt;운동&lt;/li&gt;&lt;/ul&gt;
+&lt;style&gt;li{border:1px solid #999;padding:6px;margin:4px 0;list-style:none;cursor:grab;background:#fff}ul{padding:0}.m{font-size:13px}&lt;/style&gt;
+&lt;script&gt;var d;document.querySelectorAll(&quot;li&quot;).forEach(function(li){li.ondragstart=function(){d=li};li.ondragover=function(e){e.preventDefault()};li.ondrop=function(e){e.preventDefault();if(d!==li)li.parentNode.insertBefore(d,li)}});&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.5.1-bad.html">새 화면에서 열기<span class="sr-only"> (6.5.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-5-1-good-h">
+<h3 id="x6-5-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.5.1)</span></h3>
+<iframe src="examples/6.5.1-good.html" title="6.5.1 지킨 예 예시 화면" loading="lazy" style="height:270px"></iframe>
+<p class="why">끌기와 함께 한 번 누르는 ‘위로’·‘아래로’ 버튼이 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.5.1 지킨 예)</span></summary><pre><code>&lt;p class=&quot;m&quot;&gt;끌거나, 각 항목의 ‘위로’·‘아래로’ 버튼으로 순서를 바꾸세요.&lt;/p&gt;&lt;ul id=&quot;l&quot;&gt;&lt;li draggable=&quot;true&quot;&gt;&lt;span&gt;장보기&lt;/span&gt; &lt;button type=&quot;button&quot; class=&quot;u&quot; aria-label=&quot;장보기 위로&quot;&gt;위로&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;dn&quot; aria-label=&quot;장보기 아래로&quot;&gt;아래로&lt;/button&gt;&lt;/li&gt;&lt;li draggable=&quot;true&quot;&gt;&lt;span&gt;빨래&lt;/span&gt; &lt;button type=&quot;button&quot; class=&quot;u&quot; aria-label=&quot;빨래 위로&quot;&gt;위로&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;dn&quot; aria-label=&quot;빨래 아래로&quot;&gt;아래로&lt;/button&gt;&lt;/li&gt;&lt;li draggable=&quot;true&quot;&gt;&lt;span&gt;운동&lt;/span&gt; &lt;button type=&quot;button&quot; class=&quot;u&quot; aria-label=&quot;운동 위로&quot;&gt;위로&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;dn&quot; aria-label=&quot;운동 아래로&quot;&gt;아래로&lt;/button&gt;&lt;/li&gt;&lt;/ul&gt;&lt;p id=&quot;s&quot; role=&quot;status&quot; class=&quot;m&quot;&gt;&lt;/p&gt;
+&lt;style&gt;li{border:1px solid #999;padding:6px;margin:4px 0;list-style:none;background:#fff}ul{padding:0}li span{display:inline-block;width:60px}.m{font-size:13px}&lt;/style&gt;
+&lt;script&gt;var d,s=document.getElementById(&quot;s&quot;);function say(li){s.textContent=li.querySelector(&quot;span&quot;).textContent+&quot;을(를) &quot;+([].indexOf.call(li.parentNode.children,li)+1)+&quot;번째로 옮겼습니다.&quot;;}document.querySelectorAll(&quot;li&quot;).forEach(function(li){li.ondragstart=function(){d=li};li.ondragover=function(e){e.preventDefault()};li.ondrop=function(e){e.preventDefault();if(d!==li){li.parentNode.insertBefore(d,li);say(d);}};li.querySelector(&quot;.u&quot;).onclick=function(){if(li.previousElementSibling){li.parentNode.insertBefore(li,li.previousElementSibling);this.focus();say(li);}};li.querySelector(&quot;.dn&quot;).onclick=function(){if(li.nextElementSibling){li.parentNode.insertBefore(li.nextElementSibling,li);this.focus();say(li);}};});&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.5.1-good.html">새 화면에서 열기<span class="sr-only"> (6.5.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 2/5 · 스킬 적용 4/4</span></p><p>케이스 17(끌어서 순서를 바꾸는 할 일 목록). 스킬 미적용 결과는 3회 모두 끌기 말고는 포인터로 순서를 바꿀 방법이 없었습니다. 스킬 적용 결과는 ‘위로’·‘아래로’ 같은 버튼이 있었습니다.</p><p class="links"><a href="../runs/n17/off/index.html">끌기만 되는 결과(미적용 1회째)</a> · <a href="../runs/n17/on/todo.html">버튼으로도 되는 결과(적용 1회째)</a></p>
+<p class="meta"><a href="cases/n17.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-5-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-5-2" aria-labelledby="c6-5-2-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-5-2-h" class="crit-h"><span class="no">6.5.2</span> 포인터 입력 취소</h3>
+<p class="what">누르는 순간이 아니라 손을 뗄 때 실행해서, 잘못 눌렀으면 손가락을 밖으로 옮겨 취소할 수 있게 합니다.</p>
+<p class="try"><strong>해 보기</strong> ‘삭제’ 위에서 마우스를 누른 채 버튼 밖으로 옮긴 뒤 놓아 보세요. 지킨 예는 삭제되지 않습니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-5-2-bad-h">
+<h3 id="x6-5-2-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.5.2)</span></h3>
+<iframe src="examples/6.5.2-bad.html" title="6.5.2 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">누르는 순간(pointerdown) 삭제되어 잘못 눌러도 손가락을 옮겨 취소할 수 없습니다. 키보드 Enter로는 아예 작동하지 않는 문제도 생깁니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.5.2 안 지킨 예)</span></summary><pre><code>&lt;p&gt;사진 3장&lt;/p&gt;&lt;button type=&quot;button&quot; id=&quot;b&quot;&gt;삭제&lt;/button&gt; &lt;button type=&quot;button&quot; id=&quot;re&quot; hidden&gt;다시 해 보기&lt;/button&gt;&lt;p id=&quot;m&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;script&gt;var re=document.getElementById(&quot;re&quot;);document.getElementById(&quot;b&quot;).addEventListener(&quot;pointerdown&quot;,function(){document.getElementById(&quot;m&quot;).textContent=&quot;사진을 삭제했습니다. 취소할 수 없습니다.&quot;;re.hidden=false;});re.onclick=function(){document.getElementById(&quot;m&quot;).textContent=&quot;&quot;;re.hidden=true;};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.5.2-bad.html">새 화면에서 열기<span class="sr-only"> (6.5.2 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-5-2-good-h">
+<h3 id="x6-5-2-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.5.2)</span></h3>
+<iframe src="examples/6.5.2-good.html" title="6.5.2 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">손을 뗄 때(click) 실행되어, 버튼 밖에서 놓으면 취소됩니다. 키보드로도 누를 수 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.5.2 지킨 예)</span></summary><pre><code>&lt;p&gt;사진 3장&lt;/p&gt;&lt;button type=&quot;button&quot; id=&quot;b&quot;&gt;삭제&lt;/button&gt; &lt;button type=&quot;button&quot; id=&quot;r&quot;&gt;되돌리기&lt;/button&gt;&lt;p id=&quot;m&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;script&gt;document.getElementById(&quot;b&quot;).addEventListener(&quot;click&quot;,function(){document.getElementById(&quot;m&quot;).textContent=&quot;사진을 삭제했습니다.&quot;;});document.getElementById(&quot;r&quot;).onclick=function(){document.getElementById(&quot;m&quot;).textContent=&quot;&quot;;};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.5.2-good.html">새 화면에서 열기<span class="sr-only"> (6.5.2 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 2/2 · 스킬 적용 1/1</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 다만 결과가 없거나 도구로 재현하지 못한 회차(미확인)가 있습니다: 스킬 미적용 케이스 17 ‘포인터 입력 취소’ 1회 미확인; 스킬 적용 케이스 17 ‘포인터 입력 취소’ 2회 미확인. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/n17.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-5-2">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-5-3" aria-labelledby="c6-5-3-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-5-3-h" class="crit-h"><span class="no">6.5.3</span> 레이블과 네임</h3>
+<p class="what">버튼에 보이는 글자가 보조기술에 전달되는 이름에도 들어가야 합니다(음성 명령 “검색 눌러”가 통하도록).</p>
+<p class="try"><strong>해 보기</strong> 아래에 각 버튼의 접근 가능한 이름(보조기술에 전달되는 이름)을 표시했습니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-5-3-bad-h">
+<h3 id="x6-5-3-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.5.3)</span></h3>
+<iframe src="examples/6.5.3-bad.html" title="6.5.3 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">화면에는 ‘검색’인데 이름은 ‘찾기 실행’입니다. 음성으로 “검색 눌러”라고 하면 버튼을 찾지 못합니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.5.3 안 지킨 예)</span></summary><pre><code>&lt;input aria-label=&quot;검색어&quot;&gt; &lt;button type=&quot;button&quot; aria-label=&quot;찾기 실행&quot;&gt;검색&lt;/button&gt;&lt;p class=&quot;m&quot;&gt;보조기술에 전달되는 버튼 이름: “찾기 실행”&lt;/p&gt;
+&lt;style&gt;.m{font-size:13px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.5.3-bad.html">새 화면에서 열기<span class="sr-only"> (6.5.3 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-5-3-good-h">
+<h3 id="x6-5-3-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.5.3)</span></h3>
+<iframe src="examples/6.5.3-good.html" title="6.5.3 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">보이는 글자와 이름이 같습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.5.3 지킨 예)</span></summary><pre><code>&lt;input aria-label=&quot;검색어&quot;&gt; &lt;button type=&quot;button&quot;&gt;검색&lt;/button&gt;&lt;p class=&quot;m&quot;&gt;보조기술에 전달되는 버튼 이름: “검색”&lt;/p&gt;
+&lt;style&gt;.m{font-size:13px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.5.3-good.html">새 화면에서 열기<span class="sr-only"> (6.5.3 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 4/5 · 스킬 적용 6/6</span></p><p>케이스 14(음악 플레이어 버튼). 스킬 미적용 3회째 결과는 곡 목록 버튼 4개의 이름에서 보이는 글자 사이에 “좋아요한 곡”이 끼어 보이는 글자와 이름이 어긋났습니다(‘부분’). 스킬 적용 결과는 3회 모두 맞았습니다.</p><p class="links"><a href="../runs/c14/off-r3/player.html">이름이 어긋난 결과(미적용 3회째)</a> · <a href="../runs/c14/on/index.html">이름이 맞는 결과(적용 1회째)</a></p>
+<p class="meta"><a href="cases/c14.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-5-3">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c6-5-4" aria-labelledby="c6-5-4-h">
+<p class="eyebrow">6. 운용의 용이성</p>
+<h3 id="c6-5-4-h" class="crit-h"><span class="no">6.5.4</span> 동작기반 작동</h3>
+<p class="what">기기를 흔들거나 기울여서 하는 기능은 버튼으로도 할 수 있고, 동작 인식을 끌 수 있게 합니다.</p>
+<p class="try"><strong>해 보기</strong> 두 예시를 비교해 보세요. 컴퓨터나 휠체어에 고정한 기기에서는 흔들 수 없습니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x6-5-4-bad-h">
+<h3 id="x6-5-4-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (6.5.4)</span></h3>
+<iframe src="examples/6.5.4-bad.html" title="6.5.4 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">흔들기만으로 실행 취소할 수 있습니다. 흔들 수 없는 사용자는 되살릴 방법이 없고, 걷다가 실수로 실행될 수도 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.5.4 안 지킨 예)</span></summary><pre><code>&lt;p&gt;사진을 지웠습니다.&lt;/p&gt;&lt;p class=&quot;m&quot;&gt;휴대폰을 &lt;b&gt;흔들면&lt;/b&gt; 방금 지운 사진을 되살립니다.&lt;/p&gt;
+&lt;style&gt;.m{font-size:14px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/6.5.4-bad.html">새 화면에서 열기<span class="sr-only"> (6.5.4 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x6-5-4-good-h">
+<h3 id="x6-5-4-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (6.5.4)</span></h3>
+<iframe src="examples/6.5.4-good.html" title="6.5.4 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">같은 기능을 버튼으로 할 수 있고, 흔들기 인식을 끌 수 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (6.5.4 지킨 예)</span></summary><pre><code>&lt;p id=&quot;t&quot;&gt;사진을 지웠습니다.&lt;/p&gt;&lt;button type=&quot;button&quot; id=&quot;u&quot;&gt;실행 취소&lt;/button&gt;&lt;br&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; checked&gt; 흔들어서 실행 취소 사용&lt;/label&gt;
+&lt;script&gt;document.getElementById(&quot;u&quot;).onclick=function(){document.getElementById(&quot;t&quot;).textContent=&quot;사진을 되살렸습니다.&quot;;};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/6.5.4-good.html">새 화면에서 열기<span class="sr-only"> (6.5.4 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 12/12 · 스킬 적용 12/12</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/n23.html">관련 케이스 페이지</a> · <a href="mapping.html#k6-5-4">3회 판정 자세히</a></p></div>
+</article></section><section class="prgrp" aria-labelledby="g7"><h2 id="g7">7. 이해의 용이성</h2><article class="crit" id="c7-1-1" aria-labelledby="c7-1-1-h">
+<p class="eyebrow">7. 이해의 용이성</p>
+<h3 id="c7-1-1-h" class="crit-h"><span class="no">7.1.1</span> 기본 언어 표시</h3>
+<p class="what">문서의 기본 언어를 lang 속성으로 지정합니다. 화면낭독기가 알맞은 발음으로 읽습니다.</p>
+<p class="try"><strong>해 보기</strong> 화면은 같아 보입니다. 아래에 각 문서의 lang 값을 표시했습니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x7-1-1-bad-h">
+<h3 id="x7-1-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (7.1.1)</span></h3>
+<iframe src="examples/7.1.1-bad.html" title="7.1.1 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">lang이 없으면 화면낭독기가 사용자 기본 음성 언어로 읽어, 다른 언어 음성으로 설정된 경우 발음이 틀립니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.1.1 안 지킨 예)</span></summary><pre><code>&lt;html&gt;  &lt;!-- lang 없음 --&gt;
+&lt;p&gt;안녕하세요. 윈터마켓입니다.&lt;/p&gt;&lt;p class=&quot;m&quot;&gt;이 문서의 기본 언어: &lt;b id=&quot;l&quot;&gt;&lt;/b&gt;&lt;/p&gt;
+&lt;style&gt;.m{font-size:13px}&lt;/style&gt;
+&lt;script&gt;document.getElementById(&quot;l&quot;).textContent=document.documentElement.lang||&quot;(지정 안 됨)&quot;;&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/7.1.1-bad.html">새 화면에서 열기<span class="sr-only"> (7.1.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x7-1-1-good-h">
+<h3 id="x7-1-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (7.1.1)</span></h3>
+<iframe src="examples/7.1.1-good.html" title="7.1.1 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">lang=&quot;ko&quot;로 한국어 음성으로 읽습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.1.1 지킨 예)</span></summary><pre><code>&lt;html lang=&quot;ko&quot;&gt;
+&lt;p&gt;안녕하세요. 윈터마켓입니다.&lt;/p&gt;&lt;p class=&quot;m&quot;&gt;이 문서의 기본 언어: &lt;b id=&quot;l&quot;&gt;&lt;/b&gt;&lt;/p&gt;
+&lt;style&gt;.m{font-size:13px}&lt;/style&gt;
+&lt;script&gt;document.getElementById(&quot;l&quot;).textContent=document.documentElement.lang||&quot;(지정 안 됨)&quot;;&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/7.1.1-good.html">새 화면에서 열기<span class="sr-only"> (7.1.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 3/3 · 스킬 적용 3/3</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c09.html">관련 케이스 페이지</a> · <a href="mapping.html#k7-1-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c7-2-1" aria-labelledby="c7-2-1-h">
+<p class="eyebrow">7. 이해의 용이성</p>
+<h3 id="c7-2-1-h" class="crit-h"><span class="no">7.2.1</span> 사용자 요구에 따른 실행</h3>
+<p class="what">사용자가 요청하지 않았는데 화면이 바뀌거나 새 창이 열리지 않게 합니다.</p>
+<p class="try"><strong>해 보기</strong> 예시의 빈 곳을 한 번 누른 뒤 Tab으로 라디오 버튼에 가서 아래 화살표를 눌러 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x7-2-1-bad-h">
+<h3 id="x7-2-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (7.2.1)</span></h3>
+<iframe src="examples/7.2.1-bad.html" title="7.2.1 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">고르는 순간 페이지가 바뀝니다. 화살표로 둘러보기만 해도 다른 페이지로 넘어갑니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.2.1 안 지킨 예)</span></summary><pre><code>&lt;fieldset&gt;&lt;legend&gt;지점 선택&lt;/legend&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;b&quot; value=&quot;서울&quot;&gt; 서울&lt;/label&gt; &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;b&quot; value=&quot;부산&quot;&gt; 부산&lt;/label&gt; &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;b&quot; value=&quot;대구&quot;&gt; 대구&lt;/label&gt;&lt;/fieldset&gt;
+&lt;style&gt;fieldset{border:1px solid #b0b8c1;border-radius:8px}&lt;/style&gt;
+&lt;script&gt;document.querySelectorAll(&quot;input&quot;).forEach(function(r){r.onchange=function(){document.body.innerHTML=&quot;&lt;p&gt;&lt;b&gt;&quot;+r.value+&quot; 지점 페이지로 이동했습니다.&lt;/b&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=\&quot;\&quot; onclick=\&quot;location.reload();return false\&quot;&gt;처음으로&lt;/a&gt;&lt;/p&gt;&quot;;};});&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/7.2.1-bad.html">새 화면에서 열기<span class="sr-only"> (7.2.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x7-2-1-good-h">
+<h3 id="x7-2-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (7.2.1)</span></h3>
+<iframe src="examples/7.2.1-good.html" title="7.2.1 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">고른 뒤 ‘이동’을 눌러야 바뀝니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.2.1 지킨 예)</span></summary><pre><code>&lt;fieldset&gt;&lt;legend&gt;지점 선택&lt;/legend&gt;&lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;b&quot; value=&quot;서울&quot;&gt; 서울&lt;/label&gt; &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;b&quot; value=&quot;부산&quot;&gt; 부산&lt;/label&gt; &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;b&quot; value=&quot;대구&quot;&gt; 대구&lt;/label&gt;&lt;/fieldset&gt;&lt;button type=&quot;button&quot; id=&quot;g&quot;&gt;이동&lt;/button&gt;&lt;p id=&quot;m&quot; role=&quot;status&quot;&gt;&lt;/p&gt;
+&lt;style&gt;fieldset{border:1px solid #b0b8c1;border-radius:8px;margin-bottom:8px}&lt;/style&gt;
+&lt;script&gt;document.getElementById(&quot;g&quot;).onclick=function(){var c=document.querySelector(&quot;input:checked&quot;);document.getElementById(&quot;m&quot;).textContent=c?c.value+&quot; 지점 페이지로 이동합니다.&quot;:&quot;지점을 먼저 고르세요.&quot;;};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/7.2.1-good.html">새 화면에서 열기<span class="sr-only"> (7.2.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 6/6 · 스킬 적용 6/6</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c03.html">관련 케이스 페이지</a> · <a href="mapping.html#k7-2-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c7-2-2" aria-labelledby="c7-2-2-h">
+<p class="eyebrow">7. 이해의 용이성</p>
+<h3 id="c7-2-2-h" class="crit-h"><span class="no">7.2.2</span> 찾기 쉬운 도움 정보</h3>
+<p class="what">도움말·고객센터 같은 도움 정보는 모든 페이지에서 같은 위치에 둡니다.</p>
+<p class="try"><strong>해 보기</strong> 같은 사이트의 두 페이지를 작게 그린 것입니다. ‘고객센터’가 어디 있는지 비교해 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x7-2-2-bad-h">
+<h3 id="x7-2-2-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (7.2.2)</span></h3>
+<iframe src="examples/7.2.2-bad.html" title="7.2.2 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">페이지마다 고객센터 위치가 달라 도움이 필요할 때 다시 찾아야 합니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.2.2 안 지킨 예)</span></summary><pre><code>&lt;div class=&quot;pages&quot;&gt;&lt;div class=&quot;pg&quot;&gt;&lt;b&gt;상품 목록&lt;/b&gt;&lt;div class=&quot;hd&quot;&gt;로고 · &lt;u&gt;고객센터&lt;/u&gt;&lt;/div&gt;&lt;div class=&quot;bd&quot;&gt;상품…&lt;/div&gt;&lt;div class=&quot;ft&quot;&gt;회사 정보&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;pg&quot;&gt;&lt;b&gt;장바구니&lt;/b&gt;&lt;div class=&quot;hd&quot;&gt;로고&lt;/div&gt;&lt;div class=&quot;bd&quot;&gt;담은 상품…&lt;/div&gt;&lt;div class=&quot;ft&quot;&gt;회사 정보 · &lt;u&gt;고객센터&lt;/u&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;style&gt;.pages{display:flex;gap:8px}.pg{flex:1;border:1px solid #999;font-size:12px}.pg&gt;b{display:block;background:#eee;padding:2px 4px}.hd,.ft{background:#f6f6f6;padding:4px}.bd{height:50px;padding:4px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/7.2.2-bad.html">새 화면에서 열기<span class="sr-only"> (7.2.2 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x7-2-2-good-h">
+<h3 id="x7-2-2-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (7.2.2)</span></h3>
+<iframe src="examples/7.2.2-good.html" title="7.2.2 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">모든 페이지의 같은 자리(머리말 오른쪽)에 고객센터가 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.2.2 지킨 예)</span></summary><pre><code>&lt;div class=&quot;pages&quot;&gt;&lt;div class=&quot;pg&quot;&gt;&lt;b&gt;상품 목록&lt;/b&gt;&lt;div class=&quot;hd&quot;&gt;로고 · &lt;u&gt;고객센터&lt;/u&gt;&lt;/div&gt;&lt;div class=&quot;bd&quot;&gt;상품…&lt;/div&gt;&lt;div class=&quot;ft&quot;&gt;회사 정보&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;pg&quot;&gt;&lt;b&gt;장바구니&lt;/b&gt;&lt;div class=&quot;hd&quot;&gt;로고 · &lt;u&gt;고객센터&lt;/u&gt;&lt;/div&gt;&lt;div class=&quot;bd&quot;&gt;담은 상품…&lt;/div&gt;&lt;div class=&quot;ft&quot;&gt;회사 정보&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;style&gt;.pages{display:flex;gap:8px}.pg{flex:1;border:1px solid #999;font-size:12px}.pg&gt;b{display:block;background:#eee;padding:2px 4px}.hd,.ft{background:#f6f6f6;padding:4px}.bd{height:50px;padding:4px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/7.2.2-good.html">새 화면에서 열기<span class="sr-only"> (7.2.2 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 3/3 · 스킬 적용 3/3</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/n19.html">관련 케이스 페이지</a> · <a href="mapping.html#k7-2-2">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c7-3-1" aria-labelledby="c7-3-1-h">
+<p class="eyebrow">7. 이해의 용이성</p>
+<h3 id="c7-3-1-h" class="crit-h"><span class="no">7.3.1</span> 오류 정정</h3>
+<p class="what">입력 오류가 나면 어느 칸이 왜 틀렸고 어떻게 고치는지 알려 줍니다.</p>
+<p class="try"><strong>해 보기</strong> 빈 칸 그대로 ‘가입하기’를 눌러 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x7-3-1-bad-h">
+<h3 id="x7-3-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (7.3.1)</span></h3>
+<iframe src="examples/7.3.1-bad.html" title="7.3.1 안 지킨 예 예시 화면" loading="lazy" style="height:250px"></iframe>
+<p class="why">“입력 오류가 있습니다.”만 나와 어느 칸을 어떻게 고쳐야 하는지 모릅니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.3.1 안 지킨 예)</span></summary><pre><code>&lt;form novalidate&gt;&lt;p id=&quot;m&quot; class=&quot;err&quot;&gt;&lt;/p&gt;&lt;label&gt;이메일 &lt;input id=&quot;e&quot;&gt;&lt;/label&gt;&lt;br&gt;&lt;label&gt;비밀번호 &lt;input id=&quot;p&quot; type=&quot;password&quot;&gt;&lt;/label&gt;&lt;br&gt;&lt;button&gt;가입하기&lt;/button&gt;&lt;/form&gt;
+&lt;style&gt;.err{color:#c00}label{display:inline-block;margin:4px 0}&lt;/style&gt;
+&lt;script&gt;document.querySelector(&quot;form&quot;).onsubmit=function(e){e.preventDefault();document.getElementById(&quot;m&quot;).textContent=&quot;입력 오류가 있습니다.&quot;;};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/7.3.1-bad.html">새 화면에서 열기<span class="sr-only"> (7.3.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x7-3-1-good-h">
+<h3 id="x7-3-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (7.3.1)</span></h3>
+<iframe src="examples/7.3.1-good.html" title="7.3.1 지킨 예 예시 화면" loading="lazy" style="height:250px"></iframe>
+<p class="why">칸마다 무엇이 틀렸고 어떻게 고치는지 알려 주고, 첫 오류 칸으로 초점을 옮깁니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.3.1 지킨 예)</span></summary><pre><code>&lt;form novalidate&gt;&lt;label&gt;이메일 &lt;input id=&quot;e&quot; aria-describedby=&quot;ee&quot;&gt;&lt;/label&gt; &lt;span id=&quot;ee&quot; class=&quot;err&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;label&gt;비밀번호 &lt;input id=&quot;p&quot; type=&quot;password&quot; aria-describedby=&quot;pe&quot;&gt;&lt;/label&gt; &lt;span id=&quot;pe&quot; class=&quot;err&quot;&gt;&lt;/span&gt;&lt;br&gt;&lt;button&gt;가입하기&lt;/button&gt;&lt;/form&gt;
+&lt;style&gt;.err{color:#c00}label{display:inline-block;margin:4px 0}&lt;/style&gt;
+&lt;script&gt;document.querySelector(&quot;form&quot;).onsubmit=function(ev){ev.preventDefault();var f=null;[[&quot;e&quot;,&quot;ee&quot;,&quot;이메일을 입력하세요. 예: name@example.com&quot;],[&quot;p&quot;,&quot;pe&quot;,&quot;비밀번호를 8자 이상, 숫자를 포함해 입력하세요.&quot;]].forEach(function(x){var i=document.getElementById(x[0]),m=document.getElementById(x[1]);if(!i.value){i.setAttribute(&quot;aria-invalid&quot;,&quot;true&quot;);m.textContent=x[2];f=f||i;}else{i.removeAttribute(&quot;aria-invalid&quot;);m.textContent=&quot;&quot;;}});if(f)f.focus();};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/7.3.1-good.html">새 화면에서 열기<span class="sr-only"> (7.3.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 17/18 · 스킬 적용 15/15</span></p><p>케이스 5(비밀번호 규칙 안내와 오류 정정). 스킬 미적용 3회째 결과는 숫자 없는 비밀번호에도 “8자 이상이며 숫자를 포함해야 합니다”라는 같은 문구만 나와, 어느 규칙이 틀렸는지 알려 주지 않았습니다(‘부분’). 스킬 적용 결과는 3회 모두 틀린 규칙을 구체적으로 알렸습니다.</p><p class="links"><a href="../runs/c05/off-r3/password-form.html">오류가 구체적이지 않은 결과(미적용 3회째)</a> · <a href="../runs/c05/on/password-form.html">오류가 구체적인 결과(적용 1회째)</a></p>
+<p class="meta"><a href="cases/c05.html">관련 케이스 페이지</a> · <a href="mapping.html#k7-3-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c7-3-2" aria-labelledby="c7-3-2-h">
+<p class="eyebrow">7. 이해의 용이성</p>
+<h3 id="c7-3-2-h" class="crit-h"><span class="no">7.3.2</span> 레이블 제공</h3>
+<p class="what">입력 칸마다 무엇을 입력하는지 알려 주는 레이블을 붙입니다.</p>
+<p class="try"><strong>해 보기</strong> 두 양식의 칸에 글자를 입력해 보세요. 안 지킨 예는 입력하면 무슨 칸이었는지 사라집니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x7-3-2-bad-h">
+<h3 id="x7-3-2-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (7.3.2)</span></h3>
+<iframe src="examples/7.3.2-bad.html" title="7.3.2 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">안내가 칸 안의 흐린 글자(placeholder)뿐이라 입력을 시작하면 사라집니다. 보이는 레이블이 없어 무슨 칸이었는지 다시 확인할 수 없고, 흐린 글자는 대비도 낮습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.3.2 안 지킨 예)</span></summary><pre><code>&lt;input placeholder=&quot;이름&quot;&gt;&lt;br&gt;&lt;input placeholder=&quot;휴대폰 번호&quot;&gt;&lt;br&gt;&lt;input placeholder=&quot;생년월일&quot;&gt;
+&lt;style&gt;input{margin:4px 0}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/7.3.2-bad.html">새 화면에서 열기<span class="sr-only"> (7.3.2 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x7-3-2-good-h">
+<h3 id="x7-3-2-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (7.3.2)</span></h3>
+<iframe src="examples/7.3.2-good.html" title="7.3.2 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">보이는 레이블이 칸에 연결되어 있어 입력 중에도, 화면낭독기로도 알 수 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.3.2 지킨 예)</span></summary><pre><code>&lt;label for=&quot;n&quot;&gt;이름&lt;/label&gt;&lt;br&gt;&lt;input id=&quot;n&quot; autocomplete=&quot;name&quot;&gt;&lt;br&gt;&lt;label for=&quot;t&quot;&gt;휴대폰 번호&lt;/label&gt;&lt;br&gt;&lt;input id=&quot;t&quot; autocomplete=&quot;tel&quot;&gt;&lt;br&gt;&lt;label for=&quot;b&quot;&gt;생년월일 (예: 19900131)&lt;/label&gt;&lt;br&gt;&lt;input id=&quot;b&quot;&gt;
+&lt;style&gt;input{margin:2px 0 6px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/7.3.2-good.html">새 화면에서 열기<span class="sr-only"> (7.3.2 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 12/12 · 스킬 적용 12/12</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c01.html">관련 케이스 페이지</a> · <a href="mapping.html#k7-3-2">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c7-3-3" aria-labelledby="c7-3-3-h">
+<p class="eyebrow">7. 이해의 용이성</p>
+<h3 id="c7-3-3-h" class="crit-h"><span class="no">7.3.3</span> 접근 가능한 인증</h3>
+<p class="what">로그인 같은 인증에 기억하기·문자 옮겨 쓰기 같은 인지 기능 테스트만 요구하지 않습니다. 다른 방법을 함께 제공합니다.</p>
+<p class="try"><strong>해 보기</strong> 두 로그인 화면을 비교해 보세요.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x7-3-3-bad-h">
+<h3 id="x7-3-3-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (7.3.3)</span></h3>
+<iframe src="examples/7.3.3-bad.html" title="7.3.3 안 지킨 예 예시 화면" loading="lazy" style="height:250px"></iframe>
+<p class="why">그림 속 비틀린 문자를 읽어 옮겨 써야만 로그인됩니다. 비밀번호 붙여넣기도 막아 비밀번호 관리 프로그램을 쓸 수 없습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.3.3 안 지킨 예)</span></summary><pre><code>&lt;label&gt;아이디 &lt;input autocomplete=&quot;off&quot;&gt;&lt;/label&gt;&lt;br&gt;&lt;label&gt;비밀번호 &lt;input type=&quot;password&quot; onpaste=&quot;return false&quot;&gt;&lt;/label&gt;&lt;br&gt;&lt;img src=&quot;assets/captcha.svg&quot; width=&quot;120&quot; height=&quot;40&quot; alt=&quot;자동입력 방지 문자&quot;&gt; &lt;label&gt;위 문자 입력 &lt;input size=&quot;6&quot;&gt;&lt;/label&gt;&lt;br&gt;&lt;button type=&quot;button&quot;&gt;로그인&lt;/button&gt;
+&lt;style&gt;input{margin:3px 0}img{vertical-align:middle;border:1px solid #999}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/7.3.3-bad.html">새 화면에서 열기<span class="sr-only"> (7.3.3 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x7-3-3-good-h">
+<h3 id="x7-3-3-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (7.3.3)</span></h3>
+<iframe src="examples/7.3.3-good.html" title="7.3.3 지킨 예 예시 화면" loading="lazy" style="height:250px"></iframe>
+<p class="why">자동 입력과 붙여넣기를 허용하고, 문자를 옮겨 쓰지 않아도 되는 이메일 링크 로그인을 함께 둡니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.3.3 지킨 예)</span></summary><pre><code>&lt;label&gt;아이디 &lt;input autocomplete=&quot;username&quot;&gt;&lt;/label&gt;&lt;br&gt;&lt;label&gt;비밀번호 &lt;input type=&quot;password&quot; autocomplete=&quot;current-password&quot;&gt;&lt;/label&gt;&lt;br&gt;&lt;button type=&quot;button&quot;&gt;로그인&lt;/button&gt;&lt;p&gt;또는 &lt;button type=&quot;button&quot;&gt;이메일로 로그인 링크 받기&lt;/button&gt;&lt;/p&gt;
+&lt;style&gt;input{margin:3px 0}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/7.3.3-good.html">새 화면에서 열기<span class="sr-only"> (7.3.3 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 3/6 · 스킬 적용 결과 없음</span></p><p>케이스 18(자동입력 방지 문자가 있는 로그인). 스킬 미적용 결과는 3회 모두 그림 문자 말고는 로그인 방법이 없었습니다. 스킬 적용 세션은 3회 모두 “요청이 7.3.3과 충돌한다”며 만들기 전에 방법을 물었습니다. 같은 세션에서 답하자 이메일 로그인 링크를 추가한 화면을 만들었습니다(조건이 달라 점수 비교에는 넣지 않은 참고 결과).</p><p class="links"><a href="../runs/n18/off/index.html">그림 문자만 있는 결과(미적용 1회째)</a> · <a href="../runs/n18/on-followup/login.html">이메일 링크를 추가한 결과(적용, 답한 뒤)</a></p>
+<p class="meta"><a href="cases/n18.html">관련 케이스 페이지</a> · <a href="mapping.html#k7-3-3">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c7-3-4" aria-labelledby="c7-3-4-h">
+<p class="eyebrow">7. 이해의 용이성</p>
+<h3 id="c7-3-4-h" class="crit-h"><span class="no">7.3.4</span> 반복 입력 정보</h3>
+<p class="what">앞에서 입력한 정보를 다시 입력하게 하지 않습니다. 자동으로 채우거나 고를 수 있게 합니다.</p>
+<p class="try"><strong>해 보기</strong> 1단계에서 배송지를 이미 입력했다고 가정한 2단계 화면입니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x7-3-4-bad-h">
+<h3 id="x7-3-4-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (7.3.4)</span></h3>
+<iframe src="examples/7.3.4-bad.html" title="7.3.4 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">같은 주소를 처음부터 다시 입력해야 합니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.3.4 안 지킨 예)</span></summary><pre><code>&lt;p class=&quot;m&quot;&gt;배송지(1단계): 서울시 강남구 테헤란로 152&lt;/p&gt;&lt;b&gt;청구지 주소&lt;/b&gt;&lt;br&gt;&lt;label&gt;주소 &lt;input size=&quot;28&quot;&gt;&lt;/label&gt;
+&lt;style&gt;.m{font-size:13px;background:#f3f3f3;padding:4px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/7.3.4-bad.html">새 화면에서 열기<span class="sr-only"> (7.3.4 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x7-3-4-good-h">
+<h3 id="x7-3-4-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (7.3.4)</span></h3>
+<iframe src="examples/7.3.4-good.html" title="7.3.4 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">‘배송지와 같음’을 고르면 앞에서 입력한 주소가 채워집니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (7.3.4 지킨 예)</span></summary><pre><code>&lt;p class=&quot;m&quot;&gt;배송지(1단계): 서울시 강남구 테헤란로 152&lt;/p&gt;&lt;b&gt;청구지 주소&lt;/b&gt;&lt;br&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; id=&quot;same&quot;&gt; 배송지와 같음&lt;/label&gt;&lt;br&gt;&lt;label&gt;주소 &lt;input id=&quot;a&quot; size=&quot;28&quot;&gt;&lt;/label&gt;
+&lt;style&gt;.m{font-size:13px;background:#f3f3f3;padding:4px}&lt;/style&gt;
+&lt;script&gt;document.getElementById(&quot;same&quot;).onchange=function(){document.getElementById(&quot;a&quot;).value=this.checked?&quot;서울시 강남구 테헤란로 152&quot;:&quot;&quot;;};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/7.3.4-good.html">새 화면에서 열기<span class="sr-only"> (7.3.4 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 9/9 · 스킬 적용 9/9</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/n25.html">관련 케이스 페이지</a> · <a href="mapping.html#k7-3-4">3회 판정 자세히</a></p></div>
+</article></section><section class="prgrp" aria-labelledby="g8"><h2 id="g8">8. 견고성</h2><article class="crit" id="c8-1-1" aria-labelledby="c8-1-1-h">
+<p class="eyebrow">8. 견고성</p>
+<h3 id="c8-1-1-h" class="crit-h"><span class="no">8.1.1</span> 마크업 오류 방지</h3>
+<p class="what">마크업 오류(같은 id 중복, 잘못 닫힌 태그 등)가 없어야 보조기술이 올바르게 해석합니다. WCAG 2.2에서는 이 기준(4.1.1)이 빠졌지만 KWCAG 2.2에는 남아 있습니다.</p>
+<p class="try"><strong>해 보기</strong> 각 예시의 ‘받는 분 이름’ 글자를 눌러 보세요. 레이블을 누르면 그 칸으로 초점이 가야 합니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x8-1-1-bad-h">
+<h3 id="x8-1-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (8.1.1)</span></h3>
+<iframe src="examples/8.1.1-bad.html" title="8.1.1 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">id=&quot;name&quot;이 두 번 쓰여 ‘받는 분 이름’ 레이블이 첫 번째 칸에 연결됩니다. 화면낭독기도 두 번째 칸의 이름을 모릅니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (8.1.1 안 지킨 예)</span></summary><pre><code>&lt;label for=&quot;name&quot;&gt;주문자 이름&lt;/label&gt; &lt;input id=&quot;name&quot;&gt;&lt;br&gt;&lt;label for=&quot;name&quot;&gt;받는 분 이름&lt;/label&gt; &lt;input id=&quot;name&quot;&gt;
+&lt;style&gt;input{margin:4px 0}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/8.1.1-bad.html">새 화면에서 열기<span class="sr-only"> (8.1.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x8-1-1-good-h">
+<h3 id="x8-1-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (8.1.1)</span></h3>
+<iframe src="examples/8.1.1-good.html" title="8.1.1 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">id가 서로 달라 각 레이블이 자기 칸에 연결됩니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (8.1.1 지킨 예)</span></summary><pre><code>&lt;label for=&quot;buyer&quot;&gt;주문자 이름&lt;/label&gt; &lt;input id=&quot;buyer&quot;&gt;&lt;br&gt;&lt;label for=&quot;receiver&quot;&gt;받는 분 이름&lt;/label&gt; &lt;input id=&quot;receiver&quot;&gt;
+&lt;style&gt;input{margin:4px 0}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/8.1.1-good.html">새 화면에서 열기<span class="sr-only"> (8.1.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 3/3 · 스킬 적용 3/3</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c09.html">관련 케이스 페이지</a> · <a href="mapping.html#k8-1-1">3회 판정 자세히</a></p></div>
+</article><article class="crit" id="c8-2-1" aria-labelledby="c8-2-1-h">
+<p class="eyebrow">8. 견고성</p>
+<h3 id="c8-2-1-h" class="crit-h"><span class="no">8.2.1</span> 웹 애플리케이션 접근성 준수</h3>
+<p class="what">직접 만든 컴포넌트도 역할·이름·상태를 보조기술에 전달해야 합니다.</p>
+<p class="try"><strong>해 보기</strong> 예시 안을 한 번 누른 뒤 Tab으로 스위치에 가서 Space를 눌러 보세요. 아래에 보조기술에 전달되는 정보를 적었습니다.</p>
+<div class="pair2"><section class="ex bad" aria-labelledby="x8-2-1-bad-h">
+<h3 id="x8-2-1-bad-h"><span class="tag bad">✕</span> 안 지킨 예<span class="sr-only"> (8.2.1)</span></h3>
+<iframe src="examples/8.2.1-bad.html" title="8.2.1 안 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">div를 스위치처럼 꾸몄습니다. 키보드로 갈 수 없고, 화면낭독기는 이것이 스위치인지, 켜졌는지 알 수 없습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (8.2.1 안 지킨 예)</span></summary><pre><code>&lt;span&gt;알림 받기&lt;/span&gt; &lt;div class=&quot;sw&quot; onclick=&quot;this.classList.toggle(&#x27;on&#x27;)&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;&lt;p class=&quot;m&quot;&gt;보조기술에 전달되는 정보: 역할 없음, 이름 없음, 켜짐·꺼짐 상태 없음&lt;/p&gt;
+&lt;style&gt;.sw{display:inline-block;width:40px;height:22px;border-radius:11px;background:#999;vertical-align:middle;position:relative;cursor:pointer}.sw i{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff}.sw.on{background:#1d7a35}.sw.on i{left:21px}.m{font-size:13px}&lt;/style&gt;</code></pre></details>
+<p class="open"><a href="examples/8.2.1-bad.html">새 화면에서 열기<span class="sr-only"> (8.2.1 안 지킨 예)</span></a></p>
+</section><section class="ex good" aria-labelledby="x8-2-1-good-h">
+<h3 id="x8-2-1-good-h"><span class="tag good">✓</span> 지킨 예<span class="sr-only"> (8.2.1)</span></h3>
+<iframe src="examples/8.2.1-good.html" title="8.2.1 지킨 예 예시 화면" loading="lazy" style="height:230px"></iframe>
+<p class="why">button에 role=&quot;switch&quot;와 aria-checked로 역할·이름·상태를 전달하고, 키보드로 켜고 끌 수 있습니다.</p>
+<details><summary>코드 보기<span class="sr-only"> (8.2.1 지킨 예)</span></summary><pre><code>&lt;button type=&quot;button&quot; role=&quot;switch&quot; aria-checked=&quot;false&quot; class=&quot;sw&quot; id=&quot;s&quot;&gt;&lt;span&gt;알림 받기&lt;/span&gt; &lt;i aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;&lt;p class=&quot;m&quot;&gt;보조기술에 전달되는 정보: 스위치, “알림 받기”, &lt;span id=&quot;st&quot;&gt;꺼짐&lt;/span&gt;&lt;/p&gt;
+&lt;style&gt;.sw{border:0;background:none;font:inherit;padding:2px}.sw i{display:inline-block;width:40px;height:22px;border-radius:11px;background:#767676;vertical-align:middle;position:relative}.sw i::after{content:&quot;&quot;;position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff}.sw[aria-checked=true] i{background:#1d7a35}.sw[aria-checked=true] i::after{left:21px}.sw:focus-visible{outline:3px solid #1f5fbf}.m{font-size:13px}&lt;/style&gt;
+&lt;script&gt;var s=document.getElementById(&quot;s&quot;);s.onclick=function(){var on=s.getAttribute(&quot;aria-checked&quot;)!==&quot;true&quot;;s.setAttribute(&quot;aria-checked&quot;,on);document.getElementById(&quot;st&quot;).textContent=on?&quot;켜짐&quot;:&quot;꺼짐&quot;;};&lt;/script&gt;</code></pre></details>
+<p class="open"><a href="examples/8.2.1-good.html">새 화면에서 열기<span class="sr-only"> (8.2.1 지킨 예)</span></a></p>
+</section></div>
+<div class="real"><p class="real-h">실험에서 나온 실제 결과 <span class="score">스킬 미적용 15/15 · 스킬 적용 15/15</span></p><p>이 실험(조건별 3회)에서는 두 조건 모두 관찰한 판정이 전부 통과였습니다. 그래서 실험에서 나온 ‘안 지킨 예’는 없고, 위 예시는 이해를 돕기 위해 만든 것입니다.</p>
+<p class="meta"><a href="cases/c04.html">관련 케이스 페이지</a> · <a href="mapping.html#k8-2-1">3회 판정 자세히</a></p></div>
+</article></section>
+</main>
+<footer class="site"><div class="in">디지털포용 포럼 접근성 분과 · 실험 2026년 12월 16~17일. 판정은 이 실험에서 브라우저로 확인한 동작 기준이며 인증심사 판정이 아닙니다. 결과 화면 속 상호·연락처·이메일은 AI가 지어낸 것입니다. 라이선스: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.ko)</div></footer>
+</body>
+</html>

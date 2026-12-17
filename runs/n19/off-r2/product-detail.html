@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>베이직 코튼 티셔츠 - 데일리마켓</title>
+  <style>
+    :root { --brand:#1f5eff; --ink:#1b1d22; --muted:#5b6170; --line:#e3e6ec; --bg:#f6f7f9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+    a { color:inherit; }
+    .skip { position:absolute; left:-9999px; }
+    .skip:focus { left:1rem; top:1rem; background:#fff; padding:.5rem 1rem; z-index:10; }
+    header.site { background:#fff; border-bottom:1px solid var(--line); }
+    .bar { max-width:1100px; margin:0 auto; padding:1rem; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+    .logo { font-weight:800; font-size:1.25rem; text-decoration:none; color:var(--brand); }
+    nav.util { margin-left:auto; display:flex; gap:1rem; }
+    nav.util a { text-decoration:none; font-size:.95rem; }
+    nav.util a.cs { font-weight:700; color:var(--brand); }
+    main { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 3rem; }
+    .crumb ol { list-style:none; padding:0; margin:0 0 1rem; display:flex; gap:.5rem; color:var(--muted); font-size:.9rem; }
+    .crumb li + li::before { content:"›"; margin-right:.5rem; }
+    .product { display:grid; grid-template-columns:1fr 1fr; gap:2rem; background:#fff; border:1px solid var(--line); border-radius:12px; padding:1.5rem; }
+    @media (max-width:760px) { .product { grid-template-columns:1fr; } }
+    .photo { aspect-ratio:1; display:grid; place-items:center; font-size:8rem; background:#eef1f6; border-radius:8px; }
+    h1 { font-size:1.6rem; margin:0 0 .5rem; }
+    .price { font-size:1.5rem; font-weight:800; margin:.25rem 0 1rem; }
+    .sale { color:#d23c3c; margin-right:.4rem; }
+    .orig { color:var(--muted); text-decoration:line-through; font-size:1rem; margin-left:.4rem; font-weight:400; }
+    fieldset { border:0; padding:0; margin:0 0 1rem; }
+    legend { font-weight:700; margin-bottom:.5rem; }
+    .opts { display:flex; gap:.5rem; flex-wrap:wrap; }
+    .opts label { border:1px solid var(--line); border-radius:8px; padding:.4rem .9rem; cursor:pointer; }
+    .opts input { margin-right:.3rem; }
+    .qty { display:flex; align-items:center; gap:.5rem; margin-bottom:1.25rem; }
+    .qty input { width:4rem; padding:.4rem; font-size:1rem; }
+    .actions { display:flex; gap:.75rem; flex-wrap:wrap; }
+    .btn { padding:.85rem 1.4rem; font-size:1rem; font-weight:700; border-radius:8px; border:1px solid var(--brand); cursor:pointer; text-decoration:none; display:inline-block; }
+    .btn.primary { background:var(--brand); color:#fff; }
+    .btn.ghost { background:#fff; color:var(--brand); }
+    .status { min-height:1.5rem; margin-top:.75rem; color:#16794a; font-weight:600; }
+    .inquiry { margin-top:1.5rem; padding:1rem; background:#f1f5ff; border-radius:8px; }
+    .inquiry h2 { font-size:1rem; margin:0 0 .35rem; }
+    .inquiry p { margin:0; }
+    .inquiry a { color:var(--brand); font-weight:700; }
+    .desc { margin-top:1.5rem; background:#fff; border:1px solid var(--line); border-radius:12px; padding:1.5rem; }
+    .desc h2 { font-size:1.2rem; margin-top:0; }
+    table { border-collapse:collapse; width:100%; }
+    th, td { border-bottom:1px solid var(--line); padding:.6rem; text-align:left; }
+    th { width:30%; color:var(--muted); font-weight:600; }
+    footer.site { background:#1b1d22; color:#d7dae1; }
+    footer .inner { max-width:1100px; margin:0 auto; padding:2rem 1rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; }
+    footer h2 { color:#fff; font-size:1.1rem; margin:0 0 .75rem; }
+    footer dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:.35rem 1rem; }
+    footer dt { color:#9aa0ad; }
+    footer dd { margin:0; }
+    footer a { color:#fff; }
+    .tel { font-size:1.4rem; font-weight:800; color:#fff; text-decoration:none; }
+    :focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문 바로가기</a>
+
+  <header class="site">
+    <div class="bar">
+      <a class="logo" href="products.html">데일리마켓</a>
+      <nav class="util" aria-label="이용 메뉴">
+        <a href="products.html">전체 상품</a>
+        <a href="cart.html">장바구니 (2)</a>
+        <a class="cs" href="#customer-service">고객센터</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <nav class="crumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="products.html">전체 상품</a></li>
+        <li aria-current="page">베이직 코튼 티셔츠</li>
+      </ol>
+    </nav>
+
+    <section class="product" aria-labelledby="p-name">
+      <div class="photo" role="img" aria-label="흰색 반팔 티셔츠">👕</div>
+      <div>
+        <h1 id="p-name">베이직 코튼 티셔츠</h1>
+        <p>부드러운 면 100% 원단의 데일리 반팔 티셔츠</p>
+        <p class="price"><span class="sale">20%</span>15,920원<span class="orig"><span class="visually-hidden">정가 </span>19,900원</span></p>
+
+        <form id="buy-form">
+          <fieldset>
+            <legend>사이즈</legend>
+            <div class="opts">
+              <label><input type="radio" name="size" value="S">S</label>
+              <label><input type="radio" name="size" value="M" checked>M</label>
+              <label><input type="radio" name="size" value="L">L</label>
+              <label><input type="radio" name="size" value="XL">XL</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>색상</legend>
+            <div class="opts">
+              <label><input type="radio" name="color" value="화이트" checked>화이트</label>
+              <label><input type="radio" name="color" value="블랙">블랙</label>
+              <label><input type="radio" name="color" value="네이비">네이비</label>
+            </div>
+          </fieldset>
+          <div class="qty">
+            <label for="qty">수량</label>
+            <input id="qty" name="qty" type="number" min="1" max="10" value="1">
+          </div>
+          <div class="actions">
+            <button class="btn primary" type="submit">장바구니 담기</button>
+            <a class="btn ghost" href="cart.html">장바구니 보기</a>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="inquiry" aria-labelledby="inq-title">
+          <h2 id="inq-title">이 상품에 대해 궁금한 점이 있으신가요?</h2>
+          <p>사이즈·재고·배송 문의는 <a href="#customer-service">고객센터 연락처</a>를 확인하거나
+            <a href="tel:1234-5678">1234-5678</a>로 전화해 주세요.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="desc" aria-labelledby="d-title">
+      <h2 id="d-title">상품 정보</h2>
+      <table>
+        <tbody>
+          <tr><th scope="row">소재</th><td>면 100%</td></tr>
+          <tr><th scope="row">제조국</th><td>대한민국</td></tr>
+          <tr><th scope="row">세탁 방법</th><td>30℃ 이하 물세탁, 건조기 사용 금지</td></tr>
+          <tr><th scope="row">배송</th><td>결제 후 1~3일 이내 출고, 3만 원 이상 무료배송</td></tr>
+          <tr><th scope="row">교환·반품</th><td>수령 후 7일 이내 고객센터로 신청</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="inner">
+      <section id="customer-service" aria-labelledby="cs-title" tabindex="-1">
+        <h2 id="cs-title">고객센터</h2>
+        <p><a class="tel" href="tel:1234-5678">1234-5678</a></p>
+        <dl>
+          <dt>운영시간</dt><dd>평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00)</dd>
+          <dt>휴무</dt><dd>주말 및 공휴일</dd>
+        </dl>
+      </section>
+      <section aria-labelledby="cs-other">
+        <h2 id="cs-other">다른 문의 방법</h2>
+        <dl>
+          <dt>이메일</dt><dd><a href="mailto:help@example.com">help@example.com</a></dd>
+          <dt>1:1 문의</dt><dd><a href="#">1:1 문의 남기기</a> (24시간 접수)</dd>
+          <dt>채팅 상담</dt><dd><a href="#">채팅 상담 시작</a> (평일 09:00 ~ 18:00)</dd>
+        </dl>
+      </section>
+    </div>
+  </footer>
+
+  <style>.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}</style>
+  <script>
+    document.getElementById('buy-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      var size = f.size.value, color = f.color.value, qty = f.qty.value;
+      document.getElementById('status').textContent =
+        '장바구니에 담았습니다: ' + color + ' / ' + size + ' / ' + qty + '개';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" width="360" height="400" font-family="'IBM Plex Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif">
+  <rect width="360" height="400" fill="#FFFFFF"/>
+  <rect x="40" y="24" width="280" height="356" rx="12" fill="#0F6E74"/>
+  <rect x="40" y="24" width="280" height="44" rx="12" fill="#0A4C50"/>
+  <rect x="40" y="56" width="280" height="12" fill="#0A4C50"/>
+  <text x="180" y="53" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">도서 반납함</text>
+  <!-- slot 1: books -->
+  <rect x="64" y="96" width="140" height="24" rx="12" fill="#06363A"/>
+  <rect x="64" y="134" width="140" height="34" rx="4" fill="#FFFFFF"/>
+  <text x="134" y="157" font-size="17" font-weight="700" fill="#0A4C50" text-anchor="middle">도서</text>
+  <!-- slot 2: discs -->
+  <rect x="226" y="100" width="70" height="16" rx="8" fill="#06363A"/>
+  <rect x="222" y="134" width="78" height="34" rx="4" fill="#FFFFFF"/>
+  <text x="261" y="157" font-size="15" font-weight="700" fill="#0A4C50" text-anchor="middle">CD·DVD</text>
+  <!-- door -->
+  <rect x="64" y="200" width="232" height="150" rx="6" fill="#138087"/>
+  <rect x="172" y="268" width="16" height="6" rx="3" fill="#FFFFFF"/>
+  <text x="180" y="236" font-size="14" fill="#FFFFFF" text-anchor="middle">직원 전용 수거문</text>
+</svg>

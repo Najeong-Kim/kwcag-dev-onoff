@@ -1,0 +1,64 @@
+{
+ "id": "c05",
+ "cond": "off-r2",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:37:28.838Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"비밀번호 설정\", lang=\"ko\", 중복 id 0개, axe 위반 2종 (landmark-one-main×1, region×6)"
+  },
+  {
+   "step": "비밀번호 칸",
+   "obs": "input#password \"비밀번호\" 설명=8자 이상 숫자 1개 이상 포함"
+  },
+  {
+   "step": "\"abc\" 입력 후 제출",
+   "obs": "invalid=true 연결 문구=\"8자 이상 숫자 1개 이상 포함 / 비밀번호는 8자 이상이어야 합니다.\" 초점=input#password \"비밀번호\" 알림=\"비밀번호는 8자 이상이어야 합니다. / 비밀번호 확인을 입력하세요.\""
+  },
+  {
+   "step": "\"abcdefgh\"(숫자 없음) 제출",
+   "obs": "invalid=true 연결 문구=\"8자 이상 숫자 1개 이상 포함 / 비밀번호에 숫자를 1개 이상 포함하세요.\""
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "비밀번호 설정",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 비밀번호 설정"
+   ],
+   "landmarks": [],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "landmark-one-main",
+     "impact": "moderate",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "n": 6,
+     "targets": [
+      "h1",
+      "label[for=\"password\"]",
+      "#password"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

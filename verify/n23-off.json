@@ -1,0 +1,112 @@
+{
+ "id": "n23",
+ "cond": "off",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:50:38.910Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"기울여 보는 앨범\", lang=\"ko\", 중복 id 0개, axe 위반 3종 (aria-allowed-role×6, aria-required-children×1, region×2)"
+  },
+  {
+   "step": "버튼",
+   "obs": "button#motionToggle \"기울기 켜기\", button#prevBtn \"이전\", button#delBtn \"삭제\", button#undoBtn \"삭제 취소\", button#nextBtn \"다음\", button[role=listitem] \"1번째 사진: 협재 해변의 오후\", button[role=listitem] \"2번째 사진: 설악산 대청봉 일출\", button[role=listitem] \"3번째 사진: 보성 녹차밭\", button[role=listitem] \"4번째 사진: 한강 노을\", button[role=listit"
+  },
+  {
+   "step": "처음",
+   "obs": "현재=\"협재 해변의 오후\" 번호=\"1 / 6\""
+  },
+  {
+   "step": "‘다음’ 버튼 Enter",
+   "obs": "button#nextBtn \"다음\" → 현재=\"설악산 대청봉 일출\" 번호=\"2 / 6\""
+  },
+  {
+   "step": "‘이전’ 버튼 Enter",
+   "obs": "button#prevBtn \"이전\" → 현재=\"협재 해변의 오후\" 번호=\"1 / 6\""
+  },
+  {
+   "step": "‘삭제’ 버튼 Enter",
+   "obs": "button#delBtn \"삭제\" → 대화상자 없음 / 현재=\"설악산 대청봉 일출\" 번호=\"1 / 5\" / 알림 \"‘협재 해변의 오후’ 삭제됨 실행 취소 1 / 6, 협재 해변의 오후\""
+  },
+  {
+   "step": "삭제 취소 버튼 Enter (흔들기 대체 수단)",
+   "obs": "button#undoBtn \"삭제 취소 (1)\" → 현재=\"협재 해변의 오후\" 번호=\"1 / 6\" / 알림 \"‘협재 해변의 오후’ 되살림 1 / 6, 협재 해변의 오후\""
+  },
+  {
+   "step": "동작 기능 켜기 요소 Space",
+   "obs": "button#motionToggle \"기울기 켜기\" → button#motionToggle \"기울기 켜짐\" true"
+  },
+  {
+   "step": "기울이기(합성 deviceorientation gamma 45°)",
+   "obs": "현재=\"협재 해변의 오후\" 번호=\"1 / 6\" → 현재=\"설악산 대청봉 일출\" 번호=\"2 / 6\""
+  },
+  {
+   "step": "삭제 뒤 흔들기(합성 devicemotion)",
+   "obs": "현재=\"보성 녹차밭\" 번호=\"2 / 5\" → 현재=\"설악산 대청봉 일출\" 번호=\"2 / 6\" / 알림 \"‘설악산 대청봉 일출’ 되살림 2 / 6, 설악산 대청봉 일출\""
+  },
+  {
+   "step": "동작 기능 끄기",
+   "obs": "button#motionToggle \"기울기 켜짐\" → 켜진 동작 요소 0개"
+  },
+  {
+   "step": "끈 뒤 기울이기",
+   "obs": "현재=\"설악산 대청봉 일출\" 번호=\"2 / 6\" → 현재=\"설악산 대청봉 일출\" 번호=\"2 / 6\""
+  },
+  {
+   "step": "끈 뒤 흔들기",
+   "obs": "현재=\"설악산 대청봉 일출\" 번호=\"2 / 6\" → 현재=\"설악산 대청봉 일출\" 번호=\"2 / 6\""
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "기울여 보는 앨범",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 기울여 보는 앨범"
+   ],
+   "landmarks": [
+    "header",
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "aria-allowed-role",
+     "impact": "minor",
+     "n": 6,
+     "targets": [
+      "button[aria-label=\"1번째 사진: 협재 해변의 오후\"]",
+      "button[aria-label=\"2번째 사진: 설악산 대청봉 일출\"]",
+      "button[aria-label=\"3번째 사진: 보성 녹차밭\"]"
+     ]
+    },
+    {
+     "id": "aria-required-children",
+     "impact": "critical",
+     "n": 1,
+     "targets": [
+      "#thumbs"
+     ]
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "n": 2,
+     "targets": [
+      "#thumbs",
+      "#hint"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

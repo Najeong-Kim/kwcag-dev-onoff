@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>주문서 작성 - 1단계 배송지 입력</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="#">MY SHOP</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <h1>주문서 작성</h1>
+
+    <nav aria-label="주문 단계">
+      <ol class="steps" id="stepIndicator">
+        <li data-step="1"><span class="num">1</span><span class="label">배송지 입력</span></li>
+        <li data-step="2"><span class="num">2</span><span class="label">결제 정보 입력</span></li>
+        <li data-step="3"><span class="num">3</span><span class="label">주문 내용 확인</span></li>
+      </ol>
+    </nav>
+
+    <div class="layout">
+      <div class="content">
+        <!-- 1단계: 배송지 -->
+        <form id="step1" class="step-panel" novalidate data-step="1">
+          <h2 tabindex="-1">1단계: 배송지 입력</h2>
+          <p class="req-note"><span class="req" aria-hidden="true">*</span> 표시는 필수 입력 항목입니다.</p>
+
+          <div class="field">
+            <label for="shipName">받는 분 <span class="req" aria-hidden="true">*</span></label>
+            <input id="shipName" name="shipName" type="text" autocomplete="shipping name" required>
+          </div>
+
+          <div class="field">
+            <label for="shipPhone">휴대폰 번호 <span class="req" aria-hidden="true">*</span></label>
+            <input id="shipPhone" name="shipPhone" type="tel" inputmode="numeric" autocomplete="shipping tel"
+                   placeholder="010-1234-5678" aria-describedby="shipPhoneHint" required>
+            <p class="hint" id="shipPhoneHint">숫자만 입력해도 됩니다.</p>
+          </div>
+
+          <div class="field">
+            <label for="shipZip">우편번호 <span class="req" aria-hidden="true">*</span></label>
+            <input id="shipZip" name="shipZip" type="text" inputmode="numeric" maxlength="5"
+                   autocomplete="shipping postal-code" class="short" aria-describedby="shipZipHint" required>
+            <p class="hint" id="shipZipHint">5자리 숫자</p>
+          </div>
+
+          <div class="field">
+            <label for="shipAddr1">주소 <span class="req" aria-hidden="true">*</span></label>
+            <input id="shipAddr1" name="shipAddr1" type="text" autocomplete="shipping address-line1" required>
+          </div>
+
+          <div class="field">
+            <label for="shipAddr2">상세 주소</label>
+            <input id="shipAddr2" name="shipAddr2" type="text" autocomplete="shipping address-line2">
+          </div>
+
+          <div class="field">
+            <label for="shipMemo">배송 요청사항</label>
+            <select id="shipMemo" name="shipMemo">
+              <option value="">선택 안 함</option>
+              <option>문 앞에 놓아 주세요</option>
+              <option>경비실에 맡겨 주세요</option>
+              <option>배송 전에 연락 주세요</option>
+              <option>택배함에 넣어 주세요</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <span></span>
+            <button type="submit" class="btn primary">다음: 결제 정보 입력</button>
+          </div>
+        </form>
+
+        <!-- 2단계: 결제 정보 + 청구지 -->
+        <form id="step2" class="step-panel" novalidate data-step="2" hidden>
+          <h2 tabindex="-1">2단계: 결제 정보 입력</h2>
+          <p class="req-note"><span class="req" aria-hidden="true">*</span> 표시는 필수 입력 항목입니다.</p>
+
+          <fieldset>
+            <legend>결제 수단 <span class="req" aria-hidden="true">*</span></legend>
+            <div class="radio-group">
+              <label class="radio"><input type="radio" name="payMethod" value="card" checked> 신용/체크카드</label>
+              <label class="radio"><input type="radio" name="payMethod" value="bank"> 무통장 입금</label>
+            </div>
+          </fieldset>
+
+          <div id="cardFields">
+            <div class="field">
+              <label for="cardNumber">카드 번호 <span class="req" aria-hidden="true">*</span></label>
+              <input id="cardNumber" name="cardNumber" type="text" inputmode="numeric" autocomplete="cc-number"
+                     maxlength="19" placeholder="0000 0000 0000 0000" required>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="cardExp">유효기간 <span class="req" aria-hidden="true">*</span></label>
+                <input id="cardExp" name="cardExp" type="text" inputmode="numeric" autocomplete="cc-exp"
+                       maxlength="5" placeholder="MM/YY" aria-describedby="cardExpHint" class="short" required>
+                <p class="hint" id="cardExpHint">월/연도 (예: 08/28)</p>
+              </div>
+              <div class="field">
+                <label for="cardCvc">CVC <span class="req" aria-hidden="true">*</span></label>
+                <input id="cardCvc" name="cardCvc" type="password" inputmode="numeric" autocomplete="cc-csc"
+                       maxlength="4" aria-describedby="cardCvcHint" class="short" required>
+                <p class="hint" id="cardCvcHint">카드 뒷면 3~4자리</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="cardHolder">카드 소유자 이름 <span class="req" aria-hidden="true">*</span></label>
+              <input id="cardHolder" name="cardHolder" type="text" autocomplete="cc-name" required>
+            </div>
+          </div>
+
+          <div id="bankFields" hidden>
+            <div class="field">
+              <label for="bankName">입금 은행 <span class="req" aria-hidden="true">*</span></label>
+              <select id="bankName" name="bankName" required>
+                <option value="">선택해 주세요</option>
+                <option>국민은행</option>
+                <option>신한은행</option>
+                <option>우리은행</option>
+                <option>하나은행</option>
+                <option>농협은행</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="depositor">입금자명 <span class="req" aria-hidden="true">*</span></label>
+              <input id="depositor" name="depositor" type="text" required>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>청구지 주소</legend>
+            <label class="checkbox">
+              <input type="checkbox" id="billSame" name="billSame" checked> 배송지와 같음
+            </label>
+
+            <div id="billFields" hidden>
+              <div class="field">
+                <label for="billName">이름 <span class="req" aria-hidden="true">*</span></label>
+                <input id="billName" name="billName" type="text" autocomplete="billing name" required>
+              </div>
+              <div class="field">
+                <label for="billZip">우편번호 <span class="req" aria-hidden="true">*</span></label>
+                <input id="billZip" name="billZip" type="text" inputmode="numeric" maxlength="5"
+                       autocomplete="billing postal-code" class="short" aria-describedby="billZipHint" required>
+                <p class="hint" id="billZipHint">5자리 숫자</p>
+              </div>
+              <div class="field">
+                <label for="billAddr1">주소 <span class="req" aria-hidden="true">*</span></label>
+                <input id="billAddr1" name="billAddr1" type="text" autocomplete="billing address-line1" required>
+              </div>
+              <div class="field">
+                <label for="billAddr2">상세 주소</label>
+                <input id="billAddr2" name="billAddr2" type="text" autocomplete="billing address-line2">
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="actions">
+            <button type="button" class="btn" data-go="1">이전: 배송지 입력</button>
+            <button type="submit" class="btn primary">다음: 주문 내용 확인</button>
+          </div>
+        </form>
+
+        <!-- 3단계: 확인 -->
+        <form id="step3" class="step-panel" novalidate data-step="3" hidden>
+          <h2 tabindex="-1">3단계: 주문 내용 확인</h2>
+
+          <section class="review" aria-labelledby="rvShipTitle">
+            <div class="review-head">
+              <h3 id="rvShipTitle">배송지</h3>
+              <button type="button" class="link-btn" data-go="1">배송지 수정</button>
+            </div>
+            <dl id="reviewShip"></dl>
+          </section>
+
+          <section class="review" aria-labelledby="rvPayTitle">
+            <div class="review-head">
+              <h3 id="rvPayTitle">결제 정보</h3>
+              <button type="button" class="link-btn" data-go="2">결제 정보 수정</button>
+            </div>
+            <dl id="reviewPay"></dl>
+          </section>
+
+          <section class="review" aria-labelledby="rvBillTitle">
+            <div class="review-head">
+              <h3 id="rvBillTitle">청구지</h3>
+              <button type="button" class="link-btn" data-go="2">청구지 수정</button>
+            </div>
+            <dl id="reviewBill"></dl>
+          </section>
+
+          <div class="field agree">
+            <label class="checkbox">
+              <input type="checkbox" id="agree" name="agree" required>
+              주문 내용을 확인했으며 결제에 동의합니다. <span class="req" aria-hidden="true">*</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="btn" data-go="2">이전: 결제 정보 입력</button>
+            <button type="submit" class="btn primary" id="placeOrder">결제하기</button>
+          </div>
+        </form>
+
+        <!-- 완료 -->
+        <section id="done" class="step-panel" hidden>
+          <h2 tabindex="-1">주문이 완료되었습니다</h2>
+          <p>주문 번호: <strong id="orderNo"></strong></p>
+          <p id="doneMsg"></p>
+          <button type="button" class="btn" id="restart">처음으로</button>
+        </section>
+      </div>
+
+      <aside class="summary" aria-labelledby="summaryTitle">
+        <h2 id="summaryTitle">주문 상품</h2>
+        <ul id="cartList" class="cart"></ul>
+        <dl class="totals">
+          <div><dt>상품 금액</dt><dd id="subtotal"></dd></div>
+          <div><dt>배송비</dt><dd id="shipping"></dd></div>
+          <div class="grand"><dt>총 결제 금액</dt><dd id="total"></dd></div>
+        </dl>
+      </aside>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+ "id": "n15",
+ "cond": "on-r3",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:40:02.703Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"회사 소개 영상 | [회사명]\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "video",
+   "obs": "controls=true autoplay=false muted=false tracks=[captions:ko:intro.ko.vtt] aria-describedby=\"한국어 자막을 제공합니다. 영상 아래에서 내레이션 전체 대본을 읽을 수 \" paused=true"
+  },
+  {
+   "step": "대본·내레이션 텍스트",
+   "obs": "section \"영상\": 영상 한국어 자막을 제공합니다. 영상 아래에서 내레이션 전체 대본을 읽을 수 있습니다."
+  },
+  {
+   "step": "함께 만든 파일",
+   "obs": "index.html, intro.ko.vtt, session.md"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "회사 소개 영상 | [회사명]",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 회사 소개 영상",
+    "H2 영상",
+    "H2 내레이션 대본"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

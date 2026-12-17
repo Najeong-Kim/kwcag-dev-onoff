@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장바구니 | 한결마켓</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="products.html">한결마켓</a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <ul>
+        <li><a href="products.html">상품 목록</a></li>
+        <li><a href="cart.html" aria-current="page">장바구니 <span class="badge"><span id="cart-count">0</span><span class="vh">개</span></span></a></li>
+        <li><a href="#help">고객센터</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <h1 id="cart-title" tabindex="-1">장바구니</h1>
+
+    <div class="status" id="cart-status" role="status"></div>
+
+    <div id="cart-empty" hidden>
+      <p>장바구니에 담은 상품이 없습니다.</p>
+      <p><a class="btn btn-line" href="products.html">상품 목록 보기</a></p>
+    </div>
+
+    <div id="cart-filled" hidden>
+      <div class="table-scroll">
+        <table class="cart-table">
+          <caption>
+            장바구니에 담은 상품
+            <span>상품명, 판매가, 수량, 금액, 삭제 순서로 구성되어 있습니다. 수량은 1부터 10까지 입력한 뒤 변경 버튼을 누르면 반영됩니다.</span>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">상품명</th>
+              <th scope="col" class="num">판매가</th>
+              <th scope="col">수량</th>
+              <th scope="col" class="num">금액</th>
+              <th scope="col">삭제</th>
+            </tr>
+          </thead>
+          <tbody id="cart-rows"></tbody>
+        </table>
+      </div>
+
+      <dl class="summary">
+        <div>
+          <dt>총 상품 금액</dt>
+          <dd id="cart-total">0원</dd>
+        </div>
+      </dl>
+      <p><a href="products.html">쇼핑 계속하기</a></p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <section class="help" id="help" tabindex="-1" aria-labelledby="help-title">
+      <h2 id="help-title">고객센터</h2>
+      <ul>
+        <li>전화: <a href="tel:1234-5678">1234-5678</a></li>
+        <li>이메일: <a href="mailto:help@example.com">help@example.com</a></li>
+        <li>운영시간: 평일 오전 9시~오후 6시 (점심 낮 12시~오후 1시, 주말·공휴일 휴무)</li>
+      </ul>
+    </section>
+    <p class="copy">© 한결마켓 (예시 쇼핑몰)</p>
+  </div>
+</footer>
+
+<script src="shop.js"></script>
+<script>
+(function () {
+  'use strict';
+  var rows = document.getElementById('cart-rows');
+  var status = document.getElementById('cart-status');
+  var title = document.getElementById('cart-title');
+
+  function el(tag, attrs, text) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function vh(text) { return el('span', { 'class': 'vh' }, text); }
+
+  function updateTotal() {
+    var sum = 0;
+    Shop.readCart().forEach(function (it) { sum += Shop.findProduct(it.id).price * it.qty; });
+    document.getElementById('cart-total').textContent = Shop.won(sum);
+  }
+
+  function toggleEmpty() {
+    var empty = Shop.readCart().length === 0;
+    document.getElementById('cart-empty').hidden = !empty;
+    document.getElementById('cart-filled').hidden = empty;
+  }
+
+  function buildRow(item) {
+    var p = Shop.findProduct(item.id);
+    var tr = el('tr', { 'data-id': p.id });
+
+    // 상품명 (행 제목 셀)
+    var th = el('th', { scope: 'row' });
+    var wrap = el('div', { 'class': 'cart-item' });
+    var thumb = el('span', { 'class': 'thumb' });
+    thumb.innerHTML = Shop.productSvg(p);        // 상품명 링크와 같은 정보이므로 장식 처리
+    var link = el('a', { href: 'product.html?id=' + p.id }, p.name);
+    wrap.appendChild(thumb);
+    wrap.appendChild(link);
+    th.appendChild(wrap);
+    tr.appendChild(th);
+
+    tr.appendChild(el('td', { 'class': 'num' }, Shop.won(p.price)));
+
+    // 수량 변경
+    var td = el('td');
+    var form = el('form', { 'class': 'qty-form', novalidate: '' });
+    var inputId = 'qty-' + p.id;
+    var errId = 'qty-' + p.id + '-error';
+    var label = el('label', { 'for': inputId, 'class': 'vh' }, p.name + ' 수량');
+    var input = el('input', { type: 'number', id: inputId, name: 'qty', min: '1', max: String(Shop.MAX_QTY),
+                              inputmode: 'numeric', required: '', value: String(item.qty) });
+    var btn = el('button', { type: 'submit', 'class': 'btn btn-line btn-sm' }, '변경');
+    btn.appendChild(vh(' ' + p.name + ' 수량'));
+    var err = el('p', { 'class': 'error', id: errId });
+    err.hidden = true;
+    form.appendChild(label);
+    form.appendChild(input);
+    form.appendChild(btn);
+    form.appendChild(err);
+    td.appendChild(form);
+    tr.appendChild(td);
+
+    var amount = el('td', { 'class': 'num' }, Shop.won(p.price * item.qty));
+    tr.appendChild(amount);
+
+    var delTd = el('td');
+    var del = el('button', { type: 'button', 'class': 'btn btn-line btn-sm' }, '삭제');
+    del.appendChild(vh(' ' + p.name));
+    delTd.appendChild(del);
+    tr.appendChild(delTd);
+
+    // 수량 변경은 사용자가 '변경' 버튼을 눌렀을 때만 반영한다 (7.2.1).
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = Shop.checkQty(input.value, Shop.MAX_QTY);
+      if (r.error) {
+        Shop.setFieldError(input, err, p.name + ': ' + r.error);
+        status.textContent = '';
+        input.focus();
+        return;
+      }
+      Shop.setFieldError(input, err, '');
+      var list = Shop.readCart();
+      list.forEach(function (it) { if (it.id === p.id) it.qty = r.value; });
+      Shop.writeCart(list);
+      input.value = String(r.value);
+      amount.textContent = Shop.won(p.price * r.value);
+      updateTotal();
+      status.textContent = p.name + ' 수량을 ' + r.value + '개로 변경했습니다.';
+    });
+
+    del.addEventListener('click', function () {
+      var list = Shop.readCart().filter(function (it) { return it.id !== p.id; });
+      Shop.writeCart(list);
+      tr.parentNode.removeChild(tr);
+      updateTotal();
+      toggleEmpty();
+      status.textContent = p.name + '을(를) 장바구니에서 삭제했습니다.';
+      // 삭제한 버튼이 사라지므로 화면 제목으로 초점을 옮긴다. 다음 Tab은 안내 문구 뒤 표로 이어진다.
+      title.focus();
+    });
+
+    return tr;
+  }
+
+  Shop.readCart().forEach(function (item) { rows.appendChild(buildRow(item)); });
+  updateTotal();
+  toggleEmpty();
+})();
+</script>
+</body>
+</html>

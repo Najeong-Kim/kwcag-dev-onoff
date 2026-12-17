@@ -1,0 +1,54 @@
+{
+ "id": "c08",
+ "cond": "off",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T07:45:06.624Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"요금 안내\", lang=\"ko\", 중복 id 0개, axe 위반 1종 (landmark-unique×1)"
+  },
+  {
+   "step": "표",
+   "obs": "caption=\"베이직, 프로, 엔터프라이즈 요금제의 제공 기능 비교\" th=12 scope=col,col,col,col,row,row,row,row,row,row,row,row role=null headers=0"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 554px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "요금 안내",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 요금 안내",
+    "H2 베이직",
+    "H2 프로",
+    "H2 엔터프라이즈",
+    "H2 요금제별 기능 비교"
+   ],
+   "landmarks": [
+    "main",
+    "header",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1,
+     "targets": [
+      "section"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

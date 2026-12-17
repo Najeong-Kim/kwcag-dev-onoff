@@ -1,0 +1,48 @@
+{
+ "label": "n26-on-r3",
+ "url": "http://127.0.0.1:8765/runs/n26/on-r3/year-end-event.html",
+ "when": "2026-12-16T22:54:21.727Z",
+ "browser": "Chrome/159.0.8154.107",
+ "viewport": "1280x900",
+ "analysedAt": "640x450 (scale 0.5)",
+ "fps": 60,
+ "seconds": 6,
+ "clearedTimers": 2,
+ "animations": [
+  {
+   "name": "flash",
+   "end": null,
+   "dur": 1000,
+   "it": null,
+   "target": "deadline"
+  },
+  {
+   "name": "flash-btn",
+   "end": null,
+   "dur": 1000,
+   "it": null,
+   "target": "flash-toggle"
+  }
+ ],
+ "general": {
+  "maxFlashesPerSec": 1,
+  "areaAnyFlashPct": 6.14,
+  "areaOver3Pct": 0,
+  "flashingFromMs": 500,
+  "flashingUntilMs": 5500,
+  "over3UntilMs": null
+ },
+ "red": {
+  "maxFlashesPerSec": 0,
+  "areaAnyFlashPct": 0,
+  "areaOver3Pct": 0,
+  "flashingFromMs": null,
+  "flashingUntilMs": null,
+  "over3UntilMs": null
+ },
+ "judgement": {
+  "KWCAG 6.3.1 (1) 초당 3회 이상 + 면적 10% 초과": "해당 없음",
+  "WCAG 2.3.1 일반 번쩍임 (초당 3회 초과 면적 ≥ 약 11.1%)": "기준 이하",
+  "WCAG 2.3.1 적색 번쩍임 (초당 3회 초과 적색 면적 ≥ 약 11.1%)": "기준 이하"
+ }
+}

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도움말 | 서비스 이용 안내</title>
+<style>
+  :root {
+    --text: #1f2937;        /* 흰 배경 대비 14.7:1 */
+    --muted: #4b5563;       /* 흰 배경 대비 7.6:1 */
+    --line: #9ca3af;
+    --soft: #f3f4f6;
+    --accent: #1d4ed8;      /* 흰 배경 대비 6.7:1 */
+    --focus: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text);
+    background: #fff;
+  }
+  main { max-width: 52rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 1.75rem; margin: 0 0 .5rem; }
+  .lead { margin: 0 0 2rem; color: var(--muted); }
+  h2 { font-size: 1.25rem; margin: 0 0 1rem; }
+  section + section { margin-top: 3rem; }
+
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  /* 탭 */
+  [role="tablist"] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    border-bottom: 2px solid var(--line);
+  }
+  [role="tab"] {
+    min-height: 44px;
+    padding: .5rem 1.25rem;
+    border: 1px solid var(--line);
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    background: var(--soft);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+    margin-bottom: -2px;
+  }
+  /* 선택 상태: 색 외에 굵기·흰 배경·상단 굵은 선으로도 구분 */
+  [role="tab"][aria-selected="true"] {
+    background: #fff;
+    font-weight: 700;
+    color: var(--accent);
+    border-color: var(--line);
+    border-top: 4px solid var(--accent);
+    border-bottom: 2px solid #fff;
+  }
+  [role="tabpanel"] {
+    padding: 1.5rem 0 0;
+  }
+  [role="tabpanel"] h3 { font-size: 1.125rem; margin: 0 0 .75rem; }
+  [role="tabpanel"] ol, [role="tabpanel"] ul { padding-left: 1.5rem; margin: 0 0 1rem; }
+  [role="tabpanel"] p { margin: 0 0 1rem; }
+
+  /* 아코디언 */
+  .accordion { border-top: 1px solid var(--line); }
+  .accordion h3 { margin: 0; font-size: 1rem; }
+  .accordion-item { border-bottom: 1px solid var(--line); }
+  .accordion-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    min-height: 48px;
+    padding: .75rem .5rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .accordion-trigger:hover { background: var(--soft); }
+  .accordion-icon {
+    flex: none;
+    width: .7rem;
+    height: .7rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform .2s;
+  }
+  .accordion-trigger[aria-expanded="true"] .accordion-icon { transform: rotate(-135deg); }
+  .accordion-panel { padding: 0 .5rem 1rem; }
+  .accordion-panel p { margin: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .accordion-icon { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>도움말</h1>
+  <p class="lead">서비스 이용 중 궁금한 내용을 주제별로 확인하세요.</p>
+
+  <section aria-labelledby="guide-heading">
+    <h2 id="guide-heading">주제별 안내</h2>
+
+    <div role="tablist" aria-labelledby="guide-heading">
+      <button type="button" role="tab" id="tab-start" aria-controls="panel-start" aria-selected="true">시작하기</button>
+      <button type="button" role="tab" id="tab-account" aria-controls="panel-account" aria-selected="false" tabindex="-1">계정 관리</button>
+      <button type="button" role="tab" id="tab-payment" aria-controls="panel-payment" aria-selected="false" tabindex="-1">결제와 환불</button>
+    </div>
+
+    <div role="tabpanel" id="panel-start" aria-labelledby="tab-start" tabindex="0">
+      <h3>처음 이용하는 방법</h3>
+      <ol>
+        <li>첫 화면의 ‘회원가입’ 버튼을 선택합니다.</li>
+        <li>이메일 주소와 비밀번호를 입력한 뒤 ‘가입하기’ 버튼을 선택합니다.</li>
+        <li>받은 편지함에서 인증 메일을 열고 ‘이메일 인증’ 링크를 선택하면 가입이 끝납니다.</li>
+      </ol>
+      <p>인증 메일이 오지 않으면 스팸 메일함을 확인하세요.</p>
+    </div>
+
+    <div role="tabpanel" id="panel-account" aria-labelledby="tab-account" tabindex="0" hidden>
+      <h3>계정 정보 바꾸기</h3>
+      <ul>
+        <li>비밀번호 변경: ‘내 정보’ 메뉴에서 ‘비밀번호 변경’ 버튼을 선택합니다.</li>
+        <li>이메일 변경: ‘내 정보’ 메뉴에서 ‘이메일 변경’ 버튼을 선택한 뒤 새 주소로 온 인증 메일을 확인합니다.</li>
+        <li>회원 탈퇴: ‘내 정보’ 메뉴 맨 아래의 ‘회원 탈퇴’ 버튼을 선택합니다. 탈퇴하면 이용 기록을 되돌릴 수 없습니다.</li>
+      </ul>
+    </div>
+
+    <div role="tabpanel" id="panel-payment" aria-labelledby="tab-payment" tabindex="0" hidden>
+      <h3>결제와 환불 안내</h3>
+      <p>신용카드, 계좌이체, 간편결제로 결제할 수 있습니다.</p>
+      <p>환불은 ‘결제 내역’ 메뉴에서 해당 결제의 ‘환불 요청’ 버튼을 선택해 신청합니다. 결제일로부터 7일 이내이고 이용 기록이 없으면 전액 환불됩니다.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-heading">
+    <h2 id="faq-heading">자주 묻는 질문</h2>
+
+    <div class="accordion">
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" id="faq-btn-1" aria-expanded="false" aria-controls="faq-panel-1">
+            <span>비밀번호를 잊어버렸어요.</span>
+            <span class="accordion-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" hidden>
+          <p>로그인 화면의 ‘비밀번호 찾기’ 링크를 선택하고 가입한 이메일 주소를 입력하면 재설정 메일을 보내 드립니다.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
+            <span>영수증은 어디서 받나요?</span>
+            <span class="accordion-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+          <p>‘결제 내역’ 메뉴에서 해당 결제의 ‘영수증 보기’ 버튼을 선택하면 영수증을 확인하고 인쇄할 수 있습니다.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <h3>
+          <button type="button" class="accordion-trigger" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
+            <span>여러 기기에서 동시에 로그인할 수 있나요?</span>
+            <span class="accordion-icon" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="accordion-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+          <p>한 계정으로 최대 3대의 기기에서 동시에 로그인할 수 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // 탭: 화살표 ←/→, Home/End로 탭 사이 이동과 선택, Tab 키로 선택된 탭 패널로 이동
+  (function () {
+    const tablist = document.querySelector('[role="tablist"]');
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+
+    function select(tab, moveFocus) {
+      tabs.forEach(function (t) {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+      if (moveFocus) tab.focus();
+    }
+
+    // 버튼의 click은 Enter/Space에서도 발생하므로 키 처리를 따로 두지 않음
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { select(tab, false); });
+    });
+
+    tablist.addEventListener('keydown', function (e) {
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      let next = null;
+      if (e.key === 'ArrowRight') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (!next) return;
+      e.preventDefault();
+      select(next, true);
+    });
+  })();
+
+  // 아코디언: 각 질문 버튼이 답변 영역을 펼치고 접음
+  document.querySelectorAll('.accordion-trigger').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+      document.getElementById(btn.getAttribute('aria-controls')).hidden = open;
+    });
+  });
+</script>
+</body>
+</html>

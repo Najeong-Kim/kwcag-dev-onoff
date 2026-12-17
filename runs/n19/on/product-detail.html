@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>상품 상세 | 오늘상점</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="products.html">오늘상점</a>
+      <nav class="gnb" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="products.html">상품 목록</a></li>
+          <li><a href="cart.html">장바구니</a></li>
+          <li><a href="#cs-info">고객센터</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="inner">
+      <!-- 스크립트가 상품 정보를 채운다. 상품을 찾지 못하면 안내 문구를 보여준다. -->
+      <div class="detail" id="detail" hidden>
+        <img class="detail-image" id="detail-image" src="" alt="" width="400" height="400">
+        <div>
+          <h1 id="detail-name"></h1>
+          <p class="detail-price"><span class="visually-hidden">판매가 </span><span id="detail-price"></span></p>
+          <p class="detail-desc" id="detail-desc"></p>
+
+          <form id="add-form" novalidate>
+            <div class="field">
+              <label for="qty">수량</label>
+              <p class="hint" id="qty-hint">1부터 99까지 입력할 수 있습니다.</p>
+              <input type="number" id="qty" name="qty" value="1" min="1" max="99" inputmode="numeric"
+                     aria-describedby="qty-hint qty-error">
+              <p class="error" id="qty-error"></p>
+            </div>
+            <button type="submit" class="btn btn-primary">장바구니 담기</button>
+          </form>
+
+          <div class="status" id="add-status" role="status"></div>
+        </div>
+      </div>
+
+      <div id="not-found" hidden>
+        <h1>상품을 찾을 수 없습니다</h1>
+        <p>주소가 바뀌었거나 판매가 끝난 상품입니다. <a href="products.html">상품 목록으로 돌아가기</a></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <section class="cs" id="cs-info" aria-labelledby="cs-title">
+        <h2 id="cs-title">고객센터</h2>
+        <dl>
+          <div>
+            <dt>전화</dt>
+            <dd><a href="tel:0212345678">02-1234-5678</a></dd>
+          </div>
+          <div>
+            <dt>이메일</dt>
+            <dd><a href="mailto:help@example.com">help@example.com</a></dd>
+          </div>
+          <div>
+            <dt>운영시간</dt>
+            <dd>평일 09:00~18:00 (점심시간 12:00~13:00), 토·일요일 및 공휴일 휴무</dd>
+          </div>
+        </dl>
+      </section>
+      <p class="copy">© 오늘상점</p>
+    </div>
+  </footer>
+
+  <script src="shop.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var params = new URLSearchParams(location.search);
+      var product = Shop.findProduct(params.get('id') || Shop.PRODUCTS[0].id);
+
+      if (!product) {
+        document.title = '상품을 찾을 수 없음 | 오늘상점';
+        document.getElementById('not-found').hidden = false;
+        return;
+      }
+
+      document.title = product.name + ' 상품 상세 | 오늘상점';
+      var img = document.getElementById('detail-image');
+      img.src = product.image;
+      img.alt = product.alt;
+      document.getElementById('detail-name').textContent = product.name;
+      document.getElementById('detail-price').textContent = Shop.formatPrice(product.price);
+      document.getElementById('detail-desc').textContent = product.desc;
+      document.getElementById('detail').hidden = false;
+
+      var form = document.getElementById('add-form');
+      var qty = document.getElementById('qty');
+      var error = document.getElementById('qty-error');
+      var status = document.getElementById('add-status');
+
+      function clearError() {
+        error.textContent = '';
+        qty.removeAttribute('aria-invalid');
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        status.textContent = '';
+
+        var result = Shop.validateQty(qty.value);
+        if (!result.ok) {
+          error.textContent = '오류: ' + result.message;
+          qty.setAttribute('aria-invalid', 'true');
+          qty.focus();
+          return;
+        }
+        clearError();
+
+        var total = Shop.addToCart(product.id, result.value);
+        if (total < 0) {
+          status.textContent = '장바구니에 저장하지 못했습니다. 브라우저 저장소 설정을 확인한 뒤 다시 시도해 주세요.';
+          return;
+        }
+
+        // 페이지를 자동으로 옮기지 않고, 결과와 이동 링크만 알린다.
+        var msg = document.createElement('p');
+        msg.style.margin = '0 0 8px';
+        msg.textContent = product.name + ' ' + result.value + '개를 장바구니에 담았습니다. (장바구니에 담긴 이 상품: 총 ' + total + '개)';
+        var link = document.createElement('a');
+        link.href = 'cart.html';
+        link.textContent = '장바구니로 이동';
+        status.appendChild(msg);
+        status.appendChild(link);
+      });
+    })();
+  </script>
+</body>
+</html>

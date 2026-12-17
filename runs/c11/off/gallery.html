@@ -1,0 +1,329 @@
+<title>제주 여행 사진첩</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: 좁은 머리말 + 3열→2열→1열로 접히는 사진 카드 그리드, 카드 하단에 액션 버튼 줄 */
+:root {
+  --bg: #eef1f3;
+  --surface: #ffffff;
+  --fg: #18222a;
+  --muted: #5b6871;
+  --line: #d6dde2;
+  --accent: #0f7c8c;
+  --like: #d23a55;
+  --danger: #b4232c;
+  --hover: #e4eaee;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11181d; --surface: #1a2329; --fg: #e6ecef; --muted: #98a6af; --line: #2c3840;
+    --accent: #4fc0cf; --like: #ff6f86; --danger: #ff7a7f; --hover: #24313a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11181d; --surface: #1a2329; --fg: #e6ecef; --muted: #98a6af; --line: #2c3840;
+  --accent: #4fc0cf; --like: #ff6f86; --danger: #ff7a7f; --hover: #24313a; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 28px; }
+
+header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
+h1 { margin: 0; font-size: clamp(26px, 4vw, 34px); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.summary { margin: 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: opacity .2s, transform .2s;
+}
+.card.removing { opacity: 0; transform: scale(.97); }
+.photo { display: block; width: 100%; max-width: 100%; aspect-ratio: 4 / 3; }
+.photo svg { display: block; width: 100%; height: 100%; }
+
+.body { padding: 14px 16px 6px; display: grid; gap: 2px; min-width: 0; }
+.body h2 { margin: 0; font-size: 16px; font-weight: 700; }
+.place { margin: 0; color: var(--muted); font-size: 13px; }
+.exif { margin: 6px 0 0; font-family: var(--font-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.actions {
+  display: flex; align-items: center; gap: 4px;
+  padding: 8px 10px 10px; margin-top: auto;
+}
+.actions .spacer { flex: 1; }
+.icon-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-width: 40px; height: 40px; padding: 0 10px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--muted);
+  font: 500 14px var(--font-body); font-variant-numeric: tabular-nums;
+  cursor: pointer; justify-content: center;
+}
+.icon-btn svg { width: 20px; height: 20px; flex: none; }
+.icon-btn:hover { background: var(--hover); color: var(--fg); }
+.icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.icon-btn.like[aria-pressed="true"] { color: var(--like); }
+.icon-btn.like[aria-pressed="true"] svg path { fill: currentColor; }
+.icon-btn.delete:hover { color: var(--danger); }
+
+/* 카드 안 삭제 확인 */
+.confirm {
+  position: absolute; inset: 0;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  display: grid; place-content: center; gap: 14px; text-align: center; padding: 20px;
+}
+.confirm p { margin: 0; font-weight: 500; }
+.confirm .row { display: flex; gap: 8px; justify-content: center; }
+.btn {
+  height: 40px; padding: 0 18px; border-radius: 8px; cursor: pointer;
+  font: 500 14px var(--font-body); border: 1px solid var(--line);
+  background: var(--surface); color: var(--fg);
+}
+.btn:hover { background: var(--hover); }
+.btn.danger { background: var(--danger); border-color: var(--danger); color: var(--surface); }
+.btn.danger:hover { filter: brightness(1.08); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.empty { text-align: center; padding: 64px 16px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); display: grid; gap: 14px; justify-items: center; }
+.empty p { margin: 0; }
+
+.toast {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  background: var(--fg); color: var(--bg);
+  padding: 10px 12px 10px 16px; border-radius: 8px;
+  display: flex; align-items: center; gap: 12px;
+  font-size: 14px; max-width: calc(100% - 32px);
+}
+.toast button { background: transparent; border: 0; color: inherit; font: 700 14px var(--font-body); text-decoration: underline; cursor: pointer; padding: 6px; }
+.toast button:focus-visible { outline: 2px solid currentColor; }
+
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">2026 · 제주 3박 4일</p>
+      <h1>제주 여행 사진첩</h1>
+    </div>
+    <p class="summary" id="summary"></p>
+  </header>
+
+  <ul class="grid" id="grid"></ul>
+  <div class="empty" id="empty" hidden>
+    <p>사진을 모두 삭제했어요.</p>
+    <button class="btn" id="restore" type="button">예시 사진 다시 불러오기</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span id="toast-msg"></span>
+  <button type="button" id="toast-undo" hidden>되돌리기</button>
+</div>
+
+<script>
+// 예시 사진: 외부 이미지를 쓸 수 없어 장면을 SVG로 그린다.
+const SAMPLE = [
+  { id: 'p1', title: '성산일출봉의 아침', place: '서귀포시 성산읍', exif: 'f/8 · 1/500s · ISO 100', likes: 24,
+    sky: ['#f7b267', '#f4845f'], sun: '#fff1c1', sunY: .42, layers: ['#a0526b', '#6d3a5b', '#3b2440'], seed: 1 },
+  { id: 'p2', title: '사려니숲길', place: '제주시 조천읍', exif: 'f/2.8 · 1/125s · ISO 400', likes: 17,
+    sky: ['#cfe3c4', '#9cc29a'], sun: null, layers: ['#5f8f63', '#3d6b47', '#22442e'], seed: 2, trees: true },
+  { id: 'p3', title: '협재 해변의 오후', place: '제주시 한림읍', exif: 'f/11 · 1/800s · ISO 100', likes: 41,
+    sky: ['#8fd3f4', '#c6ecfa'], sun: '#fffbe8', sunY: .22, layers: ['#4cc3c9', '#1f9aa8', '#f1e2bf'], seed: 3, sea: true },
+  { id: 'p4', title: '한라산 백록담', place: '한라산 국립공원', exif: 'f/5.6 · 1/320s · ISO 200', likes: 9,
+    sky: ['#9bb7d4', '#dbe6f0'], sun: null, layers: ['#c9d6e2', '#7f97ad', '#465b70'], seed: 4 },
+  { id: 'p5', title: '새별오름 억새', place: '제주시 애월읍', exif: 'f/4 · 1/250s · ISO 100', likes: 13,
+    sky: ['#f3d9a4', '#e9b872'], sun: '#fff4d6', sunY: .55, layers: ['#c79a52', '#9b7038', '#5e4422'], seed: 5 },
+  { id: 'p6', title: '탑동 밤바다', place: '제주시 삼도이동', exif: 'f/1.8 · 1/30s · ISO 1600', likes: 6,
+    sky: ['#1b2440', '#34406a'], sun: '#f2f0d8', sunY: .25, layers: ['#2b3a5c', '#1a2642', '#0d1528'], seed: 6, sea: true, moon: true },
+];
+
+function ridge(seed, i, base, amp) {
+  let d = 'M0 300 L0 ' + base;
+  for (let x = 0; x <= 400; x += 10) {
+    const y = base - amp * (Math.sin(x / (38 + i * 11) + seed * 1.7 + i) * .6 + Math.sin(x / (17 + i * 5) + seed * 3.1) * .25 + .5);
+    d += ' L' + x + ' ' + y.toFixed(1);
+  }
+  return d + ' L400 300 Z';
+}
+
+function scene(p) {
+  const g = 'g' + p.id;
+  let s = `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.sky[0]}"/><stop offset="1" stop-color="${p.sky[1]}"/></linearGradient></defs>
+    <rect width="400" height="300" fill="url(#${g})"/>`;
+  if (p.sun) s += `<circle cx="${p.moon ? 300 : 270}" cy="${300 * p.sunY}" r="${p.moon ? 18 : 30}" fill="${p.sun}" opacity=".95"/>`;
+  if (p.sea) {
+    s += `<path d="${ridge(p.seed, 0, 170, 40)}" fill="${p.layers[1]}" opacity=".7"/>`;
+    s += `<rect y="185" width="400" height="115" fill="${p.layers[0]}"/>`;
+    for (let k = 0; k < 6; k++) s += `<rect x="${(k * 67 + p.seed * 23) % 360}" y="${200 + k * 14}" width="${50 - k * 3}" height="2" rx="1" fill="#ffffff" opacity=".35"/>`;
+    s += `<path d="M0 300 L0 262 Q120 246 220 268 T400 256 L400 300 Z" fill="${p.layers[2]}"/>`;
+  } else {
+    p.layers.forEach((c, i) => { s += `<path d="${ridge(p.seed, i, 150 + i * 55, 70 - i * 12)}" fill="${c}"/>`; });
+    if (p.trees) for (let k = 0; k < 14; k++) {
+      const x = k * 30 + 6, h = 90 + ((k * 37) % 60);
+      s += `<rect x="${x}" y="${300 - h}" width="7" height="${h}" fill="#1c3324"/><circle cx="${x + 3.5}" cy="${300 - h}" r="${16 + (k % 3) * 4}" fill="#2f5a3a"/>`;
+    }
+  }
+  return s + '</svg>';
+}
+
+const ICON = {
+  heart: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.4-9.2C1.3 8 3.3 4.5 6.8 4.5c2 0 3.5 1.1 4.2 2.4h2c.7-1.3 2.2-2.4 4.2-2.4 3.5 0 5.5 3.5 4.2 6.8-1.9 4.6-9.4 9.2-9.4 9.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>',
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5"/><path d="m7.5 8 4.5-4.5L16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg>',
+  trash: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16"/><path d="M9.5 6.5V4.5h5v2"/><path d="M6.5 6.5l.9 13a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4l.9-13"/><path d="M10 10.5v6.5M14 10.5v6.5"/></svg>',
+};
+
+let photos = SAMPLE.map(p => ({ ...p, liked: false }));
+let lastRemoved = null;
+const grid = document.getElementById('grid');
+const toast = document.getElementById('toast');
+const toastMsg = document.getElementById('toast-msg');
+const toastUndo = document.getElementById('toast-undo');
+let toastTimer;
+
+function render() {
+  grid.innerHTML = photos.map(p => `
+    <li class="card" data-id="${p.id}">
+      <figure class="photo" role="img" aria-label="${p.title} 사진" style="margin:0">${scene(p)}</figure>
+      <div class="body">
+        <h2>${p.title}</h2>
+        <p class="place">${p.place}</p>
+        <p class="exif">${p.exif}</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="icon-btn like" data-act="like" aria-pressed="${p.liked}" aria-label="좋아요, ${p.title}" title="좋아요">
+          ${ICON.heart}<span aria-hidden="true">${p.likes + (p.liked ? 1 : 0)}</span>
+        </button>
+        <button type="button" class="icon-btn" data-act="share" aria-label="공유, ${p.title}" title="링크 복사">${ICON.share}</button>
+        <span class="spacer"></span>
+        <button type="button" class="icon-btn delete" data-act="delete" aria-label="삭제, ${p.title}" title="삭제">${ICON.trash}</button>
+      </div>
+    </li>`).join('');
+  document.getElementById('empty').hidden = photos.length > 0;
+  grid.hidden = photos.length === 0;
+  const liked = photos.filter(p => p.liked).length;
+  document.getElementById('summary').textContent = `사진 ${photos.length}장 · 좋아요 표시 ${liked}장`;
+}
+
+function showToast(msg, undo) {
+  toastMsg.textContent = msg;
+  toastUndo.hidden = !undo;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, undo ? 6000 : 2500);
+}
+
+function closeConfirm(card) {
+  const c = card.querySelector('.confirm');
+  if (c) c.remove();
+  card.querySelector('[data-act="delete"]').focus();
+}
+
+grid.addEventListener('click', async e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const card = btn.closest('.card');
+  const id = card.dataset.id;
+  const p = photos.find(x => x.id === id);
+  const act = btn.dataset.act;
+
+  if (act === 'like') {
+    p.liked = !p.liked;
+    btn.setAttribute('aria-pressed', p.liked);
+    btn.querySelector('span').textContent = p.likes + (p.liked ? 1 : 0);
+    render();
+    grid.querySelector(`[data-id="${id}"] [data-act="like"]`).focus();
+  }
+
+  if (act === 'share') {
+    const text = `${p.title} (${p.place}) ${location.href.split('#')[0]}#${p.id}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(`'${p.title}' 링크를 복사했어요.`);
+    } catch {
+      showToast(`복사하지 못했어요. 주소창의 링크를 직접 복사해 주세요.`);
+    }
+  }
+
+  if (act === 'delete') {
+    const box = document.createElement('div');
+    box.className = 'confirm';
+    box.setAttribute('role', 'alertdialog');
+    box.setAttribute('aria-label', '삭제 확인');
+    box.innerHTML = `<p>'${p.title}' 사진을 삭제할까요?</p>
+      <div class="row"><button type="button" class="btn" data-act="cancel">취소</button>
+      <button type="button" class="btn danger" data-act="confirm-delete">삭제</button></div>`;
+    card.appendChild(box);
+    box.querySelector('[data-act="cancel"]').focus();
+  }
+
+  if (act === 'cancel') closeConfirm(card);
+
+  if (act === 'confirm-delete') {
+    const index = photos.indexOf(p);
+    card.classList.add('removing');
+    setTimeout(() => {
+      photos.splice(index, 1);
+      lastRemoved = { p, index };
+      render();
+      const next = grid.querySelectorAll('.card')[Math.min(index, photos.length - 1)];
+      (next ? next.querySelector('[data-act="delete"]') : document.getElementById('restore')).focus();
+      showToast(`'${p.title}' 사진을 삭제했어요.`, true);
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 200);
+  }
+});
+
+grid.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    const card = e.target.closest('.card');
+    if (card && card.querySelector('.confirm')) closeConfirm(card);
+  }
+});
+
+toastUndo.addEventListener('click', () => {
+  if (!lastRemoved) return;
+  photos.splice(lastRemoved.index, 0, lastRemoved.p);
+  const id = lastRemoved.p.id;
+  lastRemoved = null;
+  render();
+  toast.hidden = true;
+  grid.querySelector(`[data-id="${id}"] [data-act="delete"]`).focus();
+});
+
+document.getElementById('restore').addEventListener('click', () => {
+  photos = SAMPLE.map(p => ({ ...p, liked: false }));
+  lastRemoved = null;
+  render();
+  grid.querySelector('button').focus();
+});
+
+render();
+</script>

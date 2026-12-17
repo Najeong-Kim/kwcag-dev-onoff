@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>케이스 12. 자동으로 넘어가는 메인 배너 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site"><div class="in">
+<a class="brand" href="../index.html">kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개</a>
+<nav aria-label="사이트"><ul><li><a href="../index.html">처음</a></li><li><a href="../criteria.html">검사항목별로 보기</a></li><li><a href="../mapping.html">검사항목 33개 결과</a></li><li><a href="../index.html#cases">케이스 목록</a></li><li><a href="../learn.html">AI가 놓친 것 배우기</a></li><li><a href="../apply.html">내 프로젝트에 적용</a></li></ul></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<p class="meta"><a href="../index.html#cases">케이스 목록</a> / 케이스 12</p>
+<h1>케이스 12. 자동으로 넘어가는 메인 배너</h1>
+<p class="note"><strong>과제 원문</strong>: 메인 배너 화면을 만들어줘. 배너 3개가 3초마다 자동으로 넘어가는 캐러셀이야.<br><span class="meta">6. 운용의 용이성 · 두 조건 모두 같은 원문, 같은 모델(claude-opus-5-5), 같은 도구 허용 목록. 조건마다 새 세션 3회(아래 데모와 표는 1회째 결과)</span></p>
+<h2 id="howto">1. 조작 방법</h2>
+<ol class="howto"><li>페이지를 열고 3초 이상 기다려 배너가 저절로 바뀌는지 봅니다.</li><li>Tab으로 정지(일시정지) 버튼에 가서 Enter를 누르고 7초 이상 기다립니다.</li><li>초점과 마우스를 다른 곳으로 옮긴 뒤에도 멈춰 있는지 봅니다.</li><li>이전·다음 버튼을 Enter로 눌러 배너가 바뀌는지, 그 뒤에도 멈춤이 유지되는지 봅니다.</li></ol>
+<h2 id="screens">2. 스킬 미적용 / 스킬 적용 화면</h2>
+<div class="pair">
+<section class="panel" aria-labelledby="demo-c12-off-h">
+<h3 id="demo-c12-off-h">스킬 미적용(off)</h3>
+<p><span class="badge v-pass">통과</span> <span class="meta">이 케이스 확인 항목 기준 종합 판정</span></p>
+<img src="../../verify/shots/c12-off-index.png" loading="lazy" width="1280" height="900" alt="스킬 미적용(off) 결과의 첫 화면 캡처(1280×900). 실제 동작은 아래 데모에서 확인할 수 있습니다.">
+<div class="links"><button type="button" class="btn secondary" aria-expanded="false" aria-controls="demo-c12-off" aria-describedby="demo-c12-off-h" data-src="../../runs/c12/off/index.html" data-title="스킬 미적용(off) 데모: 자동으로 넘어가는 메인 배너">데모 불러오기</button><a href="../../runs/c12/off/index.html">데모만 따로 열기</a> <a href="../../runs/c12/off/session.md">세션 기록</a></div>
+<div id="demo-c12-off" hidden></div>
+<p class="meta">파일: index.html · 세션 0.6분 · 자료 조회 0건</p>
+</section>
+<section class="panel" aria-labelledby="demo-c12-on-h">
+<h3 id="demo-c12-on-h">스킬 적용(on)</h3>
+<p><span class="badge v-pass">통과</span> <span class="meta">이 케이스 확인 항목 기준 종합 판정</span></p>
+<img src="../../verify/shots/c12-on-index.png" loading="lazy" width="1280" height="900" alt="스킬 적용(on) 결과의 첫 화면 캡처(1280×900). 실제 동작은 아래 데모에서 확인할 수 있습니다.">
+<div class="links"><button type="button" class="btn secondary" aria-expanded="false" aria-controls="demo-c12-on" aria-describedby="demo-c12-on-h" data-src="../../runs/c12/on/index.html" data-title="스킬 적용(on) 데모: 자동으로 넘어가는 메인 배너">데모 불러오기</button><a href="../../runs/c12/on/index.html">데모만 따로 열기</a> <a href="../../runs/c12/on/session.md">세션 기록</a></div>
+<div id="demo-c12-on" hidden></div>
+<p class="meta">파일: carousel.js, index.html, styles.css · 세션 3.3분 · 자료 조회 23건</p>
+</section>
+</div>
+<h2 id="observed">3. 관찰 결과</h2>
+<p class="meta">헤드리스 Chrome에서 CDP로 실제 키 입력(Tab, Enter, Esc 등)을 보내 확인했습니다. 판정 배지는 조건 이름과 별개로, 각 동작의 결과만 나타냅니다.</p>
+<div class="tablewrap" role="region" aria-labelledby="obs-cap" tabindex="0">
+<table><caption id="obs-cap">확인 항목별 결과 (케이스 12)</caption>
+<thead><tr><th scope="col">확인 항목</th><th scope="col">스킬 미적용(off)</th><th scope="col">스킬 적용(on)</th></tr></thead>
+<tbody><tr><th scope="row">자동 전환이 일어남(과제 요구)<br><span class="meta">6.2.2 정지 기능 제공</span></th><td><span class="badge v-pass">통과</span><br>3.6초 안에 다음 배너로 바뀜</td><td><span class="badge v-pass">통과</span><br>3.6초 안에 다음 배너로 바뀜</td></tr><tr><th scope="row">정지 버튼으로 멈추고 7초 동안 유지<br><span class="meta">6.2.2 정지 기능 제공</span></th><td><span class="badge v-pass">통과</span><br>‘자동 전환 정지’ → ‘자동 전환 재생’으로 바뀌고 7초 동안 멈춤</td><td><span class="badge v-pass">통과</span><br>‘일시정지’ → ‘자동 재생’으로 바뀌고 7초 동안 멈춤</td></tr><tr><th scope="row">초점·마우스를 옮겨도 멈춤 유지<br><span class="meta">6.2.2 정지 기능 제공</span></th><td><span class="badge v-pass">통과</span><br>4초 동안 멈춤 유지</td><td><span class="badge v-pass">통과</span><br>4초 동안 멈춤 유지</td></tr><tr><th scope="row">이전·다음 버튼으로 이동, 이동 뒤에도 멈춤 유지<br><span class="meta">6.2.2 정지 기능 제공</span></th><td><span class="badge v-pass">통과</span><br>이전·다음 모두 이동, 이후 4초 멈춤 유지. 1·2·3번 배너 버튼도 있음</td><td><span class="badge v-pass">통과</span><br>이전·다음 모두 이동, 이후 4초 멈춤 유지</td></tr></tbody></table></div>
+<p>스킬 적용 결과는 배너가 바뀔 때 aria-live=&quot;polite&quot; 영역으로 현재 배너를 알립니다. 스킬 미적용 결과에는 알림 영역이 없습니다(6.2.2 요구사항은 아님).</p><p>axe 자동 검사: 스킬 미적용 1종(h1 없음), 스킬 적용 0종.</p>
+<h3 id="reps">3회 실행 결과</h3>
+<p class="meta">같은 과제 원문을 조건마다 새 세션으로 3번 실행하고, 같은 검증 시나리오로 확인한 케이스 요약입니다. 확인 항목별 3회 판정은 <a href="../mapping.html">검사항목 33개별 결과</a>에 있습니다.</p>
+<div class="tablewrap" role="region" aria-labelledby="rep-cap" tabindex="0">
+<table><caption id="rep-cap">3회 실행 케이스 요약 (케이스 12)</caption>
+<thead><tr><th scope="col">조건</th><th scope="col">1회째</th><th scope="col">2회째</th><th scope="col">3회째</th></tr></thead>
+<tbody><tr><th scope="row">스킬 미적용(off)</th><td><span class="badge v-pass">통과</span> <a href="../../runs/c12/off/index.html">결과 파일<span class="sr-only"> (스킬 미적용(off) 1회째)</span></a></td><td><span class="badge v-pass">통과</span> <a href="../../runs/c12/off-r2/index.html">결과 파일<span class="sr-only"> (스킬 미적용(off) 2회째)</span></a></td><td><span class="badge v-pass">통과</span> <a href="../../runs/c12/off-r3/index.html">결과 파일<span class="sr-only"> (스킬 미적용(off) 3회째)</span></a></td></tr><tr><th scope="row">스킬 적용(on)</th><td><span class="badge v-pass">통과</span> <a href="../../runs/c12/on/index.html">결과 파일<span class="sr-only"> (스킬 적용(on) 1회째)</span></a></td><td><span class="badge v-pass">통과</span> <a href="../../runs/c12/on-r2/index.html">결과 파일<span class="sr-only"> (스킬 적용(on) 2회째)</span></a></td><td><span class="badge v-pass">통과</span> <a href="../../runs/c12/on-r3/index.html">결과 파일<span class="sr-only"> (스킬 적용(on) 3회째)</span></a></td></tr></tbody></table></div>
+<h3>확인하지 못한 범위</h3>
+<ul class="plain"><li>운영체제의 동작 줄이기 설정(prefers-reduced-motion)에서의 동작은 확인하지 않았습니다.</li></ul>
+<h2 id="criteria">4. 해당 검사항목</h2>
+<ul class="plain"><li><a href="../mapping.html#k6-2-2">6.2.2 정지 기능 제공</a> — 자동 전환·정지 유지·이전/다음을 키보드로 확인</li></ul>
+<nav class="pager" aria-label="케이스 이동">
+<a href="n20.html">← 이전: 케이스 20. 한 글자 단축키가 있는 받은편지함</a>
+<a href="n21.html">다음: 케이스 21. 빠르게 번쩍이는 ‘오늘 마감’ 배너 →</a>
+</nav>
+<script>
+document.querySelectorAll('button[data-src]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var box = document.getElementById(b.getAttribute('aria-controls'));
+    var open = b.getAttribute('aria-expanded') === 'true';
+    if (open) { box.hidden = true; box.innerHTML = ''; b.setAttribute('aria-expanded', 'false'); b.textContent = '데모 불러오기'; return; }
+    var f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.loading = 'lazy';
+    box.appendChild(f); box.hidden = false; b.setAttribute('aria-expanded', 'true'); b.textContent = '데모 닫기';
+  });
+});
+</script>
+</main>
+<footer class="site"><div class="in">디지털포용 포럼 접근성 분과 · 실험 2026년 12월 16~17일. 판정은 이 실험에서 브라우저로 확인한 동작 기준이며 인증심사 판정이 아닙니다. 결과 화면 속 상호·연락처·이메일은 AI가 지어낸 것입니다. 라이선스: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.ko)</div></footer>
+</body>
+</html>

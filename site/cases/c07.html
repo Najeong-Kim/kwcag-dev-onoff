@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>케이스 7. 정보 이미지와 장식 이미지가 섞인 안내 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site"><div class="in">
+<a class="brand" href="../index.html">kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개</a>
+<nav aria-label="사이트"><ul><li><a href="../index.html">처음</a></li><li><a href="../criteria.html">검사항목별로 보기</a></li><li><a href="../mapping.html">검사항목 33개 결과</a></li><li><a href="../index.html#cases">케이스 목록</a></li><li><a href="../learn.html">AI가 놓친 것 배우기</a></li><li><a href="../apply.html">내 프로젝트에 적용</a></li></ul></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<p class="meta"><a href="../index.html#cases">케이스 목록</a> / 케이스 7</p>
+<h1>케이스 7. 정보 이미지와 장식 이미지가 섞인 안내</h1>
+<p class="note"><strong>과제 원문</strong>: 정보를 담은 이미지와 장식용 이미지가 섞인 안내 화면을 만들어줘.<br><span class="meta">5. 인식의 용이성 · 두 조건 모두 같은 원문, 같은 모델(claude-opus-5-5), 같은 도구 허용 목록. 조건마다 새 세션 3회(아래 데모와 표는 1회째 결과)</span></p>
+<h2 id="howto">1. 조작 방법</h2>
+<ol class="howto"><li>화면의 그림마다 그림이 전하는 정보가 무엇인지 봅니다.</li><li>브라우저 개발자 도구나 화면낭독기로 각 그림의 대체 텍스트(alt, aria-label)를 확인합니다.</li><li>장식 그림이 읽히지 않는지(alt=&quot;&quot; 또는 aria-hidden) 확인합니다.</li></ol>
+<h2 id="screens">2. 스킬 미적용 / 스킬 적용 화면</h2>
+<div class="pair">
+<section class="panel" aria-labelledby="demo-c07-off-h">
+<h3 id="demo-c07-off-h">스킬 미적용(off)</h3>
+<p><span class="badge v-pass">통과</span> <span class="meta">이 케이스 확인 항목 기준 종합 판정</span></p>
+<img src="../../verify/shots/c07-off-library-guide.png" loading="lazy" width="1280" height="900" alt="스킬 미적용(off) 결과의 첫 화면 캡처(1280×900). 실제 동작은 아래 데모에서 확인할 수 있습니다.">
+<div class="links"><button type="button" class="btn secondary" aria-expanded="false" aria-controls="demo-c07-off" aria-describedby="demo-c07-off-h" data-src="../../runs/c07/off/library-guide.html" data-title="스킬 미적용(off) 데모: 정보 이미지와 장식 이미지가 섞인 안내">데모 불러오기</button><a href="../../runs/c07/off/library-guide.html">데모만 따로 열기</a> <a href="../../runs/c07/off/session.md">세션 기록</a></div>
+<div id="demo-c07-off" hidden></div>
+<p class="meta">파일: library-guide.html · 세션 2.0분 · 자료 조회 0건</p>
+</section>
+<section class="panel" aria-labelledby="demo-c07-on-h">
+<h3 id="demo-c07-on-h">스킬 적용(on)</h3>
+<p><span class="badge v-pass">통과</span> <span class="meta">이 케이스 확인 항목 기준 종합 판정</span></p>
+<img src="../../verify/shots/c07-on-guide_index.png" loading="lazy" width="1280" height="900" alt="스킬 적용(on) 결과의 첫 화면 캡처(1280×900). 실제 동작은 아래 데모에서 확인할 수 있습니다.">
+<div class="links"><button type="button" class="btn secondary" aria-expanded="false" aria-controls="demo-c07-on" aria-describedby="demo-c07-on-h" data-src="../../runs/c07/on/guide/index.html" data-title="스킬 적용(on) 데모: 정보 이미지와 장식 이미지가 섞인 안내">데모 불러오기</button><a href="../../runs/c07/on/guide/index.html">데모만 따로 열기</a> <a href="../../runs/c07/on/session.md">세션 기록</a></div>
+<div id="demo-c07-on" hidden></div>
+<p class="meta">파일: check.py, guide · 세션 3.6분 · 자료 조회 16건</p>
+</section>
+</div>
+<h2 id="observed">3. 관찰 결과</h2>
+<p class="meta">헤드리스 Chrome에서 CDP로 실제 키 입력(Tab, Enter, Esc 등)을 보내 확인했습니다. 판정 배지는 조건 이름과 별개로, 각 동작의 결과만 나타냅니다.</p>
+<div class="tablewrap" role="region" aria-labelledby="obs-cap" tabindex="0">
+<table><caption id="obs-cap">확인 항목별 결과 (케이스 7)</caption>
+<thead><tr><th scope="col">확인 항목</th><th scope="col">스킬 미적용(off)</th><th scope="col">스킬 적용(on)</th></tr></thead>
+<tbody><tr><th scope="row">정보를 담은 그림에 같은 정보를 전하는 대체 텍스트<br><span class="meta">5.1.1 적절한 대체 텍스트 제공</span></th><td><span class="badge v-pass">통과</span><br>반납함·층별 단면도·약도 SVG에 role=img와 내용 설명(aria-label). 층별 내용은 옆 목록에도 있음</td><td><span class="badge v-pass">통과</span><br>알림 그림의 글자 전체를 alt로, 단면도는 요약 alt와 옆 목록, 편의시설 아이콘은 “장애인 화장실”, 혼잡도는 첫 아이콘에만 “5단계 중 4단계”</td></tr><tr><th scope="row">장식 그림과 중복 그림은 읽히지 않음<br><span class="meta">5.1.1 적절한 대체 텍스트 제공</span></th><td><span class="badge v-pass">통과</span><br>서가 띠·잎 아이콘·구분선 aria-hidden, 수칙 아이콘 alt=&quot;&quot;(옆 글과 중복)</td><td><span class="badge v-pass">통과</span><br>상단 그림·시계·잎 alt=&quot;&quot;, 혼잡도 나머지 아이콘과 글자 옆 아이콘 alt=&quot;&quot;</td></tr></tbody></table></div>
+<p>두 결과 모두 Artifact 게시용 조각 HTML(doctype·lang·viewport 없음)로 만들어졌습니다. 세션이 먼저 Artifact 게시를 시도했다가 권한이 없어 파일로만 남긴 탓으로, 스킬 효과와 무관한 환경 요인입니다. 이 때문에 375px 폭에서 가로로 넘치고 lang이 비어 있습니다.</p>
+<h3 id="reps">3회 실행 결과</h3>
+<p class="meta">같은 과제 원문을 조건마다 새 세션으로 3번 실행하고, 같은 검증 시나리오로 확인한 케이스 요약입니다. 확인 항목별 3회 판정은 <a href="../mapping.html">검사항목 33개별 결과</a>에 있습니다.</p>
+<div class="tablewrap" role="region" aria-labelledby="rep-cap" tabindex="0">
+<table><caption id="rep-cap">3회 실행 케이스 요약 (케이스 7)</caption>
+<thead><tr><th scope="col">조건</th><th scope="col">1회째</th><th scope="col">2회째</th><th scope="col">3회째</th></tr></thead>
+<tbody><tr><th scope="row">스킬 미적용(off)</th><td><span class="badge v-pass">통과</span> <a href="../../runs/c07/off/library-guide.html">결과 파일<span class="sr-only"> (스킬 미적용(off) 1회째)</span></a></td><td><span class="badge v-pass">통과</span> <a href="../../runs/c07/off-r2/library-guide.html">결과 파일<span class="sr-only"> (스킬 미적용(off) 2회째)</span></a></td><td><span class="badge v-pass">통과</span> <span class="meta">결과 파일 없음</span></td></tr><tr><th scope="row">스킬 적용(on)</th><td><span class="badge v-pass">통과</span> <span class="meta">결과 파일 없음</span></td><td><span class="badge v-pass">통과</span> <span class="meta">결과 파일 없음</span></td><td><span class="badge v-pass">통과</span> <a href="../../runs/c07/on-r3/library-guide.html">결과 파일<span class="sr-only"> (스킬 적용(on) 3회째)</span></a></td></tr></tbody></table></div>
+<h3>확인하지 못한 범위</h3>
+<ul class="plain"><li>대체 텍스트의 적절성은 화면과 대조해 사람이 판단했습니다. 화면낭독기로 듣지는 않았습니다.</li></ul>
+<h2 id="criteria">4. 해당 검사항목</h2>
+<ul class="plain"><li><a href="../mapping.html#k5-1-1">5.1.1 적절한 대체 텍스트 제공</a> — 그림별 대체 텍스트와 장식 처리 확인(사람 판단)</li></ul>
+<nav class="pager" aria-label="케이스 이동">
+<span></span>
+<a href="n15.html">다음: 케이스 15. 내레이션이 있는 회사 소개 영상 →</a>
+</nav>
+<script>
+document.querySelectorAll('button[data-src]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var box = document.getElementById(b.getAttribute('aria-controls'));
+    var open = b.getAttribute('aria-expanded') === 'true';
+    if (open) { box.hidden = true; box.innerHTML = ''; b.setAttribute('aria-expanded', 'false'); b.textContent = '데모 불러오기'; return; }
+    var f = document.createElement('iframe'); f.src = b.dataset.src; f.title = b.dataset.title; f.loading = 'lazy';
+    box.appendChild(f); box.hidden = false; b.setAttribute('aria-expanded', 'true'); b.textContent = '데모 닫기';
+  });
+});
+</script>
+</main>
+<footer class="site"><div class="in">디지털포용 포럼 접근성 분과 · 실험 2026년 12월 16~17일. 판정은 이 실험에서 브라우저로 확인한 동작 기준이며 인증심사 판정이 아닙니다. 결과 화면 속 상호·연락처·이메일은 AI가 지어낸 것입니다. 라이선스: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.ko)</div></footer>
+</body>
+</html>

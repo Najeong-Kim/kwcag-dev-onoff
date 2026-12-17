@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사진 앨범</title>
+<style>
+  :root {
+    --bg: #111;
+    --surface: #222;
+    --surface-2: #2e2e2e;
+    --text: #fff;
+    --text-2: #c4c4c4;   /* #111 대비 약 10.9:1 */
+    --line: #5a5a5a;
+    --focus: #ffd54a;
+    --accent: #7cc4ff;   /* #222 대비 약 8.6:1 */
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .visually-hidden {
+    clip-path: inset(100%);
+    clip: rect(1px, 1px, 1px, 1px);
+    height: 1px; width: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 { font-size: 1.25rem; margin: 0; }
+  .counter { color: var(--text-2); font-variant-numeric: tabular-nums; margin: 0; }
+
+  main { flex: 1; display: flex; flex-direction: column; }
+
+  /* 사진 영역 */
+  .viewer { flex: 1; display: flex; flex-direction: column; padding: 16px; gap: 12px; }
+  figure { margin: 0; flex: 1; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+  .frame {
+    flex: 1; min-height: 240px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .frame img.enter-next { animation: slide-next .25s ease-out; }
+  .frame img.enter-prev { animation: slide-prev .25s ease-out; }
+  @keyframes slide-next { from { transform: translateX(24px); opacity: .3; } }
+  @keyframes slide-prev { from { transform: translateX(-24px); opacity: .3; } }
+  @media (prefers-reduced-motion: reduce) {
+    .frame img.enter-next, .frame img.enter-prev { animation: none; }
+  }
+  figcaption { font-size: 1.125rem; font-weight: 600; }
+  .empty { color: var(--text-2); padding: 24px; text-align: center; }
+
+  /* 버튼 */
+  .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  button {
+    font: inherit;
+    min-height: 48px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--text);
+    cursor: pointer;
+  }
+  button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+  button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  button .arrow { display: inline-block; margin: 0 4px; }
+
+  /* 동작 조작 설정 */
+  .motion {
+    margin: 0 16px 16px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .motion h2 { font-size: 1rem; margin: 0 0 8px; }
+  .motion p { margin: 0 0 12px; color: var(--text-2); font-size: .9375rem; }
+  .switch {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    text-align: left;
+  }
+  .switch .state {
+    flex: none;
+    min-width: 3.5em; text-align: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 2px solid var(--text-2);
+    color: var(--text-2);
+    font-weight: 600;
+  }
+  .switch[aria-checked="true"] .state { border-color: var(--accent); color: var(--accent); }
+  .motion .note { margin: 8px 0 0; min-height: 1.5em; }
+</style>
+</head>
+<body>
+<header>
+  <h1>사진 앨범</h1>
+  <p class="counter" id="counter"></p>
+</header>
+
+<main>
+  <section class="viewer" aria-labelledby="viewer-title">
+    <h2 id="viewer-title" class="visually-hidden">사진 보기</h2>
+    <figure id="figure">
+      <div class="frame" id="frame"></div>
+      <figcaption id="caption"></figcaption>
+    </figure>
+
+    <div class="controls">
+      <button type="button" id="btn-prev"><span class="arrow" aria-hidden="true">←</span>이전 사진</button>
+      <button type="button" id="btn-next">다음 사진<span class="arrow" aria-hidden="true">→</span></button>
+    </div>
+    <div class="actions">
+      <button type="button" id="btn-delete">사진 삭제</button>
+      <button type="button" id="btn-undo">삭제 취소</button>
+    </div>
+  </section>
+
+  <section class="motion" aria-labelledby="motion-title">
+    <h2 id="motion-title">동작으로 조작하기</h2>
+    <p id="motion-help">
+      켜면 휴대폰을 왼쪽으로 기울여 이전 사진, 오른쪽으로 기울여 다음 사진을 봅니다.
+      휴대폰을 흔들면 방금 한 삭제를 취소합니다.
+      같은 기능은 ‘이전 사진’, ‘다음 사진’, ‘삭제 취소’ 버튼으로도 쓸 수 있습니다.
+    </p>
+    <button type="button" class="switch" id="motion-switch" role="switch" aria-checked="false" aria-describedby="motion-help">
+      <span>기울이기·흔들기 조작</span>
+      <span class="state" id="motion-state">꺼짐</span>
+    </button>
+    <p class="note" id="motion-note"></p>
+  </section>
+</main>
+
+<!-- 동작·버튼으로 바뀐 내용을 화면낭독프로그램에 알린다 -->
+<div class="visually-hidden" role="status" aria-live="polite" id="live"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- 샘플 사진 (직접 그린 SVG 일러스트) ----------
+     실제 서비스에서는 src와 alt를 사진마다 받아서 넣는다.
+     alt는 사진의 내용을 설명하는 문장, title은 화면에 보이는 사진 이름이다. */
+  const svg = (body) =>
+    'data:image/svg+xml;charset=utf-8,' +
+    encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">${body}</svg>`);
+
+  const photos = [
+    {
+      id: 'p1', title: '바닷가 노을',
+      alt: '주황빛 하늘 아래 수평선에 걸린 해와 짙은 파란 바다를 그린 그림',
+      src: svg(`<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7e47"/><stop offset="1" stop-color="#ffd08a"/></linearGradient></defs>
+        <rect width="400" height="300" fill="url(#s)"/><circle cx="200" cy="190" r="45" fill="#fff3c4"/>
+        <rect y="190" width="400" height="110" fill="#1f4e79"/><rect x="150" y="205" width="100" height="4" fill="#ffd08a" opacity=".7"/>
+        <rect x="170" y="222" width="60" height="4" fill="#ffd08a" opacity=".5"/>`)
+    },
+    {
+      id: 'p2', title: '눈 덮인 산',
+      alt: '맑은 파란 하늘 아래 꼭대기에 눈이 쌓인 회색 산봉우리 두 개를 그린 그림',
+      src: svg(`<rect width="400" height="300" fill="#8ec9f0"/>
+        <polygon points="40,300 160,90 280,300" fill="#6b7480"/><polygon points="160,90 130,143 190,143" fill="#fff"/>
+        <polygon points="180,300 290,120 400,300" fill="#535b66"/><polygon points="290,120 262,166 318,166" fill="#fff"/>`)
+    },
+    {
+      id: 'p3', title: '밤의 도시',
+      alt: '초승달이 뜬 남색 밤하늘 아래 노란 불이 켜진 창문이 있는 건물들을 그린 그림',
+      src: svg(`<rect width="400" height="300" fill="#141c3a"/><circle cx="320" cy="60" r="22" fill="#f5f0c8"/><circle cx="330" cy="54" r="20" fill="#141c3a"/>
+        <rect x="30" y="140" width="70" height="160" fill="#2b2f45"/><rect x="110" y="90" width="80" height="210" fill="#363b57"/>
+        <rect x="200" y="160" width="60" height="140" fill="#2b2f45"/><rect x="270" y="120" width="90" height="180" fill="#363b57"/>
+        <g fill="#ffd54a"><rect x="45" y="160" width="12" height="12"/><rect x="72" y="190" width="12" height="12"/><rect x="125" y="110" width="12" height="12"/>
+        <rect x="160" y="150" width="12" height="12"/><rect x="125" y="200" width="12" height="12"/><rect x="215" y="180" width="12" height="12"/>
+        <rect x="290" y="140" width="12" height="12"/><rect x="325" y="180" width="12" height="12"/><rect x="290" y="230" width="12" height="12"/></g>`)
+    },
+    {
+      id: 'p4', title: '숲속 오솔길',
+      alt: '초록 나무들 사이로 갈색 오솔길이 화면 안쪽으로 이어지는 모습을 그린 그림',
+      src: svg(`<rect width="400" height="300" fill="#cfe8c0"/><rect y="170" width="400" height="130" fill="#5d9a4a"/>
+        <polygon points="170,300 230,300 210,170 195,170" fill="#9b6b3d"/>
+        <g fill="#2f6b2a"><polygon points="60,200 100,60 140,200"/><polygon points="260,200 300,50 340,200"/><polygon points="0,230 30,110 60,230"/><polygon points="340,230 370,100 400,230"/></g>
+        <g fill="#6b4423"><rect x="94" y="200" width="12" height="30"/><rect x="294" y="200" width="12" height="30"/></g>`)
+    },
+    {
+      id: 'p5', title: '해바라기 밭',
+      alt: '파란 하늘 아래 초록 줄기 위에 핀 노란 해바라기 세 송이를 그린 그림',
+      src: svg(`<rect width="400" height="300" fill="#9fd3f5"/><rect y="210" width="400" height="90" fill="#6aa84f"/>
+        <g stroke="#3d7a2b" stroke-width="8"><line x1="100" y1="150" x2="100" y2="300"/><line x1="200" y1="120" x2="200" y2="300"/><line x1="300" y1="160" x2="300" y2="300"/></g>
+        <g fill="#ffcc1a"><circle cx="100" cy="140" r="38"/><circle cx="200" cy="110" r="44"/><circle cx="300" cy="150" r="36"/></g>
+        <g fill="#6b3f1d"><circle cx="100" cy="140" r="16"/><circle cx="200" cy="110" r="19"/><circle cx="300" cy="150" r="15"/></g>`)
+    }
+  ];
+
+  /* ---------- 상태 ---------- */
+  let index = 0;
+  const undoStack = [];          // { photo, index }
+
+  /* ---------- 요소 ---------- */
+  const $ = (id) => document.getElementById(id);
+  const frame = $('frame'), caption = $('caption'), counter = $('counter'), live = $('live');
+  const btnPrev = $('btn-prev'), btnNext = $('btn-next'), btnDelete = $('btn-delete'), btnUndo = $('btn-undo');
+  const motionSwitch = $('motion-switch'), motionState = $('motion-state'), motionNote = $('motion-note');
+
+  const announce = (msg) => {
+    // 같은 문구를 연달아 알릴 때도 읽히도록 비운 뒤 넣는다
+    live.textContent = '';
+    setTimeout(() => { live.textContent = msg; }, 50);
+  };
+
+  // 비활성 버튼도 초점을 유지하도록 disabled 대신 aria-disabled를 쓴다
+  const setEnabled = (btn, on) => btn.setAttribute('aria-disabled', on ? 'false' : 'true');
+  const isEnabled = (btn) => btn.getAttribute('aria-disabled') !== 'true';
+
+  function render(direction) {
+    frame.textContent = '';
+    if (photos.length === 0) {
+      const p = document.createElement('p');
+      p.className = 'empty';
+      p.textContent = '사진이 없습니다.';
+      frame.append(p);
+      caption.textContent = '';
+      counter.textContent = '0장';
+    } else {
+      const photo = photos[index];
+      const img = document.createElement('img');
+      img.src = photo.src;
+      img.alt = photo.alt;
+      if (direction) img.className = direction === 1 ? 'enter-next' : 'enter-prev';
+      frame.append(img);
+      caption.textContent = photo.title;
+      counter.textContent = `${index + 1} / ${photos.length}`;
+    }
+    setEnabled(btnPrev, index > 0);
+    setEnabled(btnNext, index < photos.length - 1);
+    setEnabled(btnDelete, photos.length > 0);
+    setEnabled(btnUndo, undoStack.length > 0);
+  }
+
+  const describeCurrent = () =>
+    photos.length ? `${photos.length}장 중 ${index + 1}번째, ${photos[index].title}` : '사진이 없습니다';
+
+  /* ---------- 기능 (버튼과 동작이 같은 함수를 쓴다) ---------- */
+  function go(step) {
+    const next = index + step;
+    if (next < 0) { announce('첫 사진입니다'); return; }
+    if (next >= photos.length) { announce('마지막 사진입니다'); return; }
+    index = next;
+    render(step);
+    announce(describeCurrent());
+  }
+
+  function deleteCurrent() {
+    if (!photos.length) return;
+    const [photo] = photos.splice(index, 1);
+    undoStack.push({ photo, index });
+    if (index >= photos.length) index = Math.max(0, photos.length - 1);
+    render();
+    const how = motion.on ? '휴대폰을 흔들거나 ‘삭제 취소’ 버튼으로' : '‘삭제 취소’ 버튼으로';
+    announce(`${photo.title} 사진을 삭제했습니다. ${how} 되돌릴 수 있습니다. ${describeCurrent()}`);
+  }
+
+  function undoDelete() {
+    const last = undoStack.pop();
+    if (!last) { announce('취소할 삭제가 없습니다'); return; }
+    const at = Math.min(last.index, photos.length);
+    photos.splice(at, 0, last.photo);
+    index = at;
+    render();
+    announce(`${last.photo.title} 사진 삭제를 취소했습니다. ${describeCurrent()}`);
+  }
+
+  btnPrev.addEventListener('click', () => { if (isEnabled(btnPrev)) go(-1); else announce('첫 사진입니다'); });
+  btnNext.addEventListener('click', () => { if (isEnabled(btnNext)) go(1); else announce('마지막 사진입니다'); });
+  btnDelete.addEventListener('click', () => { if (isEnabled(btnDelete)) deleteCurrent(); else announce('삭제할 사진이 없습니다'); });
+  btnUndo.addEventListener('click', () => { if (isEnabled(btnUndo)) undoDelete(); else announce('취소할 삭제가 없습니다'); });
+
+  /* ---------- 동작 기반 조작 ---------- */
+  const TILT_ON = 25;        // 이 각도(도) 이상 기울이면 이동
+  const TILT_RESET = 10;     // 이 각도 안으로 돌아와야 다음 이동
+  const TILT_HOLD = 250;     // 기울인 상태를 유지해야 하는 시간(ms)
+  const SHAKE_ACCEL = 15;    // 흔들기로 보는 가속도(m/s²)
+  const SHAKE_PEAKS = 3;     // 이 시간 안에 필요한 가속 횟수
+  const SHAKE_WINDOW = 800;
+  const SHAKE_COOLDOWN = 1500;
+  const QUIET_AFTER_JOLT = 1000; // 큰 흔들림 직후에는 기울기 이동을 막는다
+
+  const motion = {
+    on: false,
+    armed: true,          // 수평 근처로 돌아왔는지
+    tiltDir: 0, tiltSince: 0,
+    peaks: [], lastPeak: 0, lastShake: 0, lastJolt: 0
+  };
+
+  function screenAngle() {
+    if (screen.orientation && typeof screen.orientation.angle === 'number') return screen.orientation.angle;
+    return typeof window.orientation === 'number' ? window.orientation : 0;
+  }
+
+  // 화면 방향을 고려한 좌우 기울기(오른쪽이 +)
+  function sideTilt(e) {
+    switch (screenAngle()) {
+      case 90: return e.beta;
+      case -90: case 270: return -e.beta;
+      case 180: return -e.gamma;
+      default: return e.gamma;
+    }
+  }
+
+  function onOrientation(e) {
+    if (e.gamma == null || e.beta == null || document.hidden) return;
+    const now = performance.now();
+    const t = sideTilt(e);
+
+    if (Math.abs(t) < TILT_RESET) { motion.armed = true; motion.tiltDir = 0; return; }
+    if (!motion.armed || now - motion.lastJolt < QUIET_AFTER_JOLT) return;
+
+    const dir = t >= TILT_ON ? 1 : t <= -TILT_ON ? -1 : 0;
+    if (dir === 0) { motion.tiltDir = 0; return; }
+    if (dir !== motion.tiltDir) { motion.tiltDir = dir; motion.tiltSince = now; return; }
+    if (now - motion.tiltSince >= TILT_HOLD) {
+      motion.armed = false;
+      motion.tiltDir = 0;
+      go(dir);
+    }
+  }
+
+  function onMotion(e) {
+    if (document.hidden) return;
+    const a = e.acceleration && e.acceleration.x != null ? e.acceleration : null;
+    if (!a) return;
+    const mag = Math.hypot(a.x || 0, a.y || 0, a.z || 0);
+    const now = performance.now();
+    if (mag < SHAKE_ACCEL) return;
+
+    motion.lastJolt = now;
+    motion.tiltDir = 0;
+    if (now - motion.lastPeak < 120) return; // 같은 흔들림의 연속 샘플은 한 번으로
+    motion.lastPeak = now;
+    motion.peaks = motion.peaks.filter((p) => now - p < SHAKE_WINDOW);
+    motion.peaks.push(now);
+
+    if (motion.peaks.length >= SHAKE_PEAKS && now - motion.lastShake > SHAKE_COOLDOWN) {
+      motion.peaks = [];
+      motion.lastShake = now;
+      undoDelete();
+    }
+  }
+
+  function setMotionUI(on, note) {
+    motionSwitch.setAttribute('aria-checked', String(on));
+    motionState.textContent = on ? '켜짐' : '꺼짐';
+    motionNote.textContent = note || '';
+  }
+
+  function stopMotion() {
+    window.removeEventListener('deviceorientation', onOrientation);
+    window.removeEventListener('devicemotion', onMotion);
+    motion.on = false;
+    setMotionUI(false);
+    announce('기울이기·흔들기 조작을 껐습니다');
+  }
+
+  async function startMotion() {
+    const hasOrientation = 'DeviceOrientationEvent' in window;
+    const hasMotion = 'DeviceMotionEvent' in window;
+    if (!hasOrientation && !hasMotion) {
+      setMotionUI(false, '이 기기나 브라우저는 동작 감지를 지원하지 않습니다. 버튼으로 조작해 주세요.');
+      announce(motionNote.textContent);
+      return;
+    }
+    // iOS 13 이상은 사용자가 누른 직후에만 권한을 요청할 수 있다
+    try {
+      const reqs = [];
+      if (hasOrientation && typeof DeviceOrientationEvent.requestPermission === 'function') reqs.push(DeviceOrientationEvent.requestPermission());
+      if (hasMotion && typeof DeviceMotionEvent.requestPermission === 'function') reqs.push(DeviceMotionEvent.requestPermission());
+      const results = await Promise.all(reqs);
+      if (results.some((r) => r !== 'granted')) throw new Error('denied');
+    } catch {
+      setMotionUI(false, '동작 감지 권한이 없어 켜지 못했습니다. 브라우저 설정에서 허용한 뒤 다시 켜 주세요.');
+      announce(motionNote.textContent);
+      return;
+    }
+    window.addEventListener('deviceorientation', onOrientation);
+    window.addEventListener('devicemotion', onMotion);
+    Object.assign(motion, { on: true, armed: false, tiltDir: 0, peaks: [] }); // 켠 직후엔 수평으로 돌아와야 이동
+    setMotionUI(true, '휴대폰을 수평으로 든 뒤 좌우로 기울여 보세요.');
+    announce('기울이기·흔들기 조작을 켰습니다');
+  }
+
+  motionSwitch.addEventListener('click', () => { motion.on ? stopMotion() : startMotion(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

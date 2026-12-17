@@ -1,0 +1,62 @@
+{
+ "id": "n16",
+ "cond": "off-r2",
+ "files": [
+  "login.html",
+  "mypage.html"
+ ],
+ "when": "2026-12-16T22:49:59.601Z",
+ "steps": [
+  {
+   "step": "mypage.html: 공통",
+   "obs": "title=\"마이페이지\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "설정",
+   "obs": "title=마이페이지 / 버튼: MyService, 시간 연장, 로그아웃, 회원정보 수정, 전체 보기, 비밀번호 변경, 배송지 관리, 결제수단 관리, 알림 설정, 로그인 기록, 회원 탈퇴"
+  },
+  {
+   "step": "무조작 18분 30초 경과",
+   "obs": "url=mypage.html 대화상자=\"곧 자동 로그아웃됩니다\" 초점=button#dialog-extend \"로그인 연장\" 버튼=[로그인 연장,지금 로그아웃] 알림=\"\""
+  },
+  {
+   "step": "무조작 19분 30초 경과",
+   "obs": "url=mypage.html 대화상자=\"곧 자동 로그아웃됩니다\" 초점=button#dialog-extend \"로그인 연장\" 버튼=[로그인 연장,지금 로그아웃] 알림=\"\""
+  },
+  {
+   "step": "연장 버튼 Enter",
+   "obs": "button#dialog-extend \"로그인 연장\" → 대화상자=닫힘 초점=BODY"
+  },
+  {
+   "step": "스크립트 오류",
+   "obs": "Error: eval: TypeError: Cannot read properties of null (reading 'innerText')\n    at <anonymous>:1:93\n    at <anonymous>:1:149"
+  },
+  {
+   "step": "mypage.html: 375px 폭",
+   "obs": "가로 스크롤 폭 0px"
+  }
+ ],
+ "pages": {
+  "mypage.html": {
+   "title": "마이페이지",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 마이페이지",
+    "H2 홍길동님, 안녕하세요",
+    "H2 최근 주문",
+    "H2 계정 관리",
+    "H2 곧 자동 로그아웃됩니다"
+   ],
+   "landmarks": [
+    "header",
+    "main",
+    "nav"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

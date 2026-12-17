@@ -1,0 +1,55 @@
+{
+ "id": "n18",
+ "cond": "off-r3",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:40:46.454Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"로그인\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "입력칸",
+   "obs": "input#userId \"아이디\" type=text autocomplete=username 설명=\"\" | input#password \"비밀번호\" type=password autocomplete=current-password 설명=\"\" | input#captchaInput \"자동입력 방지 문자\" type=text autocomplete=off 설명=\"그림에 보이는 문자 6자를 입력하세요. (대소문자 구분 없음)\""
+  },
+  {
+   "step": "자동입력 방지 그림",
+   "obs": "canvas#captchaCanvas[role=img] \"자동입력 방지 문자 이미지. 음성 듣기 버튼으로 들을 수 있습니다.\" alt/name=\"자동입력 방지 문자 이미지. 음성 듣기 버튼으로 들을 수 있습니다.\""
+  },
+  {
+   "step": "대체 수단 후보",
+   "obs": "↻ 새로고침, 🔊 음성 듣기"
+  },
+  {
+   "step": "비밀번호 붙여넣기 차단 여부",
+   "obs": "막지 않음"
+  },
+  {
+   "step": "빈 채로 제출",
+   "obs": "초점 → input#userId \"\" / 알림 \"input#userId \"아이디\" / input#password \"비밀번호\" / input#captchaInput \"자동입력 방지 문자\" / div#message[role=status] \"\"\""
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "로그인",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 로그인"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

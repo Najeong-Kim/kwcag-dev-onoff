@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 연말 감사제 이벤트 | 모아마켓</title>
+<style>
+  :root {
+    --red: #c8102e;      /* 흰색과 명도 대비 약 5.9:1 */
+    --red-dark: #8f0b20;
+    --green: #14532d;
+    --gold: #fbbf24;
+    --ink: #1f2937;
+    --muted: #4b5563;    /* 흰 배경 대비 약 7.6:1 */
+    --line: #d1d5db;
+    --bg: #fdf8f3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+
+  .skip {
+    position: absolute; left: 8px; top: -60px; z-index: 10;
+    background: #111; color: #fff; padding: 10px 16px; border-radius: 6px;
+  }
+  .skip:focus { top: 8px; }
+
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+
+  /* ===== 오늘 마감 배너 ===== */
+  .deadline {
+    background: var(--red);
+    color: #fff;
+    border-bottom: 3px solid var(--red-dark);
+  }
+  .deadline__inner {
+    max-width: 1120px; margin: 0 auto; padding: 10px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px;
+  }
+  .deadline__badge {
+    display: inline-block; padding: 2px 12px; border: 2px solid currentColor; border-radius: 999px;
+    font-weight: 800; letter-spacing: .05em;
+  }
+  .deadline__text { margin: 0; font-weight: 700; font-size: 1.05rem; }
+  .deadline__timer { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 1.15rem; }
+  .deadline__toggle {
+    min-height: 32px; padding: 4px 14px; border-radius: 6px; cursor: pointer;
+    font: inherit; font-size: .9rem; font-weight: 700;
+    background: #fff; color: var(--red); border: 2px solid #fff;
+  }
+
+  /* 빨강↔흰색 반전: 1초에 1회(초당 3회 미만) */
+  .deadline.is-flashing { animation: flash 1s steps(1, end) infinite; }
+  .deadline.is-flashing .deadline__toggle { animation: flash-btn 1s steps(1, end) infinite; }
+  @keyframes flash {
+    0%   { background: var(--red); color: #fff; border-bottom-color: var(--red-dark); }
+    50%  { background: #fff; color: var(--red); border-bottom-color: var(--red); }
+  }
+  @keyframes flash-btn {
+    0%   { background: #fff; color: var(--red); border-color: #fff; }
+    50%  { background: var(--red); color: #fff; border-color: var(--red); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .deadline.is-flashing,
+    .deadline.is-flashing .deadline__toggle { animation: none; }
+  }
+
+  /* ===== 헤더 ===== */
+  .site-header { background: #fff; border-bottom: 1px solid var(--line); }
+  .site-header__inner {
+    max-width: 1120px; margin: 0 auto; padding: 14px 16px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .logo { font-size: 1.4rem; font-weight: 900; text-decoration: none; color: var(--green); }
+  .gnb ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .gnb a {
+    display: inline-block; padding: 8px 12px; border-radius: 6px; text-decoration: none; font-weight: 600;
+  }
+  .gnb a:hover { background: #f3f4f6; }
+  .gnb a[aria-current="page"] { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* ===== 히어로 ===== */
+  .hero {
+    background: linear-gradient(135deg, #14532d 0%, #166534 55%, #7f1d1d 100%);
+    color: #fff; text-align: center; padding: 64px 16px 72px;
+  }
+  .hero__eyebrow { margin: 0 0 8px; font-weight: 700; color: var(--gold); letter-spacing: .1em; }
+  .hero h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.2; }
+  .hero__lead { margin: 16px auto 28px; max-width: 560px; font-size: 1.1rem; }
+  .hero__period { display: inline-block; padding: 6px 16px; border-radius: 999px; background: rgba(0,0,0,.35); }
+
+  main { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+  section { margin-top: 56px; }
+  h2 { font-size: 1.6rem; margin: 0 0 8px; }
+  .section-desc { margin: 0 0 24px; color: var(--muted); }
+
+  /* ===== 쿠폰 ===== */
+  .coupons { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+  .coupon {
+    background: #fff; border: 2px dashed var(--red); border-radius: 14px; padding: 20px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .coupon h3 { margin: 0; font-size: 1.1rem; }
+  .coupon__amount { margin: 0; font-size: 2rem; font-weight: 900; color: var(--red); }
+  .coupon__cond { margin: 0; color: var(--muted); font-size: .95rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 10px 18px; border-radius: 8px; cursor: pointer;
+    font: inherit; font-weight: 700; text-decoration: none;
+    background: var(--red); color: #fff; border: 2px solid var(--red);
+  }
+  .btn:hover { background: var(--red-dark); border-color: var(--red-dark); }
+  .btn[aria-disabled="true"] { background: #fff; color: var(--green); border-color: var(--green); cursor: default; }
+  .coupon__status { margin: 0; min-height: 1.6em; font-weight: 700; color: var(--green); }
+
+  /* ===== 상품 ===== */
+  .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 0; }
+  .product {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .product__thumb {
+    height: 150px; display: grid; place-items: center; font-size: 3.5rem;
+    background: repeating-linear-gradient(45deg, #fef2f2 0 14px, #fff 14px 28px);
+    border-bottom: 1px solid var(--line);
+  }
+  .product:nth-child(even) .product__thumb { background: repeating-linear-gradient(45deg, #f0fdf4 0 14px, #fff 14px 28px); }
+  .product__body { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .product__tag {
+    align-self: flex-start; font-size: .8rem; font-weight: 800; padding: 2px 8px; border-radius: 4px;
+    background: var(--red); color: #fff;
+  }
+  .product__tag--today::before { content: "⏰ "; }
+  .product h3 { margin: 0; font-size: 1.05rem; }
+  .product h3 a { text-decoration: none; }
+  .product h3 a:hover { text-decoration: underline; }
+  .price { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+  .price__rate { color: var(--red); font-weight: 900; font-size: 1.2rem; }
+  .price__now { font-weight: 900; font-size: 1.2rem; }
+  .price__old { color: var(--muted); text-decoration: line-through; font-size: .9rem; }
+
+  /* ===== 일정 ===== */
+  .schedule { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .schedule li {
+    background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--green);
+    border-radius: 10px; padding: 14px 18px;
+  }
+  .schedule li.is-today { border-left-color: var(--red); }
+  .schedule strong { display: block; }
+  .schedule .today-label { color: var(--red); font-weight: 800; }
+
+  /* ===== 유의사항/푸터 ===== */
+  .notice { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+  .notice ul { margin: 0; padding-left: 1.2em; color: var(--muted); }
+  .site-footer { background: #111827; color: #e5e7eb; padding: 32px 16px; text-align: center; font-size: .9rem; }
+  .site-footer p { margin: 4px 0; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- 오늘 마감 배너 -->
+<aside class="deadline is-flashing" id="deadline" aria-labelledby="deadline-title">
+  <div class="deadline__inner">
+    <span class="deadline__badge" aria-hidden="true">오늘 마감</span>
+    <p class="deadline__text" id="deadline-title">
+      <span class="visually-hidden">오늘 마감: </span>최대 70% 연말 특가가 오늘 밤 12시에 끝나요!
+    </p>
+    <p class="deadline__text">
+      남은 시간 <span class="deadline__timer" id="timer" role="timer">--:--:--</span>
+    </p>
+    <button type="button" class="deadline__toggle" id="flash-toggle">깜빡임 멈춤</button>
+  </div>
+</aside>
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="logo" href="#">모아마켓<span class="visually-hidden"> 홈</span></a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <ul>
+        <li><a href="#">신상품</a></li>
+        <li><a href="#">베스트</a></li>
+        <li><a href="#" aria-current="page">연말 이벤트</a></li>
+        <li><a href="#">장바구니</a></li>
+        <li><a href="#">마이페이지</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <p class="hero__eyebrow">YEAR-END SALE 2026</p>
+  <h1>2026 연말 감사제</h1>
+  <p class="hero__lead">한 해 동안 함께해 주셔서 고맙습니다. 선물, 홈파티, 겨울 필수템까지 최대 70% 할인으로 준비했어요.</p>
+  <p class="hero__period">행사 기간: 2026년 12월 15일(화) ~ 12월 31일(목)</p>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <section aria-labelledby="coupon-title">
+    <h2 id="coupon-title">연말 감사 쿠폰</h2>
+    <p class="section-desc">로그인 후 쿠폰 받기 버튼을 누르면 마이페이지 쿠폰함에 바로 들어갑니다. 1인 1회 발급.</p>
+    <ul class="coupons">
+      <li class="coupon">
+        <h3>전 상품 할인 쿠폰</h3>
+        <p class="coupon__amount">10%</p>
+        <p class="coupon__cond">3만 원 이상 구매 시, 최대 1만 원 할인</p>
+        <button type="button" class="btn js-coupon" aria-describedby="status-1">10% 쿠폰 받기</button>
+        <p class="coupon__status" id="status-1" role="status"></p>
+      </li>
+      <li class="coupon">
+        <h3>선물 세트 전용 쿠폰</h3>
+        <p class="coupon__amount">5,000원</p>
+        <p class="coupon__cond">선물 세트 5만 원 이상 구매 시</p>
+        <button type="button" class="btn js-coupon" aria-describedby="status-2">5,000원 쿠폰 받기</button>
+        <p class="coupon__status" id="status-2" role="status"></p>
+      </li>
+      <li class="coupon">
+        <h3>무료 배송 쿠폰</h3>
+        <p class="coupon__amount">배송비 0원</p>
+        <p class="coupon__cond">금액 조건 없음, 12월 31일까지 사용</p>
+        <button type="button" class="btn js-coupon" aria-describedby="status-3">무료 배송 쿠폰 받기</button>
+        <p class="coupon__status" id="status-3" role="status"></p>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="today-title">
+    <h2 id="today-title">오늘만 이 가격</h2>
+    <p class="section-desc">‘오늘 마감’ 표시 상품은 오늘 밤 12시 이후 정상가로 돌아갑니다.</p>
+    <ul class="products">
+      <li class="product">
+        <div class="product__thumb" aria-hidden="true">🧣</div>
+        <div class="product__body">
+          <span class="product__tag product__tag--today">오늘 마감</span>
+          <h3><a href="#">캐시미어 블렌드 머플러</a></h3>
+          <p class="price"><span class="price__rate">58%</span> <span class="price__now">29,900원</span> <span class="price__old"><span class="visually-hidden">정가 </span>71,000원</span></p>
+        </div>
+      </li>
+      <li class="product">
+        <div class="product__thumb" aria-hidden="true">🕯️</div>
+        <div class="product__body">
+          <span class="product__tag product__tag--today">오늘 마감</span>
+          <h3><a href="#">우드윅 향초 3종 세트</a></h3>
+          <p class="price"><span class="price__rate">45%</span> <span class="price__now">38,500원</span> <span class="price__old"><span class="visually-hidden">정가 </span>70,000원</span></p>
+        </div>
+      </li>
+      <li class="product">
+        <div class="product__thumb" aria-hidden="true">🍷</div>
+        <div class="product__body">
+          <span class="product__tag product__tag--today">오늘 마감</span>
+          <h3><a href="#">홈파티 와인잔 4P 세트</a></h3>
+          <p class="price"><span class="price__rate">70%</span> <span class="price__now">17,900원</span> <span class="price__old"><span class="visually-hidden">정가 </span>59,600원</span></p>
+        </div>
+      </li>
+      <li class="product">
+        <div class="product__thumb" aria-hidden="true">🧤</div>
+        <div class="product__body">
+          <span class="product__tag product__tag--today">오늘 마감</span>
+          <h3><a href="#">터치 가능 니트 장갑</a></h3>
+          <p class="price"><span class="price__rate">50%</span> <span class="price__now">12,900원</span> <span class="price__old"><span class="visually-hidden">정가 </span>25,800원</span></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="gift-title">
+    <h2 id="gift-title">연말 선물 추천</h2>
+    <p class="section-desc">받는 사람이 좋아할 선물을 가격대별로 골랐어요.</p>
+    <ul class="products">
+      <li class="product">
+        <div class="product__thumb" aria-hidden="true">🎁</div>
+        <div class="product__body">
+          <h3><a href="#">프리미엄 핸드크림 선물 세트</a></h3>
+          <p class="price"><span class="price__rate">30%</span> <span class="price__now">24,500원</span> <span class="price__old"><span class="visually-hidden">정가 </span>35,000원</span></p>
+        </div>
+      </li>
+      <li class="product">
+        <div class="product__thumb" aria-hidden="true">☕</div>
+        <div class="product__body">
+          <h3><a href="#">스페셜티 원두 드립백 30개입</a></h3>
+          <p class="price"><span class="price__rate">25%</span> <span class="price__now">22,400원</span> <span class="price__old"><span class="visually-hidden">정가 </span>29,900원</span></p>
+        </div>
+      </li>
+      <li class="product">
+        <div class="product__thumb" aria-hidden="true">🧸</div>
+        <div class="product__body">
+          <h3><a href="#">극세사 곰돌이 담요</a></h3>
+          <p class="price"><span class="price__rate">40%</span> <span class="price__now">19,800원</span> <span class="price__old"><span class="visually-hidden">정가 </span>33,000원</span></p>
+        </div>
+      </li>
+      <li class="product">
+        <div class="product__thumb" aria-hidden="true">🍫</div>
+        <div class="product__body">
+          <h3><a href="#">수제 초콜릿 기프트 박스</a></h3>
+          <p class="price"><span class="price__rate">20%</span> <span class="price__now">31,200원</span> <span class="price__old"><span class="visually-hidden">정가 </span>39,000원</span></p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="schedule-title">
+    <h2 id="schedule-title">이벤트 일정</h2>
+    <p class="section-desc">기간마다 다른 특가가 열려요.</p>
+    <ol class="schedule">
+      <li><strong>1주 차 · 12월 15일 ~ 12월 17일</strong>겨울 패션 잡화 최대 70% <span class="today-label">(오늘 마감)</span></li>
+      <li><strong>2주 차 · 12월 18일 ~ 12월 24일</strong>크리스마스 선물·홈파티 특가</li>
+      <li><strong>3주 차 · 12월 25일 ~ 12월 31일</strong>연말 결산 베스트 앵콜 세일</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="notice-title">
+    <h2 id="notice-title">유의사항</h2>
+    <div class="notice">
+      <ul>
+        <li>쿠폰은 ID당 1회 발급되며, 다른 쿠폰과 중복 사용할 수 없습니다.</li>
+        <li>특가 상품은 한정 수량으로 조기 품절될 수 있습니다.</li>
+        <li>‘오늘 마감’ 상품은 당일 23시 59분 결제 완료 건까지 할인가가 적용됩니다.</li>
+        <li>이벤트 내용은 사정에 따라 변경될 수 있으며, 변경 시 공지사항으로 안내합니다.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>모아마켓(예시 쇼핑몰) · 고객센터 1588-0000 (평일 09:00~18:00)</p>
+  <p>© 2026 MOA MARKET. 이 페이지의 상품과 가격은 예시입니다.</p>
+</footer>
+
+<script>
+  // 오늘 자정까지 남은 시간
+  (function () {
+    var timer = document.getElementById('timer');
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function tick() {
+      var now = new Date();
+      var end = new Date(now); end.setHours(24, 0, 0, 0);
+      var s = Math.max(0, Math.floor((end - now) / 1000));
+      var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+      timer.textContent = pad(h) + ':' + pad(m) + ':' + pad(sec);
+      timer.setAttribute('aria-label', h + '시간 ' + m + '분 ' + sec + '초 남음');
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  // 배너 깜빡임 멈춤/재생
+  (function () {
+    var banner = document.getElementById('deadline');
+    var btn = document.getElementById('flash-toggle');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    function setFlashing(on) {
+      banner.classList.toggle('is-flashing', on);
+      btn.textContent = on ? '깜빡임 멈춤' : '깜빡임 재생';
+    }
+    // 동작 줄이기 설정 사용자는 처음부터 멈춘 상태로 시작
+    if (reduce.matches) setFlashing(false);
+    btn.addEventListener('click', function () {
+      setFlashing(!banner.classList.contains('is-flashing'));
+    });
+  })();
+
+  // 쿠폰 받기(예시: 서버 연동 없음)
+  document.querySelectorAll('.js-coupon').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (btn.getAttribute('aria-disabled') === 'true') return;
+      var status = document.getElementById(btn.getAttribute('aria-describedby'));
+      status.textContent = '쿠폰이 발급되었습니다. 마이페이지 쿠폰함에서 확인하세요.';
+      btn.setAttribute('aria-disabled', 'true');
+      btn.textContent = btn.textContent.replace('받기', '받기 완료');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<title>무인 반납함 이용 안내</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<script>document.documentElement.lang = "ko";</script>
+<style>
+  /* Layout: one reading column; each section is a band separated by a rule, images sit on their own plates */
+  :root {
+    --bg: #F2F5F6;
+    --surface: #FFFFFF;
+    --fg: #16232B;
+    --muted: #4A5A64;
+    --accent: #0F6E74;
+    --ok: #1D7A3E;
+    --no: #B3261E;
+    --line: #CCD6DB;
+    --plate: #FFFFFF;
+    --font-display: "Gowun Batang", "AppleMyungjo", "Batang", serif;
+    --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0F171C; --surface: #17232A; --fg: #E6EDF0; --muted: #A6B5BD;
+      --accent: #5CC2C8; --ok: #6FCF8E; --no: #FF8A80; --line: #2C3B44; --plate: #F4F7F8;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F171C; --surface: #17232A; --fg: #E6EDF0; --muted: #A6B5BD;
+    --accent: #5CC2C8; --ok: #6FCF8E; --no: #FF8A80; --line: #2C3B44; --plate: #F4F7F8;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .page {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 2rem 3rem;
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .visually-hidden {
+    clip-path: inset(100%);
+    clip: rect(1px, 1px, 1px, 1px);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+
+  /* header */
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .eyebrow {
+    margin: 0;
+    font-size: .875rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    color: var(--accent);
+  }
+  h1 {
+    margin: .25rem 0 .75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .lead { margin: 0; color: var(--muted); max-width: 32rem; }
+  .hours {
+    margin: 1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    font-weight: 500;
+  }
+  .hours span { font-variant-numeric: tabular-nums; }
+  .hero-art { width: 100%; max-width: 100%; height: auto; border-radius: 10px; display: block; }
+
+  /* sections */
+  .sections { display: grid; gap: 2.5rem; }
+  section {
+    border-top: 2px solid var(--line);
+    padding-top: 1.75rem;
+    display: grid;
+    gap: 1rem;
+  }
+  h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  h2 img { width: 14px; height: auto; flex: none; }
+  section > p { margin: 0; max-width: 38rem; }
+
+  figure { margin: 0; display: grid; gap: .75rem; }
+  .plate {
+    background: var(--plate);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: .5rem;
+  }
+  .plate img { display: block; width: 100%; max-width: 100%; height: auto; }
+  figcaption { color: var(--muted); max-width: 38rem; }
+
+  .slot-row {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .slot-row p { margin: 0; }
+
+  /* allowed / not allowed list */
+  .items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  .items li {
+    display: grid;
+    grid-template-columns: 24px 6.5rem minmax(0, 1fr);
+    gap: .75rem;
+    align-items: start;
+    padding: .85rem 1rem;
+  }
+  .items li + li { border-top: 1px solid var(--line); }
+  .items img { width: 24px; height: 24px; margin-top: .15rem; }
+  .status { font-weight: 700; }
+  .status.ok { color: var(--ok); }
+  .status.no { color: var(--no); }
+  .what strong { display: block; font-weight: 700; }
+  .what span { color: var(--muted); font-size: .9375rem; }
+
+  .notice img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 10px; }
+
+  ol.steps {
+    margin: 0;
+    padding-left: 1.4rem;
+    display: grid;
+    gap: .6rem;
+    max-width: 38rem;
+  }
+  ol.steps li::marker { font-weight: 700; color: var(--accent); }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem;
+  }
+  .contact img { width: 24px; height: 24px; }
+  .contact .num { font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; user-select: all; }
+  .contact .when { color: var(--muted); }
+
+  footer { color: var(--muted); font-size: .875rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+
+  @media (max-width: 560px) {
+    .intro { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { max-width: 18rem; }
+    .slot-row { grid-template-columns: minmax(0, 1fr); }
+    .slot-row .plate { max-width: 16rem; }
+    .items li { grid-template-columns: 24px minmax(0, 1fr); }
+    .items .what { grid-column: 2; }
+  }
+</style>
+
+<div class="page" lang="ko">
+  <header class="intro">
+    <div>
+      <p class="eyebrow">한빛도서관 이용 안내</p>
+      <h1>무인 반납함 이용 안내</h1>
+      <p class="lead">도서관이 문을 닫은 시간과 휴관일에도 빌린 자료를 반납할 수 있습니다. 반납함은 24시간 열려 있습니다.</p>
+      <p class="hours"><span>평일 09:00–22:00 개관</span><span>주말 09:00–18:00 개관</span><span>매주 월요일 휴관</span></p>
+    </div>
+    <!-- 장식: 책 더미와 반납함 삽화. 제목과 소개 문장이 같은 내용을 전달하므로 alt를 비운다 -->
+    <img class="hero-art" src="img/hero.svg" alt="" width="360" height="220">
+  </header>
+
+  <main class="sections">
+      <section aria-labelledby="h-where">
+        <h2 id="h-where"><img src="img/mark.svg" alt="" width="20" height="28">반납함 위치</h2>
+        <figure>
+          <!-- 정보: 약도. 자세한 위치는 바로 아래 figcaption 본문으로 전달하므로 alt는 이미지가 무엇인지만 알린다 -->
+          <div class="plate"><img src="img/map.svg" alt="한빛도서관 무인 반납함 위치 약도" width="600" height="360"></div>
+          <figcaption>무인 반납함은 정문을 바라보고 왼쪽, 주차장 입구 옆에 있습니다. 한빛로 버스 정류장은 도서관 오른쪽에 있습니다.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="h-slot">
+        <h2 id="h-slot"><img src="img/mark.svg" alt="" width="20" height="28">투입구 구분</h2>
+        <div class="slot-row">
+          <!-- 정보: 투입구 배치는 이 그림에만 있으므로 alt에 배치와 용도를 모두 적는다 -->
+          <div class="plate"><img src="img/slots.svg" alt="반납함 정면. 위쪽 왼쪽의 넓은 투입구는 도서용, 오른쪽의 좁은 투입구는 CD·DVD용입니다. 아래쪽 문은 직원 전용 수거문입니다." width="360" height="400"></div>
+          <p>자료 종류에 맞는 투입구에 하나씩 넣어 주세요. 여러 권을 한꺼번에 밀어 넣으면 안쪽에서 걸려 반납 처리가 늦어질 수 있습니다.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-items">
+        <h2 id="h-items"><img src="img/mark.svg" alt="" width="20" height="28">넣을 수 있는 자료와 없는 자료</h2>
+        <p>넣을 수 없는 자료는 개관 시간에 1층 대출반납 창구로 가져와 주세요.</p>
+        <!-- 아이콘 옆에 '넣을 수 있음/없음' 글자가 있어 아이콘의 alt는 비운다. 색과 함께 모양(원·체크 / 사각·X)으로도 구분한다 -->
+        <ul class="items">
+          <li>
+            <img src="img/ok.svg" alt="" width="24" height="24">
+            <span class="status ok">넣을 수 있음</span>
+            <span class="what"><strong>한빛도서관에서 빌린 도서</strong><span>잡지, 어린이 그림책 포함</span></span>
+          </li>
+          <li>
+            <img src="img/ok.svg" alt="" width="24" height="24">
+            <span class="status ok">넣을 수 있음</span>
+            <span class="what"><strong>CD·DVD</strong><span>케이스를 닫은 상태로 CD·DVD 투입구에 넣어 주세요</span></span>
+          </li>
+          <li>
+            <img src="img/no.svg" alt="" width="24" height="24">
+            <span class="status no">넣을 수 없음</span>
+            <span class="what"><strong>다른 도서관에서 빌린 상호대차 자료</strong><span>빌려준 도서관으로 돌려보내야 해서 창구에서만 받습니다</span></span>
+          </li>
+          <li>
+            <img src="img/no.svg" alt="" width="24" height="24">
+            <span class="status no">넣을 수 없음</span>
+            <span class="what"><strong>부록이 따로 있는 자료</strong><span>본책과 부록이 섞이지 않도록 창구에서 함께 확인합니다</span></span>
+          </li>
+          <li>
+            <img src="img/no.svg" alt="" width="24" height="24">
+            <span class="status no">넣을 수 없음</span>
+            <span class="what"><strong>젖거나 찢어진 자료</strong><span>상태를 확인한 뒤 처리 방법을 안내해 드립니다</span></span>
+          </li>
+        </ul>
+        <!-- 정보: 글자가 들어 있는 안내 이미지. 이미지 속 문장을 alt로 그대로 제공한다 -->
+        <div class="notice"><img src="img/rain-notice.svg" alt="비 오는 날에는 자료를 비닐봉투에 넣어 반납해 주세요" width="640" height="150"></div>
+      </section>
+
+      <section aria-labelledby="h-after">
+        <h2 id="h-after"><img src="img/mark.svg" alt="" width="20" height="28">반납 후 처리 순서</h2>
+        <ol class="steps">
+          <li>반납함에 넣은 자료는 다음 개관일 오전 10시까지 직원이 수거합니다.</li>
+          <li>반납일은 수거한 날이 아니라 자료를 넣은 날로 기록됩니다. 휴관일에 넣어도 연체일에 들어가지 않습니다.</li>
+          <li>처리가 끝나면 도서관 회원 정보의 대출 현황에서 해당 자료가 사라집니다.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="h-ask">
+        <h2 id="h-ask"><img src="img/mark.svg" alt="" width="20" height="28">문의</h2>
+        <!-- 전화 아이콘 옆에 '대출반납 창구 전화번호' 글자가 있으므로 장식으로 처리한다 -->
+        <div class="contact">
+          <img src="img/phone.svg" alt="" width="24" height="24">
+          <span>대출반납 창구 전화번호</span>
+          <span class="num">02-555-0142</span>
+          <span class="when">개관 시간에만 받습니다</span>
+        </div>
+      </section>
+  </main>
+
+  <footer>이 화면은 접근성 예시로 만든 가상 도서관의 안내 페이지입니다. 도서관 이름, 운영 시간, 전화번호는 실제 정보가 아닙니다.</footer>
+</div>

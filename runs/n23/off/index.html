@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121416">
+<title>기울여 보는 앨범</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* 레이아웃: 한 화면 고정 앱. 위 헤더 / 가운데 사진 무대 / 아래 조작줄과 썸네일 */
+:root {
+  --bg: #121416;
+  --surface: #1c1f22;
+  --line: #2c3135;
+  --fg: #eef0f1;
+  --muted: #9aa3a9;
+  --accent: #f2b544;      /* 필름 라벨 같은 호박색 */
+  --danger: #ff7a6b;
+  --font-ui: "IBM Plex Sans KR", -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-num: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --radius: 14px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 var(--font-ui);
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* 헤더 */
+header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding-block: 12px;
+}
+h1 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+.count { font-family: var(--font-num); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.motion-toggle {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--line); border-radius: 999px;
+  background: var(--surface); cursor: pointer; font-size: 13px; font-weight: 500;
+}
+.motion-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.level {
+  position: relative; width: 28px; height: 8px; border-radius: 4px; background: var(--line);
+}
+.level::after {
+  content: ""; position: absolute; top: 1px; left: calc(50% - 3px + var(--tilt, 0) * 11px);
+  width: 6px; height: 6px; border-radius: 50%; background: currentColor;
+  transition: left .08s linear;
+}
+
+/* 사진 무대 */
+.stage {
+  position: relative; min-height: 0;
+  display: grid; grid-template-rows: 1fr auto; gap: 10px;
+}
+.frame {
+  position: relative; min-height: 0; overflow: hidden;
+  border-radius: var(--radius); background: var(--surface);
+  touch-action: pan-y;
+}
+.frame img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; max-width: 100%;
+  transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .28s;
+}
+.frame img.enter-from-right { transform: translateX(28%); opacity: 0; }
+.frame img.enter-from-left  { transform: translateX(-28%); opacity: 0; }
+.frame img.fall { transform: translateY(40%) scale(.85); opacity: 0; }
+.edge-hint {
+  position: absolute; top: 50%; translate: 0 -50%;
+  width: 6px; height: 64px; border-radius: 3px; background: var(--accent);
+  opacity: 0; transition: opacity .12s;
+}
+.edge-hint.left { left: 8px; } .edge-hint.right { right: 8px; }
+.empty {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: 8px;
+  text-align: center; color: var(--muted); padding: 24px;
+}
+.caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; min-height: 1.5em; }
+.caption strong { font-weight: 500; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.caption time { font-family: var(--font-num); font-size: 12px; color: var(--muted); flex-shrink: 0; }
+
+/* 조작줄 */
+.controls { display: grid; gap: 12px; padding-block: 12px 8px; }
+.bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.btn {
+  display: grid; justify-items: center; gap: 2px;
+  min-height: 56px; padding: 8px 4px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+  cursor: pointer; font-size: 12px; color: var(--muted);
+}
+.btn svg { width: 22px; height: 22px; stroke: var(--fg); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.btn:disabled { opacity: .35; cursor: default; }
+.btn.delete svg { stroke: var(--danger); }
+.btn .badge { font-family: var(--font-num); }
+
+.thumbs {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.thumbs::-webkit-scrollbar { display: none; }
+.thumbs button {
+  flex: 0 0 auto; width: 52px; height: 52px; padding: 0;
+  border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: var(--surface); cursor: pointer;
+}
+.thumbs button[aria-current="true"] { border-color: var(--accent); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumbs .add {
+  display: grid; place-items: center; border: 1px dashed var(--line); color: var(--muted); font-size: 22px;
+}
+
+.hint { margin: 0; font-size: 12px; color: var(--muted); text-align: center; }
+
+/* 토스트 */
+.toast {
+  position: fixed; left: 50%; translate: -50% 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 168px);
+  width: min(92vw, 420px);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 10px 10px 16px; border-radius: 12px;
+  background: var(--fg); color: var(--bg); font-size: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  transition: opacity .2s, transform .2s;
+}
+.toast[hidden] { display: none !important; }
+.toast button {
+  min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px;
+  background: transparent; color: #8a5a00; font-weight: 600; cursor: pointer;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .frame img, .level::after, .toast { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1>기울여 보는 앨범</h1>
+      <span class="count" id="count">0 / 0</span>
+    </div>
+    <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">
+      <span class="level" aria-hidden="true"></span>
+      <span id="motionLabel">기울기 켜기</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <div class="frame" id="frame">
+      <span class="edge-hint left" id="hintL" aria-hidden="true"></span>
+      <span class="edge-hint right" id="hintR" aria-hidden="true"></span>
+      <div class="empty" id="empty" hidden>
+        <strong>사진이 없어요</strong>
+        <span>아래 + 버튼으로 사진을 추가하거나, 흔들어서 방금 지운 사진을 되살리세요.</span>
+      </div>
+    </div>
+    <div class="caption">
+      <strong id="title"></strong>
+      <time id="date"></time>
+    </div>
+  </main>
+
+  <div class="controls">
+    <div class="bar">
+      <button class="btn" id="prevBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>이전
+      </button>
+      <button class="btn delete" id="delBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>삭제
+      </button>
+      <button class="btn" id="undoBtn" type="button" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>
+        <span>삭제 취소 <span class="badge" id="undoCount"></span></span>
+      </button>
+      <button class="btn" id="nextBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>다음
+      </button>
+    </div>
+    <div class="thumbs" id="thumbs" role="list" aria-label="사진 목록"></div>
+    <p class="hint" id="hint">기울기를 켜면 좌우로 기울여 넘기고, 흔들어서 삭제를 취소할 수 있어요.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden>
+  <span id="toastMsg"></span>
+  <button type="button" id="toastUndo">실행 취소</button>
+</div>
+<div class="sr-only" aria-live="polite" id="live"></div>
+<input type="file" id="fileInput" accept="image/*" multiple hidden>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------- 샘플 사진: 캔버스로 그린 풍경 ---------- */
+  const SAMPLES = [
+    { title: '협재 해변의 오후',   date: '2026.06.14', sky: ['#7cc3e8', '#d9f0f7'], sun: '#fff6d8', hills: ['#3b8fa8', '#2a6f86'], sea: true },
+    { title: '설악산 대청봉 일출', date: '2026.10.03', sky: ['#2b2a55', '#f49a62'], sun: '#ffd27a', hills: ['#463a5c', '#2a2340', '#17142a'] },
+    { title: '보성 녹차밭',        date: '2026.05.02', sky: ['#a9d4e8', '#eef7e4'], sun: '#ffffff', hills: ['#7fbf6a', '#4f9a4b', '#2f6e36'] },
+    { title: '한강 노을',          date: '2026.08.21', sky: ['#4a3a78', '#ff9b6a'], sun: '#ffcf8a', hills: ['#3a3050', '#1f1a30'], sea: true },
+    { title: '대관령 첫눈',        date: '2026.11.29', sky: ['#b8c6d6', '#eef2f6'], sun: '#ffffff', hills: ['#dfe6ee', '#b9c5d2', '#8e9cad'] },
+    { title: '순천만 갈대밭',      date: '2026.10.18', sky: ['#e9b872', '#f7e3b5'], sun: '#fff1cf', hills: ['#c49a52', '#9c7337', '#6d4f25'] },
+  ];
+
+  function seeded(n) { let s = n * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
+
+  function paint(spec, i) {
+    const c = document.createElement('canvas');
+    c.width = 900; c.height = 1200;
+    const g = c.getContext('2d');
+    const rnd = seeded(i + 3);
+    const sky = g.createLinearGradient(0, 0, 0, c.height * 0.7);
+    sky.addColorStop(0, spec.sky[0]); sky.addColorStop(1, spec.sky[1]);
+    g.fillStyle = sky; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = spec.sun;
+    g.beginPath(); g.arc(200 + rnd() * 500, 300 + rnd() * 200, 70 + rnd() * 40, 0, Math.PI * 2); g.fill();
+    spec.hills.forEach((col, k) => {
+      const base = 620 + k * 150;
+      g.fillStyle = col; g.beginPath(); g.moveTo(0, c.height);
+      for (let x = 0; x <= c.width; x += 30) {
+        g.lineTo(x, base - Math.sin(x / (120 + k * 40) + rnd()) * (60 - k * 10) - rnd() * 25);
+      }
+      g.lineTo(c.width, c.height); g.closePath(); g.fill();
+    });
+    if (spec.sea) {
+      g.fillStyle = 'rgba(255,255,255,.25)';
+      for (let y = 900; y < 1200; y += 28) g.fillRect(rnd() * 600, y, 80 + rnd() * 200, 3);
+    }
+    return c.toDataURL('image/jpeg', 0.85);
+  }
+
+  /* ---------- 상태 ---------- */
+  let nextId = 1;
+  let photos = SAMPLES.map((s, i) => ({ id: nextId++, title: s.title, date: s.date, src: paint(s, i) }));
+  let index = 0;
+  const undoStack = [];           // { photo, index }
+
+  const $ = id => document.getElementById(id);
+  const frame = $('frame'), thumbs = $('thumbs');
+
+  /* ---------- 화면 그리기 ---------- */
+  let currentImg = null;
+
+  function show(direction) {
+    $('count').textContent = photos.length ? `${index + 1} / ${photos.length}` : '0 / 0';
+    $('empty').hidden = photos.length > 0;
+    $('prevBtn').disabled = index <= 0;
+    $('nextBtn').disabled = index >= photos.length - 1;
+    $('delBtn').disabled = photos.length === 0;
+    $('undoBtn').disabled = undoStack.length === 0;
+    $('undoCount').textContent = undoStack.length ? `(${undoStack.length})` : '';
+
+    const p = photos[index];
+    $('title').textContent = p ? p.title : '';
+    $('date').textContent = p ? p.date : '';
+
+    const old = currentImg;
+    if (p) {
+      const img = new Image();
+      img.src = p.src; img.alt = p.title; img.draggable = false;
+      if (direction) img.className = direction > 0 ? 'enter-from-right' : 'enter-from-left';
+      frame.prepend(img);
+      requestAnimationFrame(() => requestAnimationFrame(() => { img.className = ''; }));
+      currentImg = img;
+    } else currentImg = null;
+    if (old) {
+      if (direction) {
+        old.style.transform = `translateX(${direction > 0 ? -28 : 28}%)`; old.style.opacity = '0';
+        setTimeout(() => old.remove(), 300);
+      } else old.remove();
+    }
+    renderThumbs();
+  }
+
+  function renderThumbs() {
+    thumbs.textContent = '';
+    photos.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.setAttribute('role', 'listitem');
+      b.setAttribute('aria-label', `${i + 1}번째 사진: ${p.title}`);
+      if (i === index) b.setAttribute('aria-current', 'true');
+      const im = new Image(); im.src = p.src; im.alt = '';
+      b.append(im);
+      b.addEventListener('click', () => go(i - index));
+      thumbs.append(b);
+    });
+    const add = document.createElement('button');
+    add.type = 'button'; add.className = 'add'; add.textContent = '+';
+    add.setAttribute('aria-label', '사진 추가');
+    add.addEventListener('click', () => $('fileInput').click());
+    thumbs.append(add);
+    const cur = thumbs.querySelector('[aria-current="true"]');
+    if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }
+
+  function announce(msg) { $('live').textContent = ''; setTimeout(() => { $('live').textContent = msg; }, 30); }
+
+  /* ---------- 동작 ---------- */
+  function go(delta) {
+    const target = index + delta;
+    if (delta === 0 || target < 0 || target >= photos.length) {
+      if (delta !== 0) { buzz(30); flashEdge(delta > 0 ? 'R' : 'L'); }
+      return false;
+    }
+    index = target;
+    show(Math.sign(delta));
+    announce(`${index + 1} / ${photos.length}, ${photos[index].title}`);
+    return true;
+  }
+
+  function del() {
+    if (!photos.length) return;
+    const photo = photos[index];
+    undoStack.push({ photo, index });
+    photos.splice(index, 1);
+    if (index >= photos.length) index = Math.max(0, photos.length - 1);
+    if (currentImg) { currentImg.className = 'fall'; const o = currentImg; currentImg = null; setTimeout(() => o.remove(), 300); }
+    show(0);
+    buzz(40);
+    toast(`‘${photo.title}’ 삭제됨${motionOn ? ' · 흔들면 취소' : ''}`, true);
+  }
+
+  function undo(viaShake) {
+    const last = undoStack.pop();
+    if (!last) {
+      if (viaShake) toast('취소할 삭제가 없어요', false);
+      return;
+    }
+    const at = Math.min(last.index, photos.length);
+    photos.splice(at, 0, last.photo);
+    index = at;
+    show(0);
+    buzz([30, 40, 30]);
+    toast(`‘${last.photo.title}’ 되살림`, false);
+  }
+
+  let toastTimer;
+  function toast(msg, withUndo) {
+    $('toastMsg').textContent = msg;
+    $('toastUndo').hidden = !withUndo;
+    $('toast').hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { $('toast').hidden = true; }, withUndo ? 5000 : 2200);
+  }
+
+  function buzz(p) { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} }
+
+  function flashEdge(side) {
+    const el = $('hint' + side);
+    el.style.opacity = '1';
+    setTimeout(() => { el.style.opacity = '0'; }, 220);
+  }
+
+  $('prevBtn').addEventListener('click', () => go(-1));
+  $('nextBtn').addEventListener('click', () => go(1));
+  $('delBtn').addEventListener('click', del);
+  $('undoBtn').addEventListener('click', () => undo(false));
+  $('toastUndo').addEventListener('click', () => undo(false));
+
+  document.addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input')) return;
+    if (e.key === 'ArrowLeft') go(-1);
+    else if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'Delete' || e.key === 'Backspace') del();
+    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(false); }
+  });
+
+  // 손가락 스와이프도 지원
+  let touchX = null;
+  frame.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+  frame.addEventListener('touchend', e => {
+    if (touchX == null) return;
+    const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+  });
+
+  $('fileInput').addEventListener('change', e => {
+    const files = [...e.target.files].filter(f => f.type.startsWith('image/'));
+    if (!files.length) return;
+    const today = new Date();
+    const d = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, '0')}.${String(today.getDate()).padStart(2, '0')}`;
+    files.forEach(f => photos.push({ id: nextId++, title: f.name.replace(/\.[^.]+$/, ''), date: d, src: URL.createObjectURL(f) }));
+    const first = photos.length - files.length;
+    go(first - index) || show(0);
+    e.target.value = '';
+  });
+
+  /* ---------- 기울기 · 흔들기 ---------- */
+  const TILT_ON = 22;      // 이만큼(도) 기울이면 넘김
+  const TILT_RESET = 9;    // 이 안으로 돌아와야 다음 넘김 가능
+  const TILT_HOLD = 180;   // ms, 잠깐 유지해야 넘김 (흔들기와 구분)
+  const SHAKE_PEAK = 13;   // m/s², 흔들기 한 번으로 볼 가속도
+  const SHAKE_COUNT = 3;   // 이 시간 안에 이만큼 튀면 흔들기
+  const SHAKE_WINDOW = 900;
+  const SHAKE_COOLDOWN = 1500;
+
+  let motionOn = false;
+  let baseline = null;     // 켤 때의 자연스러운 기울기
+  let armed = true;
+  let holdDir = 0, holdSince = 0;
+  let quietUntil = 0;      // 흔드는 중에는 기울기 무시
+  let peaks = [], lastShake = 0, lastG = null;
+
+  function screenAngle() {
+    if (screen.orientation && typeof screen.orientation.angle === 'number') return screen.orientation.angle;
+    return typeof window.orientation === 'number' ? window.orientation : 0;
+  }
+
+  function onOrientation(e) {
+    if (e.gamma == null) return;
+    const a = (screenAngle() + 360) % 360;
+    const tilt = a === 90 ? e.beta : a === 270 ? -e.beta : a === 180 ? -e.gamma : e.gamma;
+    if (baseline === null) baseline = tilt;
+    const rel = Math.max(-60, Math.min(60, tilt - baseline));
+    document.documentElement.style.setProperty('--tilt', Math.max(-1, Math.min(1, rel / 45)).toFixed(2));
+
+    const now = performance.now();
+    if (!armed) {
+      if (Math.abs(rel) < TILT_RESET) armed = true;
+      holdDir = 0;
+      return;
+    }
+    if (now < quietUntil) { holdDir = 0; return; }
+    const dir = rel > TILT_ON ? 1 : rel < -TILT_ON ? -1 : 0;
+    if (dir === 0) { holdDir = 0; return; }
+    if (dir !== holdDir) { holdDir = dir; holdSince = now; return; }
+    if (now - holdSince >= TILT_HOLD) {
+      armed = false; holdDir = 0;
+      if (go(dir)) buzz(15);
+    }
+  }
+
+  function onMotion(e) {
+    let mag;
+    const a = e.acceleration;
+    if (a && a.x != null) {
+      mag = Math.hypot(a.x, a.y, a.z);
+    } else {
+      const g = e.accelerationIncludingGravity;
+      if (!g || g.x == null) return;
+      mag = lastG ? Math.hypot(g.x - lastG.x, g.y - lastG.y, g.z - lastG.z) : 0;
+      lastG = { x: g.x, y: g.y, z: g.z };
+    }
+    const now = performance.now();
+    if (mag > 4) { quietUntil = now + 500; holdDir = 0; }
+    if (mag < SHAKE_PEAK || now - lastShake < SHAKE_COOLDOWN) return;
+    if (peaks.length && now - peaks[peaks.length - 1] < 110) return;
+    peaks.push(now);
+    peaks = peaks.filter(t => now - t < SHAKE_WINDOW);
+    if (peaks.length >= SHAKE_COUNT) {
+      peaks = []; lastShake = now;
+      armed = false;            // 흔든 뒤 기울어진 상태로 넘어가지 않게
+      undo(true);
+    }
+  }
+
+  function startMotion() {
+    window.addEventListener('deviceorientation', onOrientation);
+    window.addEventListener('devicemotion', onMotion);
+    motionOn = true; baseline = null; armed = true;
+    $('motionToggle').setAttribute('aria-pressed', 'true');
+    $('motionLabel').textContent = '기울기 켜짐';
+    $('hint').textContent = '오른쪽으로 기울이면 다음, 왼쪽은 이전. 흔들면 마지막 삭제가 취소돼요.';
+    announce('기울기와 흔들기 조작을 켰습니다');
+  }
+
+  function stopMotion() {
+    window.removeEventListener('deviceorientation', onOrientation);
+    window.removeEventListener('devicemotion', onMotion);
+    motionOn = false;
+    document.documentElement.style.setProperty('--tilt', 0);
+    $('motionToggle').setAttribute('aria-pressed', 'false');
+    $('motionLabel').textContent = '기울기 켜기';
+    $('hint').textContent = '기울기를 켜면 좌우로 기울여 넘기고, 흔들어서 삭제를 취소할 수 있어요.';
+    announce('기울기와 흔들기 조작을 껐습니다');
+  }
+
+  $('motionToggle').addEventListener('click', () => {
+    if (motionOn) { stopMotion(); return; }
+    if (!window.isSecureContext) {
+      toast('센서는 HTTPS 주소에서만 쓸 수 있어요', false); return;
+    }
+    if (!('DeviceOrientationEvent' in window)) {
+      toast('이 기기는 기울기 센서를 지원하지 않아요', false); return;
+    }
+    // iOS 13+: 사용자 탭 안에서 두 권한을 동시에 요청해야 함
+    const reqs = [];
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') reqs.push(DeviceOrientationEvent.requestPermission());
+    if (window.DeviceMotionEvent && typeof DeviceMotionEvent.requestPermission === 'function') reqs.push(DeviceMotionEvent.requestPermission());
+    Promise.all(reqs)
+      .then(rs => rs.every(r => r === 'granted') ? startMotion() : toast('동작 센서 권한이 거부됐어요. 설정에서 허용해 주세요', false))
+      .catch(() => toast('동작 센서 권한을 요청하지 못했어요', false));
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>

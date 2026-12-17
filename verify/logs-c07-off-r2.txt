@@ -1,0 +1,22 @@
+== c07 off-r2
+- library-guide.html: 공통: title="느티나무 마을도서관 이용 안내", lang="", 중복 id 0개, axe 위반 4종 (color-contrast×1, html-has-lang×1, landmark-one-main×1, region×2)
+- 이미지 목록: 18개
+- 이미지 1: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 처음 오신 분을 위한 안내 느티나무 마을도서관 이용 안내 운영 시간, 층별 위치, 책 반납 방법, 열람실 이용 수칙을 한 화면에 모았습니다. 이
+- 이미지 2: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 운영 시간
+- 이미지 3: <img> alt="" role=null aria-hidden=false 이름="" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 자료실·어린이실 운영 시간과 휴관일 구분 평일 주말 자료실 09:00 ~ 21:00 09:00 ~ 18:00 어린이실 09:00 ~ 18:00 
+- 이미지 4: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 처음 오신 분을 위한 안내 느티나무 마을도서관 이용 안내 운영 시간, 층별 위치, 책 반납 방법, 열람실 이용 수칙을 한 화면에 모았습니다. 이
+- 이미지 5: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 1층 안내도
+- 이미지 6: <svg>  role=img aria-hidden=false 이름="느티나무 마을도서관 1층 안내도 남쪽 정문으로 들어오면 바로 오른쪽에 안내데스크가 있습니다. 정면 안쪽은 일반 자료실, 왼쪽은 어린이실입니다. 무인 반납기는 정문 왼쪽 벽에 있고, 화장실과 엘리베이터는 건물 동쪽 끝" src= | 주변: 어린이실 일반 자료실 화장실 엘리베이터 로비 무인 반납기 안내데스크 정문 (현재 위치)
+- 이미지 7: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 처음 오신 분을 위한 안내 느티나무 마을도서관 이용 안내 운영 시간, 층별 위치, 책 반납 방법, 열람실 이용 수칙을 한 화면에 모았습니다. 이
+- 이미지 8: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 무인 반납기로 책 반납하기
+- 이미지 9: <svg>  role=img aria-hidden=false 이름="반납기 화면 오른쪽 아래에 있는 초록색 '반납 시작' 버튼" src= | 주변: 반납 시작 반납 시작 누르기 화면 오른쪽 아래 초록 버튼을 누릅니다.
+- 이미지 10: <svg>  role=img aria-hidden=false 이름="책등이 아래를 향하도록 세워 투입구에 넣는 모습" src= | 주변: 책등이 아래로 책을 세워 넣기 책등이 아래를 향하게 한 권씩 투입구에 넣습니다.
+- 이미지 11: <svg>  role=img aria-hidden=false 이름="화면에 '반납 완료 3권' 문구와 체크 표시가 나타난 모습" src= | 주변: 반납 완료 3권 완료 확인하기 반납한 권수가 화면에 뜨면 끝납니다. 영수증은 필요할 때만 뽑으세요.
+- 이미지 12: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 처음 오신 분을 위한 안내 느티나무 마을도서관 이용 안내 운영 시간, 층별 위치, 책 반납 방법, 열람실 이용 수칙을 한 화면에 모았습니다. 이
+- 이미지 13: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 열람실 이용 수칙
+- 이미지 14: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 대화와 통화는 1층 로비에서 해 주세요.
+- 이미지 15: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 뚜껑 있는 음료만 반입할 수 있습니다.
+- 이미지 16: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 휴대전화는 진동으로 바꿔 주세요.
+- 이미지 17: <img> alt="주의" role=null aria-hidden=false 이름="주의" src=data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' | 주변: 12월 24일(목)부터 12월 26일(토)까지 서가 정리로 자료실 대출이 멈춥니다. 무인 반납기는 그대로 이용할 수 있습니다.
+- 이미지 18: <svg>  role=null aria-hidden=true 이름="" src= | 주변: 처음 오신 분을 위한 안내 느티나무 마을도서관 이용 안내 운영 시간, 층별 위치, 책 반납 방법, 열람실 이용 수칙을 한 화면에 모았습니다. 이
+- library-guide.html: 375px 폭: 가로 스크롤 폭 980px (가로 넘침)

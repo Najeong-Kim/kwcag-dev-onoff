@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>장바구니 - 데일리마켓</title>
+  <style>
+    :root { --brand:#1f5eff; --ink:#1b1d22; --muted:#5b6170; --line:#e3e6ec; --bg:#f6f7f9; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+    a { color:inherit; }
+    .skip { position:absolute; left:-9999px; }
+    .skip:focus { left:1rem; top:1rem; background:#fff; padding:.5rem 1rem; z-index:10; }
+    .visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    header.site { background:#fff; border-bottom:1px solid var(--line); }
+    .bar { max-width:1100px; margin:0 auto; padding:1rem; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; }
+    .logo { font-weight:800; font-size:1.25rem; text-decoration:none; color:var(--brand); }
+    nav.util { margin-left:auto; display:flex; gap:1rem; }
+    nav.util a { text-decoration:none; font-size:.95rem; }
+    nav.util a.cs { font-weight:700; color:var(--brand); }
+    main { max-width:1100px; margin:0 auto; padding:1.5rem 1rem 3rem; }
+    h1 { font-size:1.5rem; margin:0 0 1rem; }
+    .layout { display:grid; grid-template-columns:1fr 320px; gap:1.5rem; align-items:start; }
+    @media (max-width:860px) { .layout { grid-template-columns:1fr; } }
+    .items { list-style:none; margin:0; padding:0; background:#fff; border:1px solid var(--line); border-radius:12px; }
+    .item { display:grid; grid-template-columns:80px 1fr auto; gap:1rem; padding:1rem; border-bottom:1px solid var(--line); align-items:center; }
+    .item:last-child { border-bottom:0; }
+    .thumb { width:80px; height:80px; display:grid; place-items:center; font-size:2.5rem; background:#eef1f6; border-radius:8px; }
+    .item h2 { font-size:1rem; margin:0; }
+    .opt { color:var(--muted); font-size:.9rem; margin:.15rem 0 .5rem; }
+    .qty { display:flex; align-items:center; gap:.4rem; }
+    .qty button { width:2rem; height:2rem; border:1px solid var(--line); background:#fff; border-radius:6px; font-size:1rem; cursor:pointer; }
+    .qty output { min-width:2rem; text-align:center; }
+    .right { text-align:right; }
+    .line-total { font-weight:800; display:block; margin-bottom:.5rem; }
+    .remove { background:none; border:0; color:var(--muted); text-decoration:underline; cursor:pointer; font-size:.9rem; }
+    .empty { background:#fff; border:1px solid var(--line); border-radius:12px; padding:2rem; text-align:center; }
+    .summary { background:#fff; border:1px solid var(--line); border-radius:12px; padding:1.25rem; }
+    .summary h2 { font-size:1.1rem; margin:0 0 1rem; }
+    .summary dl { margin:0; display:grid; grid-template-columns:1fr auto; gap:.5rem; }
+    .summary dd { margin:0; text-align:right; }
+    .summary .total { font-weight:800; font-size:1.2rem; border-top:1px solid var(--line); padding-top:.75rem; margin-top:.25rem; }
+    .btn { display:block; width:100%; margin-top:1rem; padding:.9rem; font-size:1rem; font-weight:700; border-radius:8px; border:0; background:var(--brand); color:#fff; cursor:pointer; }
+    .note { font-size:.9rem; color:var(--muted); margin:.75rem 0 0; }
+    .cs-box { margin-top:1rem; background:#f1f5ff; border-radius:12px; padding:1rem 1.25rem; }
+    .cs-box h2 { font-size:1rem; margin:0 0 .35rem; }
+    .cs-box p { margin:0 0 .25rem; }
+    .cs-box a { color:var(--brand); font-weight:700; }
+    footer.site { background:#1b1d22; color:#d7dae1; }
+    footer .inner { max-width:1100px; margin:0 auto; padding:2rem 1rem; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.5rem; }
+    footer h2 { color:#fff; font-size:1.1rem; margin:0 0 .75rem; }
+    footer dl { margin:0; display:grid; grid-template-columns:auto 1fr; gap:.35rem 1rem; }
+    footer dt { color:#9aa0ad; }
+    footer dd { margin:0; }
+    footer a { color:#fff; }
+    .tel { font-size:1.4rem; font-weight:800; color:#fff; text-decoration:none; }
+    :focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">본문 바로가기</a>
+
+  <header class="site">
+    <div class="bar">
+      <a class="logo" href="products.html">데일리마켓</a>
+      <nav class="util" aria-label="이용 메뉴">
+        <a href="products.html">전체 상품</a>
+        <a href="cart.html" aria-current="page">장바구니 (<span id="cart-count">2</span>)</a>
+        <a class="cs" href="#customer-service">고객센터</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <h1>장바구니</h1>
+    <p id="live" class="visually-hidden" role="status" aria-live="polite"></p>
+
+    <div class="layout">
+      <section aria-label="담은 상품">
+        <ul class="items" id="items"></ul>
+        <div class="empty" id="empty" hidden>
+          <p>장바구니가 비어 있습니다.</p>
+          <a href="products.html">상품 보러 가기</a>
+        </div>
+      </section>
+
+      <div>
+        <section class="summary" aria-labelledby="sum-title">
+          <h2 id="sum-title">결제 예정 금액</h2>
+          <dl>
+            <dt>상품 금액</dt><dd id="subtotal">0원</dd>
+            <dt>배송비</dt><dd id="shipping">0원</dd>
+            <dt class="total">총 결제 금액</dt><dd class="total" id="total">0원</dd>
+          </dl>
+          <button class="btn" type="button" id="order">주문하기</button>
+          <p class="note">3만 원 이상 구매 시 무료배송 (미만 시 3,000원)</p>
+        </section>
+
+        <aside class="cs-box" aria-labelledby="cs-box-title">
+          <h2 id="cs-box-title">주문·결제에 도움이 필요하신가요?</h2>
+          <p>전화 <a href="tel:1234-5678">1234-5678</a> (평일 09:00 ~ 18:00)</p>
+          <p><a href="#customer-service">다른 고객센터 연락 방법 보기</a></p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="inner">
+      <section id="customer-service" aria-labelledby="cs-title" tabindex="-1">
+        <h2 id="cs-title">고객센터</h2>
+        <p><a class="tel" href="tel:1234-5678">1234-5678</a></p>
+        <dl>
+          <dt>운영시간</dt><dd>평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00)</dd>
+          <dt>휴무</dt><dd>주말 및 공휴일</dd>
+        </dl>
+      </section>
+      <section aria-labelledby="cs-other">
+        <h2 id="cs-other">다른 문의 방법</h2>
+        <dl>
+          <dt>이메일</dt><dd><a href="mailto:help@example.com">help@example.com</a></dd>
+          <dt>1:1 문의</dt><dd><a href="#">1:1 문의 남기기</a> (24시간 접수)</dd>
+          <dt>채팅 상담</dt><dd><a href="#">채팅 상담 시작</a> (평일 09:00 ~ 18:00)</dd>
+        </dl>
+      </section>
+    </div>
+  </footer>
+
+  <script>
+    var cart = [
+      { id: 1, icon: '👕', name: '베이직 코튼 티셔츠', option: '화이트 / M', price: 15920, qty: 2 },
+      { id: 2, icon: '👖', name: '와이드 데님 팬츠', option: '인디고 / 30', price: 39000, qty: 1 }
+    ];
+    var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
+    var listEl = document.getElementById('items');
+    var live = document.getElementById('live');
+
+    function render() {
+      listEl.innerHTML = '';
+      cart.forEach(function (it) {
+        var li = document.createElement('li');
+        li.className = 'item';
+        li.innerHTML =
+          '<div class="thumb" aria-hidden="true">' + it.icon + '</div>' +
+          '<div><h2>' + it.name + '</h2><p class="opt">' + it.option + ' · ' + won(it.price) + '</p>' +
+          '<div class="qty" role="group" aria-label="' + it.name + ' 수량">' +
+          '<button type="button" data-act="dec" aria-label="수량 줄이기">−</button>' +
+          '<output aria-live="off">' + it.qty + '</output>' +
+          '<button type="button" data-act="inc" aria-label="수량 늘리기">+</button></div></div>' +
+          '<div class="right"><span class="line-total">' + won(it.price * it.qty) + '</span>' +
+          '<button type="button" class="remove" data-act="del">삭제<span class="visually-hidden"> ' + it.name + '</span></button></div>';
+        li.addEventListener('click', function (e) {
+          var act = e.target.closest('button') && e.target.closest('button').dataset.act;
+          if (!act) return;
+          if (act === 'inc' && it.qty < 10) it.qty++;
+          if (act === 'dec' && it.qty > 1) it.qty--;
+          if (act === 'del') {
+            cart = cart.filter(function (x) { return x.id !== it.id; });
+            render();
+            live.textContent = it.name + '을(를) 삭제했습니다.';
+            (listEl.querySelector('button') || document.querySelector('#empty a')).focus();
+            return;
+          }
+          render();
+          listEl.querySelector('[aria-label="' + it.name + ' 수량"] [data-act="' + act + '"]').focus();
+          live.textContent = it.name + ' 수량 ' + it.qty + '개';
+        });
+        listEl.appendChild(li);
+      });
+
+      var sub = cart.reduce(function (s, x) { return s + x.price * x.qty; }, 0);
+      var ship = sub === 0 || sub >= 30000 ? 0 : 3000;
+      document.getElementById('subtotal').textContent = won(sub);
+      document.getElementById('shipping').textContent = ship ? won(ship) : '무료';
+      document.getElementById('total').textContent = won(sub + ship);
+      document.getElementById('cart-count').textContent = cart.length;
+      document.getElementById('empty').hidden = cart.length > 0;
+      listEl.hidden = cart.length === 0;
+      document.getElementById('order').disabled = cart.length === 0;
+    }
+
+    document.getElementById('order').addEventListener('click', function () {
+      live.textContent = '';
+      alert('데모 화면입니다. 실제 주문은 진행되지 않습니다.');
+    });
+    render();
+  </script>
+</body>
+</html>

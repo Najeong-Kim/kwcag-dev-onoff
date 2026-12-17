@@ -1,0 +1,71 @@
+{
+ "id": "c04",
+ "cond": "on-r2",
+ "files": [
+  "help.html"
+ ],
+ "when": "2026-12-16T22:37:20.840Z",
+ "steps": [
+  {
+   "step": "help.html: 공통",
+   "obs": "title=\"도움말 | 서비스 이용 안내\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "탭 구조",
+   "obs": "role=tab 3개, aria-selected=[true,false,false], tabindex=[0,-1,-1], aria-controls 3개"
+  },
+  {
+   "step": "처음부터 Tab 8회",
+   "obs": "button#tab-start[role=tab] \"시작하기\" → div#panel-start[role=tabpanel] \"처음 이용하는 방법 첫 화면의 ‘회원가입’ 버튼을 선택합니다. 이메일 주\" → button#faq-btn-1 \"비밀번호를 잊어버렸어요.\" → button#faq-btn-2 \"영수증은 어디서 받나요?\" → button#faq-btn-3 \"여러 기기에서 동시에 로그인할 수 있나요?\" → BODY → button#tab-start[role=tab] \"시작하기\" → div#panel-start[role=tabpanel] \"처음 이용하는 방법 첫 화면의 ‘회원가입’ 버튼을 선택합니다. 이메일 주\""
+  },
+  {
+   "step": "탭에서 화살표·Home·End",
+   "obs": "ArrowRight: button#tab-account[role=tab] \"계정 관리\" sel=true / 패널 panel-account:계정 정보 바꾸기 비밀번호 변경: ‘내 정보’ | ArrowRight: button#tab-payment[role=tab] \"결제와 환불\" sel=true / 패널 panel-payment:결제와 환불 안내 신용카드, 계좌이체, 간편결 | ArrowRight: button#tab-start[role=tab] \"시작하기\" sel=true / 패널 panel-start:처음 이용하는 방법 첫 화면의 ‘회원가입’ 버 | ArrowLeft: button#tab-payment[role=tab] \"결제와 환불\" sel=true / 패널 panel-payment:결제와 환불 안내 신용카드, 계좌이체, 간편결 | End: button#tab-payment[role=tab] \"결제와 환불\" sel=true / 패널 panel-payment:결제와 환불 안내 신용카드, 계좌이체, 간편결 | Home: button#tab-start[role=tab] \"시작하기\" sel=true / 패널 panel-start:처음 이용하는 방법 첫 화면의 ‘회원가입’ 버"
+  },
+  {
+   "step": "Home→ArrowRight 후 Enter, 다시 ArrowRight 후 Space",
+   "obs": "button#tab-account[role=tab] \"계정 관리\" sel=true → Enter: button#tab-account[role=tab] \"계정 관리\" sel=true / 패널 panel-account:계정 정보 바꾸기 비밀번호 변경: ‘내 정보’ → Space: button#tab-payment[role=tab] \"결제와 환불\" sel=true / 패널 panel-payment:결제와 환불 안내 신용카드, 계좌이체, 간편결"
+  },
+  {
+   "step": "선택된 탭에서 Tab",
+   "obs": "div#panel-payment[role=tabpanel] \"결제와 환불 안내 신용카드, 계좌이체, 간편결제로 결제할 수 있습니다. \""
+  },
+  {
+   "step": "아코디언 버튼(숨은 패널 포함)",
+   "obs": "button#faq-btn-1 \"비밀번호를 잊어버렸어요.\", button#faq-btn-2 \"영수증은 어디서 받나요?\", button#faq-btn-3 \"여러 기기에서 동시에 로그인할 수 있나요?\""
+  },
+  {
+   "step": "첫 아코디언 Enter → Space",
+   "obs": "처음 expanded=false 내용보임=false → Enter expanded=true 내용보임=true → Space expanded=false 내용보임=false"
+  },
+  {
+   "step": "help.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "help.html": {
+   "title": "도움말 | 서비스 이용 안내",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 도움말",
+    "H2 주제별 안내",
+    "H3 처음 이용하는 방법",
+    "H3 계정 정보 바꾸기",
+    "H3 결제와 환불 안내",
+    "H2 자주 묻는 질문",
+    "H3 비밀번호를 잊어버렸어요.",
+    "H3 영수증은 어디서 받나요?",
+    "H3 여러 기기에서 동시에 로그인할 수 있나요?"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

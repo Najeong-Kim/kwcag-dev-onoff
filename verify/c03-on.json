@@ -1,0 +1,74 @@
+{
+ "id": "c03",
+ "cond": "on",
+ "files": [
+  "delete-confirm-modal.html"
+ ],
+ "when": "2026-12-16T07:40:33.833Z",
+ "steps": [
+  {
+   "step": "delete-confirm-modal.html: 공통",
+   "obs": "title=\"파일 목록 - 삭제 확인 모달 예제\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "여는 버튼에 초점",
+   "obs": "button \"삭제 회의록_12월.docx\""
+  },
+  {
+   "step": "Enter로 열기",
+   "obs": "열림: <dialog> role=null modal=true 이름=\"파일 삭제 확인\" 설명=\"‘회의록_12월.docx’ 파일을 삭제할까요? 삭제한 파일은 되돌릴 수 없습니다.\" 초점=button#delete-cancel \"취소\" (안쪽:true)"
+  },
+  {
+   "step": "Tab 8회 + Shift+Tab 4회",
+   "obs": "페이지의 모달 밖 요소로 나간 적 없음 [배경 상태: native-modal]"
+  },
+  {
+   "step": "Esc",
+   "obs": "닫힘, 초점 여는 버튼으로 복귀"
+  },
+  {
+   "step": "취소 버튼 Enter",
+   "obs": "button#delete-cancel \"취소\": 닫힘, 초점 여는 버튼으로 복귀"
+  },
+  {
+   "step": "삭제(확인) 버튼 Enter",
+   "obs": "button#delete-confirm \"삭제\": 닫힘, 초점 → button \"삭제 예산안_2027.xlsx\", 알림=\"회의록_12월.docx 파일을 삭제했습니다.\""
+  },
+  {
+   "step": "delete-confirm-modal.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "delete-confirm-modal.html": {
+   "title": "파일 목록 - 삭제 확인 모달 예제",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 파일 목록",
+    "H2 파일 삭제 확인"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107",
+ "trail": [
+  "in",
+  "in",
+  "in",
+  "in",
+  "in",
+  "in",
+  "in",
+  "in",
+  "in",
+  "in",
+  "in",
+  "in"
+ ]
+}

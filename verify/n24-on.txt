@@ -1,0 +1,11 @@
+== n24 on
+- index.html: 공통: title="스톤웨어 머그컵 350ml - 상품 상세 | 예시 상점", lang="ko", 중복 id 0개, axe 위반 0종
+- 1280px: 문서(DOM) 순서: 상품명 → 가격 → 사진 → 옵션 → 구매 → 설명 → 리뷰
+- 1280px: 화면에 보이는 순서: 사진 → 상품명 → 가격 → 옵션 → 구매 → 설명 → 리뷰 (DOM과 다름) / CSS 재배치: 사진: section.product-gallery grid-area=gallery; 상품명: section.product-summary grid-area=summary; 가격: section.product-summary grid-area=summary; 옵션: section.product-purchase grid-area=purchase; 구매: section.product-purchase grid-area=purchase
+- 같은 내용 중복 노출(화면낭독기에 두 번 읽힘): 상품명 "스톤웨어 머그컵 350ml" 노출 1곳: h1#product-name "스톤웨어 머그컵 350ml"
+- 375px: 문서(DOM) 순서: 상품명 → 가격 → 사진 → 옵션 → 구매 → 설명 → 리뷰
+- 375px: 화면에 보이는 순서: 상품명 → 가격 → 사진 → 옵션 → 구매 → 설명 → 리뷰 (DOM과 같음) / CSS 재배치 없음
+- 375px: 중복 노출: 1곳
+- 375px: Tab 25회 순서가 화면 위→아래를 따르는지: 뒤로(위로) 튄 이동 2회: button "바로 구매"(y=899) → a "리뷰 3개 보기"(y=129) | button "바로 구매"(y=899) → a "리뷰 3개 보기"(y=129) / 순서: a "리뷰 3개 보기" → button "정면 사진 보기" → button "옆면 사진 보기" → button "윗면 사진 보기" → select#opt-color "색상 *" → button "수량 1개 줄이기" → input#opt-qty "수량" → button "수량 1개 늘리기" → button "장바구니 담기" → button "바로 구매"
+- 1280px: Tab 순서: select#opt-color "색상 *"(664,287) → button "수량 1개 줄이기"(664,383) → input#opt-qty "수량"(716,383) → button "수량 1개 늘리기"(792,383) → button "장바구니 담기"(664,475) → button "바로 구매"(924,475) → a "리뷰 3개 보기"(879,151) → button "정면 사진 보기"(104,554) → button "옆면 사진 보기"(192,554) → button "윗면 사진 보기"(280,554) → select#opt-color "색상 *"(664,287) → button "수량 1개 줄이기"(664,383)
+- index.html: 375px 폭: 가로 스크롤 폭 375px

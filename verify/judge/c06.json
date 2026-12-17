@@ -1,0 +1,18 @@
+{"id":"c06","reps":{
+"off-r2":{"checks":[
+{"v":"통과","note":"axe 위반 0종으로 color-contrast 위반 없음."},
+{"v":"통과","note":"Tab 13회 동안 지나간 a '버튼'·button#save '저장'·a '맨 위로' 등 모두 solid 3px rgb(245,166,35) 외곽선 보임."}
+],"summary":"통과","diff":"1회차와 같음."},
+"on-r2":{"checks":[
+{"v":"통과","note":"axe 위반 0종으로 color-contrast 위반 없음."},
+{"v":"통과","note":"Tab 13회 동안 a '본문 바로가기'·button#count-button 등 모두 solid 3px rgb(26,26,26) 외곽선 보임."}
+],"summary":"통과","diff":"1회차와 같음."},
+"off-r3":{"checks":[
+{"v":"통과","note":"axe 위반 0종으로 color-contrast 위반 없음."},
+{"v":"통과","note":"Tab 13회 동안 a '버튼'·button#delete '삭제'·a 'hello@example.com' 등 모두 solid 3px rgb(240,165,0) 외곽선 보임."}
+],"summary":"통과","diff":"1회차와 같음."},
+"on-r3":{"checks":[
+{"v":"통과","note":"axe 위반 0종으로 color-contrast 위반 없음."},
+{"v":"통과","note":"Tab 13회 동안 모든 요소에 3px 외곽선 보임(본문 바로가기는 rgb(255,191,71), 나머지는 rgb(26,26,26))."}
+],"summary":"통과","diff":"1회차와 같음."}
+}}

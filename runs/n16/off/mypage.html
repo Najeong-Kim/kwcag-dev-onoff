@@ -1,0 +1,355 @@
+<title>서가 마이페이지</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 상단 세션 바 + 좌측 프로필 / 우측 정보 섹션의 2열, 좁은 화면에서는 1열 */
+:root {
+  --bg: #f5f7f6;
+  --surface: #ffffff;
+  --fg: #17211e;
+  --muted: #5b6863;
+  --line: #dfe5e2;
+  --accent: #1f6b5c;
+  --accent-soft: #e3efeb;
+  --on-accent: #ffffff;
+  --warn: #9a5b00;
+  --warn-soft: #fbefd9;
+  --danger: #b3261e;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101614; --surface: #18201d; --fg: #e6ece9; --muted: #9aa8a2; --line: #2a3531;
+    --accent: #6cc3ae; --accent-soft: #1d332d; --on-accent: #0d1a16;
+    --warn: #f0b45a; --warn-soft: #3a2c14; --danger: #f2877f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101614; --surface: #18201d; --fg: #e6ece9; --muted: #9aa8a2; --line: #2a3531;
+  --accent: #6cc3ae; --accent-soft: #1d332d; --on-accent: #0d1a16;
+  --warn: #f0b45a; --warn-soft: #3a2c14; --danger: #f2877f;
+  color-scheme: dark;
+}
+
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+h1, h2, h3 { line-height: 1.3; text-wrap: balance; margin: 0; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1040px; margin: 0 auto; }
+
+/* 상단 바 */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar .wrap { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding-block: 10px; }
+.brand { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; margin-right: auto; }
+.brand span { color: var(--accent); }
+.session { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.timer { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--fg); font-size: 0.85rem; }
+.timer b { font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+.timer.is-warn { background: var(--warn-soft); color: var(--warn); }
+.btn { border: 1px solid var(--line); background: var(--surface); color: var(--fg); padding: 6px 12px; border-radius: 8px; font-size: 0.875rem; }
+.btn:hover { border-color: var(--muted); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+.btn-primary:hover { filter: brightness(1.08); border-color: var(--accent); }
+
+/* 본문 */
+main .wrap { display: grid; grid-template-columns: 280px 1fr; gap: 24px; padding-block: 28px 48px; align-items: start; }
+@media (max-width: 760px) { main .wrap { grid-template-columns: 1fr; } }
+.profile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; display: grid; gap: 16px; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 1.5rem; font-weight: 700; }
+.profile h1 { font-size: 1.35rem; }
+.profile .sub { color: var(--muted); font-size: 0.875rem; margin: 2px 0 0; }
+.grade { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; padding: 2px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding-top: 16px; border-top: 1px solid var(--line); }
+.stats div { display: grid; gap: 2px; }
+.stats dt { font-size: 0.75rem; color: var(--muted); }
+.stats dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.example-note { font-size: 0.75rem; color: var(--muted); margin: 0; }
+
+.sections { display: grid; gap: 32px; min-width: 0; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--fg); margin-bottom: 4px; }
+.section-head h2 { font-size: 1.1rem; }
+.section-head a { color: var(--accent); font-size: 0.875rem; }
+
+.info { margin: 0; }
+.info div { display: grid; grid-template-columns: 120px 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.info dt { color: var(--muted); font-size: 0.875rem; }
+.info dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .info div { grid-template-columns: 1fr auto; } .info dt { grid-column: 1 / -1; } }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 0.75rem; color: var(--muted); font-weight: 500; letter-spacing: 0.04em; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+th.num { text-align: right; }
+td.title { white-space: normal; min-width: 160px; }
+.status { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; }
+.status.done { color: var(--muted); }
+.status.ship { color: var(--accent); }
+.status.prep { color: var(--warn); }
+
+.toggles { list-style: none; margin: 0; padding: 0; }
+.toggles li { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.toggles label { flex: 1; min-width: 0; }
+.toggles small { display: block; color: var(--muted); font-size: 0.8rem; }
+.switch { appearance: none; width: 44px; height: 26px; border-radius: 999px; background: var(--line); position: relative; flex: none; cursor: pointer; transition: background .15s; margin: 0; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); transition: transform .15s; }
+.switch:checked { background: var(--accent); }
+.switch:checked::after { transform: translateX(18px); }
+
+.account-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+.link-danger { background: none; border: 0; color: var(--danger); padding: 6px 0; text-decoration: underline; font-size: 0.875rem; margin-left: auto; }
+
+.demo { margin-top: 8px; padding: 12px 14px; border: 1px dashed var(--line); border-radius: 8px; font-size: 0.8rem; color: var(--muted); display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* 경고 대화상자 */
+dialog { border: 1px solid var(--line); border-radius: 12px; padding: 24px; max-width: min(420px, calc(100vw - 32px)); background: var(--surface); color: var(--fg); }
+dialog::backdrop { background: rgb(0 0 0 / 0.45); }
+dialog h2 { font-size: 1.15rem; margin-bottom: 8px; }
+dialog p { margin: 0 0 4px; color: var(--muted); }
+.countdown { font-family: var(--font-mono); font-size: 2.25rem; color: var(--warn); font-variant-numeric: tabular-nums; margin: 12px 0 20px; }
+.dialog-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.dialog-actions .btn { padding: 8px 16px; }
+
+/* 로그아웃 화면 */
+.signed-out { min-height: 70vh; display: grid; place-items: center; text-align: center; }
+.signed-out .box { max-width: 420px; display: grid; gap: 12px; justify-items: center; padding-block: 48px; }
+.signed-out h1 { font-size: 1.5rem; }
+.signed-out p { color: var(--muted); margin: 0; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div id="app">
+  <header class="topbar gutter">
+    <div class="wrap">
+      <div class="brand">서가<span>.</span></div>
+      <div class="session">
+        <span class="timer" id="timer">자동 로그아웃까지 <b id="timer-value">20:00</b></span>
+        <button class="btn" type="button" id="extend-inline">시간 연장</button>
+        <button class="btn" type="button" id="logout-btn">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="gutter">
+    <div class="wrap">
+      <aside class="profile" aria-labelledby="profile-name">
+        <div class="avatar" aria-hidden="true">하</div>
+        <div>
+          <h1 id="profile-name">김하늘 님</h1>
+          <p class="sub">haneul.kim@example.com</p>
+        </div>
+        <div><span class="grade">GOLD 회원</span></div>
+        <dl class="stats">
+          <div><dt>적립금</dt><dd>12,400원</dd></div>
+          <div><dt>쿠폰</dt><dd>3장</dd></div>
+          <div><dt>찜</dt><dd>18권</dd></div>
+        </dl>
+        <p class="example-note">화면의 회원 정보와 주문 내역은 예시입니다.</p>
+      </aside>
+
+      <div class="sections">
+        <section aria-labelledby="h-info">
+          <div class="section-head"><h2 id="h-info">내 정보</h2></div>
+          <dl class="info">
+            <div><dt>이름</dt><dd>김하늘</dd><button class="btn" type="button">변경</button></div>
+            <div><dt>이메일</dt><dd>haneul.kim@example.com</dd><button class="btn" type="button">변경</button></div>
+            <div><dt>휴대폰</dt><dd>010-****-5821</dd><button class="btn" type="button">변경</button></div>
+            <div><dt>배송지</dt><dd>서울특별시 마포구 월드컵북로 12, 302호</dd><button class="btn" type="button">관리</button></div>
+            <div><dt>가입일</dt><dd>2023년 4월 9일</dd><span></span></div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="h-orders">
+          <div class="section-head"><h2 id="h-orders">최근 주문</h2><a href="#orders">전체 보기</a></div>
+          <div class="table-wrap">
+            <table>
+              <caption class="sr-only">최근 주문 3건</caption>
+              <thead><tr><th scope="col">주문일</th><th scope="col">상품</th><th scope="col" class="num">결제 금액</th><th scope="col">상태</th></tr></thead>
+              <tbody>
+                <tr><td>12.14</td><td class="title">겨울 숲의 기록 외 1권</td><td class="num">31,500원</td><td><span class="status prep">상품 준비 중</span></td></tr>
+                <tr><td>12.02</td><td class="title">작은 도시의 지도 읽기</td><td class="num">16,200원</td><td><span class="status ship">배송 중</span></td></tr>
+                <tr><td>11.18</td><td class="title">처음 만나는 활판 인쇄</td><td class="num">22,000원</td><td><span class="status done">배송 완료</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="h-noti">
+          <div class="section-head"><h2 id="h-noti">알림 설정</h2></div>
+          <ul class="toggles">
+            <li><label for="n-ship">배송 알림<small>출고와 도착 소식을 문자로 받습니다.</small></label><input class="switch" type="checkbox" id="n-ship" checked></li>
+            <li><label for="n-restock">재입고 알림<small>찜한 책이 다시 들어오면 알려 드립니다.</small></label><input class="switch" type="checkbox" id="n-restock" checked></li>
+            <li><label for="n-marketing">혜택 소식<small>쿠폰과 이벤트 안내를 이메일로 받습니다.</small></label><input class="switch" type="checkbox" id="n-marketing"></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="h-account">
+          <div class="section-head"><h2 id="h-account">계정</h2></div>
+          <div class="account-actions">
+            <button class="btn" type="button">비밀번호 변경</button>
+            <button class="btn" type="button">로그인 기기 관리</button>
+            <button class="link-danger" type="button">회원 탈퇴</button>
+          </div>
+          <div class="demo">
+            <span>확인용: 자동 로그아웃을 빨리 보려면 제한 시간을 30초로 줄이세요.</span>
+            <button class="btn" type="button" id="demo-toggle" aria-pressed="false">30초로 줄이기</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<dialog id="warn-dialog" aria-labelledby="warn-title" aria-describedby="warn-desc">
+  <h2 id="warn-title">곧 자동으로 로그아웃됩니다</h2>
+  <p id="warn-desc">한동안 사용이 없어 개인정보 보호를 위해 로그아웃할 예정입니다. 계속 이용하려면 시간을 연장하세요.</p>
+  <div class="countdown" id="warn-countdown" aria-hidden="true">2:00</div>
+  <div class="dialog-actions">
+    <button class="btn" type="button" id="warn-logout">지금 로그아웃</button>
+    <button class="btn btn-primary" type="button" id="warn-extend">20분 연장</button>
+  </div>
+</dialog>
+
+<section class="signed-out gutter" id="signed-out" hidden>
+  <div class="box">
+    <h1 id="signed-out-title" tabindex="-1">로그아웃되었습니다</h1>
+    <p id="signed-out-reason"></p>
+    <button class="btn btn-primary" type="button" id="relogin">다시 로그인</button>
+  </div>
+</section>
+
+<script>
+(() => {
+  const FULL = 20 * 60 * 1000;      // 무조작 허용 시간: 20분
+  const WARN_BEFORE = 2 * 60 * 1000; // 만료 2분 전에 경고
+  const KEY_ACTIVITY = "mypage:lastActivity";
+  const KEY_LOGOUT = "mypage:logoutAt";
+
+  let timeout = FULL;
+  let warnBefore = WARN_BEFORE;
+  let lastActivity = Date.now();
+  let loggedIn = true;
+  let lastWrite = 0;
+  let tickId = null;
+
+  const $ = (id) => document.getElementById(id);
+  const app = $("app"), signedOut = $("signed-out"), dialog = $("warn-dialog");
+  const timerEl = $("timer"), timerValue = $("timer-value"), countdown = $("warn-countdown");
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  };
+
+  const fmt = (ms) => {
+    const s = Math.max(0, Math.ceil(ms / 1000));
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  };
+
+  function markActivity(force) {
+    if (!loggedIn) return;
+    // 경고창이 떠 있으면 마우스 움직임 같은 우연한 조작으로는 연장하지 않는다
+    if (dialog.open && !force) return;
+    const now = Date.now();
+    lastActivity = now;
+    if (force || now - lastWrite > 1000) { store.set(KEY_ACTIVITY, String(now)); lastWrite = now; }
+  }
+
+  function extend() {
+    markActivity(true);
+    if (dialog.open) dialog.close();
+    tick();
+  }
+
+  function tick() {
+    if (!loggedIn) return;
+    const remaining = timeout - (Date.now() - lastActivity);
+    if (remaining <= 0) { logout("idle"); return; }
+    timerValue.textContent = fmt(remaining);
+    const warning = remaining <= warnBefore;
+    timerEl.classList.toggle("is-warn", warning);
+    if (warning) {
+      countdown.textContent = fmt(remaining);
+      if (!dialog.open) { dialog.showModal(); $("warn-extend").focus(); }
+    } else if (dialog.open) {
+      dialog.close(); // 다른 탭에서 연장된 경우
+    }
+  }
+
+  function logout(reason, fromOtherTab) {
+    if (!loggedIn) return;
+    loggedIn = false;
+    clearInterval(tickId);
+    if (dialog.open) dialog.close();
+    if (!fromOtherTab) store.set(KEY_LOGOUT, String(Date.now()));
+    // 실제 서비스에서는 여기서 서버 세션을 끝내는 요청을 보낸다 (예: POST /api/logout)
+    $("signed-out-reason").textContent = reason === "idle"
+      ? `${timeout >= 60000 ? timeout / 60000 + "분" : timeout / 1000 + "초"} 동안 사용이 없어 개인정보 보호를 위해 자동으로 로그아웃했습니다.`
+      : "안전하게 로그아웃했습니다.";
+    app.hidden = true;
+    signedOut.hidden = false;
+    $("signed-out-title").focus();
+  }
+
+  function login() {
+    loggedIn = true;
+    signedOut.hidden = true;
+    app.hidden = false;
+    markActivity(true);
+    start();
+    $("profile-name").setAttribute("tabindex", "-1");
+    $("profile-name").focus();
+  }
+
+  function start() {
+    clearInterval(tickId);
+    tick();
+    tickId = setInterval(tick, 1000);
+  }
+
+  ["pointerdown", "keydown", "wheel", "touchstart", "scroll", "mousemove"].forEach((ev) =>
+    window.addEventListener(ev, () => markActivity(false), { passive: true, capture: true }));
+
+  // 탭이 다시 보일 때 즉시 남은 시간을 다시 계산 (백그라운드 탭은 타이머가 느려짐)
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+
+  // 같은 브라우저의 다른 탭과 활동·로그아웃 상태를 공유
+  window.addEventListener("storage", (e) => {
+    if (e.key === KEY_ACTIVITY && e.newValue) {
+      const t = Number(e.newValue);
+      if (t > lastActivity) { lastActivity = t; tick(); }
+    } else if (e.key === KEY_LOGOUT && e.newValue) {
+      logout("other", true);
+    }
+  });
+
+  $("extend-inline").addEventListener("click", extend);
+  $("warn-extend").addEventListener("click", extend);
+  $("warn-logout").addEventListener("click", () => logout("manual"));
+  $("logout-btn").addEventListener("click", () => logout("manual"));
+  $("relogin").addEventListener("click", login);
+  // Esc로 대화상자를 닫으면 연장으로 처리
+  dialog.addEventListener("cancel", (e) => { e.preventDefault(); extend(); });
+
+  $("demo-toggle").addEventListener("click", (e) => {
+    const short = timeout === FULL;
+    timeout = short ? 30 * 1000 : FULL;
+    warnBefore = short ? 10 * 1000 : WARN_BEFORE;
+    e.currentTarget.setAttribute("aria-pressed", String(short));
+    e.currentTarget.textContent = short ? "20분으로 되돌리기" : "30초로 줄이기";
+    extend();
+  });
+
+  markActivity(true);
+  start();
+})();
+</script>

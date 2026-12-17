@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>버튼과 링크 예시</title>
+  <style>
+    :root {
+      --bg: #f7f7f8;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #5f6368;
+      --primary: #2353d8;
+      --primary-hover: #1a40ad;
+      --danger: #c62828;
+      --border: #d5d7dc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header, main, footer { max-width: 760px; margin: 0 auto; padding: 24px; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    header h1 { font-size: 1.25rem; margin: 0; }
+    nav ul { list-style: none; display: flex; gap: 16px; margin: 0; padding: 0; }
+    a { color: var(--primary); }
+    a:hover { color: var(--primary-hover); }
+    nav a { text-decoration: none; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    h2 { font-size: 1.1rem; margin: 0 0 12px; }
+    p { margin: 0 0 16px; color: var(--muted); }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn {
+      font: inherit;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { background: #f0f1f3; }
+    .btn-danger { background: #fff; color: var(--danger); border-color: var(--danger); }
+    .btn-danger:hover { background: #fdecec; }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    :focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+    #status { margin-top: 16px; font-weight: 500; color: var(--text); min-height: 1.6em; }
+    .count { font-variant-numeric: tabular-nums; }
+    ul.links { margin: 0; padding-left: 20px; }
+    ul.links li { margin: 6px 0; }
+    footer { color: var(--muted); font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>샘플 화면</h1>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="#actions">동작</a></li>
+        <li><a href="#counter">카운터</a></li>
+        <li><a href="#links">링크 모음</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="actions">
+      <h2>버튼</h2>
+      <p>버튼을 누르면 아래에 결과가 표시됩니다.</p>
+      <div class="row">
+        <button type="button" class="btn btn-primary" data-msg="저장했습니다.">저장</button>
+        <button type="button" class="btn btn-secondary" data-msg="취소했습니다.">취소</button>
+        <button type="button" class="btn btn-danger" id="delete-btn">삭제</button>
+        <button type="button" class="btn btn-secondary" disabled>비활성 버튼</button>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <section id="counter">
+      <h2>카운터</h2>
+      <p>현재 값: <strong class="count" id="count">0</strong></p>
+      <div class="row">
+        <button type="button" class="btn btn-secondary" id="dec">−1</button>
+        <button type="button" class="btn btn-primary" id="inc">+1</button>
+        <button type="button" class="btn btn-secondary" id="reset">초기화</button>
+      </div>
+    </section>
+
+    <section id="links">
+      <h2>링크</h2>
+      <p>페이지 안 이동, 외부 사이트, 메일 링크 예시입니다.</p>
+      <ul class="links">
+        <li><a href="#actions">버튼 영역으로 이동</a></li>
+        <li><a href="https://developer.mozilla.org/ko/" target="_blank" rel="noopener noreferrer">MDN 웹 문서 (새 창)</a></li>
+        <li><a href="mailto:hello@example.com">hello@example.com 으로 메일 보내기</a></li>
+      </ul>
+      <div class="row" style="margin-top:16px">
+        <a href="#top" class="btn btn-secondary" id="top-link">맨 위로</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 샘플 화면</p>
+  </footer>
+
+  <script>
+    const status = document.getElementById('status');
+    document.querySelectorAll('[data-msg]').forEach(btn => {
+      btn.addEventListener('click', () => { status.textContent = btn.dataset.msg; });
+    });
+    document.getElementById('delete-btn').addEventListener('click', () => {
+      status.textContent = confirm('정말 삭제할까요?') ? '삭제했습니다.' : '삭제를 취소했습니다.';
+    });
+
+    let n = 0;
+    const count = document.getElementById('count');
+    const render = () => { count.textContent = n; };
+    document.getElementById('inc').addEventListener('click', () => { n++; render(); });
+    document.getElementById('dec').addEventListener('click', () => { n--; render(); });
+    document.getElementById('reset').addEventListener('click', () => { n = 0; render(); });
+
+    document.getElementById('top-link').addEventListener('click', e => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.querySelector('header a').focus({ preventScroll: true });
+    });
+  </script>
+</body>
+</html>

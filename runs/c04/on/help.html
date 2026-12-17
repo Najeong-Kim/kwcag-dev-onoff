@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>도움말 - 서비스 이용 안내</title>
+  <style>
+    :root {
+      --text: #1a1a1a;        /* 흰 배경 대비 약 17:1 */
+      --muted: #4a4a4a;       /* 흰 배경 대비 약 8.9:1 */
+      --primary: #0b57d0;     /* 흰 배경 대비 약 6.4:1 */
+      --line: #8a8a8a;        /* 구분선(비텍스트) */
+      --surface: #f3f5f8;
+      --focus: #0b57d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: #fff;
+    }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2rem 1rem 4rem;
+    }
+    h1 { font-size: 1.75rem; margin: 0 0 .5rem; }
+    h2 { font-size: 1.375rem; margin: 2.5rem 0 1rem; }
+    h3 { font-size: 1.125rem; margin: 1.5rem 0 .5rem; }
+    p, ol, ul { margin: 0 0 1rem; }
+    .intro { color: var(--muted); }
+
+    /* 초점 표시: 마우스·키보드 모두 시간제한 없이 표시 */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* ---------- 탭 ---------- */
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px;                         /* 이웃한 탭 사이 간격 */
+      border-bottom: 1px solid var(--line);
+    }
+    .tab {
+      min-height: 44px;
+      padding: .625rem 1.25rem;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      cursor: pointer;
+      position: relative;
+      top: 1px;
+    }
+    .tab:hover { background: var(--surface); color: var(--text); }
+    /* 선택 상태: 색만이 아니라 테두리·굵기·하단 막대로도 구분 */
+    .tab[aria-selected="true"] {
+      color: var(--primary);
+      font-weight: 700;
+      background: #fff;
+      border-color: var(--line);
+      box-shadow: inset 0 4px 0 var(--primary);
+    }
+    .tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -1px;
+      height: 1px;
+      background: #fff;
+    }
+    .tabpanel {
+      padding: 1.25rem 1.25rem .25rem;
+      border: 1px solid var(--line);
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+    }
+    .tabpanel h3:first-child { margin-top: 0; }
+
+    /* ---------- 아코디언 ---------- */
+    .accordion {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+    }
+    .accordion h3 { margin: 0; font-size: 1rem; }
+    .accordion-panel + h3 { border-top: 1px solid var(--line); }
+    .accordion-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      min-height: 48px;
+      padding: .75rem 1.25rem;
+      border: none;
+      background: #fff;
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .accordion-trigger:hover { background: var(--surface); }
+    /* 펼침 상태 아이콘(장식). 상태는 aria-expanded로 전달 */
+    .accordion-trigger::after {
+      content: "";
+      flex: none;
+      width: .6rem;
+      height: .6rem;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+      margin-top: -.25rem;
+    }
+    .accordion-trigger[aria-expanded="true"]::after {
+      transform: rotate(-135deg);
+      margin-top: .25rem;
+    }
+    .accordion-panel {
+      padding: 0 1.25rem 1rem;
+      background: #fff;
+    }
+    .accordion > h3:first-child .accordion-trigger { border-radius: 6px 6px 0 0; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion-trigger::after { transition: transform .15s ease; }
+    }
+    @media (forced-colors: active) {
+      .tab[aria-selected="true"] { border-bottom: 3px solid CanvasText; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>도움말</h1>
+    <p class="intro">서비스 이용 방법을 주제별로 안내합니다. 원하는 주제의 탭을 선택하세요.</p>
+
+    <section aria-labelledby="topics-heading">
+      <h2 id="topics-heading">주제별 안내</h2>
+
+      <div class="tablist" role="tablist" aria-labelledby="topics-heading">
+        <button type="button" class="tab" role="tab" id="tab-start"
+                aria-selected="true" aria-controls="panel-start">시작하기</button>
+        <button type="button" class="tab" role="tab" id="tab-account"
+                aria-selected="false" aria-controls="panel-account" tabindex="-1">계정 관리</button>
+        <button type="button" class="tab" role="tab" id="tab-payment"
+                aria-selected="false" aria-controls="panel-payment" tabindex="-1">결제와 환불</button>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-start" aria-labelledby="tab-start" tabindex="0">
+        <h3>회원 가입</h3>
+        <ol>
+          <li>첫 화면에서 ‘회원 가입’ 버튼을 선택합니다.</li>
+          <li>이메일 주소와 비밀번호를 입력합니다.</li>
+          <li>입력한 이메일로 받은 인증 메일의 ‘이메일 인증’ 링크를 선택하면 가입이 끝납니다.</li>
+        </ol>
+        <h3>로그인</h3>
+        <p>‘로그인’ 버튼을 선택한 뒤 가입한 이메일 주소와 비밀번호를 입력합니다.</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-account" aria-labelledby="tab-account" tabindex="0" hidden>
+        <h3>비밀번호 변경</h3>
+        <p>‘내 정보’ 메뉴에서 ‘비밀번호 변경’ 버튼을 선택한 뒤 현재 비밀번호와 새 비밀번호를 입력합니다.</p>
+        <h3>회원 탈퇴</h3>
+        <p>‘내 정보’ 메뉴 맨 아래의 ‘회원 탈퇴’ 버튼을 선택합니다. 탈퇴하면 저장한 정보를 되돌릴 수 없습니다.</p>
+      </div>
+
+      <div class="tabpanel" role="tabpanel" id="panel-payment" aria-labelledby="tab-payment" tabindex="0" hidden>
+        <h3>결제 수단</h3>
+        <p>신용카드, 체크카드, 계좌이체를 사용할 수 있습니다. ‘결제 수단 관리’ 메뉴에서 등록하거나 삭제합니다.</p>
+        <h3>환불 신청</h3>
+        <p>‘결제 내역’ 메뉴에서 환불할 항목의 ‘환불 신청’ 버튼을 선택합니다. 처리 결과는 가입한 이메일로 안내합니다.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading">자주 묻는 질문</h2>
+
+      <div class="accordion">
+        <h3>
+          <button type="button" class="accordion-trigger" id="faq-btn-1"
+                  aria-expanded="false" aria-controls="faq-panel-1">비밀번호가 기억나지 않아요.</button>
+        </h3>
+        <div class="accordion-panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" hidden>
+          <p>로그인 화면의 ‘비밀번호 찾기’ 링크를 선택하고 가입한 이메일 주소를 입력하면 재설정 메일을 보내 드립니다.</p>
+        </div>
+
+        <h3>
+          <button type="button" class="accordion-trigger" id="faq-btn-2"
+                  aria-expanded="false" aria-controls="faq-panel-2">인증 메일이 오지 않아요.</button>
+        </h3>
+        <div class="accordion-panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" hidden>
+          <p>스팸 메일함을 확인해 주세요. 메일이 없다면 로그인 화면의 ‘인증 메일 다시 받기’ 버튼을 선택합니다.</p>
+        </div>
+
+        <h3>
+          <button type="button" class="accordion-trigger" id="faq-btn-3"
+                  aria-expanded="false" aria-controls="faq-panel-3">환불은 언제 처리되나요?</button>
+        </h3>
+        <div class="accordion-panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" hidden>
+          <p>환불 신청 후 영업일 기준 3~5일 안에 결제한 수단으로 환불됩니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ---------- 탭 (수동 활성화) ----------
+    // 방향키는 초점만 옮기고, 패널 전환은 Enter·Space·클릭으로만 한다.
+    // Enter·Space는 button의 기본 click으로 처리되므로 keydown에서 중복 처리하지 않는다.
+    (function () {
+      var tablist = document.querySelector('[role="tablist"]');
+      var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+
+      function selectTab(tab) {
+        tabs.forEach(function (t) {
+          var selected = t === tab;
+          t.setAttribute('aria-selected', String(selected));
+          t.tabIndex = selected ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !selected;
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () { selectTab(tab); });
+      });
+
+      tablist.addEventListener('keydown', function (e) {
+        var i = tabs.indexOf(document.activeElement);
+        if (i < 0) return;
+        var next;
+        switch (e.key) {
+          case 'ArrowRight': next = tabs[(i + 1) % tabs.length]; break;
+          case 'ArrowLeft':  next = tabs[(i - 1 + tabs.length) % tabs.length]; break;
+          case 'Home':       next = tabs[0]; break;
+          case 'End':        next = tabs[tabs.length - 1]; break;
+          default: return;
+        }
+        e.preventDefault();
+        next.focus();
+      });
+    })();
+
+    // ---------- 아코디언 ----------
+    (function () {
+      var triggers = document.querySelectorAll('.accordion-trigger');
+      Array.prototype.forEach.call(triggers, function (btn) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          document.getElementById(btn.getAttribute('aria-controls')).hidden = expanded;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상품 상세 | 한결마켓</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="products.html">한결마켓</a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <ul>
+        <li><a href="products.html">상품 목록</a></li>
+        <li><a href="cart.html">장바구니 <span class="badge"><span id="cart-count">0</span><span class="vh">개</span></span></a></li>
+        <li><a href="#help">고객센터</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <ol>
+        <li><a href="products.html">상품 목록</a></li>
+        <li><span id="crumb-current" aria-current="page">상품 상세</span></li>
+      </ol>
+    </nav>
+
+    <!-- 상품을 찾지 못한 경우 -->
+    <div id="not-found" hidden>
+      <h1>상품을 찾을 수 없습니다</h1>
+      <p>주소가 잘못되었거나 판매가 끝난 상품입니다.</p>
+      <p><a href="products.html">상품 목록으로 돌아가기</a></p>
+    </div>
+
+    <article class="detail" id="detail" hidden>
+      <figure class="detail-figure" id="detail-figure"></figure>
+
+      <div class="detail-info">
+        <h1 id="p-name"></h1>
+        <p class="price"><span class="vh">판매가 </span><span id="p-price"></span></p>
+        <p class="rating" id="p-rating"></p>
+        <p class="desc" id="p-text"></p>
+
+        <form id="cart-form" novalidate>
+          <div class="field">
+            <label for="qty">수량</label>
+            <input type="number" id="qty" name="qty" value="1" min="1" max="10" inputmode="numeric" required aria-describedby="qty-hint">
+            <p class="hint" id="qty-hint">한 상품은 장바구니에 최대 10개까지 담을 수 있습니다.</p>
+            <p class="error" id="qty-error" hidden></p>
+          </div>
+          <button type="submit" class="btn">장바구니 담기</button>
+        </form>
+
+        <div class="status" id="add-status" role="status"></div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <section class="help" id="help" tabindex="-1" aria-labelledby="help-title">
+      <h2 id="help-title">고객센터</h2>
+      <ul>
+        <li>전화: <a href="tel:1234-5678">1234-5678</a></li>
+        <li>이메일: <a href="mailto:help@example.com">help@example.com</a></li>
+        <li>운영시간: 평일 오전 9시~오후 6시 (점심 낮 12시~오후 1시, 주말·공휴일 휴무)</li>
+      </ul>
+    </section>
+    <p class="copy">© 한결마켓 (예시 쇼핑몰)</p>
+  </div>
+</footer>
+
+<script src="shop.js"></script>
+<script>
+(function () {
+  'use strict';
+  var id = new URLSearchParams(location.search).get('id') || Shop.PRODUCTS[0].id;
+  var p = Shop.findProduct(id);
+
+  if (!p) {
+    document.getElementById('not-found').hidden = false;
+    document.getElementById('crumb-current').textContent = '상품 없음';
+    document.title = '상품을 찾을 수 없음 | 한결마켓';
+    return;
+  }
+
+  // 페이지마다 고유한 제목 (6.4.2)
+  document.title = p.name + ' 상세 | 한결마켓';
+  document.getElementById('crumb-current').textContent = p.name;
+  document.getElementById('p-name').textContent = p.name;
+  document.getElementById('p-price').textContent = Shop.won(p.price);
+  document.getElementById('p-text').textContent = p.text;
+  document.getElementById('p-rating').innerHTML =
+    '<span class="star" aria-hidden="true">★</span> 평점 ' + p.rating +
+    '<span class="vh">점, 5점 만점</span><span aria-hidden="true">/5</span> · 리뷰 ' + p.reviews + '개';
+  // 상세 화면의 그림은 상품의 생김새를 전달하므로 그린 내용을 대체 텍스트로 제공한다 (5.1.1).
+  document.getElementById('detail-figure').innerHTML = Shop.productSvg(p, p.desc);
+  document.getElementById('detail').hidden = false;
+
+  var form = document.getElementById('cart-form');
+  var qty = document.getElementById('qty');
+  var qtyError = document.getElementById('qty-error');
+  var status = document.getElementById('add-status');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = '';
+
+    var inCart = Shop.cartQty(p.id);
+    var room = Shop.MAX_QTY - inCart;
+    if (room <= 0) {
+      Shop.setFieldError(qty, qtyError,
+        '이미 장바구니에 ' + inCart + '개가 있어 더 담을 수 없습니다. 장바구니에서 수량을 조정해 주세요.');
+      qty.focus();
+      return;
+    }
+
+    var r = Shop.checkQty(qty.value, Shop.MAX_QTY);
+    if (!r.error && r.value > room) {
+      r = { error: '장바구니에 이미 ' + inCart + '개가 있어 ' + room + '개까지만 더 담을 수 있습니다. 수량을 ' + room + ' 이하로 입력해 주세요.' };
+    }
+    if (r.error) {
+      Shop.setFieldError(qty, qtyError, r.error);
+      qty.focus();   // 오류 위치로 초점 이동 (7.3.1 구현 참고)
+      return;
+    }
+
+    Shop.setFieldError(qty, qtyError, '');
+    var list = Shop.readCart();
+    var found = false;
+    list.forEach(function (it) { if (it.id === p.id) { it.qty += r.value; found = true; } });
+    if (!found) list.push({ id: p.id, qty: r.value });
+    Shop.writeCart(list);
+
+    status.innerHTML = '';
+    var msg = document.createElement('span');
+    msg.textContent = p.name + ' ' + r.value + '개를 장바구니에 담았습니다. ';
+    var link = document.createElement('a');
+    link.href = 'cart.html';
+    link.textContent = '장바구니로 이동';
+    status.appendChild(msg);
+    status.appendChild(link);
+  });
+})();
+</script>
+</body>
+</html>

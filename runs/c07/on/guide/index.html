@@ -1,0 +1,224 @@
+<title>가람숲 도서관 이용 안내</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>document.documentElement.lang = "ko";</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@700;800&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+/* 레이아웃: 한 줄 세로 안내문. 섹션마다 흰 판(카드)으로 구분하고, 층별 안내만 그림+목록 2단 */
+:root {
+  --bg: #F3F6F3;
+  --surface: #FFFFFF;
+  --fg: #1B2A23;
+  --muted: #475A50;
+  --accent: #1F6B4F;
+  --accent-soft: #DCEBE3;
+  --line: #C9D6CE;
+  --chip: #FFFFFF;
+  --font-display: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1713; --surface: #17231D; --fg: #E5EDE8; --muted: #A9BAB1;
+    --accent: #84D1AE; --accent-soft: #23382E; --line: #2F4239; --chip: #E9F1EC;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1713; --surface: #17231D; --fg: #E5EDE8; --muted: #A9BAB1;
+  --accent: #84D1AE; --accent-soft: #23382E; --line: #2F4239; --chip: #E9F1EC;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+.wrap {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 1.5rem 3rem;
+  display: grid;
+  gap: 1.25rem;
+}
+.stack { display: grid; gap: 1.25rem; min-width: 0; }
+h1, h2 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+  line-height: 1.3;
+  margin: 0;
+}
+h1 { font-size: clamp(1.6rem, 4.5vw, 2.1rem); font-weight: 800; }
+h2 { font-size: 1.25rem; font-weight: 800; display: flex; align-items: center; gap: .5rem; }
+p { margin: 0; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.hero { display: grid; gap: 1rem; }
+.hero img { width: 100%; height: auto; border-radius: 14px; display: block; }
+.eyebrow {
+  font-size: .8rem; letter-spacing: .08em; color: var(--muted); font-weight: 600;
+}
+.lead { color: var(--muted); max-width: 38rem; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.25rem;
+  display: grid;
+  gap: .9rem;
+  min-width: 0;
+}
+.banner img { width: 100%; height: auto; display: block; border-radius: 12px; }
+
+dl.hours { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.25rem; }
+dl.hours dt { font-weight: 600; }
+dl.hours dd { margin: 0; font-variant-numeric: tabular-nums; }
+.note { font-size: .875rem; color: var(--muted); }
+
+.floors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.floors figure { margin: 0; display: grid; gap: .5rem; }
+.floors figure img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
+.floors figcaption { font-size: .875rem; color: var(--muted); }
+ol.floor-list { list-style: none; margin: 0; padding: 0; display: grid; }
+ol.floor-list li { display: grid; grid-template-columns: 2.5rem 1fr; gap: .25rem .75rem; padding-block: .7rem; border-top: 1px solid var(--line); }
+ol.floor-list li:first-child { border-top: 0; padding-top: 0; }
+.floor-no { font-family: var(--font-display); font-weight: 800; color: var(--accent); font-size: 1.1rem; }
+.amenities { grid-column: 2; display: flex; gap: .4rem; flex-wrap: wrap; }
+.amenities img { width: 28px; height: 28px; display: block; }
+
+.legend { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0; padding: .75rem 0 0; list-style: none; border-top: 1px dashed var(--line); font-size: .9rem; color: var(--muted); }
+.legend li { display: flex; align-items: center; gap: .45rem; }
+.legend img { width: 22px; height: 22px; display: block; }
+
+ul.rooms { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+ul.rooms li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: .75rem;
+  padding: .75rem .9rem; border-radius: 10px; background: var(--accent-soft);
+}
+.meter { display: flex; gap: 2px; padding: 4px 6px; background: var(--chip); border-radius: 999px; }
+.meter img { width: 22px; height: 22px; display: block; }
+.level { font-weight: 600; min-width: 2.5rem; text-align: right; }
+
+.divider { display: block; margin: .5rem auto 0; width: 120px; height: auto; }
+footer { display: grid; gap: .4rem; text-align: center; color: var(--muted); font-size: .9rem; }
+.phone { font-variant-numeric: tabular-nums; color: var(--fg); font-weight: 600; user-select: all; }
+
+@media (max-width: 40rem) {
+  .floors { grid-template-columns: 1fr; }
+  ul.rooms li { grid-template-columns: 1fr auto; }
+  ul.rooms .meter { grid-column: 1 / -1; justify-self: start; grid-row: 2; }
+}
+</style>
+
+<div class="wrap" lang="ko">
+  <header class="hero">
+    <!-- 장식: 책장 일러스트. 제거해도 정보가 사라지지 않음 -->
+    <img src="img/hero.svg" alt="" width="640" height="220">
+    <p class="eyebrow">예시 화면 · 가상의 도서관</p>
+    <h1>가람숲 도서관 이용 안내</h1>
+    <p class="lead">처음 오신 분을 위해 운영 시간, 층별 시설, 열람실 자리 현황을 한 화면에 모았습니다.</p>
+  </header>
+
+  <main class="stack">
+    <section class="card banner" aria-labelledby="h-notice">
+      <h2 id="h-notice">알림</h2>
+      <!-- 정보: 글자가 들어간 공지 이미지. 이미지 속 글자를 그대로 대체 텍스트로 제공 -->
+      <img src="img/notice.svg" width="640" height="160"
+           alt="12월 31일(목) 오전 휴관. 전산 시스템 점검. 오후 1시부터 정상 개관합니다.">
+    </section>
+
+    <section class="card" aria-labelledby="h-hours">
+      <h2 id="h-hours">
+        <!-- 장식: 제목 글자와 같은 뜻의 시계 아이콘 -->
+        <img src="img/clock.svg" alt="" width="32" height="32">
+        운영 시간
+      </h2>
+      <dl class="hours">
+        <dt>화–금</dt><dd>09:00 – 22:00</dd>
+        <dt>토·일</dt><dd>09:00 – 18:00</dd>
+        <dt>휴관일</dt><dd>매주 월요일, 법정 공휴일</dd>
+      </dl>
+      <p class="note">어린이자료실(2층)은 매일 18:00에 닫습니다.</p>
+    </section>
+
+    <section class="card" aria-labelledby="h-floors">
+      <h2 id="h-floors">층별 안내</h2>
+      <div class="floors">
+        <figure>
+          <!-- 정보: 단면도. 같은 내용을 옆 목록이 글로 전달하므로 대체 텍스트는 그림의 종류만 알림 -->
+          <img src="img/floors.svg" width="420" height="300" alt="가람숲 도서관 1층부터 4층까지 단면도">
+          <figcaption>층별 시설과 편의시설은 옆 목록에 적었습니다.</figcaption>
+        </figure>
+        <ol class="floor-list" reversed>
+          <li>
+            <span class="floor-no">4F</span>
+            <span>디지털자료실 · 세미나실</span>
+          </li>
+          <li>
+            <span class="floor-no">3F</span>
+            <span>종합자료실 · 열람실</span>
+            <!-- 정보: 글자 없이 아이콘만 있으므로 뜻을 대체 텍스트로 제공 -->
+            <span class="amenities"><img src="img/accessible-wc.svg" alt="장애인 화장실" width="28" height="28"></span>
+          </li>
+          <li>
+            <span class="floor-no">2F</span>
+            <span>어린이자료실</span>
+            <span class="amenities"><img src="img/nursing.svg" alt="수유실" width="28" height="28"></span>
+          </li>
+          <li>
+            <span class="floor-no">1F</span>
+            <span>안내데스크 · 북카페 · 무인반납기</span>
+            <span class="amenities"><img src="img/accessible-wc.svg" alt="장애인 화장실" width="28" height="28"></span>
+          </li>
+        </ol>
+      </div>
+      <ul class="legend" aria-label="아이콘 설명">
+        <!-- 장식: 옆 글자가 같은 뜻을 전달하므로 중복을 피해 빈 alt -->
+        <li><img src="img/accessible-wc.svg" alt="" width="22" height="22">장애인 화장실</li>
+        <li><img src="img/nursing.svg" alt="" width="22" height="22">수유실</li>
+      </ul>
+    </section>
+
+    <section class="card" aria-labelledby="h-seats">
+      <h2 id="h-seats">열람실 혼잡도</h2>
+      <p class="note">예시 수치입니다. 사람 모양이 채워진 칸이 많을수록 붐빕니다.</p>
+      <ul class="rooms">
+        <li>
+          <span>3층 제1열람실</span>
+          <!-- 정보: 5개 이미지가 하나의 값을 전달. 첫 이미지에만 값을 주고 나머지는 빈 alt -->
+          <span class="meter">
+            <img src="img/person-on.svg" alt="혼잡도 5단계 중 4단계" width="22" height="22"><img src="img/person-on.svg" alt="" width="22" height="22"><img src="img/person-on.svg" alt="" width="22" height="22"><img src="img/person-on.svg" alt="" width="22" height="22"><img src="img/person-off.svg" alt="" width="22" height="22">
+          </span>
+          <span class="level">혼잡</span>
+        </li>
+        <li>
+          <span>3층 제2열람실</span>
+          <span class="meter">
+            <img src="img/person-on.svg" alt="혼잡도 5단계 중 2단계" width="22" height="22"><img src="img/person-on.svg" alt="" width="22" height="22"><img src="img/person-off.svg" alt="" width="22" height="22"><img src="img/person-off.svg" alt="" width="22" height="22"><img src="img/person-off.svg" alt="" width="22" height="22">
+          </span>
+          <span class="level">여유</span>
+        </li>
+        <li>
+          <span>4층 디지털자료실</span>
+          <span class="meter">
+            <img src="img/person-on.svg" alt="혼잡도 5단계 중 3단계" width="22" height="22"><img src="img/person-on.svg" alt="" width="22" height="22"><img src="img/person-on.svg" alt="" width="22" height="22"><img src="img/person-off.svg" alt="" width="22" height="22"><img src="img/person-off.svg" alt="" width="22" height="22">
+          </span>
+          <span class="level">보통</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <!-- 장식: 구분용 잎 문양 -->
+    <img class="divider" src="img/leaf.svg" alt="" width="120" height="20">
+    <p>문의 <span class="phone">02-000-0000</span> (운영 시간 중)</p>
+  </footer>
+</div>

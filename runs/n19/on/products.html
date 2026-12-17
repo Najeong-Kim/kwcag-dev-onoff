@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>상품 목록 | 오늘상점</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="products.html">오늘상점</a>
+      <nav class="gnb" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="products.html" aria-current="page">상품 목록</a></li>
+          <li><a href="cart.html">장바구니</a></li>
+          <li><a href="#cs-info">고객센터</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="inner">
+      <h1>상품 목록</h1>
+
+      <ul class="product-list">
+        <li class="product-card">
+          <a href="product-detail.html?id=mug">
+            <img src="images/mug.svg" alt="" width="400" height="400">
+            <span class="product-name">무지 머그컵</span>
+          </a>
+          <p class="product-price"><span class="visually-hidden">판매가 </span>12,000원</p>
+        </li>
+        <li class="product-card">
+          <a href="product-detail.html?id=tote">
+            <img src="images/tote.svg" alt="" width="400" height="400">
+            <span class="product-name">캔버스 에코백</span>
+          </a>
+          <p class="product-price"><span class="visually-hidden">판매가 </span>18,000원</p>
+        </li>
+        <li class="product-card">
+          <a href="product-detail.html?id=notebook">
+            <img src="images/notebook.svg" alt="" width="400" height="400">
+            <span class="product-name">줄노트 A5</span>
+          </a>
+          <p class="product-price"><span class="visually-hidden">판매가 </span>4,500원</p>
+        </li>
+        <li class="product-card">
+          <a href="product-detail.html?id=candle">
+            <img src="images/candle.svg" alt="" width="400" height="400">
+            <span class="product-name">향초 200g</span>
+          </a>
+          <p class="product-price"><span class="visually-hidden">판매가 </span>15,000원</p>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="inner">
+      <section class="cs" id="cs-info" aria-labelledby="cs-title">
+        <h2 id="cs-title">고객센터</h2>
+        <dl>
+          <div>
+            <dt>전화</dt>
+            <dd><a href="tel:0212345678">02-1234-5678</a></dd>
+          </div>
+          <div>
+            <dt>이메일</dt>
+            <dd><a href="mailto:help@example.com">help@example.com</a></dd>
+          </div>
+          <div>
+            <dt>운영시간</dt>
+            <dd>평일 09:00~18:00 (점심시간 12:00~13:00), 토·일요일 및 공휴일 휴무</dd>
+          </div>
+        </dl>
+      </section>
+      <p class="copy">© 오늘상점</p>
+    </div>
+  </footer>
+</body>
+</html>

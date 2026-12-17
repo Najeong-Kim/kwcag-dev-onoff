@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공지사항 목록</title>
+  <style>
+    :root {
+      --text: #1a1a1a;       /* #fff 대비 17.4:1 */
+      --muted: #555;         /* #fff 대비 7.5:1 */
+      --link: #0b57d0;       /* #fff 대비 6.4:1 */
+      --line: #d0d0d0;
+      --focus: #1a1a1a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin: 0 0 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--text);
+    }
+    .notice-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .notice {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .notice h2 {
+      font-size: 1.125rem;
+      margin: 0 0 0.25rem;
+    }
+    .notice time {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .notice p {
+      margin: 0 0 0.75rem;
+    }
+    .more-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;   /* 44px: 대각선 6mm 이상, 모바일 24×24px 이상 */
+      padding: 0 0.25rem;
+      margin-left: -0.25rem;
+      color: var(--link);
+      font-weight: 600;
+      text-decoration: underline;  /* 색만으로 링크를 구분하지 않음 */
+      text-underline-offset: 0.2em;
+    }
+    .more-link:hover { text-decoration-thickness: 2px; }
+    .more-link:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>공지사항</h1>
+
+    <ul class="notice-list">
+      <li class="notice">
+        <article>
+          <h2 id="notice-4-title">연말연시 고객센터 운영 시간 안내</h2>
+          <time datetime="2026-12-15">2026년 12월 15일</time>
+          <p>12월 31일과 1월 1일에는 고객센터 운영 시간이 단축됩니다. 날짜별 운영 시간을 확인해 주세요.</p>
+          <a class="more-link" href="notices/4.html">자세히 보기<span class="visually-hidden">: 연말연시 고객센터 운영 시간 안내</span></a>
+        </article>
+      </li>
+      <li class="notice">
+        <article>
+          <h2 id="notice-3-title">개인정보 처리방침 개정 안내</h2>
+          <time datetime="2026-12-08">2026년 12월 8일</time>
+          <p>2027년 1월 1일부터 적용되는 개인정보 처리방침의 주요 변경 사항을 알려 드립니다.</p>
+          <a class="more-link" href="notices/3.html">자세히 보기<span class="visually-hidden">: 개인정보 처리방침 개정 안내</span></a>
+        </article>
+      </li>
+      <li class="notice">
+        <article>
+          <h2 id="notice-2-title">서비스 정기 점검 안내</h2>
+          <time datetime="2026-11-27">2026년 11월 27일</time>
+          <p>서비스 안정화를 위한 정기 점검이 진행됩니다. 점검 시간에는 일부 기능을 이용할 수 없습니다.</p>
+          <a class="more-link" href="notices/2.html">자세히 보기<span class="visually-hidden">: 서비스 정기 점검 안내</span></a>
+        </article>
+      </li>
+      <li class="notice">
+        <article>
+          <h2 id="notice-1-title">모바일 앱 업데이트 안내</h2>
+          <time datetime="2026-11-14">2026년 11월 14일</time>
+          <p>새 버전의 모바일 앱이 출시되었습니다. 추가된 기능과 업데이트 방법을 안내해 드립니다.</p>
+          <a class="more-link" href="notices/1.html">자세히 보기<span class="visually-hidden">: 모바일 앱 업데이트 안내</span></a>
+        </article>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

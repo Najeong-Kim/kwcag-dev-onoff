@@ -1,0 +1,66 @@
+{
+ "id": "c09",
+ "cond": "on-r2",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:38:04.544Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"회사소개 | 새솔테크\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "첫 Tab",
+   "obs": "a \"본문 바로가기\""
+  },
+  {
+   "step": "건너뛰기 링크 Enter",
+   "obs": "hash=#main, 초점=main#main \"Since 2012 새솔테크 기술로 일상의 문제를 풀고, 고객과 함께 오\", 스크롤 y=73"
+  },
+  {
+   "step": "이어서 Tab",
+   "obs": "a \"02-123-4567\""
+  },
+  {
+   "step": "메뉴 링크",
+   "obs": "회사소개→#about, 사업영역→#business, 채용→recruit.html, 문의→contact.html"
+  },
+  {
+   "step": "메뉴 링크 대상",
+   "obs": "#about 있음, #business 있음, recruit.html 파일 없음(404), contact.html 파일 없음(404)"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "회사소개 | 새솔테크",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 새솔테크",
+    "H2 회사 소개",
+    "H2 사업 영역",
+    "H3 웹·모바일 서비스 개발",
+    "H3 데이터 플랫폼 구축",
+    "H3 클라우드 운영",
+    "H2 오시는 길"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [
+    "main:focus"
+   ],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

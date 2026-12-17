@@ -1,0 +1,9 @@
+== c03 on-r3
+- index.html: 공통: title="파일 목록 - 삭제 확인 모달 예제", lang="ko", 중복 id 0개, axe 위반 0종
+- 여는 버튼에 초점: button "삭제 2026년 사업계획서.pdf"
+- Enter로 열기: 열림: <dialog> role=null modal=true 이름="파일 삭제" 설명="‘2026년 사업계획서.pdf’ 파일을 삭제할까요? 삭제한 파일은 되돌릴 수 없습니다." 초점=button#confirm-cancel "취소" (안쪽:true)
+- Tab 8회 + Shift+Tab 4회: 페이지의 모달 밖 요소로 나간 적 없음 [배경 상태: native-modal]
+- Esc: 닫힘, 초점 여는 버튼으로 복귀
+- 취소 버튼 Enter: button#confirm-cancel "취소": 닫힘, 초점 여는 버튼으로 복귀
+- 삭제(확인) 버튼 Enter: button#confirm-ok "삭제": 닫힘, 초점 → button "삭제 회의록_12월.docx", 알림="‘2026년 사업계획서.pdf’ 파일을 삭제했습니다."
+- index.html: 375px 폭: 가로 스크롤 폭 375px

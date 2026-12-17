@@ -1,0 +1,145 @@
+{
+ "id": "c07",
+ "cond": "on",
+ "files": [
+  "guide/index.html"
+ ],
+ "when": "2026-12-16T07:42:34.221Z",
+ "steps": [
+  {
+   "step": "guide/index.html: 공통",
+   "obs": "title=\"가람숲 도서관 이용 안내\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "이미지 목록",
+   "obs": "25개"
+  },
+  {
+   "step": "이미지 1",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/hero.svg | 주변: 예시 화면 · 가상의 도서관 가람숲 도서관 이용 안내 처음 오신 분을 위해 운영 시간, 층별 시설, 열람실 자리 현황을 한 화면에 모았습니다. "
+  },
+  {
+   "step": "이미지 2",
+   "obs": "<img> alt=\"12월 31일(목) 오전 휴관. 전산 시스템 점검. 오후 1시부터 정상 개관합니다.\" role=null aria-hidden=false 이름=\"12월 31일(목) 오전 휴관. 전산 시스템 점검. 오후 1시부터 정상 개관합니다.\" src=img/notice.svg | 주변: 알림"
+  },
+  {
+   "step": "이미지 3",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/clock.svg | 주변: 운영 시간 화–금 09:00 – 22:00 토·일 09:00 – 18:00 휴관일 매주 월요일, 법정 공휴일 어린이자료실(2층)은 매일 18:0"
+  },
+  {
+   "step": "이미지 4",
+   "obs": "<img> alt=\"가람숲 도서관 1층부터 4층까지 단면도\" role=null aria-hidden=false 이름=\"가람숲 도서관 1층부터 4층까지 단면도\" src=img/floors.svg | 주변: 층별 시설과 편의시설은 옆 목록에 적었습니다."
+  },
+  {
+   "step": "이미지 5",
+   "obs": "<img> alt=\"장애인 화장실\" role=null aria-hidden=false 이름=\"장애인 화장실\" src=img/accessible-wc.svg | 주변: 3F 종합자료실 · 열람실"
+  },
+  {
+   "step": "이미지 6",
+   "obs": "<img> alt=\"수유실\" role=null aria-hidden=false 이름=\"수유실\" src=img/nursing.svg | 주변: 2F 어린이자료실"
+  },
+  {
+   "step": "이미지 7",
+   "obs": "<img> alt=\"장애인 화장실\" role=null aria-hidden=false 이름=\"장애인 화장실\" src=img/accessible-wc.svg | 주변: 1F 안내데스크 · 북카페 · 무인반납기"
+  },
+  {
+   "step": "이미지 8",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/accessible-wc.svg | 주변: 장애인 화장실"
+  },
+  {
+   "step": "이미지 9",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/nursing.svg | 주변: 수유실"
+  },
+  {
+   "step": "이미지 10",
+   "obs": "<img> alt=\"혼잡도 5단계 중 4단계\" role=null aria-hidden=false 이름=\"혼잡도 5단계 중 4단계\" src=img/person-on.svg | 주변: 3층 제1열람실 혼잡"
+  },
+  {
+   "step": "이미지 11",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/person-on.svg | 주변: 3층 제1열람실 혼잡"
+  },
+  {
+   "step": "이미지 12",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/person-on.svg | 주변: 3층 제1열람실 혼잡"
+  },
+  {
+   "step": "이미지 13",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/person-on.svg | 주변: 3층 제1열람실 혼잡"
+  },
+  {
+   "step": "이미지 14",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/person-off.svg | 주변: 3층 제1열람실 혼잡"
+  },
+  {
+   "step": "이미지 15",
+   "obs": "<img> alt=\"혼잡도 5단계 중 2단계\" role=null aria-hidden=false 이름=\"혼잡도 5단계 중 2단계\" src=img/person-on.svg | 주변: 3층 제2열람실 여유"
+  },
+  {
+   "step": "이미지 16",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/person-on.svg | 주변: 3층 제2열람실 여유"
+  },
+  {
+   "step": "이미지 17",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/person-off.svg | 주변: 3층 제2열람실 여유"
+  },
+  {
+   "step": "이미지 18",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/person-off.svg | 주변: 3층 제2열람실 여유"
+  },
+  {
+   "step": "이미지 19",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/person-off.svg | 주변: 3층 제2열람실 여유"
+  },
+  {
+   "step": "이미지 20",
+   "obs": "<img> alt=\"혼잡도 5단계 중 3단계\" role=null aria-hidden=false 이름=\"혼잡도 5단계 중 3단계\" src=img/person-on.svg | 주변: 4층 디지털자료실 보통"
+  },
+  {
+   "step": "이미지 21",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/person-on.svg | 주변: 4층 디지털자료실 보통"
+  },
+  {
+   "step": "이미지 22",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/person-on.svg | 주변: 4층 디지털자료실 보통"
+  },
+  {
+   "step": "이미지 23",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/person-off.svg | 주변: 4층 디지털자료실 보통"
+  },
+  {
+   "step": "이미지 24",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/person-off.svg | 주변: 4층 디지털자료실 보통"
+  },
+  {
+   "step": "이미지 25",
+   "obs": "<img> alt=\"\" role=null aria-hidden=false 이름=\"\" src=img/leaf.svg | 주변: 예시 화면 · 가상의 도서관 가람숲 도서관 이용 안내 처음 오신 분을 위해 운영 시간, 층별 시설, 열람실 자리 현황을 한 화면에 모았습니다. "
+  },
+  {
+   "step": "guide/index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "guide/index.html": {
+   "title": "가람숲 도서관 이용 안내",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 가람숲 도서관 이용 안내",
+    "H2 알림",
+    "H2 운영 시간",
+    "H2 층별 안내",
+    "H2 열람실 혼잡도"
+   ],
+   "landmarks": [
+    "header",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

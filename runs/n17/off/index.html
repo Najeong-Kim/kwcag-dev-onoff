@@ -1,0 +1,453 @@
+<title>오늘 할 일</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: 한 열짜리 플래너 시트. 진행 요약 → 입력 → 끌어서 정렬하는 목록 */
+:root {
+  --bg: #eef1f5;
+  --surface: #ffffff;
+  --fg: #1b2230;
+  --muted: #5d6878;
+  --line: #d6dce6;
+  --accent: #2f56d6;
+  --accent-soft: #e2e8fb;
+  --danger: #c0392f;
+  --shadow: 0 14px 30px rgba(20, 32, 60, .18);
+  --font-body: "IBM Plex Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10141b; --surface: #19202a; --fg: #e6eaf0; --muted: #9aa4b2; --line: #2c3541;
+    --accent: #8aa5ff; --accent-soft: #222c46; --danger: #ff8a80; --shadow: 0 14px 30px rgba(0, 0, 0, .55);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10141b; --surface: #19202a; --fg: #e6eaf0; --muted: #9aa4b2; --line: #2c3541;
+  --accent: #8aa5ff; --accent-soft: #222c46; --danger: #ff8a80; --shadow: 0 14px 30px rgba(0, 0, 0, .55);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding-block: 2.5rem 3rem;
+  display: grid;
+  gap: 1.5rem;
+}
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* 헤더와 진행 요약 */
+header { display: grid; gap: .5rem; }
+.date { margin: 0; color: var(--muted); font-size: .8125rem; letter-spacing: .04em; }
+h1 { margin: 0; font-size: 1.75rem; font-weight: 700; text-wrap: balance; }
+.progress { display: flex; align-items: center; gap: .75rem; }
+.bar { flex: 1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.count { font-family: var(--font-mono); font-size: .8125rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 입력 */
+form { display: flex; gap: .5rem; }
+form input {
+  flex: 1; min-width: 0;
+  font: inherit; color: var(--fg);
+  background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px;
+  padding: .7rem .9rem;
+}
+form input::placeholder { color: var(--muted); }
+.btn-primary {
+  font: inherit; font-weight: 500;
+  border: 0; border-radius: 8px;
+  padding: 0 1.1rem;
+  background: var(--accent); color: var(--surface);
+  cursor: pointer;
+}
+
+/* 목록 */
+.hint { margin: 0; color: var(--muted); font-size: .8125rem; }
+#list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.item {
+  display: flex; align-items: center; gap: .5rem;
+  background: var(--surface);
+  border: 1px solid var(--line); border-radius: 10px;
+  padding: .5rem .5rem .5rem .25rem;
+}
+.item.dragging {
+  position: fixed; z-index: 20; margin: 0;
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+  transform: scale(1.02);
+}
+.placeholder {
+  border: 2px dashed var(--line); border-radius: 10px;
+  background: var(--accent-soft);
+}
+.handle {
+  flex: none;
+  display: grid; place-items: center;
+  width: 2.25rem; height: 2.5rem;
+  border: 0; border-radius: 6px; background: transparent;
+  color: var(--muted);
+  cursor: grab; touch-action: none;
+}
+.handle:hover { background: var(--accent-soft); color: var(--accent); }
+.item.dragging .handle { cursor: grabbing; color: var(--accent); }
+.handle svg { width: 14px; height: 20px; fill: currentColor; }
+.check { flex: 1; min-width: 0; display: flex; align-items: center; gap: .65rem; cursor: pointer; }
+.check input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.check span { overflow-wrap: anywhere; }
+.item.done .check span { color: var(--muted); text-decoration: line-through; }
+.remove {
+  flex: none;
+  width: 2.25rem; height: 2.25rem;
+  border: 0; border-radius: 6px; background: transparent;
+  color: var(--muted); font-size: 1.25rem; line-height: 1;
+  cursor: pointer;
+}
+.remove:hover { color: var(--danger); background: var(--accent-soft); }
+
+.empty {
+  margin: 0; padding: 2rem 1rem; text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--line); border-radius: 10px;
+}
+footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.note { margin: 0; color: var(--muted); font-size: .8125rem; }
+.btn-text {
+  font: inherit; font-size: .875rem;
+  background: none; border: 0; padding: .25rem 0;
+  color: var(--accent); cursor: pointer;
+}
+.btn-text:disabled { color: var(--muted); cursor: default; opacity: .6; }
+
+body.is-dragging { user-select: none; -webkit-user-select: none; cursor: grabbing; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar span { transition: none; }
+  .item.dragging { transform: none; }
+}
+</style>
+
+<main>
+  <header>
+    <p class="date" id="date"></p>
+    <h1>오늘 할 일</h1>
+    <div class="progress">
+      <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+      <span class="count" id="count"></span>
+    </div>
+  </header>
+
+  <form id="add-form" autocomplete="off">
+    <label for="new-todo" class="sr-only">새 할 일</label>
+    <input id="new-todo" type="text" placeholder="할 일을 입력하세요" maxlength="120">
+    <button type="submit" class="btn-primary">추가</button>
+  </form>
+
+  <section aria-labelledby="list-title">
+    <h2 id="list-title" class="sr-only">할 일 목록</h2>
+    <p class="hint" id="hint">왼쪽 손잡이를 끌어서 놓으면 순서가 바뀝니다. 키보드로는 손잡이에서 ↑ ↓ 키를 누르세요.</p>
+    <ul id="list" style="margin-top:.75rem"></ul>
+    <p class="empty" id="empty" hidden>할 일이 없습니다. 위 입력창에 첫 항목을 적어 보세요.</p>
+  </section>
+
+  <footer>
+    <p class="note" id="sample-note" hidden>지금 보이는 항목은 예시입니다.</p>
+    <button type="button" class="btn-text" id="clear-done">완료한 항목 지우기</button>
+  </footer>
+
+  <p class="sr-only" id="status" aria-live="polite"></p>
+</main>
+
+<script>
+(function () {
+  var KEY = 'todo-list-v1';
+  var SAMPLE = [
+    { text: '주간 회의 자료 정리', done: false },
+    { text: '은행 공과금 이체', done: true },
+    { text: '저녁 장보기: 두부, 대파, 달걀', done: false },
+    { text: '운동 30분', done: false },
+    { text: '책 반납하기', done: false }
+  ];
+
+  var list = document.getElementById('list');
+  var form = document.getElementById('add-form');
+  var input = document.getElementById('new-todo');
+  var statusEl = document.getElementById('status');
+  var emptyEl = document.getElementById('empty');
+  var hintEl = document.getElementById('hint');
+  var clearBtn = document.getElementById('clear-done');
+  var sampleNote = document.getElementById('sample-note');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var seq = 0;
+  function uid() { return 't' + Date.now().toString(36) + (seq++).toString(36); }
+
+  var items = load();
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr;
+      }
+    } catch (e) {}
+    sampleNote.hidden = false;
+    return SAMPLE.map(function (s) { return { id: uid(), text: s.text, done: s.done }; });
+  }
+  function save() {
+    sampleNote.hidden = true;
+    try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {}
+  }
+  function announce(msg) {
+    statusEl.textContent = '';
+    setTimeout(function () { statusEl.textContent = msg; }, 30);
+  }
+
+  document.getElementById('date').textContent =
+    new Date().toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' });
+
+  var GRIP = '<svg viewBox="0 0 14 20" aria-hidden="true"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg>';
+
+  function render() {
+    list.textContent = '';
+    items.forEach(function (it) {
+      var li = document.createElement('li');
+      li.className = 'item' + (it.done ? ' done' : '');
+      li.dataset.id = it.id;
+
+      var handle = document.createElement('button');
+      handle.type = 'button';
+      handle.className = 'handle';
+      handle.innerHTML = GRIP;
+      handle.setAttribute('aria-label', '순서 이동: ' + it.text);
+      handle.setAttribute('aria-describedby', 'hint');
+
+      var label = document.createElement('label');
+      label.className = 'check';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.id = 'cb-' + it.id;
+      cb.checked = it.done;
+      var span = document.createElement('span');
+      span.textContent = it.text;
+      label.appendChild(cb);
+      label.appendChild(span);
+
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'remove';
+      rm.textContent = '×';
+      rm.setAttribute('aria-label', '삭제: ' + it.text);
+
+      li.appendChild(handle);
+      li.appendChild(label);
+      li.appendChild(rm);
+      list.appendChild(li);
+    });
+
+    var total = items.length;
+    var left = items.filter(function (i) { return !i.done; }).length;
+    document.getElementById('count').textContent = '남은 일 ' + left + ' / ' + total;
+    document.getElementById('bar').style.width = total ? ((total - left) / total * 100) + '%' : '0';
+    emptyEl.hidden = total > 0;
+    hintEl.hidden = total < 2;
+    clearBtn.disabled = total === left;
+  }
+
+  function indexOf(id) {
+    for (var i = 0; i < items.length; i++) if (items[i].id === id) return i;
+    return -1;
+  }
+  function focusHandle(id) {
+    var el = list.querySelector('[data-id="' + id + '"] .handle');
+    if (el) el.focus();
+  }
+
+  /* 추가 */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = input.value.trim();
+    if (!text) { input.focus(); return; }
+    items.push({ id: uid(), text: text, done: false });
+    save(); render();
+    input.value = '';
+    announce('"' + text + '" 항목을 추가했습니다.');
+  });
+
+  /* 완료 체크, 삭제 */
+  list.addEventListener('change', function (e) {
+    if (e.target.type !== 'checkbox') return;
+    var id = e.target.closest('.item').dataset.id;
+    var it = items[indexOf(id)];
+    it.done = e.target.checked;
+    save(); render();
+    var cb = document.getElementById('cb-' + id);
+    if (cb) cb.focus();
+  });
+  list.addEventListener('click', function (e) {
+    var rm = e.target.closest('.remove');
+    if (!rm) return;
+    var li = rm.closest('.item');
+    var i = indexOf(li.dataset.id);
+    var text = items[i].text;
+    items.splice(i, 1);
+    save(); render();
+    var next = list.children[Math.min(i, list.children.length - 1)];
+    if (next) next.querySelector('.remove').focus(); else input.focus();
+    announce('"' + text + '" 항목을 삭제했습니다.');
+  });
+  clearBtn.addEventListener('click', function () {
+    var n = items.filter(function (i) { return i.done; }).length;
+    items = items.filter(function (i) { return !i.done; });
+    save(); render();
+    announce('완료한 항목 ' + n + '개를 지웠습니다.');
+  });
+
+  /* 키보드로 순서 바꾸기 */
+  list.addEventListener('keydown', function (e) {
+    if (!e.target.classList.contains('handle')) return;
+    if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+    e.preventDefault();
+    var id = e.target.closest('.item').dataset.id;
+    var i = indexOf(id);
+    var j = e.key === 'ArrowUp' ? i - 1 : i + 1;
+    if (j < 0 || j >= items.length) return;
+    var moved = items.splice(i, 1)[0];
+    items.splice(j, 0, moved);
+    save(); render(); focusHandle(id);
+    announce('"' + moved.text + '" 항목을 ' + (j + 1) + '번째로 옮겼습니다. 전체 ' + items.length + '개.');
+  });
+
+  /* 끌어서 놓기 (마우스·터치 공통 포인터 이벤트) */
+  var drag = null;
+
+  function siblingRects() {
+    var map = new Map();
+    Array.prototype.forEach.call(list.children, function (n) {
+      if (drag && n === drag.li) return;
+      map.set(n, n.getBoundingClientRect().top);
+    });
+    return map;
+  }
+  function animateShift(before) {
+    if (reduceMotion) return;
+    before.forEach(function (oldTop, n) {
+      if (n === drag.ph) return;
+      var dy = oldTop - n.getBoundingClientRect().top;
+      if (!dy) return;
+      n.animate([{ transform: 'translateY(' + dy + 'px)' }, { transform: 'translateY(0)' }],
+        { duration: 160, easing: 'ease-out' });
+    });
+  }
+
+  list.addEventListener('pointerdown', function (e) {
+    var handle = e.target.closest('.handle');
+    if (!handle || e.button !== 0 || drag) return;
+    e.preventDefault();
+    var li = handle.closest('.item');
+    var r = li.getBoundingClientRect();
+
+    var ph = document.createElement('li');
+    ph.className = 'placeholder';
+    ph.style.height = r.height + 'px';
+    list.insertBefore(ph, li);
+
+    li.classList.add('dragging');
+    li.style.width = r.width + 'px';
+    li.style.left = r.left + 'px';
+    li.style.top = r.top + 'px';
+    document.body.classList.add('is-dragging');
+
+    drag = { li: li, ph: ph, offY: e.clientY - r.top, startIndex: indexOf(li.dataset.id), y: e.clientY, raf: 0 };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onEnd);
+    window.addEventListener('pointercancel', onEnd);
+    autoScroll();
+  });
+
+  function onMove(e) {
+    if (!drag) return;
+    drag.y = e.clientY;
+    drag.li.style.top = (e.clientY - drag.offY) + 'px';
+    placePlaceholder();
+  }
+
+  function placePlaceholder() {
+    var y = drag.y;
+    var before = null;
+    var kids = list.children;
+    for (var k = 0; k < kids.length; k++) {
+      var n = kids[k];
+      if (n === drag.li || n === drag.ph) continue;
+      var r = n.getBoundingClientRect();
+      if (y < r.top + r.height / 2) { before = n; break; }
+    }
+    var current = drag.ph.nextElementSibling;
+    while (current === drag.li) current = current.nextElementSibling;
+    if (current === before) return;
+    var rects = siblingRects();
+    if (before) list.insertBefore(drag.ph, before); else list.appendChild(drag.ph);
+    animateShift(rects);
+  }
+
+  function autoScroll() {
+    if (!drag) return;
+    var edge = 60, h = window.innerHeight, speed = 0;
+    if (drag.y < edge) speed = -Math.ceil((edge - drag.y) / 6);
+    else if (drag.y > h - edge) speed = Math.ceil((drag.y - (h - edge)) / 6);
+    if (speed) { window.scrollBy(0, speed); placePlaceholder(); }
+    drag.raf = requestAnimationFrame(autoScroll);
+  }
+
+  function onEnd() {
+    if (!drag) return;
+    cancelAnimationFrame(drag.raf);
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onEnd);
+    window.removeEventListener('pointercancel', onEnd);
+
+    var li = drag.li, ph = drag.ph, id = li.dataset.id, start = drag.startIndex;
+    list.insertBefore(li, ph);
+    ph.remove();
+    li.classList.remove('dragging');
+    li.style.width = li.style.left = li.style.top = '';
+    document.body.classList.remove('is-dragging');
+    drag = null;
+
+    var order = Array.prototype.map.call(list.children, function (n) { return n.dataset.id; });
+    var byId = {};
+    items.forEach(function (it) { byId[it.id] = it; });
+    items = order.map(function (oid) { return byId[oid]; });
+    var end = indexOf(id);
+
+    if (end !== start) {
+      save(); render(); focusHandle(id);
+      announce('"' + items[end].text + '" 항목을 ' + (end + 1) + '번째로 옮겼습니다.');
+    } else {
+      render(); focusHandle(id);
+    }
+  }
+
+  render();
+})();
+</script>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>요금 안내 | 서비스 요금제 비교</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --muted: #4a4a4a;
+      --line: #c4c8cf;
+      --head-bg: #f2f4f7;
+      --accent: #0b57d0;
+      --accent-bg: #eaf1fd;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    .lead { color: var(--muted); margin: 0 0 32px; }
+
+    /* 좁은 화면에서 표를 가로로 스크롤한다. 키보드로도 스크롤할 수 있게 초점을 받는다. */
+    .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .table-scroll:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+    }
+    caption {
+      text-align: left;
+      padding: 16px 20px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+    }
+    caption .caption-desc {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    th, td {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      vertical-align: middle;
+    }
+    tbody tr:last-child th,
+    tbody tr:last-child td { border-bottom: 0; }
+    thead th {
+      background: var(--head-bg);
+      font-size: 1.0625rem;
+    }
+    tbody th {
+      text-align: left;
+      font-weight: 600;
+      background: #fafbfc;
+      width: 28%;
+    }
+
+    /* 추천 요금제 열: 색과 함께 '추천' 글자와 테두리로 구분한다. */
+    .is-recommended {
+      background: var(--accent-bg);
+      border-left: 2px solid var(--accent);
+      border-right: 2px solid var(--accent);
+    }
+    thead th.is-recommended { background: var(--accent-bg); }
+    .badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+
+    .price { font-size: 1.25rem; font-weight: 700; }
+    .unit { font-size: 0.875rem; color: var(--muted); font-weight: 400; }
+    .mark { margin-right: 4px; }
+
+    .notes { margin-top: 40px; }
+    .notes h2 { font-size: 1.25rem; margin: 0 0 8px; }
+    .notes ul { margin: 0; padding-left: 1.25em; color: var(--muted); }
+    .notes li + li { margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>요금 안내</h1>
+    <p class="lead">사용 규모에 맞는 요금제를 비교해 보세요. 모든 요금은 월 단위이며 부가세가 포함되어 있습니다.</p>
+
+    <div class="table-scroll" role="region" aria-labelledby="plan-caption" tabindex="0">
+      <table>
+        <caption id="plan-caption">
+          요금제별 월 요금과 제공 항목
+          <span class="caption-desc">열은 베이직, 스탠다드, 프리미엄 요금제이고, 행은 월 요금, 사용자 수, 저장 공간, 고객 지원, 데이터 백업입니다. 스탠다드가 추천 요금제입니다.</span>
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">구분</th>
+            <th scope="col">베이직</th>
+            <th scope="col" class="is-recommended">스탠다드 <span class="badge">추천</span></th>
+            <th scope="col">프리미엄</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">월 요금</th>
+            <td><span class="price">9,900원</span> <span class="unit">/ 월</span></td>
+            <td class="is-recommended"><span class="price">19,900원</span> <span class="unit">/ 월</span></td>
+            <td><span class="price">39,900원</span> <span class="unit">/ 월</span></td>
+          </tr>
+          <tr>
+            <th scope="row">사용자 수</th>
+            <td>최대 3명</td>
+            <td class="is-recommended">최대 10명</td>
+            <td>무제한</td>
+          </tr>
+          <tr>
+            <th scope="row">저장 공간</th>
+            <td>10GB</td>
+            <td class="is-recommended">100GB</td>
+            <td>1TB</td>
+          </tr>
+          <tr>
+            <th scope="row">고객 지원</th>
+            <td>이메일</td>
+            <td class="is-recommended">이메일, 채팅</td>
+            <td>이메일, 채팅, 전화</td>
+          </tr>
+          <tr>
+            <th scope="row">데이터 백업</th>
+            <td><span class="mark" aria-hidden="true">✕</span>미제공</td>
+            <td class="is-recommended"><span class="mark" aria-hidden="true">✓</span>주 1회</td>
+            <td><span class="mark" aria-hidden="true">✓</span>매일</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">요금 참고사항</h2>
+      <ul>
+        <li>표시된 요금은 부가세 10%가 포함된 금액입니다.</li>
+        <li>요금제는 언제든지 변경할 수 있으며, 변경한 요금은 다음 결제일부터 적용됩니다.</li>
+        <li>저장 공간을 초과하면 추가 용량 요금이 부과될 수 있습니다.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

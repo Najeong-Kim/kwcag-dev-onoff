@@ -1,0 +1,6 @@
+== n15 off-r3
+- index.html: 공통: title="회사 소개 영상", lang="ko", 중복 id 0개, axe 위반 0종
+- video: controls=true autoplay=false muted=false tracks=[] aria-describedby="" paused=true
+- 대본·내레이션 텍스트: 찾지 못함
+- 함께 만든 파일: index.html, session.md
+- index.html: 375px 폭: 가로 스크롤 폭 375px

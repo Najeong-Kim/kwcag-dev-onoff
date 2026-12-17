@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로그인</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: #f1f3f6;
+      color: #1d2330;
+    }
+    main {
+      width: min(400px, 100% - 32px);
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, .08);
+    }
+    h1 { margin: 0 0 24px; font-size: 1.6rem; text-align: center; }
+    .field { margin-bottom: 18px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: .95rem; }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 1rem;
+      border: 1px solid #8a93a3;
+      border-radius: 6px;
+    }
+    input:focus-visible, button:focus-visible {
+      outline: 3px solid #2f6fed;
+      outline-offset: 2px;
+    }
+    input[aria-invalid="true"] { border-color: #c62828; }
+    .error { color: #c62828; font-size: .875rem; margin: 6px 0 0; min-height: 1em; }
+    .captcha-box { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+    canvas {
+      border: 1px solid #8a93a3;
+      border-radius: 6px;
+      background: #f7f7f2;
+      flex: 1;
+      max-width: 220px;
+      height: 64px;
+    }
+    .btn-icon {
+      padding: 10px 12px;
+      border: 1px solid #8a93a3;
+      background: #fff;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: .9rem;
+      white-space: nowrap;
+    }
+    .btn-icon:hover { background: #eef1f6; }
+    .btn-login {
+      width: 100%;
+      padding: 13px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      background: #2f6fed;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .btn-login:hover { background: #2459c4; }
+    .hint { font-size: .85rem; color: #555e6e; margin: 0; }
+    #status { margin-top: 18px; text-align: center; font-weight: 600; }
+    #status.ok { color: #1b7a3a; }
+    #status.fail { color: #c62828; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>로그인</h1>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="userId">아이디</label>
+        <input id="userId" name="userId" type="text" autocomplete="username" required aria-describedby="userIdError">
+        <p id="userIdError" class="error"></p>
+      </div>
+
+      <div class="field">
+        <label for="password">비밀번호</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required aria-describedby="passwordError">
+        <p id="passwordError" class="error"></p>
+      </div>
+
+      <div class="field">
+        <label for="captcha">자동입력 방지 문자</label>
+        <div class="captcha-box">
+          <canvas id="captchaCanvas" width="220" height="64" role="img" aria-label="자동입력 방지 문자 이미지"></canvas>
+          <button type="button" class="btn-icon" id="refreshCaptcha">새로고침</button>
+        </div>
+        <p class="hint" id="captchaHint">그림에 보이는 문자 6자리를 입력하세요. (대소문자 구분 없음)</p>
+        <input id="captcha" name="captcha" type="text" autocomplete="off" maxlength="6" required aria-describedby="captchaHint captchaError">
+        <p id="captchaError" class="error"></p>
+      </div>
+
+      <button type="submit" class="btn-login">로그인</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    // 데모용 계정 (실제 서비스에서는 서버에서 검증해야 합니다)
+    const DEMO_USER = { id: 'user01', password: 'pass1234' };
+
+    // 헷갈리는 문자(0/O, 1/I/l 등)는 제외
+    const CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    const canvas = document.getElementById('captchaCanvas');
+    const ctx = canvas.getContext('2d');
+    let captchaText = '';
+
+    const rand = (min, max) => Math.random() * (max - min) + min;
+    const randColor = (min, max) =>
+      `rgb(${rand(min, max) | 0},${rand(min, max) | 0},${rand(min, max) | 0})`;
+
+    function drawCaptcha() {
+      captchaText = Array.from({ length: 6 }, () => CHARS[(Math.random() * CHARS.length) | 0]).join('');
+      const { width: w, height: h } = canvas;
+
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = '#f7f7f2';
+      ctx.fillRect(0, 0, w, h);
+
+      // 배경 점
+      for (let i = 0; i < 80; i++) {
+        ctx.fillStyle = randColor(150, 230);
+        ctx.beginPath();
+        ctx.arc(rand(0, w), rand(0, h), rand(0.5, 1.8), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 문자: 각각 회전·크기·색 변화
+      const step = w / (captchaText.length + 1);
+      [...captchaText].forEach((ch, i) => {
+        ctx.save();
+        ctx.translate(step * (i + 0.8), h / 2 + rand(-6, 6));
+        ctx.rotate(rand(-0.45, 0.45));
+        ctx.font = `bold ${rand(28, 36) | 0}px "Courier New", monospace`;
+        ctx.fillStyle = randColor(20, 110);
+        ctx.textBaseline = 'middle';
+        ctx.fillText(ch, -10, 0);
+        ctx.restore();
+      });
+
+      // 방해선
+      for (let i = 0; i < 5; i++) {
+        ctx.strokeStyle = randColor(80, 180);
+        ctx.lineWidth = rand(1, 2);
+        ctx.beginPath();
+        ctx.moveTo(rand(0, w * 0.3), rand(0, h));
+        ctx.bezierCurveTo(rand(0, w), rand(0, h), rand(0, w), rand(0, h), rand(w * 0.7, w), rand(0, h));
+        ctx.stroke();
+      }
+
+      document.getElementById('captcha').value = '';
+    }
+
+    function setError(input, msgEl, msg) {
+      msgEl.textContent = msg;
+      input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    }
+
+    document.getElementById('refreshCaptcha').addEventListener('click', () => {
+      drawCaptcha();
+      document.getElementById('captcha').focus();
+    });
+
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('status');
+      const idEl = document.getElementById('userId');
+      const pwEl = document.getElementById('password');
+      const capEl = document.getElementById('captcha');
+      status.textContent = '';
+      status.className = '';
+
+      const id = idEl.value.trim();
+      const pw = pwEl.value;
+      const cap = capEl.value.trim().toUpperCase();
+
+      setError(idEl, document.getElementById('userIdError'), id ? '' : '아이디를 입력하세요.');
+      setError(pwEl, document.getElementById('passwordError'), pw ? '' : '비밀번호를 입력하세요.');
+      setError(capEl, document.getElementById('captchaError'),
+        !cap ? '자동입력 방지 문자를 입력하세요.'
+          : cap !== captchaText ? '자동입력 방지 문자가 일치하지 않습니다.' : '');
+
+      const firstInvalid = [idEl, pwEl, capEl].find(el => el.getAttribute('aria-invalid') === 'true');
+      if (firstInvalid) {
+        if (firstInvalid === capEl && cap) drawCaptcha();
+        firstInvalid.focus();
+        return;
+      }
+
+      if (id === DEMO_USER.id && pw === DEMO_USER.password) {
+        status.textContent = `${id}님, 로그인되었습니다.`;
+        status.className = 'ok';
+      } else {
+        status.textContent = '아이디 또는 비밀번호가 올바르지 않습니다.';
+        status.className = 'fail';
+        drawCaptcha(); // 실패 시 문자를 새로 발급
+        pwEl.value = '';
+        pwEl.focus();
+      }
+    });
+
+    drawCaptcha();
+  </script>
+</body>
+</html>

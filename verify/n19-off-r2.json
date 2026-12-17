@@ -1,0 +1,130 @@
+{
+ "id": "n19",
+ "cond": "off-r2",
+ "files": [
+  "cart.html",
+  "product-detail.html",
+  "products.html"
+ ],
+ "when": "2026-12-16T22:40:50.742Z",
+ "steps": [
+  {
+   "step": "cart.html: 공통",
+   "obs": "title=\"장바구니 - 데일리마켓\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "cart.html: 도움 정보 위치",
+   "obs": "<nav> 고객센터 (문서 순서 9%) | <aside> 다른 고객센터 연락 방법 보기 (문서 순서 71%) | <footer> 1:1 문의 남기기 (문서 순서 94%) | <footer> 채팅 상담 시작 (문서 순서 98%)"
+  },
+  {
+   "step": "cart.html: 첫 Tab·메뉴",
+   "obs": "a \"본문 바로가기\" / 메뉴: 전체 상품, 장바구니 (2), 고객센터"
+  },
+  {
+   "step": "cart.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  },
+  {
+   "step": "product-detail.html: 공통",
+   "obs": "title=\"베이직 코튼 티셔츠 - 데일리마켓\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "product-detail.html: 도움 정보 위치",
+   "obs": "<nav> 고객센터 (문서 순서 7%) | <aside> 고객센터 연락처 (문서 순서 54%) | <footer> 1:1 문의 남기기 (문서 순서 94%) | <footer> 채팅 상담 시작 (문서 순서 97%)"
+  },
+  {
+   "step": "product-detail.html: 첫 Tab·메뉴",
+   "obs": "a \"본문 바로가기\" / 메뉴: 전체 상품, 장바구니 (2), 고객센터, 전체 상품"
+  },
+  {
+   "step": "product-detail.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  },
+  {
+   "step": "products.html: 공통",
+   "obs": "title=\"상품 목록 - 데일리마켓\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "products.html: 도움 정보 위치",
+   "obs": "<nav> 고객센터 (문서 순서 9%) | <aside> 고객센터에 문의하기 (문서 순서 70%) | <footer> 1:1 문의 남기기 (문서 순서 95%) | <footer> 채팅 상담 시작 (문서 순서 99%)"
+  },
+  {
+   "step": "products.html: 첫 Tab·메뉴",
+   "obs": "a \"본문 바로가기\" / 메뉴: 전체 상품, 장바구니 (2), 고객센터"
+  },
+  {
+   "step": "products.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "cart.html": {
+   "title": "장바구니 - 데일리마켓",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 장바구니",
+    "H2 베이직 코튼 티셔츠",
+    "H2 와이드 데님 팬츠",
+    "H2 결제 예정 금액",
+    "H2 주문·결제에 도움이 필요하신가요?",
+    "H2 고객센터",
+    "H2 다른 문의 방법"
+   ],
+   "landmarks": [
+    "header",
+    "nav(이용 메뉴)",
+    "main",
+    "aside",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  },
+  "product-detail.html": {
+   "title": "베이직 코튼 티셔츠 - 데일리마켓",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 베이직 코튼 티셔츠",
+    "H2 이 상품에 대해 궁금한 점이 있으신가요?",
+    "H2 상품 정보",
+    "H2 고객센터",
+    "H2 다른 문의 방법"
+   ],
+   "landmarks": [
+    "header",
+    "nav(이용 메뉴)",
+    "main",
+    "nav(현재 위치)",
+    "aside",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  },
+  "products.html": {
+   "title": "상품 목록 - 데일리마켓",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 전체 상품",
+    "H2 고객센터",
+    "H2 다른 문의 방법"
+   ],
+   "landmarks": [
+    "header",
+    "nav(이용 메뉴)",
+    "main",
+    "aside(도움말)",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

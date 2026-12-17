@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>장바구니 | 오늘의 살림</title>
+  <link rel="stylesheet" href="css/shop.css">
+  <script src="js/shop.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="product-list.html">오늘의 살림</a>
+      <nav class="gnb" aria-label="주요 메뉴">
+        <ul>
+          <li><a href="product-list.html">상품 목록</a></li>
+          <li><a href="cart.html" aria-current="page">장바구니 <span class="badge" id="cart-count">0</span><span class="visually-hidden">개 담김</span></a></li>
+          <li><a href="#customer-service">고객센터</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container">
+      <h1 id="cart-title" tabindex="-1">장바구니</h1>
+      <div id="cart-area">
+        <noscript><p>장바구니를 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
+      </div>
+      <p class="status-msg" id="cart-status" role="status"></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <section class="customer-service" id="customer-service" tabindex="-1" aria-labelledby="cs-title">
+        <h2 id="cs-title">고객센터</h2>
+        <dl>
+          <dt>전화</dt>
+          <dd><a href="tel:1544-0000">1544-0000</a></dd>
+          <dt>이메일</dt>
+          <dd><a href="mailto:help@example.com">help@example.com</a></dd>
+          <dt>운영시간</dt>
+          <dd>평일 09:00~18:00 (점심시간 12:00~13:00, 주말·공휴일 휴무)</dd>
+        </dl>
+      </section>
+      <div class="company-info">
+        <p>오늘의 살림 | 대표 홍길동 | 사업자등록번호 000-00-00000</p>
+        <p>© 오늘의 살림</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    'use strict';
+    var Shop = window.Shop;
+    var area = document.getElementById('cart-area');
+    var statusEl = document.getElementById('cart-status');
+    var title = document.getElementById('cart-title');
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function render() {
+      var cart = Shop.getCart();
+      if (cart.length === 0) {
+        area.innerHTML =
+          '<div class="empty-cart"><p>장바구니에 담긴 상품이 없습니다.</p>' +
+          '<p><a class="btn" href="product-list.html">상품 목록 보기</a></p></div>';
+        return;
+      }
+
+      var rows = cart.map(function (item) {
+        var p = Shop.findProduct(item.id);
+        var qid = 'qty-' + p.id;
+        return '<tr data-id="' + esc(p.id) + '">' +
+          '<th scope="row"><div class="cart-item">' +
+            '<img src="' + esc(p.image) + '" alt="" width="64" height="64">' +
+            '<a href="product-detail.html?id=' + encodeURIComponent(p.id) + '">' + esc(p.name) + '</a>' +
+          '</div></th>' +
+          '<td class="num" data-label="판매가">' + Shop.formatPrice(p.price) + '</td>' +
+          '<td class="qty-cell" data-label="수량">' +
+            '<label class="visually-hidden" for="' + qid + '">' + esc(p.name) + ' 수량</label>' +
+            '<input type="number" id="' + qid + '" inputmode="numeric" min="1" max="' + Shop.MAX_QTY + '" value="' + item.qty + '" aria-describedby="' + qid + '-error">' +
+            '<p class="error-msg" id="' + qid + '-error"></p>' +
+          '</td>' +
+          '<td class="num row-total" data-label="금액">' + Shop.formatPrice(p.price * item.qty) + '</td>' +
+          '<td data-label="삭제"><button type="button" class="btn btn-outline btn-small btn-delete">삭제<span class="visually-hidden"> ' + esc(p.name) + '</span></button></td>' +
+        '</tr>';
+      }).join('');
+
+      area.innerHTML =
+        '<div class="table-wrap" role="region" aria-labelledby="cart-caption" tabindex="0">' +
+        '<table class="cart-table">' +
+          '<caption id="cart-caption">장바구니에 담긴 상품 <span class="visually-hidden">: 상품명, 판매가, 수량, 금액, 삭제 순서로 구성됩니다. 수량은 1부터 ' + Shop.MAX_QTY + ' 사이에서 바꿀 수 있습니다.</span></caption>' +
+          '<thead><tr>' +
+            '<th scope="col">상품명</th>' +
+            '<th scope="col" class="num">판매가</th>' +
+            '<th scope="col">수량</th>' +
+            '<th scope="col" class="num">금액</th>' +
+            '<th scope="col">삭제</th>' +
+          '</tr></thead>' +
+          '<tbody>' + rows + '</tbody>' +
+        '</table>' +
+        '</div>' +
+        '<section class="cart-summary" aria-labelledby="summary-title">' +
+          '<h2 id="summary-title">결제 예정 금액</h2>' +
+          '<dl>' +
+            '<div><dt>상품 수</dt><dd id="sum-count"></dd></div>' +
+            '<div class="total"><dt>합계</dt><dd id="sum-total"></dd></div>' +
+          '</dl>' +
+        '</section>';
+      updateSummary(cart);
+    }
+
+    function updateSummary(cart) {
+      var count = 0, total = 0;
+      cart.forEach(function (item) {
+        var p = Shop.findProduct(item.id);
+        count += item.qty;
+        total += p.price * item.qty;
+      });
+      document.getElementById('sum-count').textContent = count + '개';
+      document.getElementById('sum-total').textContent = Shop.formatPrice(total);
+      return total;
+    }
+
+    /* 수량 변경: 입력을 마친 뒤(change) 검사하고 금액만 갱신한다. 초점은 옮기지 않는다. */
+    area.addEventListener('change', function (e) {
+      var input = e.target;
+      if (input.type !== 'number') return;
+      var row = input.closest('tr');
+      var id = row.getAttribute('data-id');
+      var p = Shop.findProduct(id);
+      var errorEl = document.getElementById(input.id + '-error');
+      var msg = Shop.validateQty(input.value);
+      if (msg) {
+        errorEl.textContent = '오류: ' + p.name + ' ' + msg + ' 바로잡기 전까지 금액은 이전 수량으로 계산됩니다.';
+        input.setAttribute('aria-invalid', 'true');
+        return;
+      }
+      errorEl.textContent = '';
+      input.removeAttribute('aria-invalid');
+      var n = parseInt(input.value, 10);
+      var cart = Shop.getCart();
+      cart.forEach(function (item) { if (item.id === id) item.qty = n; });
+      Shop.saveCart(cart);
+      row.querySelector('.row-total').textContent = Shop.formatPrice(p.price * n);
+      var total = updateSummary(cart);
+      statusEl.textContent = p.name + ' 수량을 ' + n + '개로 바꿨습니다. 합계 ' + Shop.formatPrice(total) + '.';
+    });
+
+    /* 삭제: 다음 상품의 삭제 버튼 → 이전 상품의 삭제 버튼 → 제목 순서로 초점을 옮긴다. */
+    area.addEventListener('click', function (e) {
+      var btn = e.target.closest('.btn-delete');
+      if (!btn) return;
+      var row = btn.closest('tr');
+      var id = row.getAttribute('data-id');
+      var p = Shop.findProduct(id);
+      var next = row.nextElementSibling || row.previousElementSibling;
+      var nextId = next ? next.getAttribute('data-id') : null;
+
+      var cart = Shop.getCart().filter(function (item) { return item.id !== id; });
+      Shop.saveCart(cart);
+      render();
+
+      var target = nextId ? area.querySelector('tr[data-id="' + nextId + '"] .btn-delete') : title;
+      target.focus();
+      statusEl.textContent = p.name + '을(를) 장바구니에서 삭제했습니다.' +
+        (cart.length ? '' : ' 장바구니가 비었습니다.');
+    });
+
+    render();
+  });
+  </script>
+</body>
+</html>

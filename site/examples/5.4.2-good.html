@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.4.2 지킨 예 (설명용)</title>
+<style>body{margin:0;padding:14px 16px;font:15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#191f28;background:#fff;word-break:keep-all}button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #c5ccd5;background:#f2f4f6;cursor:pointer}input,select{font:inherit;padding:5px 8px;border:1px solid #b0b8c1;border-radius:6px}a{color:#1b64da}p{margin:6px 0}.row{margin-top:8px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.player{border:1px solid #999;padding:10px;border-radius:4px}</style>
+</head>
+<body>
+<main><h1 class="vh">5.4.2 지킨 예 (설명용)</h1><div class="player">🔈 배경 음악 <span id="t">정지됨</span> <button type="button" id="b">재생</button></div></main>
+<script>var s=0,iv=null,b=document.getElementById("b"),t=document.getElementById("t");b.onclick=function(){if(iv){clearInterval(iv);iv=null;b.textContent="재생";t.textContent="정지됨";}else{iv=setInterval(function(){s++;t.textContent="재생 중 0:"+(s<10?"0":"")+s;},1000);b.textContent="정지";t.textContent="재생 중";}};</script>
+</body>
+</html>

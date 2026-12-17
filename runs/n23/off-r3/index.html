@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<title>앨범</title>
+<style>
+  :root {
+    --bg: #111214;
+    --surface: #1c1d21;
+    --surface-2: #2a2c31;
+    --text: #f2f2f4;
+    --muted: #a3a6ae;
+    --accent: #6fa8ff;
+    --danger: #ff6b6b;
+    --radius: 14px;
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+    display: flex;
+    flex-direction: column;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    background: var(--surface-2);
+    border: 0;
+    border-radius: 999px;
+    min-height: 44px;
+    padding: 0 16px;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .35; cursor: default; }
+  button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px 8px;
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+  h1 { font-size: 20px; margin: 0; }
+  .counter { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .motion-toggle[aria-pressed="true"] { background: var(--accent); color: #0b1a33; }
+
+  .hint {
+    margin: 0 16px 8px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* 사진 영역 */
+  .stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    margin: 0 16px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--surface);
+    touch-action: pan-y;
+  }
+  .stage figure {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    transition: transform .28s ease, opacity .28s ease;
+  }
+  .stage img {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .stage figcaption {
+    padding: 10px 14px;
+    font-size: 14px;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .stage figure.enter-from-right { transform: translateX(100%); opacity: 0; }
+  .stage figure.enter-from-left  { transform: translateX(-100%); opacity: 0; }
+  .stage figure.leave-to-left    { transform: translateX(-100%); opacity: 0; }
+  .stage figure.leave-to-right   { transform: translateX(100%); opacity: 0; }
+  .stage figure.leave-delete     { transform: scale(.85) translateY(20px); opacity: 0; }
+  .stage figure.enter-restore    { transform: scale(.85); opacity: 0; }
+
+  .empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    color: var(--muted);
+    padding: 24px;
+  }
+
+  /* 기울기 표시 막대 */
+  .tilt-meter {
+    position: absolute;
+    left: 50%;
+    top: 12px;
+    width: 120px;
+    height: 6px;
+    margin-left: -60px;
+    border-radius: 3px;
+    background: rgba(0,0,0,.45);
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity .2s;
+    pointer-events: none;
+  }
+  .tilt-meter.show { opacity: 1; }
+  .tilt-meter span {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 0;
+    background: var(--accent);
+  }
+
+  /* 썸네일 */
+  .thumbs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 16px;
+    scrollbar-width: none;
+  }
+  .thumbs::-webkit-scrollbar { display: none; }
+  .thumbs button {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface);
+    opacity: .55;
+  }
+  .thumbs button[aria-current="true"] { opacity: 1; outline: 2px solid var(--text); outline-offset: -2px; }
+  .thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* 하단 조작 */
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 8px;
+    padding: 4px 16px calc(12px + var(--safe-b));
+  }
+  .controls .delete { color: var(--danger); }
+
+  /* 토스트 */
+  .toast {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(76px + var(--safe-b));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 8px 8px 16px;
+    border-radius: var(--radius);
+    background: #f2f2f4;
+    color: #111214;
+    box-shadow: 0 8px 24px rgba(0,0,0,.4);
+    transform: translateY(20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform .2s, opacity .2s, visibility .2s;
+  }
+  .toast.show { transform: none; opacity: 1; visibility: visible; }
+  .toast button { background: #111214; color: #f2f2f4; }
+
+  .flash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: var(--accent);
+    opacity: 0;
+  }
+  .flash.on { animation: flash .35s ease-out; }
+  @keyframes flash { from { opacity: .25; } to { opacity: 0; } }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage figure, .toast { transition: none; }
+    .flash.on { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>앨범</h1>
+      <div class="counter" id="counter" aria-live="off"></div>
+    </div>
+    <button class="motion-toggle" id="motionToggle" aria-pressed="false">동작 제스처 켜기</button>
+  </header>
+  <p class="hint" id="hint">버튼이나 좌우 스와이프로 넘길 수 있어요. 동작 제스처를 켜면 휴대폰을 기울여 넘기고, 흔들어 삭제를 취소할 수 있어요.</p>
+
+  <main class="stage" id="stage" aria-roledescription="사진 보기" aria-label="사진">
+    <div class="tilt-meter" id="tiltMeter" aria-hidden="true"><span id="tiltBar"></span></div>
+  </main>
+
+  <nav class="thumbs" id="thumbs" aria-label="사진 목록"></nav>
+
+  <div class="controls">
+    <button id="prevBtn" aria-label="이전 사진">◀ 이전</button>
+    <button id="deleteBtn" class="delete">삭제</button>
+    <button id="undoBtn">실행 취소</button>
+    <button id="nextBtn" aria-label="다음 사진">다음 ▶</button>
+  </div>
+
+  <div class="toast" id="toast" role="status">
+    <span id="toastText"></span>
+    <button id="toastUndo">취소</button>
+  </div>
+  <div class="flash" id="flash" aria-hidden="true"></div>
+  <div class="sr-only" id="announcer" aria-live="polite"></div>
+
+<script>
+(() => {
+  // ---------- 샘플 사진 (SVG 풍경 생성) ----------
+  const PALETTES = [
+    ['#ffb86b', '#ff6f91', '#3d2c5e', '#ffe9a8'],
+    ['#8fd3ff', '#4a90c2', '#1f4e5f', '#ffffff'],
+    ['#c3f0ca', '#5fb49c', '#26413c', '#fffbe0'],
+    ['#ffd6e0', '#c77dff', '#3c096c', '#fff3b0'],
+    ['#ffe5b4', '#f4a259', '#5b3a29', '#fffaf0'],
+    ['#a0e7e5', '#2ec4b6', '#0b3c49', '#fdfffc'],
+    ['#2b2d42', '#3a506b', '#0b132b', '#f6f7d7'],
+    ['#fbc4ab', '#f08080', '#6d2e46', '#fff1e6'],
+  ];
+  const TITLES = ['노을 진 해변', '맑은 호수', '초록 언덕', '보랏빛 저녁', '가을 들판', '바닷가 아침', '밤하늘', '분홍 구름', '산책길', '여름 오후', '고요한 아침', '저녁 산책'];
+
+  function makePhoto(i) {
+    const [sky1, sky2, ground, sun] = PALETTES[i % PALETTES.length];
+    const sx = 120 + (i * 137) % 360;
+    const sy = 120 + (i * 53) % 120;
+    const h1 = 300 + (i * 29) % 80, h2 = 340 + (i * 41) % 70;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${sky1}"/><stop offset="1" stop-color="${sky2}"/></linearGradient></defs>
+      <rect width="600" height="800" fill="url(#g)"/>
+      <circle cx="${sx}" cy="${sy}" r="64" fill="${sun}" opacity=".9"/>
+      <path d="M0 ${h1+200} L140 ${h1} L260 ${h1+120} L400 ${h1-40} L600 ${h1+160} V800 H0Z" fill="${ground}" opacity=".7"/>
+      <path d="M0 ${h2+300} L180 ${h2+160} L330 ${h2+260} L480 ${h2+150} L600 ${h2+230} V800 H0Z" fill="${ground}"/>
+    </svg>`;
+    return {
+      id: i + 1,
+      title: TITLES[i % TITLES.length],
+      date: `2026년 ${1 + (i % 12)}월 ${3 + (i * 7) % 25}일`,
+      src: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg),
+    };
+  }
+
+  // ---------- 상태 ----------
+  let photos = Array.from({ length: 12 }, (_, i) => makePhoto(i));
+  let index = 0;
+  const undoStack = []; // { photo, at }
+
+  // ---------- DOM ----------
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage'), thumbs = $('thumbs'), counter = $('counter');
+  const prevBtn = $('prevBtn'), nextBtn = $('nextBtn'), deleteBtn = $('deleteBtn'), undoBtn = $('undoBtn');
+  const toast = $('toast'), toastText = $('toastText'), toastUndo = $('toastUndo');
+  const announcer = $('announcer'), flash = $('flash');
+  const motionToggle = $('motionToggle'), tiltMeter = $('tiltMeter'), tiltBar = $('tiltBar');
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function announce(msg) {
+    announcer.textContent = '';
+    setTimeout(() => { announcer.textContent = msg; }, 30);
+  }
+
+  function figureFor(p) {
+    const fig = document.createElement('figure');
+    fig.innerHTML = `<img alt="${p.title}" src="${p.src}"><figcaption>${p.title} · ${p.date}</figcaption>`;
+    return fig;
+  }
+
+  // 사진 전환. kind: 'next' | 'prev' | 'delete' | 'restore' | 'jump' | null
+  function render(kind = null) {
+    const old = stage.querySelector('figure, .empty');
+    const p = photos[index];
+    const next = p ? figureFor(p) : Object.assign(document.createElement('div'), {
+      className: 'empty',
+      innerHTML: '<p>사진이 없어요.</p><p>삭제를 취소하려면 실행 취소를 누르거나 휴대폰을 흔드세요.</p>',
+    });
+
+    if (old && kind && !reduceMotion && next.tagName === 'FIGURE') {
+      const enter = { next: 'enter-from-right', prev: 'enter-from-left', restore: 'enter-restore', delete: 'enter-from-right', jump: 'enter-restore' }[kind];
+      const leave = { next: 'leave-to-left', prev: 'leave-to-right', delete: 'leave-delete', restore: 'leave-delete', jump: 'leave-delete' }[kind];
+      next.classList.add(enter);
+      stage.appendChild(next);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        next.classList.remove(enter);
+        if (old.tagName === 'FIGURE') old.classList.add(leave); else old.remove();
+      }));
+      setTimeout(() => old.remove(), 320);
+    } else {
+      if (old) old.remove();
+      stage.appendChild(next);
+    }
+
+    counter.textContent = photos.length ? `${index + 1} / ${photos.length}` : '0 / 0';
+    prevBtn.disabled = index <= 0;
+    nextBtn.disabled = index >= photos.length - 1;
+    deleteBtn.disabled = photos.length === 0;
+    undoBtn.disabled = undoStack.length === 0;
+    renderThumbs();
+  }
+
+  function renderThumbs() {
+    thumbs.innerHTML = '';
+    photos.forEach((p, i) => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', `${i + 1}번째 사진, ${p.title}`);
+      if (i === index) b.setAttribute('aria-current', 'true');
+      b.innerHTML = `<img alt="" src="${p.src}">`;
+      b.addEventListener('click', () => go(i, 'jump'));
+      thumbs.appendChild(b);
+    });
+    const cur = thumbs.children[index];
+    if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }
+
+  function go(i, kind) {
+    if (i < 0 || i >= photos.length || i === index) return false;
+    index = i;
+    render(kind);
+    announce(`${index + 1} / ${photos.length}, ${photos[index].title}`);
+    return true;
+  }
+  const next = () => go(index + 1, 'next');
+  const prev = () => go(index - 1, 'prev');
+
+  function del() {
+    if (!photos.length) return;
+    const [photo] = photos.splice(index, 1);
+    undoStack.push({ photo, at: index });
+    if (index >= photos.length) index = Math.max(0, photos.length - 1);
+    render('delete');
+    showToast(`'${photo.title}' 삭제됨` + (motionOn ? ' · 흔들면 취소' : ''));
+    announce(`${photo.title} 사진을 삭제했습니다. 실행 취소할 수 있습니다.`);
+  }
+
+  function undo(viaShake = false) {
+    const last = undoStack.pop();
+    if (!last) {
+      if (viaShake) announce('취소할 삭제가 없습니다.');
+      return;
+    }
+    photos.splice(last.at, 0, last.photo);
+    index = last.at;
+    render('restore');
+    hideToast();
+    if (viaShake) {
+      if (!reduceMotion) { flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on'); }
+      vibrate([30, 40, 30]);
+    }
+    announce(`${last.photo.title} 사진을 복원했습니다.`);
+  }
+
+  // ---------- 토스트 ----------
+  let toastTimer;
+  function showToast(text) {
+    toastText.textContent = text;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, 5000);
+  }
+  function hideToast() {
+    clearTimeout(toastTimer);
+    toast.classList.remove('show');
+  }
+
+  // ---------- 버튼·키보드·스와이프 ----------
+  prevBtn.addEventListener('click', prev);
+  nextBtn.addEventListener('click', next);
+  deleteBtn.addEventListener('click', del);
+  undoBtn.addEventListener('click', () => undo());
+  toastUndo.addEventListener('click', () => undo());
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input, textarea')) return;
+    if (e.key === 'ArrowLeft') { prev(); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { next(); e.preventDefault(); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') { del(); e.preventDefault(); }
+    else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { undo(); e.preventDefault(); }
+  });
+
+  let touchX = null, touchY = null;
+  stage.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (touchX == null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    touchX = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? next : prev)();
+  });
+
+  function vibrate(pattern) {
+    if (navigator.vibrate) try { navigator.vibrate(pattern); } catch {}
+  }
+
+  // ---------- 동작 제스처 (기울이기 / 흔들기) ----------
+  const TILT_ON = 25;        // 이 각도 이상 기울이면 넘김
+  const TILT_RESET = 10;     // 이 각도 안으로 돌아와야 다음 넘김 가능
+  const TILT_HOLD_MS = 180;  // 기울인 상태를 이만큼 유지해야 인정 (흔들기와 구분)
+  const SHAKE_DELTA = 14;    // m/s², 연속 측정값 사이 가속도 변화량
+  const SHAKE_HITS = 4;      // 이 횟수 이상
+  const SHAKE_WINDOW = 700;  // ms 안에 일어나면 흔들기
+  const SHAKE_COOLDOWN = 1200;
+  const QUIET_AFTER_JOLT = 500; // 큰 흔들림 직후에는 기울기 무시
+
+  let motionOn = false;
+  let tiltArmed = true, tiltSince = 0, tiltDir = 0;
+  let lastAcc = null, shakeHits = [], lastShake = 0, lastJolt = 0;
+  let meterTimer;
+
+  function screenAngle() {
+    if (screen.orientation && typeof screen.orientation.angle === 'number') return screen.orientation.angle;
+    return typeof window.orientation === 'number' ? window.orientation : 0;
+  }
+
+  // 화면 방향과 상관없이 "화면 기준 좌우 기울기"를 구한다 (음수 = 왼쪽)
+  function lateralTilt(e) {
+    switch ((screenAngle() + 360) % 360) {
+      case 90:  return e.beta;
+      case 270: return -e.beta;
+      case 180: return -e.gamma;
+      default:  return e.gamma;
+    }
+  }
+
+  function onOrientation(e) {
+    if (e.gamma == null) return;
+    const t = lateralTilt(e);
+    const now = performance.now();
+
+    // 기울기 표시
+    const ratio = Math.max(-1, Math.min(1, t / TILT_ON));
+    tiltBar.style.left = ratio < 0 ? `${50 + ratio * 50}%` : '50%';
+    tiltBar.style.width = `${Math.abs(ratio) * 50}%`;
+    if (Math.abs(t) > TILT_RESET) {
+      tiltMeter.classList.add('show');
+      clearTimeout(meterTimer);
+      meterTimer = setTimeout(() => tiltMeter.classList.remove('show'), 600);
+    }
+
+    if (!tiltArmed) {
+      if (Math.abs(t) < TILT_RESET) tiltArmed = true;
+      return;
+    }
+    const dir = t >= TILT_ON ? 1 : t <= -TILT_ON ? -1 : 0;
+    if (dir === 0) { tiltDir = 0; return; }
+    if (dir !== tiltDir) { tiltDir = dir; tiltSince = now; return; }
+    if (now - tiltSince < TILT_HOLD_MS) return;
+    if (now - lastJolt < QUIET_AFTER_JOLT) return; // 흔드는 중이면 넘기지 않음
+
+    tiltArmed = false;
+    tiltDir = 0;
+    const moved = dir > 0 ? next() : prev();
+    vibrate(moved ? 15 : [10, 50, 10]);
+  }
+
+  function onMotion(e) {
+    const a = e.accelerationIncludingGravity;
+    if (!a || a.x == null) return;
+    const now = performance.now();
+    if (lastAcc) {
+      const d = Math.hypot(a.x - lastAcc.x, a.y - lastAcc.y, a.z - lastAcc.z);
+      if (d > SHAKE_DELTA) {
+        lastJolt = now;
+        shakeHits.push(now);
+      }
+    }
+    lastAcc = { x: a.x, y: a.y, z: a.z };
+    shakeHits = shakeHits.filter((t) => now - t < SHAKE_WINDOW);
+    if (shakeHits.length >= SHAKE_HITS && now - lastShake > SHAKE_COOLDOWN) {
+      lastShake = now;
+      shakeHits = [];
+      tiltArmed = false; // 흔든 뒤 기울어진 채로 끝나도 넘어가지 않게
+      undo(true);
+    }
+  }
+
+  async function requestPermission(Ctor) {
+    if (Ctor && typeof Ctor.requestPermission === 'function') {
+      return (await Ctor.requestPermission()) === 'granted';
+    }
+    return true;
+  }
+
+  async function enableMotion() {
+    if (!('DeviceOrientationEvent' in window) && !('DeviceMotionEvent' in window)) {
+      showToast('이 기기는 동작 감지를 지원하지 않아요');
+      return;
+    }
+    if (!window.isSecureContext) {
+      showToast('동작 감지는 HTTPS 주소에서만 동작해요');
+      return;
+    }
+    try {
+      // iOS: 사용자 탭 안에서 권한 요청이 필요
+      const okO = await requestPermission(window.DeviceOrientationEvent);
+      const okM = await requestPermission(window.DeviceMotionEvent);
+      if (!okO || !okM) { showToast('동작 감지 권한이 거부되었어요'); return; }
+    } catch {
+      showToast('동작 감지 권한을 요청할 수 없어요');
+      return;
+    }
+    window.addEventListener('deviceorientation', onOrientation);
+    window.addEventListener('devicemotion', onMotion);
+    motionOn = true;
+    tiltArmed = false; // 켜는 순간 이미 기울어져 있으면 수평으로 돌아온 뒤부터 반응
+    motionToggle.setAttribute('aria-pressed', 'true');
+    motionToggle.textContent = '동작 제스처 끄기';
+    announce('동작 제스처를 켰습니다. 좌우로 기울여 넘기고, 흔들어 삭제를 취소합니다.');
+  }
+
+  function disableMotion() {
+    window.removeEventListener('deviceorientation', onOrientation);
+    window.removeEventListener('devicemotion', onMotion);
+    motionOn = false;
+    lastAcc = null;
+    tiltMeter.classList.remove('show');
+    motionToggle.setAttribute('aria-pressed', 'false');
+    motionToggle.textContent = '동작 제스처 켜기';
+    announce('동작 제스처를 껐습니다.');
+  }
+
+  motionToggle.addEventListener('click', () => (motionOn ? disableMotion() : enableMotion()));
+
+  // 다른 탭으로 갔다 오면 기울기 기준을 다시 잡는다
+  document.addEventListener('visibilitychange', () => { tiltArmed = false; lastAcc = null; });
+
+  render();
+})();
+</script>
+</body>
+</html>

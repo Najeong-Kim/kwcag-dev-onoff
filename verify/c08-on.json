@@ -1,0 +1,40 @@
+{
+ "id": "c08",
+ "cond": "on",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T07:51:28.056Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"요금 안내\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "표",
+   "obs": "caption=\"요금제별 월 요금과 제공 기능 열은 베이직, 스탠다드, 프로 요금제이고, 행은 월 요금과 제공 기능입니다. 스탠다드가 추천 요금제입니다.\" th=13 scope=col,col,col,col,row,row,row,row,row,row,row,row,row role=null headers=0"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 576px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "요금 안내",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 요금 안내",
+    "H2 요금제 비교"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

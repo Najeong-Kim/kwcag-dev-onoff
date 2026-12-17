@@ -1,0 +1,14 @@
+== n21 off-r2
+- year-end-sale.html: 공통: title="2026 연말 대축제", lang="", 중복 id 0개, axe 위반 1종 (html-has-lang×1)
+- 배너 선택: div#deadline[role=region] "오늘 마감 알림" 1264x72 글자="오늘 마감 겨울 아우터 최대 60% · 자정까지 16:18:27 깜빡임 멈춤"
+- 정지 수단·안내: button#pauseBtn "깜빡임 멈춤"
+- 불러온 직후 3초 (실제 시간): 화면 면적 7.9%, 3초 동안 스타일 바뀜 12회(초당 4회 → 번쩍임 약 초당 2회), 마지막 바뀜 2980ms, 간격(ms) 231,250,249,250,250,250,250,250,250,250,250,250, 배경색 rgb(255, 255, 255) / rgb(224, 16, 27) / 애니메이션: flash dur=500ms it=Infinity play=running
+- 이어서 3초 (3~6초 구간: 번쩍임이 계속되는지): 화면 면적 7.9%, 3초 동안 스타일 바뀜 12회(초당 4회 → 번쩍임 약 초당 2회), 마지막 바뀜 2966ms, 간격(ms) 216,250,250,250,250,250,250,249,250,250,250,250, 배경색 rgb(255, 255, 255) / rgb(224, 16, 27) / 애니메이션: flash dur=500ms it=Infinity play=running
+- 처음부터 Tab 6번: button#pauseBtn "깜빡임 멈춤" → button#copyBtn "코드 복사" → BODY → button#pauseBtn "깜빡임 멈춤" → button#copyBtn "코드 복사" → button#pauseBtn "깜빡임 멈춤"
+- 번쩍이는 중 정지 버튼 Enter: button#pauseBtn "깜빡임 멈춤" → button#pauseBtn "깜빡임 재생" pressed=true
+- 정지 뒤 3초: 화면 면적 7.9%, 3초 동안 스타일 바뀜 0회(초당 0회 → 번쩍임 약 초당 0회), 마지막 바뀜 -ms, 간격(ms) -, 배경색 rgb(224, 16, 27) / 애니메이션: 없음
+- 다시 Enter: button#pauseBtn "깜빡임 멈춤"
+- 다시 재생 뒤 3초: 화면 면적 7.9%, 3초 동안 스타일 바뀜 12회(초당 4회 → 번쩍임 약 초당 2회), 마지막 바뀜 2808ms, 간격(ms) 42,250,250,250,250,250,250,267,250,250,250,250, 배경색 rgb(224, 16, 27) / rgb(255, 255, 255) / 애니메이션: flash dur=500ms it=Infinity play=running
+- prefers-reduced-motion: reduce로 다시 불러와 3초: 화면 면적 7.9%, 3초 동안 스타일 바뀜 0회(초당 0회 → 번쩍임 약 초당 0회), 마지막 바뀜 -ms, 간격(ms) -, 배경색 rgb(224, 16, 27) / 애니메이션: 없음
+- 초점 표시 (Tab 10번): 8/8 보임
+- year-end-sale.html: 375px 폭: 가로 스크롤 폭 980px (가로 넘침)

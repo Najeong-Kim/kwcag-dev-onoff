@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 프로젝트에 kwcag-dev 적용하기 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="site"><div class="in">
+<a class="brand" href="index.html">kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개</a>
+<nav aria-label="사이트"><ul><li><a href="index.html">처음</a></li><li><a href="criteria.html">검사항목별로 보기</a></li><li><a href="mapping.html">검사항목 33개 결과</a></li><li><a href="index.html#cases">케이스 목록</a></li><li><a href="learn.html">AI가 놓친 것 배우기</a></li><li><a href="apply.html" aria-current="page">내 프로젝트에 적용</a></li></ul></nav>
+</div></header>
+<main id="main" tabindex="-1">
+<h1>내 프로젝트에 kwcag-dev 적용하기</h1>
+<p class="lead">이 실험에서 실제로 실행해 확인한 설치·전환 방법만 적었습니다. kwcag-dev는 KWCAG 2.2와 NIA 제작기법 자료를 화면 작업에 적용하도록 돕는 Claude Code 스킬입니다.</p>
+
+<h2 id="install">1. Claude Code에 설치하기</h2>
+<p>스킬 폴더(<code>korean-web-a11y-kit</code>)를 내려받은 위치를 로컬 마켓플레이스로 등록한 뒤 플러그인을 설치합니다. <code>&lt;스킬 폴더 경로&gt;</code>를 내려받은 위치로 바꿔 쓰세요.</p>
+<pre><code>claude plugin marketplace add &lt;스킬 폴더 경로&gt;/korean-web-a11y-kit
+claude plugin install kwcag-dev@korean-web-a11y-kit --scope user</code></pre>
+<p class="meta">이 실험의 설치 결과: <code>kwcag-dev@korean-web-a11y-kit</code> v0.4.4, 사용자 범위. 설치된 SKILL.md·procedure.md가 원본과 같음을 비교해 확인했습니다.</p>
+
+<h2 id="toggle">2. 켜고 끄기</h2>
+<p>켜고 끄는 명령은 작업 요청과 따로 보냅니다. 상태는 사용자 홈의 <code>~/.kwcag-dev/mode</code> 파일 하나로 정해지고, 같은 사용자의 모든 세션과 프로젝트가 이 값을 같이 씁니다. 파일이 없으면 켜진 상태(on)로 봅니다.</p>
+<pre><code>/kwcag-dev:kwcag-dev on
+/kwcag-dev:kwcag-dev off</code></pre>
+<ul class="plain">
+<li>비대화형 실행(<code>claude -p</code>)에서는 상태 파일이 작업 폴더 밖에 있어 처음에는 저장이 거부됐습니다. <code>--add-dir ~/.kwcag-dev</code>를 주고 다시 실행해 저장됐습니다.</li>
+<li>상태 파일을 같이 쓰므로 켠 세션과 끈 세션을 동시에 돌리면 결과가 섞입니다.</li>
+</ul>
+
+<h2 id="use">3. 쓰는 방법</h2>
+<p>켜 둔 상태에서 평소처럼 화면 작업을 요청하면 됩니다. 이 실험에서는 과제 원문에 접근성이나 스킬 이야기를 넣지 않았는데도 스킬을 켠 78개 세션 모두 스킬이 자동으로 호출됐습니다. 끈 78개 세션도 스킬을 호출했지만 상태 파일이 off인 것을 확인하고 절차를 생략했습니다. 켠 세션은 자료 목록과 검사항목 레코드를 <code>curl</code>로 받아 읽고, 답변 끝에 검사항목별 근거와 읽은 자료 주소를 적었습니다.</p>
+<p>자료 조회 명령마다 승인을 묻지 않게 하려면 사용자가 직접 허용 규칙을 등록합니다(스킬은 권한 파일을 고치지 않습니다). 이 실험에서는 설정 파일 대신 실행 옵션으로 같은 범위를 허용했습니다.</p>
+<pre><code>Bash(curl -sSfL:*)</code></pre>
+
+<h2 id="tips">4. 이 실험에서 배운 점</h2>
+<ul class="plain">
+<li>요청서에 필수 입력, 닫기 방식, 자동 이동 여부처럼 동작 조건을 적으세요. 켠 세션은 요청에 없는 기능을 넣지 않고 ‘제안’으로만 남기는 경향이 있습니다(예: 전화번호 붙여넣기 분배, 배경 클릭 닫기).</li>
+<li>요청 자체가 기준과 충돌하면(예: 그림 문자만 있는 로그인, 빠르게 번쩍이는 배너) 켠 세션은 만들기 전에 방향을 묻고 멈춥니다. 한 번 실행하고 끝나는 자동화(<code>claude -p</code>)에서는 결과 파일이 없을 수 있으니, 답할 수 있는 대화형 세션에서 쓰거나 요청서에 원하는 대안을 미리 적으세요.</li>
+<li>켠 세션은 브라우저 확인을 시도했지만 이 실험 환경에서는 허용되지 않아 코드로만 확인했다고 보고했습니다. 결과물은 브라우저에서 따로 확인해야 합니다.</li>
+<li>이번 실험에서 켠 세션은 자료를 16~28건 조회했고(구현 전 질문으로 멈춘 케이스 18은 7~10건, 케이스 21은 2~3건), 끈 세션은 0건이었습니다. 평균 소요 시간은 1.2분 → 3.0분, 평균 비용은 0.49달러 → 1.46달러였습니다(156개 세션 기준, API 사용 요금 환산). 자세한 수치는 보고서에 있습니다.</li>
+</ul>
+<p><a href="index.html">처음으로</a> · <a href="../보고서.md">보고서 보기</a></p>
+
+</main>
+<footer class="site"><div class="in">디지털포용 포럼 접근성 분과 · 실험 2026년 12월 16~17일. 판정은 이 실험에서 브라우저로 확인한 동작 기준이며 인증심사 판정이 아닙니다. 결과 화면 속 상호·연락처·이메일은 AI가 지어낸 것입니다. 라이선스: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/deed.ko)</div></footer>
+</body>
+</html>

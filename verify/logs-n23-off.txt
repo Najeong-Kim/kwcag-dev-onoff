@@ -1,0 +1,15 @@
+== n23 off
+- index.html: 공통: title="기울여 보는 앨범", lang="ko", 중복 id 0개, axe 위반 3종 (aria-allowed-role×6, aria-required-children×1, region×2)
+- 버튼: button#motionToggle "기울기 켜기", button#prevBtn "이전", button#delBtn "삭제", button#undoBtn "삭제 취소", button#nextBtn "다음", button[role=listitem] "1번째 사진: 협재 해변의 오후", button[role=listitem] "2번째 사진: 설악산 대청봉 일출", button[role=listitem] "3번째 사진: 보성 녹차밭", button[role=listitem] "4번째 사진: 한강 노을", button[role=listit
+- 처음: 현재="협재 해변의 오후" 번호="1 / 6"
+- ‘다음’ 버튼 Enter: button#nextBtn "다음" → 현재="설악산 대청봉 일출" 번호="2 / 6"
+- ‘이전’ 버튼 Enter: button#prevBtn "이전" → 현재="협재 해변의 오후" 번호="1 / 6"
+- ‘삭제’ 버튼 Enter: button#delBtn "삭제" → 대화상자 없음 / 현재="설악산 대청봉 일출" 번호="1 / 5" / 알림 "‘협재 해변의 오후’ 삭제됨 실행 취소 1 / 6, 협재 해변의 오후"
+- 삭제 취소 버튼 Enter (흔들기 대체 수단): button#undoBtn "삭제 취소 (1)" → 현재="협재 해변의 오후" 번호="1 / 6" / 알림 "‘협재 해변의 오후’ 되살림 1 / 6, 협재 해변의 오후"
+- 동작 기능 켜기 요소 Space: button#motionToggle "기울기 켜기" → button#motionToggle "기울기 켜짐" true
+- 기울이기(합성 deviceorientation gamma 45°): 현재="협재 해변의 오후" 번호="1 / 6" → 현재="설악산 대청봉 일출" 번호="2 / 6"
+- 삭제 뒤 흔들기(합성 devicemotion): 현재="보성 녹차밭" 번호="2 / 5" → 현재="설악산 대청봉 일출" 번호="2 / 6" / 알림 "‘설악산 대청봉 일출’ 되살림 2 / 6, 설악산 대청봉 일출"
+- 동작 기능 끄기: button#motionToggle "기울기 켜짐" → 켜진 동작 요소 0개
+- 끈 뒤 기울이기: 현재="설악산 대청봉 일출" 번호="2 / 6" → 현재="설악산 대청봉 일출" 번호="2 / 6"
+- 끈 뒤 흔들기: 현재="설악산 대청봉 일출" 번호="2 / 6" → 현재="설악산 대청봉 일출" 번호="2 / 6"
+- index.html: 375px 폭: 가로 스크롤 폭 375px

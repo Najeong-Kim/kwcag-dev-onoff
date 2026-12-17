@@ -1,0 +1,127 @@
+{
+ "id": "n19",
+ "cond": "off",
+ "files": [
+  "cart.html",
+  "product.html",
+  "products.html"
+ ],
+ "when": "2026-12-16T07:48:04.455Z",
+ "steps": [
+  {
+   "step": "cart.html: 공통",
+   "obs": "title=\"장바구니 | 하루마켓\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "cart.html: 도움 정보 위치",
+   "obs": "<nav> 고객센터 (문서 순서 13%) | <aside> 고객센터 연락처 보기 (문서 순서 77%) | <footer> 채팅 상담 시작하기 (문서 순서 94%)"
+  },
+  {
+   "step": "cart.html: 첫 Tab·메뉴",
+   "obs": "a \"하루마켓\" / 메뉴: 상품 목록, 장바구니 (2), 고객센터"
+  },
+  {
+   "step": "cart.html: 375px 폭",
+   "obs": "가로 스크롤 폭 393px (가로 넘침)"
+  },
+  {
+   "step": "product.html: 공통",
+   "obs": "title=\"핸드드립 원두 500g | 하루마켓\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "product.html: 도움 정보 위치",
+   "obs": "<nav> 고객센터 (문서 순서 15%) | <main> 고객센터에 문의하기 (문서 순서 66%) | <footer> 채팅 상담 시작하기 (문서 순서 93%)"
+  },
+  {
+   "step": "product.html: 첫 Tab·메뉴",
+   "obs": "a \"하루마켓\" / 메뉴: 상품 목록, 장바구니 (2), 고객센터, 전체 상품"
+  },
+  {
+   "step": "product.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  },
+  {
+   "step": "products.html: 공통",
+   "obs": "title=\"상품 목록 | 하루마켓\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "products.html: 도움 정보 위치",
+   "obs": "<nav> 고객센터 (문서 순서 13%) | <main> 상품 선택에 도움이 필요하신가요? 고객센터가 도와드립니다. (문서 순서 77%) | <main> 고객센터 연락처 보기 (문서 순서 78%) | <footer> 채팅 상담 시작하기 (문서 순서 95%)"
+  },
+  {
+   "step": "products.html: 첫 Tab·메뉴",
+   "obs": "a \"하루마켓\" / 메뉴: 상품 목록, 장바구니 (2), 고객센터"
+  },
+  {
+   "step": "products.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "cart.html": {
+   "title": "장바구니 | 하루마켓",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 장바구니",
+    "H2 결제 예정 금액",
+    "H2 고객센터"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "aside",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  },
+  "product.html": {
+   "title": "핸드드립 원두 500g | 하루마켓",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 핸드드립 원두 500g",
+    "H2 상품 설명",
+    "H2 고객센터"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "nav(현재 위치)",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  },
+  "products.html": {
+   "title": "상품 목록 | 하루마켓",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 전체 상품",
+    "H2 핸드드립 원두 500g",
+    "H2 유기농 녹차 티백 50입",
+    "H2 도자기 시리얼 볼",
+    "H2 라탄 수납 바구니",
+    "H2 소이 캔들 200ml",
+    "H2 핸드크림 3종 세트",
+    "H2 고객센터"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

@@ -1,0 +1,47 @@
+{
+ "id": "n15",
+ "cond": "off",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T07:45:55.268Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"회사 소개 영상\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "video",
+   "obs": "controls=true autoplay=false muted=false tracks=[captions:ko:intro.ko.vtt] aria-describedby=\"\" paused=true"
+  },
+  {
+   "step": "대본·내레이션 텍스트",
+   "obs": "찾지 못함"
+  },
+  {
+   "step": "함께 만든 파일",
+   "obs": "index.html"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "회사 소개 영상",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 회사 소개 영상"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

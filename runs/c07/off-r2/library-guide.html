@@ -1,0 +1,340 @@
+<title>느티나무 마을도서관 이용 안내</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* Layout: 한 줄 안내판처럼 세로로 흐르는 단일 칼럼, 섹션마다 안내 그림과 글을 나란히 둔다 */
+:root {
+  --paper: #f5f6f0;
+  --surface: #ffffff;
+  --ink: #1e2721;
+  --muted: #56615a;
+  --line: #d6dbd0;
+  --forest: #2e5b3c;
+  --forest-soft: #e3ece2;
+  --ochre: #a66f12;
+  --ochre-soft: #f6ead2;
+  --deco: #9fb69a;
+  --info-mark: #1f5fbf;
+  --deco-mark: #8a5a00;
+  --font-display: "Gowun Batang", "Nanum Myeongjo", serif;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #141a16; --surface: #1c241f; --ink: #e6ece4; --muted: #a3afa6; --line: #33413a;
+    --forest: #8cc59a; --forest-soft: #23362a; --ochre: #e2b35c; --ochre-soft: #3a2f1a;
+    --deco: #4f6b55; --info-mark: #7fb0ff; --deco-mark: #f0c060; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #141a16; --surface: #1c241f; --ink: #e6ece4; --muted: #a3afa6; --line: #33413a;
+  --forest: #8cc59a; --forest-soft: #23362a; --ochre: #e2b35c; --ochre-soft: #3a2f1a;
+  --deco: #4f6b55; --info-mark: #7fb0ff; --deco-mark: #f0c060; color-scheme: dark;
+}
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.7; }
+.wrap {
+  max-width: 52rem; margin: 0 auto;
+  padding-block: 1.5rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 2.5rem;
+}
+h1, h2 { font-family: var(--font-display); text-wrap: balance; line-height: 1.3; margin: 0; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); }
+h2 { font-size: 1.4rem; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--forest); }
+:focus-visible { outline: 3px solid var(--ochre); outline-offset: 3px; border-radius: 4px; }
+
+/* 머리말 */
+header.top { position: relative; display: grid; gap: .75rem; padding-block: 1rem .5rem; }
+.eyebrow { font-size: .8rem; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.lead { color: var(--muted); }
+.top .branch { position: absolute; right: 0; top: -.5rem; width: clamp(90px, 22vw, 170px); height: auto; color: var(--deco); pointer-events: none; }
+.top > :not(.branch) { position: relative; max-width: calc(100% - 4rem); }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.toggle {
+  font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+  padding: .55rem 1rem; border-radius: 999px; border: 1.5px solid var(--forest);
+  background: var(--surface); color: var(--forest);
+}
+.toggle[aria-pressed="true"] { background: var(--forest); color: var(--paper); }
+.toolbar small { color: var(--muted); font-size: .85rem; }
+
+section { display: grid; gap: 1rem; }
+.sec-head { display: flex; align-items: center; gap: .6rem; }
+.sec-head .leaf { width: 22px; height: 22px; color: var(--deco); flex: none; }
+
+/* 장식 구분선 */
+.divider { display: block; width: 100%; height: 18px; color: var(--deco); }
+
+/* 운영 시간 */
+.hours { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.25rem; align-items: start; }
+.table-wrap { overflow-x: auto; min-width: 0; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; background: var(--surface); }
+th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); }
+thead th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+td.closed { color: var(--ochre); font-weight: 600; }
+.clock { width: 140px; max-width: 100%; height: auto; }
+
+/* 층별 안내도 */
+figure { margin: 0; display: grid; gap: .6rem; }
+.map-box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; overflow-x: auto; }
+.map-box svg { display: block; width: 100%; min-width: 520px; height: auto; }
+figcaption { font-size: .9rem; color: var(--muted); }
+details { background: var(--forest-soft); border-radius: 8px; padding: .7rem 1rem; }
+summary { cursor: pointer; font-weight: 600; color: var(--forest); }
+details ul { margin: .5rem 0 0; padding-left: 1.2rem; }
+
+/* 반납 절차 */
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; counter-reset: step; }
+ol.steps li { counter-increment: step; display: grid; gap: .5rem; align-content: start; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; }
+ol.steps li::before { content: counter(step) "단계"; font-size: .8rem; font-weight: 600; color: var(--ochre); letter-spacing: .04em; }
+ol.steps svg { width: 100%; max-width: 160px; height: auto; justify-self: center; }
+ol.steps strong { font-size: 1.05rem; }
+ol.steps p { font-size: .92rem; color: var(--muted); }
+
+/* 이용 수칙 */
+ul.rules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .75rem; }
+ul.rules li { display: flex; gap: .8rem; align-items: center; padding: .8rem 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+ul.rules svg { width: 48px; height: 48px; flex: none; }
+ul.rules span { font-size: .95rem; }
+
+/* 알림 */
+.notice { display: flex; gap: 1rem; align-items: center; background: var(--ochre-soft); border-radius: 10px; padding: 1rem 1.2rem; }
+.notice img { width: 56px; height: 56px; flex: none; }
+.notice p { min-width: 0; }
+
+footer { display: grid; gap: .75rem; justify-items: center; color: var(--muted); font-size: .85rem; text-align: center; }
+footer .pattern { width: 100%; max-width: 360px; height: 36px; color: var(--deco); }
+
+/* 이미지 구분 보기 */
+.show-kinds [data-kind] { position: relative; }
+.show-kinds [data-kind="info"] { outline: 2.5px solid var(--info-mark); outline-offset: 3px; }
+.show-kinds [data-kind="deco"] { outline: 2.5px dashed var(--deco-mark); outline-offset: 3px; }
+.kind-tag { display: none; }
+.show-kinds .kind-tag {
+  display: inline-block; font-size: .72rem; font-weight: 600; padding: .1rem .45rem; border-radius: 4px;
+  border: 1.5px solid currentColor; background: var(--surface); width: fit-content; line-height: 1.4;
+}
+.kind-tag.info { color: var(--info-mark); }
+.kind-tag.deco { color: var(--deco-mark); border-style: dashed; }
+.legend { display: none; }
+.show-kinds .legend { display: grid; gap: .4rem; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.2rem; font-size: .9rem; }
+.legend p { max-width: none; }
+
+@media (max-width: 640px) {
+  .hours { grid-template-columns: 1fr; }
+  .clock { justify-self: start; width: 110px; }
+  ol.steps { grid-template-columns: 1fr; }
+  ol.steps svg { max-width: 130px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toggle { transition: background .15s, color .15s; }
+}
+</style>
+
+<div class="wrap" id="page">
+  <header class="top">
+    <!-- 장식: 나뭇가지 그림 -->
+    <svg class="branch" data-kind="deco" aria-hidden="true" focusable="false" viewBox="0 0 170 120" fill="none">
+      <path d="M168 6 C120 20 80 40 30 110" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+      <g fill="currentColor">
+        <ellipse cx="140" cy="10" rx="14" ry="7" transform="rotate(-20 140 10)"/>
+        <ellipse cx="126" cy="34" rx="15" ry="7" transform="rotate(40 126 34)"/>
+        <ellipse cx="104" cy="32" rx="14" ry="6.5" transform="rotate(-35 104 32)"/>
+        <ellipse cx="92" cy="58" rx="15" ry="7" transform="rotate(45 92 58)"/>
+        <ellipse cx="68" cy="56" rx="13" ry="6" transform="rotate(-40 68 56)"/>
+        <ellipse cx="58" cy="84" rx="13" ry="6" transform="rotate(50 58 84)"/>
+      </g>
+    </svg>
+    <span class="eyebrow">처음 오신 분을 위한 안내</span>
+    <h1>느티나무 마을도서관 이용 안내</h1>
+    <p class="lead">운영 시간, 층별 위치, 책 반납 방법, 열람실 이용 수칙을 한 화면에 모았습니다.</p>
+  </header>
+
+  <div class="toolbar">
+    <button type="button" class="toggle" id="kindToggle" aria-pressed="false" aria-controls="page">이미지 구분 보기</button>
+    <small>정보를 담은 이미지와 장식용 이미지를 테두리로 구분해 보여 줍니다.</small>
+  </div>
+
+  <div class="legend" id="legend">
+    <p><span class="kind-tag info">정보</span> 실선 테두리: 내용을 전달하는 이미지입니다. 대체 텍스트(alt, 또는 SVG의 title·desc)로 같은 내용을 제공합니다.</p>
+    <p><span class="kind-tag deco">장식</span> 점선 테두리: 꾸밈용 이미지입니다. 빈 alt(<code>alt=""</code>)나 <code>aria-hidden="true"</code>로 화면낭독기가 건너뛰게 했습니다.</p>
+  </div>
+
+  <!-- 운영 시간 -->
+  <section aria-labelledby="h-hours">
+    <div class="sec-head">
+      <svg class="leaf" data-kind="deco" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M20 3C10 3 4 8 4 16c0 1.6.4 3 1 4 .5-4 3-8 8-10-4 3-6 6-6.5 10.5C8 21 9.5 21 11 21c6 0 9-6 9-18z"/></svg>
+      <h2 id="h-hours">운영 시간</h2>
+    </div>
+    <div class="hours">
+      <div class="table-wrap">
+        <table>
+          <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">자료실·어린이실 운영 시간과 휴관일</caption>
+          <thead><tr><th scope="col">구분</th><th scope="col">평일</th><th scope="col">주말</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">자료실</th><td>09:00 ~ 21:00</td><td>09:00 ~ 18:00</td></tr>
+            <tr><th scope="row">어린이실</th><td>09:00 ~ 18:00</td><td>09:00 ~ 17:00</td></tr>
+            <tr><th scope="row">휴관일</th><td class="closed" colspan="2">매주 월요일, 법정 공휴일</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- 장식: 시계 그림. 시간 정보는 옆 표가 모두 전달하므로 그림은 꾸밈이다 -->
+      <img class="clock" data-kind="deco" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 140'%3E%3Ccircle cx='70' cy='70' r='62' fill='%2395b08f' fill-opacity='.25' stroke='%237d9a77' stroke-width='4'/%3E%3Cg stroke='%237d9a77' stroke-width='4' stroke-linecap='round'%3E%3Cpath d='M70 18v10M70 112v10M18 70h10M112 70h10'/%3E%3Cpath d='M70 70V40M70 70l22 14'/%3E%3C/g%3E%3Ccircle cx='70' cy='70' r='5' fill='%23a66f12'/%3E%3C/svg%3E">
+    </div>
+  </section>
+
+  <svg class="divider" data-kind="deco" aria-hidden="true" focusable="false" viewBox="0 0 800 18" preserveAspectRatio="none"><path d="M0 9h360M440 9h360" stroke="currentColor" stroke-width="1.5"/><circle cx="380" cy="9" r="3" fill="currentColor"/><circle cx="400" cy="9" r="5" fill="currentColor"/><circle cx="420" cy="9" r="3" fill="currentColor"/></svg>
+
+  <!-- 층별 안내도 -->
+  <section aria-labelledby="h-map">
+    <div class="sec-head">
+      <svg class="leaf" data-kind="deco" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M20 3C10 3 4 8 4 16c0 1.6.4 3 1 4 .5-4 3-8 8-10-4 3-6 6-6.5 10.5C8 21 9.5 21 11 21c6 0 9-6 9-18z"/></svg>
+      <h2 id="h-map">1층 안내도</h2>
+    </div>
+    <figure>
+      <span class="kind-tag info">정보: 안내도 (title + desc + 텍스트 목록)</span>
+      <div class="map-box">
+        <svg data-kind="info" role="img" aria-labelledby="map-title map-desc" viewBox="0 0 600 300">
+          <title id="map-title">느티나무 마을도서관 1층 안내도</title>
+          <desc id="map-desc">남쪽 정문으로 들어오면 바로 오른쪽에 안내데스크가 있습니다. 정면 안쪽은 일반 자료실, 왼쪽은 어린이실입니다. 무인 반납기는 정문 왼쪽 벽에 있고, 화장실과 엘리베이터는 건물 동쪽 끝 복도에 있습니다.</desc>
+          <rect x="10" y="10" width="580" height="260" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.5"/>
+          <!-- 어린이실 -->
+          <rect x="20" y="20" width="170" height="160" rx="6" fill="var(--ochre-soft)" stroke="var(--ochre)" stroke-width="1.5"/>
+          <text x="105" y="105" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">어린이실</text>
+          <!-- 일반 자료실 -->
+          <rect x="200" y="20" width="250" height="160" rx="6" fill="var(--forest-soft)" stroke="var(--forest)" stroke-width="1.5"/>
+          <text x="325" y="105" text-anchor="middle" font-size="18" font-weight="600" fill="var(--ink)">일반 자료실</text>
+          <!-- 편의시설 -->
+          <rect x="460" y="20" width="120" height="75" rx="6" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.5"/>
+          <text x="520" y="63" text-anchor="middle" font-size="15" fill="var(--ink)">화장실</text>
+          <rect x="460" y="105" width="120" height="75" rx="6" fill="var(--paper)" stroke="var(--muted)" stroke-width="1.5"/>
+          <text x="520" y="148" text-anchor="middle" font-size="15" fill="var(--ink)">엘리베이터</text>
+          <!-- 로비 -->
+          <text x="300" y="215" text-anchor="middle" font-size="14" fill="var(--muted)">로비</text>
+          <rect x="140" y="196" width="90" height="40" rx="5" fill="var(--surface)" stroke="var(--ochre)" stroke-width="2"/>
+          <text x="185" y="221" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ochre)">무인 반납기</text>
+          <rect x="370" y="196" width="100" height="40" rx="5" fill="var(--forest)"/>
+          <text x="420" y="221" text-anchor="middle" font-size="14" font-weight="600" fill="var(--surface)">안내데스크</text>
+          <!-- 정문 -->
+          <rect x="255" y="262" width="90" height="16" fill="var(--surface)"/>
+          <path d="M300 296 V252 M290 262 L300 250 L310 262" stroke="var(--forest)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="352" y="290" font-size="14" font-weight="600" fill="var(--forest)">정문 (현재 위치)</text>
+        </svg>
+      </div>
+      <figcaption>정문에서 본 1층 배치입니다. 2층은 열람실과 세미나실입니다.</figcaption>
+      <details>
+        <summary>안내도 내용을 글로 보기</summary>
+        <ul>
+          <li>정문 바로 오른쪽: 안내데스크 (회원증 발급, 상호대차 신청)</li>
+          <li>정문 왼쪽 벽: 무인 반납기 (24시간 이용)</li>
+          <li>정면 안쪽: 일반 자료실</li>
+          <li>왼쪽 안쪽: 어린이실</li>
+          <li>동쪽 끝 복도: 화장실, 엘리베이터</li>
+        </ul>
+      </details>
+    </figure>
+  </section>
+
+  <svg class="divider" data-kind="deco" aria-hidden="true" focusable="false" viewBox="0 0 800 18" preserveAspectRatio="none"><path d="M0 9h360M440 9h360" stroke="currentColor" stroke-width="1.5"/><circle cx="380" cy="9" r="3" fill="currentColor"/><circle cx="400" cy="9" r="5" fill="currentColor"/><circle cx="420" cy="9" r="3" fill="currentColor"/></svg>
+
+  <!-- 반납 절차 -->
+  <section aria-labelledby="h-return">
+    <div class="sec-head">
+      <svg class="leaf" data-kind="deco" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M20 3C10 3 4 8 4 16c0 1.6.4 3 1 4 .5-4 3-8 8-10-4 3-6 6-6.5 10.5C8 21 9.5 21 11 21c6 0 9-6 9-18z"/></svg>
+      <h2 id="h-return">무인 반납기로 책 반납하기</h2>
+    </div>
+    <p>그림 속 화면과 버튼 위치는 실제 반납기와 같습니다. 그림 아래 글에도 같은 내용이 있어 그림을 보지 않아도 따라 할 수 있습니다.</p>
+    <ol class="steps">
+      <li>
+        <!-- 정보: 버튼 위치를 알려 주는 그림. 아래 글과 내용이 겹치지만 위치 정보(오른쪽 아래)를 alt로 보충 -->
+        <svg data-kind="info" role="img" aria-label="반납기 화면 오른쪽 아래에 있는 초록색 '반납 시작' 버튼" viewBox="0 0 160 120">
+          <rect x="10" y="8" width="140" height="104" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="22" y="20" width="116" height="50" rx="4" fill="var(--forest-soft)"/>
+          <rect x="88" y="80" width="50" height="22" rx="5" fill="var(--forest)"/>
+          <text x="113" y="95" text-anchor="middle" font-size="10" font-weight="600" fill="var(--surface)">반납 시작</text>
+        </svg>
+        <span class="kind-tag info">정보</span>
+        <strong>반납 시작 누르기</strong>
+        <p>화면 오른쪽 아래 초록 버튼을 누릅니다.</p>
+      </li>
+      <li>
+        <svg data-kind="info" role="img" aria-label="책등이 아래를 향하도록 세워 투입구에 넣는 모습" viewBox="0 0 160 120">
+          <rect x="30" y="74" width="100" height="16" rx="3" fill="var(--ink)"/>
+          <rect x="62" y="22" width="36" height="60" rx="2" fill="var(--ochre)"/>
+          <rect x="62" y="70" width="36" height="12" fill="var(--ink)" fill-opacity=".35"/>
+          <path d="M80 4 V16 M72 10 L80 18 L88 10" stroke="var(--forest)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="80" y="108" text-anchor="middle" font-size="11" fill="var(--muted)">책등이 아래로</text>
+        </svg>
+        <span class="kind-tag info">정보</span>
+        <strong>책을 세워 넣기</strong>
+        <p>책등이 아래를 향하게 한 권씩 투입구에 넣습니다.</p>
+      </li>
+      <li>
+        <svg data-kind="info" role="img" aria-label="화면에 '반납 완료 3권' 문구와 체크 표시가 나타난 모습" viewBox="0 0 160 120">
+          <rect x="10" y="8" width="140" height="104" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+          <circle cx="80" cy="46" r="20" fill="var(--forest)"/>
+          <path d="M70 46 L77 53 L91 39" stroke="var(--surface)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="80" y="90" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">반납 완료 3권</text>
+        </svg>
+        <span class="kind-tag info">정보</span>
+        <strong>완료 확인하기</strong>
+        <p>반납한 권수가 화면에 뜨면 끝납니다. 영수증은 필요할 때만 뽑으세요.</p>
+      </li>
+    </ol>
+  </section>
+
+  <svg class="divider" data-kind="deco" aria-hidden="true" focusable="false" viewBox="0 0 800 18" preserveAspectRatio="none"><path d="M0 9h360M440 9h360" stroke="currentColor" stroke-width="1.5"/><circle cx="380" cy="9" r="3" fill="currentColor"/><circle cx="400" cy="9" r="5" fill="currentColor"/><circle cx="420" cy="9" r="3" fill="currentColor"/></svg>
+
+  <!-- 이용 수칙 -->
+  <section aria-labelledby="h-rules">
+    <div class="sec-head">
+      <svg class="leaf" data-kind="deco" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" d="M20 3C10 3 4 8 4 16c0 1.6.4 3 1 4 .5-4 3-8 8-10-4 3-6 6-6.5 10.5C8 21 9.5 21 11 21c6 0 9-6 9-18z"/></svg>
+      <h2 id="h-rules">열람실 이용 수칙</h2>
+    </div>
+    <p>열람실 입구 표지판과 같은 그림입니다. 아이콘 옆 글이 의미를 이미 설명하므로 아이콘은 장식으로 처리했습니다.</p>
+    <ul class="rules">
+      <li>
+        <svg data-kind="deco" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="var(--forest-soft)"/><path d="M15 21v6h5l7 6V15l-7 6z" fill="var(--forest)"/><path d="M31 19l8 10M39 19l-8 10" stroke="var(--ochre)" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span>대화와 통화는 1층 로비에서 해 주세요.</span>
+      </li>
+      <li>
+        <svg data-kind="deco" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="var(--forest-soft)"/><path d="M17 14v20M14 14v7a3 3 0 006 0v-7M31 14c-3 0-4 4-4 8h4v12" stroke="var(--forest)" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M10 38L38 10" stroke="var(--ochre)" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>뚜껑 있는 음료만 반입할 수 있습니다.</span>
+      </li>
+      <li>
+        <svg data-kind="deco" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="var(--forest-soft)"/><rect x="17" y="11" width="14" height="26" rx="3" fill="none" stroke="var(--forest)" stroke-width="2.5"/><path d="M11 18c-2 4-2 8 0 12M37 18c2 4 2 8 0 12" stroke="var(--ochre)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <span>휴대전화는 진동으로 바꿔 주세요.</span>
+      </li>
+    </ul>
+    <p style="font-size:.9rem;color:var(--muted)">아이콘에 <span class="kind-tag deco" style="vertical-align:middle">장식</span> 표시가 붙는 이유: 같은 정보가 바로 옆 글에 있어, 대체 텍스트를 넣으면 화면낭독기가 같은 말을 두 번 읽게 됩니다.</p>
+  </section>
+
+  <!-- 알림: 경고 아이콘만 단독으로 의미를 전달하는 경우 -->
+  <div class="notice" role="note">
+    <img data-kind="info" alt="주의" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath d='M28 5L53 49H3z' fill='%23d48a12' stroke='%237a4a00' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M28 20v14' stroke='%231e1608' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='28' cy='42' r='3' fill='%231e1608'/%3E%3C/svg%3E">
+    <p><span class="kind-tag info">정보: alt="주의"</span> 12월 24일(목)부터 12월 26일(토)까지 서가 정리로 자료실 대출이 멈춥니다. 무인 반납기는 그대로 이용할 수 있습니다.</p>
+  </div>
+
+  <footer>
+    <svg class="pattern" data-kind="deco" aria-hidden="true" focusable="false" viewBox="0 0 360 36"><g fill="currentColor"><ellipse cx="40" cy="18" rx="10" ry="5" transform="rotate(-25 40 18)"/><ellipse cx="110" cy="18" rx="10" ry="5" transform="rotate(25 110 18)"/><ellipse cx="180" cy="18" rx="12" ry="6"/><ellipse cx="250" cy="18" rx="10" ry="5" transform="rotate(-25 250 18)"/><ellipse cx="320" cy="18" rx="10" ry="5" transform="rotate(25 320 18)"/></g></svg>
+    <p>문의: 안내데스크 031-000-0000 (운영 시간 중)</p>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var btn = document.getElementById('kindToggle');
+    var page = document.getElementById('page');
+    btn.addEventListener('click', function () {
+      var on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      page.classList.toggle('show-kinds', on);
+    });
+  })();
+</script>

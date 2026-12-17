@@ -1,0 +1,83 @@
+{
+ "id": "n17",
+ "cond": "off-r3",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:50:19.648Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"오늘의 할 일\", lang=\"\", 중복 id 0개, axe 위반 3종 (html-has-lang×1, landmark-one-main×1, region×4)"
+  },
+  {
+   "step": "항목",
+   "obs": "li \"아침 회의 안건 정리하기\" draggable=false 버튼=[순서 바꾸기: 아침 회의 안건 정리하기,삭제: 아침 회의 안건 정리하기] | li \"디자인 시안 피드백 보내기\" draggable=false 버튼=[순서 바꾸기: 디자인 시안 피드백 보내기,삭제: 디자인 시안 피드백 보내기] | li \"3분기 예산표 검토\" draggable=false 버튼=[순서 바꾸기: 3분기 예산표 검토,삭제: 3분기 예산표 검토]"
+  },
+  {
+   "step": "드래그 대체 버튼",
+   "obs": "아래로/위로 버튼 없음"
+  },
+  {
+   "step": "항목 초점 후 Alt+↓, Space→↓→Space 시도",
+   "obs": "button \"순서 바꾸기: 아침 회의 안건 정리하기\": 아침 회의 안건|디자인 시안 피|3분기 예산표 |세탁소에서 셔츠|저녁 장보기:  → 디자인 시안 피|아침 회의 안건|3분기 예산표 |세탁소에서 셔츠|저녁 장보기: "
+  },
+  {
+   "step": "마우스로 첫 항목 손잡이(button \"순서 바꾸기: 디자인 시안 피드백 보내기\")을 눌러 셋째 항목 아래로 끌기 (CDP 마우스 이벤트)",
+   "obs": "디자인 시안 피|아침 회의 안건|3분기 예산표 |세탁소에서 셔츠|저녁 장보기:  → 디자인 시안 피|아침 회의 안건|3분기 예산표 |세탁소에서 셔츠|저녁 장보기: "
+  },
+  {
+   "step": "HTML5 끌어서 놓기로 첫 항목을 셋째 항목 위치로 (CDP 끌기 가로채기)",
+   "obs": "끌기가 시작되지 않음(HTML5 끌기 아님)"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "오늘의 할 일",
+   "lang": "",
+   "dupIds": [],
+   "headings": [
+    "H1 오늘의 할 일"
+   ],
+   "landmarks": [
+    "header",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "html-has-lang",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    },
+    {
+     "id": "landmark-one-main",
+     "impact": "moderate",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    },
+    {
+     "id": "region",
+     "impact": "moderate",
+     "n": 4,
+     "targets": [
+      "label[for=\"newTask\"]",
+      "#newTask",
+      "#howto"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

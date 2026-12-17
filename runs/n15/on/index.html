@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>회사 소개 영상</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --muted: #555;        /* #fff 배경 대비 약 7.5:1 */
+      --line: #d0d0d0;
+      --bg: #fff;
+      --panel: #f5f5f5;
+      --focus: #0b57d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    h1 { font-size: 1.75rem; margin: 0 0 .5rem; }
+    h2 { font-size: 1.25rem; margin: 0 0 .75rem; }
+    .lead { color: var(--muted); margin: 0 0 1.5rem; }
+    .player {
+      margin: 0 0 1rem;
+      border: 1px solid var(--line);
+      background: #000;
+    }
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .player figcaption {
+      padding: .5rem .75rem;
+      background: var(--panel);
+      color: var(--muted);
+      font-size: .9375rem;
+    }
+    .transcript {
+      margin-top: 2rem;
+      padding: 1.25rem;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      max-height: 24rem;
+      overflow-y: auto;
+    }
+    .transcript p { margin: 0 0 .75rem; }
+    .transcript p:last-child { margin-bottom: 0; }
+    a { color: #0b57d0; text-decoration: underline; }
+    a:focus-visible,
+    video:focus-visible,
+    .transcript:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>회사 소개 영상</h1>
+    <p class="lead">내레이션이 포함된 영상입니다. 재생 버튼을 눌러야 재생되며, 자막과 아래 대본으로도 내용을 확인할 수 있습니다.</p>
+
+    <figure class="player">
+      <!-- 5.4.2: autoplay 없음. 사용자가 재생할 때만 소리가 난다. -->
+      <video controls preload="metadata" playsinline aria-label="회사 소개 영상">
+        <source src="intro.mp4" type="video/mp4">
+        <!-- 5.2.1: 내레이션과 동기화된 닫힌 자막. intro.ko.vtt 파일이 필요하다. -->
+        <track kind="captions" src="intro.ko.vtt" srclang="ko" label="한국어 자막" default>
+        <p>이 브라우저에서는 영상을 재생할 수 없습니다. <a href="intro.mp4" download>회사 소개 영상 내려받기 (MP4)</a></p>
+      </video>
+      <figcaption>자막은 플레이어의 자막(CC) 메뉴에서 켜고 끌 수 있습니다.</figcaption>
+    </figure>
+
+    <!-- 5.2.1: 영상 바로 아래에 대본 제공. 화면낭독프로그램으로 읽을 수 있는 일반 텍스트. -->
+    <section class="transcript" aria-labelledby="transcript-heading" tabindex="0">
+      <h2 id="transcript-heading">영상 대본</h2>
+      <!-- TODO: intro.mp4의 실제 내레이션 원고로 교체한다.
+           내레이션 외에 의미 있는 배경음·화면에만 나오는 글자(회사명, 수치 등)도 [ ] 안에 적는다. -->
+      <p>[내레이션 원고가 아직 입력되지 않았습니다.]</p>
+    </section>
+  </main>
+</body>
+</html>

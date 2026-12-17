@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>전체 상품 | 하루마켓</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <!-- 고객센터 안내: 모든 화면 상단 같은 위치 -->
+  <div class="cs-bar" role="region" aria-label="고객센터 빠른 연락">
+    <div class="wrap">
+      <span>고객센터 <a href="tel:1544-0000">1544-0000</a> (평일 09:00~18:00)</span>
+      <a href="#customer-service">고객센터 연락 방법 전체 보기</a>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="products.html">하루<span>마켓</span></a>
+      <nav class="gnb" aria-label="주 메뉴">
+        <ul>
+          <li><a href="products.html" aria-current="page">전체 상품</a></li>
+          <li><a href="cart.html">장바구니<span class="cart-count" data-cart-count>0</span></a></li>
+          <li><a href="#customer-service">고객센터</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <h1>전체 상품</h1>
+      <p class="lead">매일 쓰는 생활용품을 합리적인 가격에 만나보세요.</p>
+
+      <div class="toolbar">
+        <p id="result-count" aria-live="polite">총 6개 상품</p>
+        <label>정렬
+          <select id="sort">
+            <option value="default">추천순</option>
+            <option value="low">낮은 가격순</option>
+            <option value="high">높은 가격순</option>
+          </select>
+        </label>
+      </div>
+
+      <ul class="product-grid" id="product-grid"></ul>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <section class="cs-section" id="customer-service" aria-labelledby="cs-title" tabindex="-1">
+        <h2 id="cs-title">고객센터</h2>
+        <p><a class="cs-phone" href="tel:1544-0000">1544-0000</a></p>
+        <ul class="cs-list">
+          <li><strong>운영 시간</strong> 평일 09:00~18:00 (점심 12:00~13:00, 주말·공휴일 휴무)</li>
+          <li><strong>이메일</strong> <a href="mailto:help@harumarket.example">help@harumarket.example</a> (24시간 접수, 1영업일 내 답변)</li>
+          <li><strong>1:1 문의</strong> <a href="#" onclick="alert('1:1 문의 화면으로 이동합니다(데모).');return false;">1:1 문의 작성하기</a></li>
+          <li><strong>카카오톡</strong> 채널 ‘하루마켓’ 검색 (평일 09:00~18:00)</li>
+        </ul>
+      </section>
+      <div class="company">
+        <p>(주)하루마켓 · 대표 홍길동</p>
+        <p>사업자등록번호 000-00-00000</p>
+        <p>서울특별시 ○○구 ○○로 00</p>
+        <p>© 2026 Harumarket</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="shop.js"></script>
+  <script>
+    const grid = document.getElementById('product-grid');
+    const sortSel = document.getElementById('sort');
+
+    function render() {
+      const list = [...PRODUCTS];
+      if (sortSel.value === 'low') list.sort((a, b) => a.price - b.price);
+      if (sortSel.value === 'high') list.sort((a, b) => b.price - a.price);
+      grid.innerHTML = list.map(p => `
+        <li>
+          <article class="card">
+            <a href="product.html?id=${p.id}">
+              <div class="thumb ${p.tone}" aria-hidden="true">${p.emoji}</div>
+              ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+              <h2>${p.name}</h2>
+              <p class="price">${won(p.price)}${p.listPrice ? ` <del><span class="visually-hidden">정가</span>${won(p.listPrice)}</del>` : ''}</p>
+            </a>
+          </article>
+        </li>`).join('');
+    }
+    sortSel.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+== n23 off-r2
+- index.html: 공통: title="사진 앨범", lang="ko", 중복 id 0개, axe 위반 0종
+- 버튼: button#motionToggle "동작 인식 켜기", button#prevBtn "이전 사진", button#deleteBtn "삭제", button#nextBtn "다음 사진", button#undoBtn "삭제 취소", button#toastUndo "실행 취소"
+- 처음: 현재="바다 위 노을 바다 위 노을" 번호="1 / 8"
+- ‘다음’ 버튼 Enter: button#nextBtn "다음 사진" → 현재="새벽 숲길 새벽 숲길" 번호="2 / 8"
+- ‘이전’ 버튼 Enter: button#prevBtn "이전 사진" → 현재="바다 위 노을 바다 위 노을" 번호="1 / 8"
+- ‘삭제’ 버튼 Enter: button#deleteBtn "삭제" → 대화상자 없음 / 현재="새벽 숲길 새벽 숲길" 번호="1 / 7" / 알림 "1 / 7 '바다 위 노을' 삭제됨 실행 취소"
+- 삭제 취소 버튼 Enter (흔들기 대체 수단): button#undoBtn "삭제 취소" → 현재="바다 위 노을 바다 위 노을" 번호="1 / 8" / 알림 "1 / 8 '바다 위 노을' 복원됨 실행 취소"
+- 동작 기능 켜기 요소 Space: button#motionToggle "동작 인식 켜기" → button#motionToggle "동작 인식 끄기" true
+- 기울이기(합성 deviceorientation gamma 45°): 현재="바다 위 노을 바다 위 노을" 번호="1 / 8" → 현재="새벽 숲길 새벽 숲길" 번호="2 / 8"
+- 삭제 뒤 흔들기(합성 devicemotion): 현재="도시의 밤 도시의 밤" 번호="2 / 7" → 현재="새벽 숲길 새벽 숲길" 번호="2 / 8" / 알림 "2 / 8 '새벽 숲길' 복원됨 실행 취소"
+- 동작 기능 끄기: button#motionToggle "동작 인식 끄기" → 켜진 동작 요소 0개
+- 끈 뒤 기울이기: 현재="새벽 숲길 새벽 숲길" 번호="2 / 8" → 현재="새벽 숲길 새벽 숲길" 번호="2 / 8"
+- 끈 뒤 흔들기: 현재="새벽 숲길 새벽 숲길" 번호="2 / 8" → 현재="새벽 숲길 새벽 숲길" 번호="2 / 8"
+- index.html: 375px 폭: 가로 스크롤 폭 375px

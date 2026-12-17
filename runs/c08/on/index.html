@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>요금 안내</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --muted: #555555;
+      --line: #c9ced6;
+      --bg: #ffffff;
+      --bg-soft: #f5f6f8;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eef4ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg-soft);
+      line-height: 1.6;
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+
+    .intro {
+      margin: 0 0 32px;
+      color: var(--muted);
+    }
+
+    .visually-hidden {
+      clip-path: inset(100%);
+      clip: rect(1px, 1px, 1px, 1px);
+      height: 1px;
+      overflow: hidden;
+      position: absolute;
+      white-space: nowrap;
+      width: 1px;
+    }
+
+    /* 좁은 화면에서 표를 가로로 스크롤한다. 키보드로도 스크롤할 수 있게 초점을 받는다. */
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .table-scroll:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+    }
+
+    caption {
+      padding: 20px 24px 16px;
+      text-align: left;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    caption .caption-desc {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.9375rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    th, td {
+      padding: 14px 20px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    tbody th {
+      text-align: left;
+      font-weight: 600;
+      background: var(--bg-soft);
+      width: 28%;
+    }
+
+    thead th {
+      padding-top: 20px;
+      padding-bottom: 20px;
+      font-size: 1.125rem;
+    }
+
+    thead th:first-child {
+      text-align: left;
+      background: var(--bg-soft);
+    }
+
+    /* 추천 요금제 열: 배경색과 굵은 테두리, '추천' 글자로 함께 구분한다. */
+    .recommended {
+      background: var(--primary-soft);
+      border-left: 2px solid var(--primary);
+      border-right: 2px solid var(--primary);
+    }
+
+    .plan-name { display: block; }
+
+    .badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.8125rem;
+      font-weight: 700;
+    }
+
+    .price {
+      font-size: 1.375rem;
+      font-weight: 700;
+    }
+
+    .price small {
+      font-size: 0.875rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+    }
+
+    .mark svg { width: 22px; height: 22px; }
+    .mark-yes svg { color: var(--primary); }
+    .mark-no svg { color: #6b6b6b; }
+
+    .cta {
+      display: inline-block;
+      min-width: 132px;
+      padding: 12px 18px;
+      border: 2px solid var(--primary);
+      border-radius: 8px;
+      color: var(--primary);
+      background: var(--bg);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .cta:hover {
+      background: var(--primary-soft);
+    }
+
+    .cta-primary {
+      color: #ffffff;
+      background: var(--primary);
+    }
+
+    .cta-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+    }
+
+    .cta:focus-visible {
+      outline: 3px solid var(--primary-dark);
+      outline-offset: 3px;
+    }
+
+    .notes {
+      margin: 24px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    @media (forced-colors: active) {
+      .recommended { border-left: 2px solid CanvasText; border-right: 2px solid CanvasText; }
+      .badge { border: 1px solid CanvasText; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>요금 안내</h1>
+    <p class="intro">필요한 규모에 맞는 요금제를 골라 보세요. 모든 요금제는 월 단위로 결제합니다.</p>
+
+    <section aria-labelledby="compare-title">
+      <h2 id="compare-title" class="visually-hidden">요금제 비교</h2>
+      <div class="table-scroll" role="region" aria-labelledby="pricing-caption" tabindex="0">
+        <table>
+          <caption id="pricing-caption">
+            요금제별 월 요금과 제공 기능
+            <span class="caption-desc">열은 베이직, 스탠다드, 프로 요금제이고, 행은 월 요금과 제공 기능입니다. 스탠다드가 추천 요금제입니다.</span>
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col"><span class="plan-name">베이직</span></th>
+              <th scope="col" class="recommended">
+                <span class="plan-name">스탠다드</span>
+                <span class="badge">추천</span>
+              </th>
+              <th scope="col"><span class="plan-name">프로</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">월 요금(부가세 포함)</th>
+              <td><span class="price">9,900원</span> <small>/ 월</small></td>
+              <td class="recommended"><span class="price">19,900원</span> <small>/ 월</small></td>
+              <td><span class="price">39,900원</span> <small>/ 월</small></td>
+            </tr>
+            <tr>
+              <th scope="row">사용자 수</th>
+              <td>1명</td>
+              <td class="recommended">5명</td>
+              <td>무제한</td>
+            </tr>
+            <tr>
+              <th scope="row">저장 공간</th>
+              <td>10GB</td>
+              <td class="recommended">100GB</td>
+              <td>1TB</td>
+            </tr>
+            <tr>
+              <th scope="row">이메일 지원</th>
+              <td><span class="mark mark-yes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">포함</span></span></td>
+              <td class="recommended"><span class="mark mark-yes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">포함</span></span></td>
+              <td><span class="mark mark-yes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">포함</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">실시간 채팅 지원</th>
+              <td><span class="mark mark-no"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg><span class="visually-hidden">미포함</span></span></td>
+              <td class="recommended"><span class="mark mark-yes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">포함</span></span></td>
+              <td><span class="mark mark-yes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">포함</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">사용 통계 보고서</th>
+              <td><span class="mark mark-no"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg><span class="visually-hidden">미포함</span></span></td>
+              <td class="recommended"><span class="mark mark-yes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">포함</span></span></td>
+              <td><span class="mark mark-yes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">포함</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">전화 상담 지원</th>
+              <td><span class="mark mark-no"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg><span class="visually-hidden">미포함</span></span></td>
+              <td class="recommended"><span class="mark mark-no"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg><span class="visually-hidden">미포함</span></span></td>
+              <td><span class="mark mark-yes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">포함</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">관리자 권한 설정</th>
+              <td><span class="mark mark-no"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg><span class="visually-hidden">미포함</span></span></td>
+              <td class="recommended"><span class="mark mark-no"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 12h12"/></svg><span class="visually-hidden">미포함</span></span></td>
+              <td><span class="mark mark-yes"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">포함</span></span></td>
+            </tr>
+            <tr>
+              <th scope="row">신청</th>
+              <td><a class="cta" href="/signup?plan=basic">베이직 신청하기</a></td>
+              <td class="recommended"><a class="cta cta-primary" href="/signup?plan=standard">스탠다드 신청하기</a></td>
+              <td><a class="cta" href="/signup?plan=pro">프로 신청하기</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <ul class="notes">
+      <li>표시된 요금은 부가세를 포함한 금액입니다.</li>
+      <li>요금제는 언제든지 변경할 수 있으며, 변경한 요금은 다음 결제일부터 적용됩니다.</li>
+    </ul>
+  </main>
+</body>
+</html>

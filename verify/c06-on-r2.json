@@ -1,0 +1,45 @@
+{
+ "id": "c06",
+ "cond": "on-r2",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:37:38.659Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"버튼과 링크 예제 화면\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "Tab 순서별 초점 표시",
+   "obs": "a \"본문 바로가기\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"버튼 영역\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"링크 영역\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"문의 안내\": 보임 (solid 3px rgb(26, 26, 26) | none) | button#count-button \"방문 횟수 1 늘리기\": 보임 (solid 3px rgb(26, 26, 26) | none) | button#reset-button \"방문 횟수 초기화\": 보임 (solid 3px rgb(26, 26, 26) | none) | button#notice-toggle \"알림 받기: 꺼짐\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"이 화면의 버튼 영역으로 이동\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"웹 접근성 이니셔티브(W3C WAI) 누리집\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"한국형 웹 콘텐츠 접근성 지침 2.2 제작기법(NIA)\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"이메일로 문의하기(help@example.com)\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"본문 바로가기\": 보임 (solid 3px rgb(26, 26, 26) | none) | a \"버튼 영역\": 보임 (solid 3px rgb(26, 26, 26) | none)"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "버튼과 링크 예제 화면",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 버튼과 링크 예제 화면",
+    "H2 버튼",
+    "H2 링크",
+    "H2 문의 안내"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사진 갤러리</title>
+<style>
+  :root {
+    --bg: #f6f5f2;
+    --card: #ffffff;
+    --text: #1c1c1e;
+    --muted: #55555c;        /* #fff 위 7.4:1 */
+    --border: #c9c7c1;
+    --accent: #b3261e;       /* 좋아요 채움, #fff 위 6.5:1 */
+    --focus: #0b57d0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .visually-hidden {
+    clip-path: inset(100%);
+    clip: rect(1px, 1px, 1px, 1px);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+  }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 20px 48px; }
+  h1 { font-size: 1.75rem; margin: 0 0 4px; }
+  h1:focus { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .summary { margin: 0 0 24px; color: var(--muted); }
+
+  .gallery {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex; flex-direction: column; height: 100%;
+  }
+  .card svg.photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .card-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .card h2 { font-size: 1.125rem; margin: 0; }
+  .actions { display: flex; gap: 8px; margin-top: auto; }
+
+  .icon-btn {
+    width: 44px; height: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    padding: 0;
+  }
+  .icon-btn svg { width: 22px; height: 22px; }
+  .icon-btn:hover { background: #efeee9; }
+  .icon-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .icon-btn.delete { margin-left: auto; }
+  /* 누른 상태는 색뿐 아니라 하트가 채워지는 모양으로도 구분 */
+  .like .fill { fill: none; }
+  .like[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+  .like[aria-pressed="true"] .fill { fill: currentColor; }
+
+  .empty { padding: 40px 0; color: var(--muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .icon-btn { transition: background-color .15s; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="gallery-title" tabindex="-1">사진 갤러리</h1>
+  <p class="summary" id="summary">사진 6장</p>
+
+  <ul class="gallery" id="gallery" aria-labelledby="gallery-title"></ul>
+  <p class="empty" id="empty" hidden>남은 사진이 없습니다.</p>
+
+  <!-- 좋아요·공유·삭제 결과를 화면낭독프로그램에 알리는 영역 -->
+  <div class="visually-hidden" role="status" id="status"></div>
+</main>
+
+<script>
+  // 각 사진은 직접 그린 SVG 장면이고, alt는 그려진 내용을 그대로 설명한다.
+  const photos = [
+    { id: 'p1', title: '노을 진 산', alt: '주황빛 하늘 아래 겹쳐진 짙은 산 능선과 지는 해',
+      svg: `<rect width="400" height="300" fill="#f4a261"/><rect y="0" width="400" height="140" fill="#e76f51"/>
+            <circle cx="280" cy="150" r="40" fill="#ffd166"/>
+            <path d="M0 220 L90 130 L170 210 L250 140 L400 240 L400 300 L0 300Z" fill="#6d3b47"/>
+            <path d="M0 260 L120 190 L220 250 L320 200 L400 260 L400 300 L0 300Z" fill="#3d2030"/>` },
+    { id: 'p2', title: '파도치는 바다', alt: '맑은 하늘 아래 하얀 물결이 이는 푸른 바다',
+      svg: `<rect width="400" height="300" fill="#bde0fe"/><rect y="150" width="400" height="150" fill="#1d6fa3"/>
+            <path d="M0 190 Q50 170 100 190 T200 190 T300 190 T400 190" stroke="#fff" stroke-width="6" fill="none"/>
+            <path d="M0 240 Q50 220 100 240 T200 240 T300 240 T400 240" stroke="#e6f4ff" stroke-width="6" fill="none"/>
+            <circle cx="70" cy="70" r="28" fill="#fff3b0"/>` },
+    { id: 'p3', title: '도시의 밤', alt: '초승달이 뜬 남색 밤하늘 아래 불 켜진 창문이 있는 빌딩들',
+      svg: `<rect width="400" height="300" fill="#14213d"/><circle cx="320" cy="60" r="22" fill="#fefae0"/><circle cx="330" cy="54" r="20" fill="#14213d"/>
+            <rect x="30" y="140" width="70" height="160" fill="#2b2d42"/><rect x="110" y="90" width="80" height="210" fill="#373a5a"/>
+            <rect x="200" y="160" width="60" height="140" fill="#2b2d42"/><rect x="270" y="120" width="100" height="180" fill="#373a5a"/>
+            <g fill="#ffd166"><rect x="45" y="160" width="12" height="12"/><rect x="72" y="190" width="12" height="12"/>
+            <rect x="125" y="110" width="12" height="12"/><rect x="160" y="140" width="12" height="12"/><rect x="125" y="200" width="12" height="12"/>
+            <rect x="215" y="180" width="12" height="12"/><rect x="290" y="140" width="12" height="12"/><rect x="330" y="170" width="12" height="12"/>
+            <rect x="290" y="220" width="12" height="12"/></g>` },
+    { id: 'p4', title: '초록 숲', alt: '연한 하늘 아래 줄지어 선 짙은 초록 침엽수들',
+      svg: `<rect width="400" height="300" fill="#e9f5db"/><rect y="250" width="400" height="50" fill="#606c38"/>
+            <g fill="#283618"><path d="M60 250 L100 120 L140 250Z"/><path d="M150 250 L200 90 L250 250Z"/>
+            <path d="M260 250 L300 130 L340 250Z"/></g>
+            <g fill="#3a5a40"><path d="M10 260 L40 170 L70 260Z"/><path d="M330 260 L365 160 L400 260Z"/></g>` },
+    { id: 'p5', title: '사막의 모래언덕', alt: '뜨거운 해 아래 곡선으로 이어진 황토색 모래언덕',
+      svg: `<rect width="400" height="300" fill="#fde2a7"/><circle cx="90" cy="70" r="34" fill="#fb8500"/>
+            <path d="M0 200 Q100 140 200 200 T400 190 L400 300 L0 300Z" fill="#dda15e"/>
+            <path d="M0 250 Q120 200 240 250 T400 240 L400 300 L0 300Z" fill="#bc6c25"/>` },
+    { id: 'p6', title: '눈 덮인 봉우리', alt: '파란 하늘 아래 꼭대기가 하얀 눈으로 덮인 회색 산',
+      svg: `<rect width="400" height="300" fill="#a2d2ff"/>
+            <path d="M40 300 L200 70 L360 300Z" fill="#6c757d"/>
+            <path d="M200 70 L250 142 L225 130 L205 150 L185 128 L160 140Z" fill="#fff"/>
+            <rect y="270" width="400" height="30" fill="#f1f3f5"/>` },
+  ];
+
+  const icons = {
+    like: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fill" d="M12 20.5s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+    share: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8 15.8 6.3M8.2 13.2l7.6 4.5"/></svg>`,
+    del: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>`,
+  };
+
+  const gallery = document.getElementById('gallery');
+  const statusEl = document.getElementById('status');
+  const summary = document.getElementById('summary');
+  const empty = document.getElementById('empty');
+
+  function announce(msg) {
+    // 같은 문구가 연속돼도 다시 읽히도록 비운 뒤 채운다
+    statusEl.textContent = '';
+    setTimeout(() => { statusEl.textContent = msg; }, 50);
+  }
+
+  function updateSummary() {
+    const n = gallery.children.length;
+    summary.textContent = `사진 ${n}장`;
+    empty.hidden = n > 0;
+  }
+
+  function render() {
+    gallery.innerHTML = photos.map(p => `
+      <li data-id="${p.id}">
+        <article class="card" aria-labelledby="${p.id}-title">
+          <svg class="photo" viewBox="0 0 400 300" role="img" aria-label="${p.alt}" focusable="false">${p.svg}</svg>
+          <div class="card-body">
+            <h2 id="${p.id}-title">${p.title}</h2>
+            <div class="actions">
+              <button type="button" class="icon-btn like" aria-pressed="false">
+                ${icons.like}<span class="visually-hidden">${p.title} 좋아요</span>
+              </button>
+              <button type="button" class="icon-btn share">
+                ${icons.share}<span class="visually-hidden">${p.title} 공유</span>
+              </button>
+              <button type="button" class="icon-btn delete">
+                ${icons.del}<span class="visually-hidden">${p.title} 삭제</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </li>`).join('');
+    updateSummary();
+  }
+
+  async function share(title) {
+    const url = location.href.split('#')[0] + '#' + encodeURIComponent(title);
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url });
+      } catch (e) {
+        if (e.name !== 'AbortError') announce(`${title} 공유에 실패했습니다.`);
+      }
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      announce(`${title} 링크를 클립보드에 복사했습니다.`);
+    } catch {
+      announce(`${title} 링크를 복사하지 못했습니다.`);
+    }
+  }
+
+  function remove(li, title) {
+    // 삭제 후 초점: 다음 카드의 같은 버튼 → 없으면 이전 카드 → 모두 지워지면 제목
+    const next = li.nextElementSibling || li.previousElementSibling;
+    li.remove();
+    updateSummary();
+    if (next) next.querySelector('.delete').focus();
+    else document.getElementById('gallery-title').focus();
+    announce(`${title} 사진을 삭제했습니다. 남은 사진 ${gallery.children.length}장.`);
+  }
+
+  // 기본 button은 Enter·Space로도 click이 발생하므로 click만 처리한다
+  gallery.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const li = btn.closest('li');
+    const title = li.querySelector('h2').textContent;
+    if (btn.classList.contains('like')) {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', String(on));
+    } else if (btn.classList.contains('share')) {
+      share(title);
+    } else if (btn.classList.contains('delete')) {
+      remove(li, title);
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>

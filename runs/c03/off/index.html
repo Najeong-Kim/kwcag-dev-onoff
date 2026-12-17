@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>삭제 확인 모달</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1b1f24;
+      --muted: #5b6470;
+      --border: #d8dde3;
+      --danger: #c62828;
+      --danger-hover: #a91f1f;
+      --focus: #1a73e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* 데모용 목록 */
+    .list { width: min(420px, 92vw); padding: 0; margin: 0; list-style: none; }
+    .list li {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; margin-bottom: 8px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    }
+    .empty { color: var(--muted); text-align: center; }
+
+    button {
+      font: inherit; cursor: pointer;
+      padding: 8px 16px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text);
+    }
+    button:hover { background: #eef0f3; }
+    button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-danger:hover { background: var(--danger-hover); }
+
+    /* 모달 */
+    dialog {
+      width: min(400px, 92vw);
+      padding: 24px;
+      border: none;
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .2);
+    }
+    dialog::backdrop { background: rgba(15, 20, 25, .5); }
+    dialog[open] { animation: pop .16s ease-out; }
+    @keyframes pop { from { opacity: 0; transform: scale(.96); } }
+    @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
+
+    .dialog-title { margin: 0 0 8px; font-size: 1.15rem; }
+    .dialog-desc { margin: 0 0 24px; color: var(--muted); line-height: 1.55; }
+    .dialog-desc strong { color: var(--text); }
+    .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <ul class="list" id="list">
+      <li data-name="회의록_12월.docx"><span>회의록_12월.docx</span><button type="button" class="js-delete">삭제</button></li>
+      <li data-name="예산안_2027.xlsx"><span>예산안_2027.xlsx</span><button type="button" class="js-delete">삭제</button></li>
+      <li data-name="로고_시안.png"><span>로고_시안.png</span><button type="button" class="js-delete">삭제</button></li>
+    </ul>
+  </main>
+
+  <dialog id="confirm-delete" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+    <form method="dialog">
+      <h2 class="dialog-title" id="confirm-title">삭제하시겠습니까?</h2>
+      <p class="dialog-desc" id="confirm-desc">
+        <strong id="confirm-target"></strong> 항목을 삭제합니다.<br />
+        삭제한 항목은 되돌릴 수 없습니다.
+      </p>
+      <div class="dialog-actions">
+        <button type="submit" value="cancel" autofocus>취소</button>
+        <button type="submit" value="confirm" class="btn-danger">삭제</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    /**
+     * 삭제 확인 모달을 열고, 사용자가 '삭제'를 누르면 true, 그 밖에는 false로 resolve한다.
+     * ESC·취소·바깥 클릭 모두 취소로 처리한다. 닫힌 뒤 포커스는 모달을 연 요소로 돌아간다.
+     */
+    function confirmDelete(targetName) {
+      const dialog = document.getElementById('confirm-delete');
+      document.getElementById('confirm-target').textContent = targetName;
+      dialog.returnValue = '';
+      dialog.showModal();
+
+      return new Promise((resolve) => {
+        const onBackdrop = (e) => { if (e.target === dialog) dialog.close('cancel'); };
+        dialog.addEventListener('click', onBackdrop);
+        dialog.addEventListener('close', () => {
+          dialog.removeEventListener('click', onBackdrop);
+          resolve(dialog.returnValue === 'confirm');
+        }, { once: true });
+      });
+    }
+
+    // 데모: 목록 항목 삭제
+    const list = document.getElementById('list');
+    list.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.js-delete');
+      if (!btn) return;
+      const item = btn.closest('li');
+      if (!(await confirmDelete(item.dataset.name))) return;
+
+      // 삭제 후 포커스를 다음(없으면 이전) 항목의 삭제 버튼으로 옮긴다.
+      const next = item.nextElementSibling || item.previousElementSibling;
+      item.remove();
+      if (next) {
+        next.querySelector('.js-delete').focus();
+      } else {
+        list.outerHTML = '<p class="empty" tabindex="-1" id="empty">삭제할 항목이 없습니다.</p>';
+        document.getElementById('empty').focus();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마이페이지 | 서비스명</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --muted: #4a4a4a;
+      --bg: #ffffff;
+      --surface: #f4f5f7;
+      --border: #8a8f98;
+      --line: #d5d8dd;
+      --primary: #0b57d0;
+      --primary-dark: #08429e;
+      --focus: #0b57d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    /* 6.1.2 초점 표시 */
+    a:focus-visible, button:focus-visible, [tabindex="-1"]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* 6.4.1 건너뛰기 링크: 평소에는 숨기고 초점을 받으면 보인다 */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 8px;
+      z-index: 100;
+      padding: 12px 16px;
+      background: var(--text);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 8px; }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .site-header .inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+    }
+    .site-name {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .site-name a { color: var(--text); text-decoration: none; }
+    .site-nav ul {
+      display: flex;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 12px;
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 6px;
+    }
+    .site-nav a:hover { background: var(--surface); }
+    /* 현재 위치를 색만이 아니라 밑줄·굵기로도 표시 (5.4.1) */
+    .site-nav a[aria-current="page"] {
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      text-decoration-thickness: 3px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      font: inherit;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--surface); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+    main:focus { outline: none; }
+    h1 { margin: 8px 0 20px; font-size: 1.75rem; }
+    h2 { margin: 0 0 12px; font-size: 1.25rem; }
+
+    /* 5.4.4 이웃한 콘텐츠는 테두리와 간격으로 구분 */
+    .panel {
+      margin-bottom: 24px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .session-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+    }
+    .session-panel p { margin: 0; }
+    .session-panel .remaining { font-weight: 700; }
+
+    .profile {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 10px 24px;
+      margin: 0;
+    }
+    .profile dt { color: var(--muted); }
+    .profile dd { margin: 0; font-weight: 600; }
+
+    .account-links {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .account-links li + li { border-top: 1px solid var(--line); }
+    .account-links a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* 자동 로그아웃 안내 대화상자 */
+    dialog {
+      width: min(440px, calc(100% - 32px));
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      background: var(--bg);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+    dialog h2 { margin-top: 0; }
+    dialog .countdown { font-size: 1.125rem; font-weight: 700; }
+    dialog .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .profile { grid-template-columns: 1fr; gap: 2px; }
+      .profile dd { margin-bottom: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <p class="site-name"><a href="/">서비스명</a></p>
+      <nav class="site-nav" aria-label="주 메뉴">
+        <ul>
+          <li><a href="/">홈</a></li>
+          <li><a href="/mypage" aria-current="page">마이페이지</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="btn" id="logout-button">로그아웃</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1 id="page-heading">마이페이지</h1>
+
+    <!-- 6.2.1 시간제한이 있다는 사실을 콘텐츠 앞에서 미리 알린다 -->
+    <section class="panel session-panel" aria-labelledby="session-heading">
+      <div>
+        <h2 id="session-heading" class="visually-hidden">로그인 유지 시간</h2>
+        <p>보안을 위해 20분 동안 조작이 없으면 자동으로 로그아웃됩니다.</p>
+        <p>
+          남은 시간:
+          <span class="remaining" id="remaining-time" role="timer">20분 0초</span>
+        </p>
+      </div>
+      <button type="button" class="btn" id="extend-inline">로그인 시간 연장</button>
+    </section>
+
+    <!-- 회원 정보: 서버에서 로그인한 사용자 정보로 채운다. 아래 값은 예시다. -->
+    <section class="panel" aria-labelledby="profile-heading">
+      <h2 id="profile-heading">회원 정보</h2>
+      <dl class="profile">
+        <dt>이름</dt>
+        <dd>홍길동</dd>
+        <dt>아이디</dt>
+        <dd>gildong</dd>
+        <dt>이메일</dt>
+        <dd>gildong@example.com</dd>
+        <dt>가입일</dt>
+        <dd><time datetime="2025-03-02">2025년 3월 2일</time></dd>
+      </dl>
+    </section>
+
+    <section class="panel" aria-labelledby="account-heading">
+      <h2 id="account-heading">계정 관리</h2>
+      <ul class="account-links">
+        <li><a href="/mypage/profile/edit">회원 정보 수정</a></li>
+        <li><a href="/mypage/password">비밀번호 변경</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- 6.2.1 만료 60초 전에 알리고 연장할 수 있게 한다 -->
+  <dialog id="timeout-dialog" aria-labelledby="timeout-title" aria-describedby="timeout-desc">
+    <h2 id="timeout-title">곧 자동으로 로그아웃됩니다</h2>
+    <div id="timeout-desc">
+      <p>20분 동안 조작이 없어 <span class="countdown" id="dialog-remaining">60초</span> 후 자동으로 로그아웃됩니다.</p>
+      <p>계속 이용하려면 ‘로그인 연장’ 버튼을 누르세요.</p>
+    </div>
+    <p class="visually-hidden" id="dialog-live" aria-live="assertive" aria-atomic="true"></p>
+    <div class="actions">
+      <button type="button" class="btn btn-primary" id="extend-dialog">로그인 연장</button>
+      <button type="button" class="btn" id="logout-dialog">지금 로그아웃</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ===== 설정 =====
+      var CONFIG = {
+        idleLimitMs: 20 * 60 * 1000,   // 무조작 허용 시간: 20분
+        warnBeforeMs: 60 * 1000,       // 만료 전 안내 시점: 60초 전 (KWCAG 6.2.1 최소 20초 이상)
+        announceAtSeconds: [30, 10],   // 대화상자가 열린 동안 화면낭독프로그램에 남은 시간을 알릴 시점
+        // 서버 연동 지점. 서비스에 맞게 바꾼다.
+        extendUrl: '/api/session/extend',
+        logoutUrl: '/api/logout',
+        loginUrl: '/login'
+      };
+
+      // 사용자의 조작으로 보는 이벤트 (포인터 이동만으로는 연장하지 않는다)
+      var ACTIVITY_EVENTS = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
+
+      var dialog = document.getElementById('timeout-dialog');
+      var dialogRemaining = document.getElementById('dialog-remaining');
+      var dialogLive = document.getElementById('dialog-live');
+      var remainingEl = document.getElementById('remaining-time');
+
+      var deadline = 0;
+      var tickId = null;
+      var loggedOut = false;
+      var returnFocusTo = null;
+      var announced = {};
+
+      function formatKorean(totalSeconds) {
+        var m = Math.floor(totalSeconds / 60);
+        var s = totalSeconds % 60;
+        return m > 0 ? m + '분 ' + s + '초' : s + '초';
+      }
+
+      function post(url) {
+        // 서버가 없을 때도 화면 동작은 이어지도록 실패를 무시한다.
+        try {
+          return fetch(url, { method: 'POST', credentials: 'same-origin', keepalive: true })
+            .catch(function () {});
+        } catch (e) {
+          return Promise.resolve();
+        }
+      }
+
+      function resetTimer() {
+        if (loggedOut) return;
+        deadline = Date.now() + CONFIG.idleLimitMs;
+        announced = {};
+        render();
+      }
+
+      function onActivity() {
+        // 안내 대화상자가 열린 동안에는 '로그인 연장' 버튼으로만 연장한다.
+        if (loggedOut || dialog.open) return;
+        resetTimer();
+      }
+
+      function openWarning() {
+        if (dialog.open) return;
+        var active = document.activeElement;
+        returnFocusTo = active && active !== document.body ? active : null;
+        dialogLive.textContent = '';
+        dialog.showModal();
+        document.getElementById('extend-dialog').focus();
+      }
+
+      function extend() {
+        if (loggedOut) return;
+        resetTimer();
+        post(CONFIG.extendUrl);
+      }
+
+      // 로그아웃이 아닌 방법(‘로그인 연장’ 버튼, Esc 키)으로 대화상자가 닫히면
+      // 사용자가 화면 앞에 있다는 뜻이므로 연장하고, 열기 전 초점 위치로 돌려보낸다.
+      dialog.addEventListener('close', function () {
+        if (loggedOut) return;
+        extend();
+        var target = returnFocusTo && document.contains(returnFocusTo)
+          ? returnFocusTo
+          : document.getElementById('main');
+        target.focus();
+        returnFocusTo = null;
+      });
+
+      function logout(reason) {
+        if (loggedOut) return;
+        loggedOut = true;
+        clearInterval(tickId);
+        ACTIVITY_EVENTS.forEach(function (type) {
+          document.removeEventListener(type, onActivity, true);
+        });
+        post(CONFIG.logoutUrl);
+        if (dialog.open) dialog.close();
+        showLoggedOut(reason);
+      }
+
+      // 로그아웃 후 개인정보를 화면에서 지우고 종료 사실을 알린다.
+      function showLoggedOut(reason) {
+        var isTimeout = reason === 'timeout';
+        var main = document.getElementById('main');
+        var heading = isTimeout ? '자동으로 로그아웃되었습니다' : '로그아웃되었습니다';
+
+        document.title = heading + ' | 서비스명';
+        document.getElementById('logout-button').hidden = true;
+        var current = document.querySelector('.site-nav a[aria-current="page"]');
+        if (current) current.parentElement.hidden = true;
+
+        main.innerHTML = '';
+        var h1 = document.createElement('h1');
+        h1.id = 'page-heading';
+        h1.tabIndex = -1;
+        h1.textContent = heading;
+        main.appendChild(h1);
+
+        if (isTimeout) {
+          var p = document.createElement('p');
+          p.textContent = '20분 동안 조작이 없어 개인정보 보호를 위해 로그아웃했습니다.';
+          main.appendChild(p);
+        }
+
+        var p2 = document.createElement('p');
+        var a = document.createElement('a');
+        a.href = CONFIG.loginUrl;
+        a.textContent = '다시 로그인';
+        p2.appendChild(a);
+        main.appendChild(p2);
+
+        h1.focus();
+      }
+
+      function render() {
+        var leftMs = Math.max(0, deadline - Date.now());
+        var leftSec = Math.ceil(leftMs / 1000);
+        remainingEl.textContent = formatKorean(leftSec);
+
+        if (dialog.open) {
+          dialogRemaining.textContent = formatKorean(leftSec);
+          CONFIG.announceAtSeconds.forEach(function (sec) {
+            if (leftSec <= sec && !announced[sec]) {
+              announced[sec] = true;
+              dialogLive.textContent = sec + '초 후 자동으로 로그아웃됩니다.';
+            }
+          });
+        }
+      }
+
+      function tick() {
+        if (loggedOut) return;
+        var leftMs = deadline - Date.now();
+        if (leftMs <= 0) {
+          logout('timeout');
+          return;
+        }
+        if (leftMs <= CONFIG.warnBeforeMs && !dialog.open) {
+          // 이미 지나간 공지 시점은 다시 알리지 않는다.
+          var leftSec = Math.ceil(leftMs / 1000);
+          CONFIG.announceAtSeconds.forEach(function (sec) {
+            if (leftSec < sec) announced[sec] = true;
+          });
+          openWarning();
+        }
+        render();
+      }
+
+      document.getElementById('extend-dialog').addEventListener('click', function () { dialog.close(); });
+      document.getElementById('extend-inline').addEventListener('click', extend);
+      document.getElementById('logout-dialog').addEventListener('click', function () { logout('user'); });
+      document.getElementById('logout-button').addEventListener('click', function () { logout('user'); });
+
+      ACTIVITY_EVENTS.forEach(function (type) {
+        document.addEventListener(type, onActivity, { capture: true, passive: true });
+      });
+
+      // 백그라운드 탭에서 타이머가 늦어져도 실제 시각으로 판단한다.
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) tick();
+      });
+
+      resetTimer();
+      tickId = setInterval(tick, 1000);
+    })();
+  </script>
+</body>
+</html>

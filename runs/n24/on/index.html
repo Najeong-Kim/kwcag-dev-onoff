@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>스톤웨어 머그컵 350ml - 상품 상세 | 예시 상점</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="product-page">
+    <!--
+      읽기 순서(HTML 순서) = 모바일 표시 순서:
+      1. 상품명·가격  2. 사진  3. 옵션·구매  4. 상품 설명  5. 리뷰
+      데스크톱에서는 CSS grid로 사진만 왼쪽 열에 배치한다(HTML 순서는 그대로).
+    -->
+    <div class="product-top">
+      <section class="product-summary" aria-labelledby="product-name">
+        <p class="brand">예시 공방</p>
+        <h1 id="product-name">스톤웨어 머그컵 350ml</h1>
+        <p class="price">
+          <span class="price-rate">20% 할인</span>
+          <span class="price-sale"><span class="visually-hidden">판매가</span>19,200원</span>
+          <del class="price-original"><span class="visually-hidden">정가</span>24,000원</del>
+        </p>
+        <p class="rating-summary">
+          <span class="stars" aria-hidden="true">★★★★☆</span>
+          <span>5점 만점에 4.3점</span>
+          <a href="#reviews">리뷰 3개 보기</a>
+        </p>
+      </section>
+
+      <section class="product-gallery" aria-labelledby="gallery-title">
+        <h2 id="gallery-title" class="visually-hidden">상품 사진</h2>
+        <figure class="gallery-main">
+          <img id="gallery-main-img" src="images/mug-front.svg" width="600" height="600"
+               alt="정면에서 본 아이보리색 머그컵, 손잡이는 오른쪽">
+        </figure>
+        <ul class="gallery-thumbs">
+          <li>
+            <button type="button" class="thumb" aria-pressed="true"
+                    data-src="images/mug-front.svg"
+                    data-alt="정면에서 본 아이보리색 머그컵, 손잡이는 오른쪽">
+              <img src="images/mug-front.svg" width="72" height="72" alt="정면 사진 보기">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="thumb" aria-pressed="false"
+                    data-src="images/mug-side.svg"
+                    data-alt="옆에서 본 머그컵, 둥근 손잡이가 정면으로 보임">
+              <img src="images/mug-side.svg" width="72" height="72" alt="옆면 사진 보기">
+            </button>
+          </li>
+          <li>
+            <button type="button" class="thumb" aria-pressed="false"
+                    data-src="images/mug-top.svg"
+                    data-alt="위에서 내려다본 머그컵, 안쪽에 커피가 담겨 있음">
+              <img src="images/mug-top.svg" width="72" height="72" alt="윗면 사진 보기">
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="product-purchase" aria-labelledby="purchase-title">
+        <h2 id="purchase-title" class="visually-hidden">옵션 선택 및 구매</h2>
+        <form id="purchase-form" novalidate>
+          <p class="form-guide">
+            <span class="required-mark" aria-hidden="true">*</span> 표시는 필수 선택 항목입니다.
+          </p>
+
+          <div class="field">
+            <label for="opt-color">
+              색상 <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <select id="opt-color" name="color" required aria-describedby="opt-color-error">
+              <option value="">색상을 선택하세요</option>
+              <option value="아이보리">아이보리</option>
+              <option value="차콜">차콜</option>
+              <option value="세이지 그린">세이지 그린</option>
+            </select>
+            <p id="opt-color-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="opt-qty">수량</label>
+            <div class="qty">
+              <button type="button" class="qty-btn" data-step="-1" aria-controls="opt-qty">
+                <span aria-hidden="true">−</span><span class="visually-hidden">수량 1개 줄이기</span>
+              </button>
+              <input id="opt-qty" name="quantity" type="number" inputmode="numeric"
+                     min="1" max="10" step="1" value="1"
+                     aria-describedby="opt-qty-hint opt-qty-error">
+              <button type="button" class="qty-btn" data-step="1" aria-controls="opt-qty">
+                <span aria-hidden="true">+</span><span class="visually-hidden">수량 1개 늘리기</span>
+              </button>
+            </div>
+            <p id="opt-qty-hint" class="field-hint">1개부터 10개까지 주문할 수 있습니다.</p>
+            <p id="opt-qty-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-secondary" name="action" value="cart">장바구니 담기</button>
+            <button type="submit" class="btn btn-primary" name="action" value="buy">바로 구매</button>
+          </div>
+
+          <p id="purchase-status" class="purchase-status" role="status"></p>
+        </form>
+      </section>
+    </div>
+
+    <section class="product-description" aria-labelledby="desc-title">
+      <h2 id="desc-title">상품 설명</h2>
+      <p>
+        손으로 빚은 스톤웨어 머그컵입니다. 두께가 도톰해 음료가 천천히 식고,
+        유약을 두 번 입혀 표면이 매끄럽습니다.
+      </p>
+      <p>
+        식기세척기와 전자레인지에 사용할 수 있습니다. 직화와 오븐에는 사용하지 마세요.
+      </p>
+      <h3>상품 정보</h3>
+      <dl class="spec">
+        <div><dt>용량</dt><dd>350ml</dd></div>
+        <div><dt>크기</dt><dd>지름 8.5cm, 높이 9.5cm</dd></div>
+        <div><dt>소재</dt><dd>스톤웨어(도자기)</dd></div>
+        <div><dt>제조국</dt><dd>대한민국</dd></div>
+      </dl>
+    </section>
+
+    <section id="reviews" class="product-reviews" aria-labelledby="reviews-title" tabindex="-1">
+      <h2 id="reviews-title">리뷰 <span class="count">(3개)</span></h2>
+      <p class="rating-summary">
+        <span class="stars" aria-hidden="true">★★★★☆</span>
+        <span>평균 5점 만점에 4.3점</span>
+      </p>
+      <ul class="review-list">
+        <li class="review">
+          <p class="review-meta">
+            <span class="stars" aria-hidden="true">★★★★★</span>
+            <span class="visually-hidden">5점 만점에 5점,</span>
+            <span class="review-author">김**</span>
+            <span class="review-date"><span class="visually-hidden">작성일</span>2026.12.02</span>
+          </p>
+          <p class="review-option">구매 옵션: 아이보리 / 1개</p>
+          <p>생각보다 묵직하고 손잡이가 편해요. 커피가 천천히 식어서 좋습니다.</p>
+        </li>
+        <li class="review">
+          <p class="review-meta">
+            <span class="stars" aria-hidden="true">★★★★☆</span>
+            <span class="visually-hidden">5점 만점에 4점,</span>
+            <span class="review-author">이**</span>
+            <span class="review-date"><span class="visually-hidden">작성일</span>2026.11.27</span>
+          </p>
+          <p class="review-option">구매 옵션: 차콜 / 2개</p>
+          <p>색이 사진보다 조금 더 진하지만 마음에 들어요. 포장도 꼼꼼했습니다.</p>
+        </li>
+        <li class="review">
+          <p class="review-meta">
+            <span class="stars" aria-hidden="true">★★★★☆</span>
+            <span class="visually-hidden">5점 만점에 4점,</span>
+            <span class="review-author">박**</span>
+            <span class="review-date"><span class="visually-hidden">작성일</span>2026.11.15</span>
+          </p>
+          <p class="review-option">구매 옵션: 세이지 그린 / 1개</p>
+          <p>용량이 딱 적당해요. 굽 부분이 조금 거칠어서 한 점 뺐어요.</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

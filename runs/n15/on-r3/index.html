@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- TODO: [회사명]을 실제 회사명으로 바꿔 주세요. -->
+  <title>회사 소개 영상 | [회사명]</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --muted: #4a4a4a;      /* #fff 대비 8.9:1 */
+      --line: #c8c8c8;
+      --accent: #0b4fa8;     /* #fff 대비 7.6:1 */
+      --current-bg: #fff4c2;
+      --current-line: #7a5c00;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: #fff;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    h1 { font-size: 1.75rem; margin: 0 0 8px; }
+    h2 { font-size: 1.25rem; margin: 0 0 12px; }
+    .lead { margin: 0 0 28px; color: var(--muted); }
+    section + section {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+    }
+    video {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: #000;
+      border-radius: 6px;
+    }
+    video:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .note { margin: 12px 0 0; color: var(--muted); font-size: 0.95rem; }
+    a { color: var(--accent); }
+
+    .transcript { list-style: none; margin: 0; padding: 0; }
+    .transcript li {
+      display: grid;
+      grid-template-columns: 4.5em 1fr;
+      gap: 12px;
+      padding: 10px 12px;
+      border-left: 4px solid transparent;
+    }
+    .transcript li + li { border-top: 1px solid #e6e6e6; }
+    .transcript time { color: var(--muted); font-variant-numeric: tabular-nums; }
+    /* 현재 재생 중인 부분: 색 외에 굵은 왼쪽 테두리와 '재생 중' 글자로도 표시 (5.4.1) */
+    .transcript li[aria-current="true"] {
+      background: var(--current-bg);
+      border-left-color: var(--current-line);
+      font-weight: 600;
+    }
+    .now-playing { display: none; }
+    .transcript li[aria-current="true"] .now-playing {
+      display: inline;
+      margin-left: 6px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--current-line);  /* #fff4c2 대비 5.6:1 */
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>회사 소개 영상</h1>
+    <!-- TODO: 회사 소개 한 줄 문구로 바꿔 주세요. -->
+    <p class="lead">[회사명]을 소개하는 영상입니다. 영상은 재생 버튼을 누를 때만 재생됩니다.</p>
+
+    <section aria-labelledby="video-title">
+      <h2 id="video-title">영상</h2>
+      <!-- 자동 재생하지 않음(5.4.2). 닫힌 자막 트랙은 기본으로 켜 두며 플레이어에서 끌 수 있음(5.2.1). -->
+      <video id="intro-video" controls preload="metadata" playsinline aria-describedby="video-note">
+        <source src="intro.mp4" type="video/mp4">
+        <track kind="captions" src="intro.ko.vtt" srclang="ko" label="한국어" default>
+        <p>이 브라우저에서는 영상을 재생할 수 없습니다.
+          <a href="intro.mp4">회사 소개 영상(MP4) 내려받기</a></p>
+      </video>
+      <p class="note" id="video-note">한국어 자막을 제공합니다. 영상 아래에서 내레이션 전체 대본을 읽을 수 있습니다.</p>
+    </section>
+
+    <section aria-labelledby="transcript-title">
+      <h2 id="transcript-title">내레이션 대본</h2>
+      <!--
+        TODO: 실제 내레이션과 같은 내용으로 채워 주세요 (자막 파일 intro.ko.vtt와 같은 문장·시간).
+        - data-start, data-end: 초 단위. 재생 중인 문장을 표시할 때 사용합니다.
+        - 내레이션 외에 의미 있는 음악·효과음, 화면에만 나오는 중요한 글자(연혁 수치 등)도 적어 주세요.
+        예)
+        <li data-start="0" data-end="6.5"><time>00:00</time><p>[배경 음악] 안녕하세요. ...<span class="now-playing">재생 중</span></p></li>
+      -->
+      <ol class="transcript" id="transcript">
+        <li data-start="0" data-end="0"><time>00:00</time><p>대본을 준비 중입니다.<span class="now-playing">재생 중</span></p></li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    // 재생 위치에 맞는 대본 항목에 aria-current="true"를 붙여 현재 부분을 표시한다.
+    (function () {
+      var video = document.getElementById('intro-video');
+      var items = Array.prototype.slice.call(document.querySelectorAll('#transcript li[data-start]'));
+      var current = null;
+
+      function update() {
+        var t = video.currentTime;
+        var next = null;
+        for (var i = 0; i < items.length; i++) {
+          var s = parseFloat(items[i].dataset.start);
+          var e = parseFloat(items[i].dataset.end);
+          if (t >= s && t < e) { next = items[i]; break; }
+        }
+        if (next === current) return;
+        if (current) current.removeAttribute('aria-current');
+        if (next) next.setAttribute('aria-current', 'true');
+        current = next;
+      }
+
+      video.addEventListener('timeupdate', update);
+      video.addEventListener('seeked', update);
+      video.addEventListener('ended', update);
+    })();
+  </script>
+</body>
+</html>

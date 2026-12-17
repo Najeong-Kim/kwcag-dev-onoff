@@ -1,0 +1,47 @@
+{
+ "id": "c05",
+ "cond": "on-r3",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:37:30.693Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"비밀번호 설정\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "비밀번호 칸",
+   "obs": "input#password \"비밀번호 (필수)\" 설명=8자 이상, 숫자(0–9)를 1개 이상 포함해 입력하세요."
+  },
+  {
+   "step": "\"abc\" 입력 후 제출",
+   "obs": "invalid=true 연결 문구=\"오류: 비밀번호가 3자이고 숫자가 없습니다. 8자 이상으로, 숫자를 1개 이상 넣어 입력하세요. / 8자 이상, 숫자(0–9)를 1개 이상 포함해 입력하세요.\" 초점=input#password \"비밀번호 (필수)\" 알림=\"\""
+  },
+  {
+   "step": "\"abcdefgh\"(숫자 없음) 제출",
+   "obs": "invalid=true 연결 문구=\"오류: 비밀번호에 숫자가 없습니다. 숫자(0–9)를 1개 이상 넣어 입력하세요. / 8자 이상, 숫자(0–9)를 1개 이상 포함해 입력하세요.\""
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "비밀번호 설정",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 비밀번호 설정"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

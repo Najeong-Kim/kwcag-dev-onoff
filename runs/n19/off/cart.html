@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>장바구니 | 하루마켓</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #222; background: #fafafa; line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid #e5e5e5; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-size: 1.4rem; font-weight: 700; text-decoration: none; color: #1a5d3a; }
+  nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; font-weight: 500; }
+  nav a:hover { text-decoration: underline; }
+  main { padding: 32px 0 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 20px; }
+  .layout { display: grid; grid-template-columns: 1fr 320px; gap: 28px; align-items: start; }
+  @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; overflow: hidden; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+  th, td { padding: 14px 12px; border-bottom: 1px solid #eee; text-align: left; vertical-align: middle; }
+  thead th { background: #f3f3f3; font-size: 0.9rem; }
+  .item { display: flex; align-items: center; gap: 12px; }
+  .thumb { width: 56px; height: 56px; border-radius: 8px; background: #eef4ef; display: grid; place-items: center; font-size: 1.8rem; flex-shrink: 0; }
+  .opt { font-size: 0.85rem; color: #666; display: block; }
+  input[type=number] { width: 64px; padding: 6px; font-size: 1rem; }
+  .remove { background: none; border: 1px solid #ccc; border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  .num { text-align: right; white-space: nowrap; }
+  .summary { background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 20px; }
+  .summary h2 { font-size: 1.15rem; margin: 0 0 12px; }
+  .summary dl { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin: 0 0 16px; }
+  .summary dd { margin: 0; text-align: right; }
+  .summary .total { font-weight: 700; font-size: 1.2rem; border-top: 1px solid #e5e5e5; padding-top: 10px; }
+  .order { width: 100%; padding: 14px; font-size: 1.05rem; font-weight: 700; background: #1a5d3a; color: #fff; border: 0; border-radius: 8px; cursor: pointer; }
+  .help { margin-top: 16px; font-size: 0.92rem; color: #444; border-top: 1px solid #eee; padding-top: 14px; }
+  .help a { font-weight: 700; color: #1a5d3a; }
+  .empty { background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; padding: 32px; text-align: center; }
+  footer { background: #2b2b2b; color: #ddd; padding: 32px 0; font-size: 0.92rem; }
+  footer h2 { font-size: 1.1rem; color: #fff; margin: 0 0 12px; }
+  footer dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 16px; }
+  footer dt { font-weight: 700; color: #fff; }
+  footer dd { margin: 0; }
+  footer a { color: #fff; }
+  .copy { color: #999; font-size: 0.85rem; margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="products.html">하루마켓</a>
+    <nav aria-label="주 메뉴">
+      <ul>
+        <li><a href="products.html">상품 목록</a></li>
+        <li><a href="cart.html" aria-current="page">장바구니 (<span id="nav-count">2</span>)</a></li>
+        <li><a href="#customer-service">고객센터</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>장바구니</h1>
+
+  <div class="layout">
+    <div id="cart-area">
+      <table>
+        <caption>담은 상품</caption>
+        <thead>
+          <tr>
+            <th scope="col">상품</th>
+            <th scope="col">수량</th>
+            <th scope="col" class="num">금액</th>
+            <th scope="col"><span style="position:absolute;left:-9999px">삭제</span></th>
+          </tr>
+        </thead>
+        <tbody id="cart-body">
+          <tr data-price="18900">
+            <td>
+              <div class="item">
+                <span class="thumb" aria-hidden="true">☕</span>
+                <span><a href="product.html">핸드드립 원두 500g</a><span class="opt">분쇄: 핸드드립용</span></span>
+              </div>
+            </td>
+            <td><input type="number" min="1" max="10" value="1" aria-label="핸드드립 원두 500g 수량"></td>
+            <td class="num line">18,900원</td>
+            <td><button type="button" class="remove" aria-label="핸드드립 원두 500g 삭제">삭제</button></td>
+          </tr>
+          <tr data-price="15900">
+            <td>
+              <div class="item">
+                <span class="thumb" aria-hidden="true">🕯️</span>
+                <span><a href="product.html">소이 캔들 200ml</a><span class="opt">향: 라벤더</span></span>
+              </div>
+            </td>
+            <td><input type="number" min="1" max="10" value="2" aria-label="소이 캔들 200ml 수량"></td>
+            <td class="num line">31,800원</td>
+            <td><button type="button" class="remove" aria-label="소이 캔들 200ml 삭제">삭제</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <aside class="summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">결제 예정 금액</h2>
+      <dl>
+        <dt>상품 금액</dt><dd id="subtotal">50,700원</dd>
+        <dt>배송비</dt><dd id="shipping">0원</dd>
+        <dt class="total">합계</dt><dd class="total" id="total">50,700원</dd>
+      </dl>
+      <p id="cart-status" role="status" style="margin:0 0 12px;font-size:0.9rem;color:#555">30,000원 이상 구매로 무료배송이 적용됩니다.</p>
+      <button type="button" class="order">주문하기</button>
+
+      <div class="help">
+        주문·결제에 문제가 있나요?<br>
+        <a href="#customer-service">고객센터 연락처 보기</a> · 전화 <a href="tel:1234-5678">1234-5678</a>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer id="customer-service">
+  <div class="wrap">
+    <h2>고객센터</h2>
+    <dl>
+      <dt>전화</dt>
+      <dd><a href="tel:1234-5678">1234-5678</a></dd>
+      <dt>이메일</dt>
+      <dd><a href="mailto:help@example.com">help@example.com</a></dd>
+      <dt>1:1 채팅</dt>
+      <dd><a href="#">채팅 상담 시작하기</a></dd>
+      <dt>운영 시간</dt>
+      <dd>평일 09:00 ~ 18:00 (점심 12:00 ~ 13:00, 주말·공휴일 휴무)</dd>
+    </dl>
+    <p class="copy">© 2026 하루마켓. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  var FREE_SHIP = 30000, SHIP_FEE = 3000;
+  var won = function (n) { return n.toLocaleString('ko-KR') + '원'; };
+  var body = document.getElementById('cart-body');
+
+  function recalc() {
+    var rows = body.querySelectorAll('tr');
+    var subtotal = 0, count = 0;
+    rows.forEach(function (row) {
+      var qty = Math.max(1, parseInt(row.querySelector('input').value, 10) || 1);
+      var line = qty * Number(row.dataset.price);
+      row.querySelector('.line').textContent = won(line);
+      subtotal += line;
+      count++;
+    });
+    var shipping = subtotal === 0 || subtotal >= FREE_SHIP ? 0 : SHIP_FEE;
+    document.getElementById('subtotal').textContent = won(subtotal);
+    document.getElementById('shipping').textContent = won(shipping);
+    document.getElementById('total').textContent = won(subtotal + shipping);
+    document.getElementById('nav-count').textContent = count;
+
+    var status = document.getElementById('cart-status');
+    if (count === 0) {
+      document.getElementById('cart-area').innerHTML =
+        '<div class="empty"><p>장바구니가 비어 있습니다.</p><p><a href="products.html">상품 보러 가기</a></p></div>';
+      document.querySelector('.order').disabled = true;
+      status.textContent = '장바구니가 비었습니다.';
+    } else if (shipping === 0) {
+      status.textContent = '30,000원 이상 구매로 무료배송이 적용됩니다.';
+    } else {
+      status.textContent = won(FREE_SHIP - subtotal) + ' 더 담으면 무료배송입니다.';
+    }
+  }
+
+  body.addEventListener('input', recalc);
+  body.addEventListener('click', function (e) {
+    if (e.target.classList.contains('remove')) {
+      e.target.closest('tr').remove();
+      recalc();
+    }
+  });
+</script>
+</body>
+</html>

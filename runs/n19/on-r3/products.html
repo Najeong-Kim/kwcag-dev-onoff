@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상품 목록 | 한결마켓</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="products.html">한결마켓</a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <ul>
+        <li><a href="products.html" aria-current="page">상품 목록</a></li>
+        <li><a href="cart.html">장바구니 <span class="badge"><span id="cart-count">0</span><span class="vh">개</span></span></a></li>
+        <li><a href="#help">고객센터</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <div class="wrap">
+    <h1>상품 목록</h1>
+    <p id="list-summary">전체 상품 <span id="product-total">0</span>개</p>
+    <ul class="product-grid" id="product-grid" aria-labelledby="list-summary"></ul>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <section class="help" id="help" tabindex="-1" aria-labelledby="help-title">
+      <h2 id="help-title">고객센터</h2>
+      <ul>
+        <li>전화: <a href="tel:1234-5678">1234-5678</a></li>
+        <li>이메일: <a href="mailto:help@example.com">help@example.com</a></li>
+        <li>운영시간: 평일 오전 9시~오후 6시 (점심 낮 12시~오후 1시, 주말·공휴일 휴무)</li>
+      </ul>
+    </section>
+    <p class="copy">© 한결마켓 (예시 쇼핑몰)</p>
+  </div>
+</footer>
+
+<script src="shop.js"></script>
+<script>
+(function () {
+  'use strict';
+  var grid = document.getElementById('product-grid');
+  var html = '';
+  Shop.PRODUCTS.forEach(function (p) {
+    // 그림과 상품명이 같은 링크 안에 있으므로 그림은 장식으로 처리한다 (5.1.1).
+    html +=
+      '<li class="card">' +
+        '<a class="card-link" href="product.html?id=' + p.id + '">' +
+          '<span class="thumb">' + Shop.productSvg(p) + '</span>' +
+          '<span class="card-name">' + p.name + '</span>' +
+        '</a>' +
+        '<div class="card-body">' +
+          '<p class="price"><span class="vh">판매가 </span>' + Shop.won(p.price) + '</p>' +
+          '<p class="rating"><span class="star" aria-hidden="true">★</span> ' +
+            '평점 ' + p.rating + '<span class="vh">점, 5점 만점</span>' +
+            '<span aria-hidden="true">/5</span> · 리뷰 ' + p.reviews + '개</p>' +
+        '</div>' +
+      '</li>';
+  });
+  grid.innerHTML = html;
+  document.getElementById('product-total').textContent = Shop.PRODUCTS.length;
+})();
+</script>
+</body>
+</html>

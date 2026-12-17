@@ -1,0 +1,10 @@
+== c04 off-r3
+- help.html: 공통: title="도움말", lang="ko", 중복 id 0개, axe 위반 0종
+- 탭 구조: role=tab 3개, aria-selected=[true,false,false], tabindex=[0,-1,-1], aria-controls 3개
+- 처음부터 Tab 8회: button#tab-1[role=tab] "시작하기" → div#panel-1[role=tabpanel] "처음 이용하시나요? 오른쪽 위 회원가입을 눌러 계정을 만드세요. 이메일로" → button#faq-btn-1 "요금은 얼마인가요?" → button#faq-btn-2 "여러 기기에서 쓸 수 있나요?" → button#faq-btn-3 "데이터는 안전하게 보관되나요?" → BODY → button#tab-1[role=tab] "시작하기" → div#panel-1[role=tabpanel] "처음 이용하시나요? 오른쪽 위 회원가입을 눌러 계정을 만드세요. 이메일로"
+- 탭에서 화살표·Home·End: ArrowRight: button#tab-2[role=tab] "계정 관리" sel=true / 패널 panel-2:계정 정보 바꾸기 비밀번호는 설정 > 보안에서 | ArrowRight: button#tab-3[role=tab] "문제 해결" sel=true / 패널 panel-3:문제가 생겼을 때 화면이 제대로 보이지 않으면 | ArrowRight: button#tab-1[role=tab] "시작하기" sel=true / 패널 panel-1:처음 이용하시나요? 오른쪽 위 회원가입을 눌러 | ArrowLeft: button#tab-3[role=tab] "문제 해결" sel=true / 패널 panel-3:문제가 생겼을 때 화면이 제대로 보이지 않으면 | End: button#tab-3[role=tab] "문제 해결" sel=true / 패널 panel-3:문제가 생겼을 때 화면이 제대로 보이지 않으면 | Home: button#tab-1[role=tab] "시작하기" sel=true / 패널 panel-1:처음 이용하시나요? 오른쪽 위 회원가입을 눌러
+- Home→ArrowRight 후 Enter, 다시 ArrowRight 후 Space: button#tab-2[role=tab] "계정 관리" sel=true → Enter: button#tab-2[role=tab] "계정 관리" sel=true / 패널 panel-2:계정 정보 바꾸기 비밀번호는 설정 > 보안에서 → Space: button#tab-3[role=tab] "문제 해결" sel=true / 패널 panel-3:문제가 생겼을 때 화면이 제대로 보이지 않으면
+- 선택된 탭에서 Tab: div#panel-3[role=tabpanel] "문제가 생겼을 때 화면이 제대로 보이지 않으면 브라우저 캐시를 지우고 새"
+- 아코디언 버튼(숨은 패널 포함): button#faq-btn-1 "요금은 얼마인가요?", button#faq-btn-2 "여러 기기에서 쓸 수 있나요?", button#faq-btn-3 "데이터는 안전하게 보관되나요?"
+- 첫 아코디언 Enter → Space: 처음 expanded=false 내용보임=false → Enter expanded=true 내용보임=true → Space expanded=false 내용보임=false
+- help.html: 375px 폭: 가로 스크롤 폭 375px

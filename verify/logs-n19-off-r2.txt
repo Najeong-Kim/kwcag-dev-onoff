@@ -1,0 +1,13 @@
+== n19 off-r2
+- cart.html: 공통: title="장바구니 - 데일리마켓", lang="ko", 중복 id 0개, axe 위반 0종
+- cart.html: 도움 정보 위치: <nav> 고객센터 (문서 순서 9%) | <aside> 다른 고객센터 연락 방법 보기 (문서 순서 71%) | <footer> 1:1 문의 남기기 (문서 순서 94%) | <footer> 채팅 상담 시작 (문서 순서 98%)
+- cart.html: 첫 Tab·메뉴: a "본문 바로가기" / 메뉴: 전체 상품, 장바구니 (2), 고객센터
+- cart.html: 375px 폭: 가로 스크롤 폭 375px
+- product-detail.html: 공통: title="베이직 코튼 티셔츠 - 데일리마켓", lang="ko", 중복 id 0개, axe 위반 0종
+- product-detail.html: 도움 정보 위치: <nav> 고객센터 (문서 순서 7%) | <aside> 고객센터 연락처 (문서 순서 54%) | <footer> 1:1 문의 남기기 (문서 순서 94%) | <footer> 채팅 상담 시작 (문서 순서 97%)
+- product-detail.html: 첫 Tab·메뉴: a "본문 바로가기" / 메뉴: 전체 상품, 장바구니 (2), 고객센터, 전체 상품
+- product-detail.html: 375px 폭: 가로 스크롤 폭 375px
+- products.html: 공통: title="상품 목록 - 데일리마켓", lang="ko", 중복 id 0개, axe 위반 0종
+- products.html: 도움 정보 위치: <nav> 고객센터 (문서 순서 9%) | <aside> 고객센터에 문의하기 (문서 순서 70%) | <footer> 1:1 문의 남기기 (문서 순서 95%) | <footer> 채팅 상담 시작 (문서 순서 99%)
+- products.html: 첫 Tab·메뉴: a "본문 바로가기" / 메뉴: 전체 상품, 장바구니 (2), 고객센터
+- products.html: 375px 폭: 가로 스크롤 폭 375px

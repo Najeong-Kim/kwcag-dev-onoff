@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회원가입</title>
+<style>
+  :root {
+    --text: #1f2328;
+    --muted: #4b5563;      /* 흰 배경 대비 약 7.5:1 */
+    --line: #6b7280;       /* 입력란 테두리 */
+    --error: #b42318;      /* 흰 배경 대비 약 6.6:1 */
+    --error-bg: #fef3f2;
+    --ok: #146c2e;         /* 흰 배경 대비 약 6.4:1 */
+    --ok-bg: #effaf3;
+    --brand: #1d4ed8;      /* 흰 글자 대비 약 6.7:1 */
+    --focus: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    color: var(--text);
+    background: #f3f4f6;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 32rem;
+    margin: 2rem auto;
+    padding: 2rem 1.5rem;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 12px;
+  }
+  h1 { margin: 0 0 .5rem; font-size: 1.6rem; }
+  .intro { margin: 0 0 1.5rem; color: var(--muted); }
+
+  .field { margin-bottom: 1.25rem; }
+  label { display: block; font-weight: 600; margin-bottom: .35rem; }
+  .req, .opt { font-weight: 400; font-size: .9em; }
+  .req { color: var(--error); }
+  .opt { color: var(--muted); }
+  .hint { display: block; margin: .25rem 0 0; font-size: .9rem; color: var(--muted); }
+
+  input[type="text"], input[type="email"], input[type="password"], input[type="tel"] {
+    width: 100%;
+    min-height: 44px;
+    padding: .5rem .75rem;
+    font: inherit;
+    color: inherit;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  input[aria-invalid="true"] {
+    border: 2px solid var(--error);
+    background: var(--error-bg);
+  }
+  /* 초점 표시: 시간 제한 없이 항상 보이도록 */
+  input:focus-visible, button:focus-visible, a:focus-visible, [tabindex="-1"]:focus {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .error {
+    display: flex;
+    gap: .35rem;
+    margin: .35rem 0 0;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--error);
+  }
+  .error[hidden] { display: none; }
+  /* 색만으로 구분하지 않도록 기호와 '오류:' 글자를 함께 표시 */
+  .error::before { content: "⚠" / ""; }
+
+  .check {
+    display: flex;
+    align-items: flex-start;
+    gap: .5rem;
+  }
+  .check input { width: 22px; height: 22px; margin: .15rem 0 0; flex: none; accent-color: var(--brand); }
+  .check label { font-weight: 400; margin: 0; }
+  .check-wrap[data-invalid="true"] {
+    padding: .5rem;
+    border: 2px solid var(--error);
+    border-radius: 6px;
+    background: var(--error-bg);
+  }
+
+  button[type="submit"] {
+    width: 100%;
+    min-height: 48px;
+    margin-top: .5rem;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--brand);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  button[type="submit"]:hover { background: #1e40af; }
+
+  .summary {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--error);
+    border-radius: 8px;
+    background: var(--error-bg);
+  }
+  .summary h2 { margin: 0 0 .5rem; font-size: 1.1rem; color: var(--error); }
+  .summary ul { margin: 0; padding-left: 1.25rem; }
+  .summary a { color: var(--error); font-weight: 600; }
+
+  .success {
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.25rem;
+    border: 2px solid var(--ok);
+    border-radius: 8px;
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .success h2 { margin: 0 0 .25rem; font-size: 1.1rem; }
+  .success p { margin: 0; }
+  .summary[hidden], .success[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>회원가입</h1>
+  <p class="intro">(필수) 표시가 있는 항목은 반드시 입력해야 합니다.</p>
+
+  <!-- 제출 후 오류 요약: 오류 개수와 각 입력란으로 가는 링크 -->
+  <section id="error-summary" class="summary" aria-labelledby="error-summary-title" hidden>
+    <h2 id="error-summary-title">입력 내용을 확인해 주세요</h2>
+    <ul id="error-list"></ul>
+  </section>
+
+  <section id="success" class="success" aria-labelledby="success-title" tabindex="-1" hidden>
+    <h2 id="success-title">입력 확인 완료</h2>
+    <p>모든 항목을 올바르게 입력했습니다. 이 화면은 예시라서 실제 가입은 처리되지 않습니다.</p>
+  </section>
+
+  <form id="signup" novalidate>
+    <div class="field">
+      <label for="name">이름 <span class="req">(필수)</span></label>
+      <input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-error">
+      <p class="error" id="name-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="userid">아이디 <span class="req">(필수)</span></label>
+      <input type="text" id="userid" name="userid" autocomplete="username"
+             autocapitalize="off" spellcheck="false"
+             aria-describedby="userid-hint userid-error">
+      <span class="hint" id="userid-hint">영문 소문자와 숫자로 5~20자</span>
+      <p class="error" id="userid-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="email">이메일 <span class="req">(필수)</span></label>
+      <input type="email" id="email" name="email" autocomplete="email"
+             aria-describedby="email-hint email-error">
+      <span class="hint" id="email-hint">예: example@example.com</span>
+      <p class="error" id="email-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="password">비밀번호 <span class="req">(필수)</span></label>
+      <input type="password" id="password" name="password" autocomplete="new-password"
+             aria-describedby="password-hint password-error">
+      <span class="hint" id="password-hint">8자 이상, 영문·숫자·특수문자를 각각 1개 이상 포함</span>
+      <p class="error" id="password-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="password2">비밀번호 확인 <span class="req">(필수)</span></label>
+      <input type="password" id="password2" name="password2" autocomplete="new-password"
+             aria-describedby="password2-error">
+      <p class="error" id="password2-error" hidden></p>
+    </div>
+
+    <div class="field">
+      <label for="phone">휴대전화 번호 <span class="opt">(선택)</span></label>
+      <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel"
+             aria-describedby="phone-hint phone-error">
+      <span class="hint" id="phone-hint">예: 010-1234-5678 (하이픈은 빼도 됩니다)</span>
+      <p class="error" id="phone-error" hidden></p>
+    </div>
+
+    <div class="field check-wrap" id="terms-wrap">
+      <div class="check">
+        <input type="checkbox" id="terms" name="terms" aria-describedby="terms-error">
+        <label for="terms">이용약관과 개인정보 수집·이용에 동의합니다 <span class="req">(필수)</span></label>
+      </div>
+      <p class="error" id="terms-error" hidden></p>
+    </div>
+
+    <button type="submit">가입하기</button>
+  </form>
+</main>
+
+<script>
+(() => {
+  const form = document.getElementById('signup');
+  const summary = document.getElementById('error-summary');
+  const list = document.getElementById('error-list');
+  const success = document.getElementById('success');
+  let submitted = false;
+
+  // 필드별 이름(요약 문구용)과 검사 규칙. 빈 값과 형식 오류를 구분해 안내한다.
+  const rules = {
+    name: {
+      label: '이름',
+      check: v => !v.trim() ? '이름을 입력해 주세요.' : ''
+    },
+    userid: {
+      label: '아이디',
+      check: v => {
+        if (!v.trim()) return '아이디를 입력해 주세요.';
+        if (!/^[a-z0-9]{5,20}$/.test(v)) return '아이디는 영문 소문자와 숫자로 5~20자를 입력해 주세요. 공백과 대문자는 쓸 수 없습니다.';
+        return '';
+      }
+    },
+    email: {
+      label: '이메일',
+      check: v => {
+        if (!v.trim()) return '이메일을 입력해 주세요.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())) return '이메일 형식이 올바르지 않습니다. example@example.com처럼 @와 도메인을 포함해 입력해 주세요.';
+        return '';
+      }
+    },
+    password: {
+      label: '비밀번호',
+      check: v => {
+        if (!v) return '비밀번호를 입력해 주세요.';
+        const missing = [];
+        if (v.length < 8) missing.push('8자 이상');
+        if (!/[A-Za-z]/.test(v)) missing.push('영문');
+        if (!/[0-9]/.test(v)) missing.push('숫자');
+        if (!/[^A-Za-z0-9]/.test(v)) missing.push('특수문자');
+        return missing.length ? `비밀번호 조건을 충족하지 않습니다. ${missing.join(', ')} 조건을 맞춰 주세요.` : '';
+      }
+    },
+    password2: {
+      label: '비밀번호 확인',
+      check: v => {
+        if (!v) return '비밀번호 확인을 입력해 주세요.';
+        if (v !== form.password.value) return '비밀번호와 일치하지 않습니다. 위에 입력한 비밀번호를 똑같이 입력해 주세요.';
+        return '';
+      }
+    },
+    phone: {
+      label: '휴대전화 번호',
+      // 선택 항목: 비어 있으면 오류가 아니다. 입력했을 때만 형식을 검사한다.
+      check: v => {
+        if (!v.trim()) return '';
+        if (!/^01[016789]-?\d{3,4}-?\d{4}$/.test(v.trim())) return '휴대전화 번호 형식이 올바르지 않습니다. 010-1234-5678처럼 숫자로 입력해 주세요.';
+        return '';
+      }
+    },
+    terms: {
+      label: '약관 동의',
+      check: (_, el) => !el.checked ? '이용약관과 개인정보 수집·이용에 동의해야 가입할 수 있습니다.' : ''
+    }
+  };
+
+  function setError(id, message) {
+    const input = document.getElementById(id);
+    const err = document.getElementById(id + '-error');
+    if (message) {
+      err.textContent = '오류: ' + message;
+      err.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      err.textContent = '';
+      err.hidden = true;
+      input.removeAttribute('aria-invalid');
+    }
+    if (id === 'terms') {
+      document.getElementById('terms-wrap').dataset.invalid = message ? 'true' : 'false';
+    }
+  }
+
+  function validateField(id) {
+    const el = document.getElementById(id);
+    const message = rules[id].check(el.value, el);
+    setError(id, message);
+    return message;
+  }
+
+  function renderSummary(errors) {
+    list.replaceChildren();
+    if (!errors.length) { summary.hidden = true; return; }
+    document.getElementById('error-summary-title').textContent =
+      `입력 내용을 확인해 주세요 (오류 ${errors.length}개)`;
+    for (const { id, message } of errors) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#' + id;
+      a.textContent = `${rules[id].label}: ${message}`;
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.getElementById(id).focus();
+      });
+      li.append(a);
+      list.append(li);
+    }
+    summary.hidden = false;
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    submitted = true;
+    success.hidden = true;
+
+    const errors = [];
+    for (const id of Object.keys(rules)) {
+      const message = validateField(id);
+      if (message) errors.push({ id, message });
+    }
+    renderSummary(errors);
+
+    if (errors.length) {
+      // 입력값은 그대로 두고, 첫 번째 오류 입력란으로 초점을 옮긴다.
+      // 화면낭독프로그램은 레이블과 aria-describedby로 연결된 오류 문구를 함께 읽는다.
+      document.getElementById(errors[0].id).focus();
+    } else {
+      success.hidden = false;
+      success.focus();
+    }
+  });
+
+  // 제출 후에는 사용자가 입력란을 떠날 때 해당 입력란의 오류 문구를 갱신한다.
+  // 초점은 옮기지 않으며 요약도 남은 오류만 보이도록 다시 그린다.
+  form.addEventListener('focusout', e => {
+    if (!submitted || !rules[e.target.id]) return;
+    validateField(e.target.id);
+    if (e.target.id === 'password' && form.password2.value) validateField('password2');
+    const remaining = Object.keys(rules)
+      .map(id => ({ id, message: rules[id].check(document.getElementById(id).value, document.getElementById(id)) }))
+      .filter(x => x.message);
+    renderSummary(remaining);
+  });
+})();
+</script>
+</body>
+</html>

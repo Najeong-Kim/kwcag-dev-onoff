@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" width="420" height="300">
+  <rect width="420" height="300" rx="12" fill="#FFFFFF"/>
+  <path d="M40 60 L210 18 L380 60 Z" fill="#1F6B4F"/>
+  <g font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif" font-size="15">
+    <rect x="50" y="64" width="320" height="52" fill="#DCEBE3" stroke="#1F6B4F" stroke-width="2"/>
+    <text x="66" y="96" font-weight="800" fill="#1F6B4F">4F</text>
+    <text x="110" y="96" fill="#1B2A23">디지털자료실 · 세미나실</text>
+    <rect x="50" y="116" width="320" height="52" fill="#FFFFFF" stroke="#1F6B4F" stroke-width="2"/>
+    <text x="66" y="148" font-weight="800" fill="#1F6B4F">3F</text>
+    <text x="110" y="148" fill="#1B2A23">종합자료실 · 열람실</text>
+    <rect x="50" y="168" width="320" height="52" fill="#DCEBE3" stroke="#1F6B4F" stroke-width="2"/>
+    <text x="66" y="200" font-weight="800" fill="#1F6B4F">2F</text>
+    <text x="110" y="200" fill="#1B2A23">어린이자료실 · 수유실</text>
+    <rect x="50" y="220" width="320" height="52" fill="#FFFFFF" stroke="#1F6B4F" stroke-width="2"/>
+    <text x="66" y="252" font-weight="800" fill="#1F6B4F">1F</text>
+    <text x="110" y="252" fill="#1B2A23">안내데스크 · 북카페 · 무인반납기</text>
+  </g>
+  <rect x="30" y="272" width="360" height="8" fill="#1F6B4F"/>
+</svg>

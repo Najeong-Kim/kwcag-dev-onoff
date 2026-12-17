@@ -1,0 +1,52 @@
+{
+ "id": "c14",
+ "cond": "off-r2",
+ "files": [
+  "player.html"
+ ],
+ "when": "2026-12-16T22:39:34.262Z",
+ "steps": [
+  {
+   "step": "player.html: 공통",
+   "obs": "title=\"새벽 세 시의 편의점 · 새벽 라디오\", lang=\"\", 중복 id 0개, axe 위반 1종 (html-has-lang×1)"
+  },
+  {
+   "step": "버튼: 보이는 글자 / 접근 가능한 이름",
+   "obs": "[] / \"재생 위치\" | [] / \"재생\" | [] / \"다음 곡\" | [] / \"좋아요\" pressed=false | [] / \"공유\""
+  },
+  {
+   "step": "재생 Enter",
+   "obs": "button#playBtn \"재생\" → button#playBtn \"일시정지\" pressed=null"
+  },
+  {
+   "step": "player.html: 375px 폭",
+   "obs": "가로 스크롤 폭 980px (가로 넘침)"
+  }
+ ],
+ "pages": {
+  "player.html": {
+   "title": "새벽 세 시의 편의점 · 새벽 라디오",
+   "lang": "",
+   "dupIds": [],
+   "headings": [
+    "H1 새벽 세 시의 편의점"
+   ],
+   "landmarks": [
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [
+    {
+     "id": "html-has-lang",
+     "impact": "serious",
+     "n": 1,
+     "targets": [
+      "html"
+     ]
+    }
+   ],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

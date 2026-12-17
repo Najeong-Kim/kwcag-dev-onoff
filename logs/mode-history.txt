@@ -1,0 +1,26 @@
+original mode before experiment: on (2026-12-16 16:32:25)
+2026-12-16 16:33:15 off (toggle via skill)
+2026-12-16 16:37:14 on (toggle via skill)
+2026-12-16 16:43:30 off (toggle via skill)
+2026-12-16 16:47:56 on (toggle via skill)
+2026-12-16 16:59:15 실험 종료 시 mode=on (실험 전 값 on과 같음, 추가 변경 없음)
+2026-12-16 17:12:23 batch2 시작 전 mode=on
+2026-12-16 17:12:38 off (toggle via skill)
+2026-12-16 17:16:06 on (toggle via skill)
+2026-12-16 17:20:16 batch2 종료 시 mode=on (실험 전 값 on)
+2026-12-16 18:20:53 batch3 시작 전 mode=on
+2026-12-16 18:21:09 off (toggle via skill)
+2026-12-16 18:23:35 on (toggle via skill)
+2026-12-16 18:27:47 batch3 종료 시 mode=on (실험 전 값 on)
+2026-12-17 06:36:28 batch4 시작 전 mode=on
+2026-12-17 06:36:44 off (toggle via skill)
+2026-12-17 06:38:19 on (toggle via skill)
+2026-12-17 06:41:33 batch4 종료 시 mode=on (실험 전 값 on)
+2026-12-17 07:11:22 reps 시작 전 mode=on
+2026-12-17 07:11:37 off (toggle via skill, rep2)
+2026-12-17 07:14:51 on (toggle via skill, rep2)
+2026-12-17 07:24:09 rep2 done mode=on
+2026-12-17 07:24:25 off (toggle via skill, rep3)
+2026-12-17 07:28:06 on (toggle via skill, rep3)
+2026-12-17 07:36:24 rep3 done mode=on
+2026-12-17 07:36:24 reps 종료 시 mode=on (실험 전 값 on)

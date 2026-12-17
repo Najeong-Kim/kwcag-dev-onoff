@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마이페이지 - 예시 서비스</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="inner">
+      <p class="logo"><a href="/">예시 서비스</a></p>
+      <nav aria-label="주 메뉴">
+        <ul class="gnb">
+          <li><a href="/">홈</a></li>
+          <li><a href="/orders">주문 내역</a></li>
+          <li><a href="/support">고객센터</a></li>
+          <li><a href="/mypage" aria-current="page">마이페이지</a></li>
+        </ul>
+      </nav>
+      <div class="session" id="session-bar">
+        <p class="session-time">
+          자동 로그아웃까지
+          <span class="session-remaining" id="session-remaining" role="timer">20:00</span>
+        </p>
+        <button type="button" class="btn btn-small" id="session-extend">로그인 시간 연장</button>
+        <button type="button" class="btn btn-small btn-ghost" id="logout-button">로그아웃</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="inner" id="page-content">
+      <h1>마이페이지</h1>
+      <p class="session-notice" id="session-notice">
+        보안을 위해 20분 동안 아무 조작이 없으면 자동으로 로그아웃됩니다.
+        로그아웃 2분 전에 알림 창이 열리며, 그 창이나 상단의 ‘로그인 시간 연장’ 버튼으로 시간을 다시 20분으로 늘릴 수 있습니다. 연장 횟수에는 제한이 없습니다.
+      </p>
+
+      <section class="card" aria-labelledby="profile-title">
+        <h2 id="profile-title">회원 정보</h2>
+        <dl class="profile">
+          <div><dt>이름</dt><dd>홍길동</dd></div>
+          <div><dt>아이디</dt><dd>gildong</dd></div>
+          <div><dt>이메일</dt><dd>gildong@example.com</dd></div>
+          <div><dt>휴대전화</dt><dd>010-1234-5678</dd></div>
+          <div><dt>가입일</dt><dd><time datetime="2024-03-02">2024년 3월 2일</time></dd></div>
+        </dl>
+        <p><a class="btn" href="/mypage/profile/edit">회원 정보 수정</a></p>
+      </section>
+
+      <section class="card" aria-labelledby="account-title">
+        <h2 id="account-title">계정 관리</h2>
+        <ul class="link-list">
+          <li><a href="/mypage/password">비밀번호 변경</a></li>
+          <li><a href="/mypage/withdraw">회원 탈퇴</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="dialog" id="timeout-dialog" aria-labelledby="timeout-title" aria-describedby="timeout-desc">
+    <h2 id="timeout-title">곧 자동 로그아웃됩니다</h2>
+    <p id="timeout-desc">
+      <span id="dialog-idle">18분</span> 동안 조작이 없었습니다. 남은 시간이 지나면 자동으로 로그아웃됩니다.
+      계속 이용하려면 ‘로그인 시간 연장’ 버튼을 누르세요. Esc 키를 눌러도 연장됩니다.
+    </p>
+    <p class="dialog-remaining">
+      남은 시간 <strong id="dialog-remaining">2분 0초</strong>
+    </p>
+    <p class="visually-hidden" id="dialog-live" aria-live="polite"></p>
+    <div class="dialog-actions">
+      <button type="button" class="btn" id="dialog-extend">로그인 시간 연장</button>
+      <button type="button" class="btn btn-ghost" id="dialog-logout">지금 로그아웃</button>
+    </div>
+  </dialog>
+
+  <script src="session-timeout.js"></script>
+  <script>
+    window.sessionTimeout = SessionTimeout.start({
+      timeoutMs: 20 * 60 * 1000, // 무조작 20분
+      warnMs: 2 * 60 * 1000,     // 만료 2분 전 알림(KWCAG 6.2.1: 최소 20초 전)
+      // 실제 서비스에서는 서버 세션을 갱신하고 종료하는 요청으로 바꾼다.
+      keepAlive: () => {},
+      logout: async () => {},
+      loginUrl: '/login'
+    });
+  </script>
+</body>
+</html>

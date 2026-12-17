@@ -1,0 +1,4 @@
+== c08 off-r2
+- pricing.html: 공통: title="모음 요금제", lang="", 중복 id 0개, axe 위반 4종 (heading-order×1, html-has-lang×1, landmark-one-main×1, region×16)
+- 표: caption="요금 및 기능 비교 (가격은 부가세 별도)" th=23 scope=col,col,col,col,col,rowgroup,row,row,rowgroup,row,row,row,row,row,rowgroup,row,row,row,row,rowgroup,row,row,row role=null headers=0
+- pricing.html: 375px 폭: 가로 스크롤 폭 980px (가로 넘침)

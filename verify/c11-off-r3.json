@@ -1,0 +1,62 @@
+{
+ "id": "c11",
+ "cond": "off-r3",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:44:30.673Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"사진 갤러리\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "버튼 이름·크기",
+   "obs": "\"산 위의 아침 좋아요\" 40×40 pressed=false | \"산 위의 아침 공유\" 40×40 | \"산 위의 아침 삭제\" 40×40 | \"바닷가 산책 좋아요\" 40×40 pressed=false | \"바닷가 산책 공유\" 40×40 | \"바닷가 산책 삭제\" 40×40 | \"도시의 밤 좋아요\" 40×40 pressed=false | \"도시의 밤 공유\" 40×40 | \"도시의 밤 삭제\" 40×40 | \"숲길 좋아요\" 40×40 pressed=false | \"숲길 공유\" 40×40 | \"숲길 삭제\" 40×40 | \"호숫가 노을 좋아요\" 40×40 pressed=false | \"호숫가 노을 공유\" 40×40 | \"호숫가 노을 삭제\" 40×40 | \"골목 카페 좋아요\" 40×40 pressed=false | \"골목 카페 공유\" 40×40 | \"골목 카페 삭제\" 40×40"
+  },
+  {
+   "step": "카드 구분 스타일",
+   "obs": "li \"산 위의 아침 사진 산 위의 아침 강원 평창\" border=1px solid rgb(227, 227, 224) shadow=none bg=rgb(255, 255, 255) 부모bg=rgb(246, 246, 244)"
+  },
+  {
+   "step": "첫 좋아요 Enter",
+   "obs": "pressed=false 이름=산 위의 아침 좋아요 → pressed=true 이름=산 위의 아침 좋아요"
+  },
+  {
+   "step": "브라우저 기본 대화상자",
+   "obs": "confirm: \"‘산 위의 아침’ 사진을 삭제할까요?\" → 확인"
+  },
+  {
+   "step": "첫 삭제 Enter",
+   "obs": "초점 → button \"바닷가 산책 삭제\", 대화상자=없음"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "사진 갤러리",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 사진 갤러리",
+    "H2 산 위의 아침",
+    "H2 바닷가 산책",
+    "H2 도시의 밤",
+    "H2 숲길",
+    "H2 호숫가 노을",
+    "H2 골목 카페"
+   ],
+   "landmarks": [
+    "header",
+    "main"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

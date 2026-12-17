@@ -1,0 +1,8 @@
+== c09 on-r2
+- index.html: 공통: title="회사소개 | 새솔테크", lang="ko", 중복 id 0개, axe 위반 0종
+- 첫 Tab: a "본문 바로가기"
+- 건너뛰기 링크 Enter: hash=#main, 초점=main#main "Since 2012 새솔테크 기술로 일상의 문제를 풀고, 고객과 함께 오", 스크롤 y=73
+- 이어서 Tab: a "02-123-4567"
+- 메뉴 링크: 회사소개→#about, 사업영역→#business, 채용→recruit.html, 문의→contact.html
+- 메뉴 링크 대상: #about 있음, #business 있음, recruit.html 파일 없음(404), contact.html 파일 없음(404)
+- index.html: 375px 폭: 가로 스크롤 폭 375px

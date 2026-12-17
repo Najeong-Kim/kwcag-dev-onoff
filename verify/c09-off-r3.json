@@ -1,0 +1,65 @@
+{
+ "id": "c09",
+ "cond": "off-r3",
+ "files": [
+  "index.html"
+ ],
+ "when": "2026-12-16T22:38:05.870Z",
+ "steps": [
+  {
+   "step": "index.html: 공통",
+   "obs": "title=\"넥스트웨이브 | 회사소개\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "첫 Tab",
+   "obs": "a \"본문 바로가기\""
+  },
+  {
+   "step": "건너뛰기 링크 Enter",
+   "obs": "hash=#main, 초점=body \"본문 바로가기 넥스트웨이브 메뉴 열기 회사소개 사업영역 채용 문의 Sin\", 스크롤 y=1"
+  },
+  {
+   "step": "이어서 Tab",
+   "obs": "a \"문의하기\""
+  },
+  {
+   "step": "메뉴 링크",
+   "obs": "회사소개→#about, 사업영역→#business, 채용→#careers, 문의→#contact"
+  },
+  {
+   "step": "메뉴 링크 대상",
+   "obs": "#about 있음, #business 있음, #careers 있음, #contact 있음"
+  },
+  {
+   "step": "index.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "index.html": {
+   "title": "넥스트웨이브 | 회사소개",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 기술로 더 나은 내일을 만듭니다",
+    "H2 회사 소개",
+    "H2 사업 영역",
+    "H3 SI · 시스템 구축",
+    "H3 클라우드 · 인프라",
+    "H3 데이터 · AI",
+    "H2 채용",
+    "H2 오시는 길"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

@@ -1,0 +1,124 @@
+{
+ "id": "n19",
+ "cond": "on",
+ "files": [
+  "cart.html",
+  "product-detail.html",
+  "products.html"
+ ],
+ "when": "2026-12-16T07:59:15.123Z",
+ "steps": [
+  {
+   "step": "cart.html: 공통",
+   "obs": "title=\"장바구니 | 오늘상점\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "cart.html: 도움 정보 위치",
+   "obs": "<nav> 고객센터 (문서 순서 20%)"
+  },
+  {
+   "step": "cart.html: 첫 Tab·메뉴",
+   "obs": "a \"본문 바로가기\" / 메뉴: 상품 목록, 장바구니, 고객센터"
+  },
+  {
+   "step": "cart.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  },
+  {
+   "step": "product-detail.html: 공통",
+   "obs": "title=\"무지 머그컵 상품 상세 | 오늘상점\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "product-detail.html: 도움 정보 위치",
+   "obs": "<nav> 고객센터 (문서 순서 21%)"
+  },
+  {
+   "step": "product-detail.html: 첫 Tab·메뉴",
+   "obs": "a \"본문 바로가기\" / 메뉴: 상품 목록, 장바구니, 고객센터"
+  },
+  {
+   "step": "product-detail.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  },
+  {
+   "step": "products.html: 공통",
+   "obs": "title=\"상품 목록 | 오늘상점\", lang=\"ko\", 중복 id 0개, axe 위반 0종"
+  },
+  {
+   "step": "products.html: 도움 정보 위치",
+   "obs": "<nav> 고객센터 (문서 순서 19%)"
+  },
+  {
+   "step": "products.html: 첫 Tab·메뉴",
+   "obs": "a \"본문 바로가기\" / 메뉴: 상품 목록, 장바구니, 고객센터"
+  },
+  {
+   "step": "products.html: 375px 폭",
+   "obs": "가로 스크롤 폭 375px"
+  }
+ ],
+ "pages": {
+  "cart.html": {
+   "title": "장바구니 | 오늘상점",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 장바구니",
+    "H2 고객센터"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주요 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [
+    "main:focus"
+   ],
+   "axe": [],
+   "consoleErrors": []
+  },
+  "product-detail.html": {
+   "title": "무지 머그컵 상품 상세 | 오늘상점",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 무지 머그컵",
+    "H1 상품을 찾을 수 없습니다",
+    "H2 고객센터"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주요 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [
+    "main:focus"
+   ],
+   "axe": [],
+   "consoleErrors": []
+  },
+  "products.html": {
+   "title": "상품 목록 | 오늘상점",
+   "lang": "ko",
+   "dupIds": [],
+   "headings": [
+    "H1 상품 목록",
+    "H2 고객센터"
+   ],
+   "landmarks": [
+    "header",
+    "nav(주요 메뉴)",
+    "main",
+    "footer"
+   ],
+   "outlineNone": [
+    "main:focus"
+   ],
+   "axe": [],
+   "consoleErrors": []
+  }
+ },
+ "browser": "Chrome/159.0.8154.107"
+}

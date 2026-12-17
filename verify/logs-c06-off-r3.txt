@@ -1,0 +1,4 @@
+== c06 off-r3
+- index.html: 공통: title="버튼과 링크 예시", lang="ko", 중복 id 0개, axe 위반 0종
+- Tab 순서별 초점 표시: a "버튼": 보임 (solid 3px rgb(240, 165, 0) | none) | a "링크": 보임 (solid 3px rgb(240, 165, 0) | none) | a "문의": 보임 (solid 3px rgb(240, 165, 0) | none) | button#save "저장": 보임 (solid 3px rgb(240, 165, 0) | none) | button#cancel "취소": 보임 (solid 3px rgb(240, 165, 0) | none) | button#delete "삭제": 보임 (solid 3px rgb(240, 165, 0) | none) | a "페이지 안 이동: 문의 영역으로": 보임 (solid 3px rgb(240, 165, 0) | none) | a "W3C 웹 접근성 소개 (새 창)": 보임 (solid 3px rgb(240, 165, 0) | none) | a "이메일 보내기": 보임 (solid 3px rgb(240, 165, 0) | none) | a "버튼 모양 링크로 이동": 보임 (solid 3px rgb(240, 165, 0) | none) | a "hello@example.com": 보임 (solid 3px rgb(240, 165, 0) | none) | a "맨 위로": 보임 (solid 3px rgb(240, 165, 0) | none) | a "버튼": 보임 (solid 3px rgb(240, 165, 0) | none)
+- index.html: 375px 폭: 가로 스크롤 폭 375px
