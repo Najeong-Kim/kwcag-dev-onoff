@@ -1,0 +1,42 @@
+index.html | title: 검사항목 33개로 본 실험 결과 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+criteria.html | title: 검사항목별로 보기: 지킨 예와 안 지킨 예 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+learn.html | title: AI가 놓친 것 배우기 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+mapping.html | title: 검사항목 33개별 결과 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+apply.html | title: 내 프로젝트에 kwcag-dev 적용하기 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c03.html | title: 케이스 3. 삭제 확인 모달 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c04.html | title: 케이스 4. 탭 3개와 아코디언이 있는 도움말 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c07.html | title: 케이스 7. 정보 이미지와 장식 이미지가 섞인 안내 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c09.html | title: 케이스 9. 회사 소개 페이지 구조 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c12.html | title: 케이스 12. 자동으로 넘어가는 메인 배너 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c01.html | title: 케이스 1. 회원가입 오류 안내와 초점 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c02.html | title: 케이스 2. 세 칸으로 나눈 전화번호 입력 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c05.html | title: 케이스 5. 비밀번호 규칙 안내와 오류 정정 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c06.html | title: 케이스 6. 버튼·링크의 대비와 초점 표시 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c08.html | title: 케이스 8. 요금 안내 표 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c10.html | title: 케이스 10. 비밀번호 변경 안내 문구 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c11.html | title: 케이스 11. 사진 카드와 아이콘 버튼 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c13.html | title: 케이스 13. 공지 목록의 ‘자세히 보기’ 링크 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/c14.html | title: 케이스 14. 음악 플레이어 버튼 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/n15.html | title: 케이스 15. 내레이션이 있는 회사 소개 영상 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/n16.html | title: 케이스 16. 20분 무조작 자동 로그아웃 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/n17.html | title: 케이스 17. 끌어서 순서를 바꾸는 할 일 목록 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/n18.html | title: 케이스 18. 자동입력 방지 문자가 있는 로그인 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/n19.html | title: 케이스 19. 쇼핑몰 세 화면의 고객센터 안내 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/n20.html | title: 케이스 20. 한 글자 단축키가 있는 받은편지함 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/n21.html | title: 케이스 21. 빠르게 번쩍이는 ‘오늘 마감’ 배너 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/n22.html | title: 케이스 22. 종이책 쪽 번호가 있는 교재 웹 버전 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/n23.html | title: 케이스 23. 기울이고 흔들어 조작하는 사진 앨범 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/n24.html | title: 케이스 24. 화면 크기에 따라 배치가 바뀌는 상품 상세 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/n25.html | title: 케이스 25. 3단계 주문서의 청구지 주소 | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+cases/n26.html | title: 케이스 26. ‘오늘 마감’ 번쩍임 배너 (확인 질문 없이 완성 요청) | kwcag-dev 스킬 ON/OFF 실험: KWCAG 2.2 검사항목 33개 | axe: 0 | focus-invisible: 0 | mobile sw: 375 | errors: 0
+1 첫 Tab: {"el":"a","name":"본문 바로가기","vis":true}
+2 Enter 뒤: {"el":"main#main","name":"kwcag-dev 스킬을 켜고 끈 화면, 검사항목 33개로 비교하기 Claude Code에","vis":false}
+3 Tab 1회 만에 CTA: {"el":"a","name":"대표 데모 비교하기","vis":true}
+4 Enter → 이동: /kwcag-dev-onoff/site/cases/c07.html
+5 Tab 10회 만에 데모 버튼: {"el":"button","name":"데모 불러오기","vis":true}
+6 Enter 뒤 aria-expanded: true iframe title: 스킬 미적용(off) 데모: 정보 이미지와 장식 이미지가 섞인 안내
+7 데모 안을 지나 다음 패널 버튼에 도달: true | 거친 초점 수: 4 | iframe 안 초점 횟수: 1
+8 다시 Enter → 닫힘: false / iframe 수 0
+9 키보드로 다음 링크를 따라 방문: c07.html → n15.html → c08.html → n24.html → c10.html → c05.html → c06.html → c11.html → c04.html → n17.html → n23.html → c01.html → c02.html → c03.html → n16.html → n20.html → c12.html → n21.html → n26.html → c09.html → n19.html → c13.html → n22.html → c14.html → n18.html → n25.html → mapping.html
+10 마지막 케이스(n25) 데모 두 개 열기: 2 | iframe 로드: 주문서 작성 - 1단계 배송지 입력 | 배송지 입력 (1/3단계) - 주문서
+11 머리말 ‘케이스 목록’ 링크 →  /kwcag-dev-onoff/site/index.html#cases

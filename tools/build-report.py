@@ -32,7 +32,7 @@ w(f'- 만든 곳: {mv("publisher")} · 공개일: {META["published"]} · 라이�
 w(f'- kwcag-dev 스킬: KWCAG 2.2와 NIA 제작기법 자료를 화면 작업에 적용하도록 돕는 Claude Code 스킬.')
 w('- 판정: 결과 화면을 헤드리스 Chrome에서 같은 키보드 조작으로 확인한 기록을 보고 Claude(AI)가 판정했습니다. 사람 평가자가 독립적으로 검증하지 않았고, 인증심사 판정이 아닙니다.')
 w('- 결과 화면 속 상호·연락처·이메일은 AI가 지어낸 것입니다.')
-w('- 비교 페이지: `site/index.html`')
+w('- 비교 페이지: https://najeong-kim.github.io/kwcag-dev-onoff/ (`site/index.html`)')
 w(f'- 검사항목별로 보기: `site/criteria.html`. 33개 항목마다 접근성을 안 지킨 예와 지킨 예를 나란히 놓은 화면입니다. 두 화면은 이해를 돕기 위해 직접 만든 설명용 예시(66개, `site/examples/`)이며 실험 결과가 아닙니다. 항목마다 실험의 실제 결과를 함께 적었고, {NREAL}개 항목은 실험에서 나온 지킨 화면과 안 지킨 화면을 결과 파일로 연결했습니다. 예시 66개는 브라우저에서 동작 {NCHK}가지를 확인했고, 지킨 예 33개는 axe 위반이 0건입니다(`verify/examples-check.json`).\n')
 
 w('## 1. 요약\n')

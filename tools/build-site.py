@@ -12,6 +12,8 @@ CNAME['기타'] = '검사항목 밖 결함(깨진 링크)'
 META = json.load(open(f'{OUT}/tools/public-meta.json', encoding='utf-8'))
 NEED = {'publisher': '만든 곳', 'contact': '문의처', 'license': '이 자료의 라이선스', 'kitSource': 'kwcag-dev 스킬을 받는 곳'}
 mv = lambda k: META.get(k) or f'[작성 필요: {NEED[k]}]'
+REPORT_URL = (META['repo'] + '/blob/main/' + quote('보고서.md')) if META.get('repo') else '../보고서.md'
+VERIFY_URL = (META['repo'] + '/tree/main/verify') if META.get('repo') else '../verify/'
 L = json.load(open(f'{OUT}/tools/learn-guide.json', encoding='utf-8'))
 LEARN_V = {'미통과', '부분'}  # 확인 항목 중 실제 결함으로 본 판정
 e = lambda s: html.escape(str(s), quote=True)
@@ -223,9 +225,9 @@ def index_page():
 {"".join(groups)}
 <h2 id="files">보고서와 원자료</h2>
 <ul class="plain">
-<li><a href="../보고서.md">한국어 보고서 (Markdown)</a></li>
+<li><a href="{REPORT_URL}">한국어 보고서</a></li>
 <li><a href="mapping.html">검사항목 33개별 결과</a></li>
-<li><a href="../verify/">검증 기록(JSON, 스크린샷)</a> · 세션별 요약은 각 케이스 페이지의 ‘세션 기록’</li>
+<li><a href="{VERIFY_URL}">검증 기록(JSON, 스크린샷)</a> · <a href="{META.get("repo") or "../README.md"}">전체 자료(GitHub 저장소)</a> · 세션별 요약은 각 케이스 페이지의 ‘세션 기록’</li>
 </ul>
 <h2 id="about">이 자료에 대해</h2>
 <div class="tablewrap" role="region" aria-labelledby="about-cap" tabindex="0"><table><caption id="about-cap">산출물 정보</caption><tbody>
@@ -385,7 +387,7 @@ def learn_page():
 
 
 def apply_page():
-    body = open(f'{OUT}/tools/apply-body.html', encoding='utf-8').read().replace('<!--KIT_SOURCE-->', e(mv('kitSource')))
+    body = open(f'{OUT}/tools/apply-body.html', encoding='utf-8').read().replace('../보고서.md', REPORT_URL)
     return page('내 프로젝트에 kwcag-dev 적용하기', body, current='apply.html')
 
 

@@ -3,6 +3,7 @@
 Claude Code의 kwcag-dev 스킬을 켠 상태와 끈 상태에서 같은 웹 화면 과제 26개를 3번씩 실행하고(156개 세션),
 결과 화면을 브라우저에서 같은 조작으로 확인해 KWCAG 2.2 검사항목 33개별로 정리한 자료입니다.
 
+- 온라인으로 보기: https://najeong-kim.github.io/kwcag-dev-onoff/
 - 비교 사이트: `site/index.html`
 - 검사항목별로 지킨 예·안 지킨 예 보기: `site/criteria.html` (설명용 예시이며 실험 결과가 아닙니다)
 - 보고서: `보고서.md`
